@@ -1,781 +1,891 @@
 [
-  {
-    "type": "greenhouse",
-    "org": "careem",
-    "name": "Careem"
-  },
-  {
-    "type": "greenhouse",
-    "org": "deliveroo",
-    "name": "Deliveroo"
-  },
-  {
-    "type": "greenhouse",
-    "org": "tamara",
-    "name": "Tamara"
-  },
-  {
-    "type": "ashby",
-    "org": "rain",
-    "name": "Rain"
-  },
-  {
-    "type": "ashby",
-    "org": "ziina",
-    "name": "Ziina"
-  },
-  {
-    "type": "workable",
-    "org": "foodics",
-    "name": "Foodics"
-  },
-  {
-    "type": "workable",
-    "org": "salla",
-    "name": "Salla"
-  },
-  {
-    "type": "workable",
-    "org": "nbk",
-    "name": "NBK"
-  },
-  {
-    "type": "workable",
-    "org": "agility",
-    "name": "Agility"
-  },
-  {
-    "type": "recruitee",
-    "org": "unifonic",
-    "name": "Unifonic"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "NMCHealthcare",
-    "name": "NMC Healthcare"
-  },
-  {
-    "type": "workable",
-    "org": "wethaq-1",
-    "name": "Wethaq",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "seven-7",
-    "name": "SEVEN",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "almajed-4-oud",
-    "name": "Almajed 4 Oud",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "rgheeb",
-    "name": "Rgheeb",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "segadty",
-    "name": "Segadty",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "maharahjobs",
-    "name": "Maharah Human Resources Company",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "umg-careers",
-    "name": "United Motors Group",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "bayutdubizzle",
-    "name": "Bayut | dubizzle",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "syarah",
-    "name": "Syarah",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "emirates-investment-authority",
-    "name": "Emirates Investment Authority",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "kaffu-salla",
-    "name": "Kaffu Salla",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "experts-plus",
-    "name": "Experts Plus Recruitment Services",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "ebra",
-    "name": "Ebra",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "abc-center",
-    "name": "ABC Center",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "aanaab",
-    "name": "Aanaab",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "ananinja",
-    "name": "Ninja",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "hayat-universal-school-hubs",
-    "name": "Hayat Universal School (HUBS)",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "adia",
-    "name": "Abu Dhabi Investment Authority",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "stsmiddleeast",
-    "name": "Specialized Technical Services – STS",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "waad-education",
-    "name": "Waad Education",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "alomar-holding-company",
-    "name": "Alomar Holding Company",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "alkaffary-group",
-    "name": "Alkaffary Group",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "linah-group",
-    "name": "Linah Group",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "aofgroup-1",
-    "name": "Aofgroup",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
-    "org": "jasarapmc",
-    "name": "Jasarapmc"
-  },
-  {
-    "type": "workable",
-    "org": "abis",
-    "name": "Abis"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "GhobashGroup",
-    "name": "GhobashGroup"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "vams",
-    "name": "Vams"
-  },
-  {
-    "type": "workable",
-    "org": "capitex",
-    "name": "Capitex"
-  },
-  {
-    "type": "recruitee",
-    "org": "unitedalsaqergroup",
-    "name": "Unitedalsaqergroup"
-  },
-  {
-    "type": "recruitee",
-    "org": "hudsonmanpower",
-    "name": "Hudsonmanpower"
-  },
-  {
-    "type": "workable",
-    "org": "tajhr",
-    "name": "Tajhr"
-  },
-  {
-    "type": "lever",
-    "org": "aldar",
-    "name": "Aldar"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "EtihadAirways5",
-    "name": "EtihadAirways5"
-  },
-  {
-    "type": "recruitee",
-    "org": "palazzoversacedubai",
-    "name": "Palazzoversacedubai"
-  },
-  {
-    "type": "workable",
-    "org": "sihamco",
-    "name": "Sihamco"
-  },
-  {
-    "type": "recruitee",
-    "org": "saudigeophysical",
-    "name": "Saudigeophysical"
-  },
-  {
-    "type": "workable",
-    "org": "ahsproperties",
-    "name": "Ahsproperties"
-  },
-  {
-    "type": "workable",
-    "org": "robusta",
-    "name": "Robusta"
-  },
-  {
-    "type": "ashby",
-    "org": "analog",
-    "name": "Analog"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "Masdar",
-    "name": "Masdar"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "MEDHUNTRECRUITMENTLTD",
-    "name": "MEDHUNTRECRUITMENTLTD"
-  },
-  {
-    "type": "workable",
-    "org": "talentspoc-llc",
-    "name": "Talentspoc Llc"
-  },
-  {
-    "type": "ashby",
-    "org": "uipath",
-    "name": "Uipath"
-  },
-  {
-    "type": "recruitee",
-    "org": "azmtalent",
-    "name": "Azmtalent"
-  },
-  {
-    "type": "recruitee",
-    "org": "amsaccelerateit",
-    "name": "Amsaccelerateit"
-  },
-  {
-    "type": "workable",
-    "org": "masterworksco",
-    "name": "Masterworksco"
-  },
-  {
-    "type": "workable",
-    "org": "arabicai",
-    "name": "Arabicai"
-  },
-  {
-    "type": "workable",
-    "org": "smarttechsa",
-    "name": "Smarttechsa"
-  },
-  {
-    "type": "ashby",
-    "org": "wjb",
-    "name": "Wjb"
-  },
-  {
-    "type": "workable",
-    "org": "driven-properties-1",
-    "name": "Driven Properties 1"
-  },
-  {
-    "type": "greenhouse",
-    "org": "andurilindustries",
-    "name": "Andurilindustries"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "DeliveryHero",
-    "name": "DeliveryHero"
-  },
-  {
-    "type": "lever",
-    "org": "stanleygroup",
-    "name": "Stanleygroup"
-  },
-  {
-    "type": "workable",
-    "org": "intellecthq",
-    "name": "Intellecthq"
-  },
-  {
-    "type": "ashby",
-    "org": "echeloncareers",
-    "name": "Echeloncareers"
-  },
-  {
-    "type": "ashby",
-    "org": "lilt-production",
-    "name": "Lilt Production"
-  },
-  {
-    "type": "lever",
-    "org": "aleph",
-    "name": "Aleph"
-  },
-  {
-    "type": "lever",
-    "org": "ifm-us",
-    "name": "Ifm Us"
-  },
-  {
-    "type": "workable",
-    "org": "clear-4",
-    "name": "Clear 4"
-  },
-  {
-    "type": "lever",
-    "org": "soum",
-    "name": "Soum"
-  },
-  {
-    "type": "ashby",
-    "org": "qlub",
-    "name": "Qlub"
-  },
-  {
-    "type": "recruitee",
-    "org": "lincolnksa",
-    "name": "Lincolnksa"
-  },
-  {
-    "type": "workable",
-    "org": "advansys-esc-1",
-    "name": "Advansys Esc 1"
-  },
-  {
-    "type": "lever",
-    "org": "pingwind",
-    "name": "Pingwind"
-  },
-  {
-    "type": "lever",
-    "org": "zeeco",
-    "name": "Zeeco"
-  },
-  {
-    "type": "ashby",
-    "org": "mexdigital",
-    "name": "Mexdigital"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "AccorHotel",
-    "name": "AccorHotel"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "BESIX",
-    "name": "BESIX"
-  },
-  {
-    "type": "workable",
-    "org": "careers-imdad",
-    "name": "Careers Imdad"
-  },
-  {
-    "type": "ashby",
-    "org": "lndmrk",
-    "name": "Lndmrk"
-  },
-  {
-    "type": "ashby",
-    "org": "paradox",
-    "name": "Paradox"
-  },
-  {
-    "type": "recruitee",
-    "org": "fundamentalhospitality",
-    "name": "Fundamentalhospitality"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "EgisGroup",
-    "name": "EgisGroup"
-  },
-  {
-    "type": "lever",
-    "org": "capital",
-    "name": "Capital"
-  },
-  {
-    "type": "lever",
-    "org": "econstruct",
-    "name": "Econstruct"
-  },
-  {
-    "type": "lever",
-    "org": "global-cxm",
-    "name": "Global Cxm"
-  },
-  {
-    "type": "ashby",
-    "org": "cognition",
-    "name": "Cognition"
-  },
-  {
-    "type": "ashby",
-    "org": "sarjai",
-    "name": "Sarjai"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "AECOM2",
-    "name": "AECOM2"
-  },
-  {
-    "type": "workable",
-    "org": "horizontal-digital",
-    "name": "Horizontal Digital"
-  },
-  {
-    "type": "lever",
-    "org": "rws",
-    "name": "Rws"
-  },
-  {
-    "type": "ashby",
-    "org": "brainco",
-    "name": "Brainco"
-  },
-  {
-    "type": "ashby",
-    "org": "lakeora",
-    "name": "Lakeora"
-  },
-  {
-    "type": "recruitee",
-    "org": "infoprolearning",
-    "name": "Infoprolearning"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "sanacommerce",
-    "name": "Sanacommerce"
-  },
-  {
-    "type": "greenhouse",
-    "org": "stripe",
-    "name": "Stripe"
-  },
-  {
-    "type": "ashby",
-    "org": "Cohere",
-    "name": "Cohere"
-  },
-  {
-    "type": "ashby",
-    "org": "checkout.com",
-    "name": "Checkout Com"
-  },
-  {
-    "type": "ashby",
-    "org": "mistral.ai",
-    "name": "Mistral Ai"
-  },
-  {
-    "type": "ashby",
-    "org": "uptimeai",
-    "name": "Uptimeai"
-  },
-  {
-    "type": "recruitee",
-    "org": "ninjasinpyjamas",
-    "name": "Ninjasinpyjamas"
-  },
-  {
-    "type": "recruitee",
-    "org": "riderlevettbucknall",
-    "name": "Riderlevettbucknall"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "SamsungEnA",
-    "name": "SamsungEnA"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "ignitechangeconsultancy-fzco",
-    "name": "Ignitechangeconsultancy Fzco"
-  },
-  {
-    "type": "workable",
-    "org": "aubh",
-    "name": "Aubh"
-  },
-  {
-    "type": "workable",
-    "org": "rawafid",
-    "name": "Rawafid"
-  },
-  {
-    "type": "greenhouse",
-    "org": "thunes",
-    "name": "Thunes"
-  },
-  {
-    "type": "ashby",
-    "org": "ElevenLabs",
-    "name": "ElevenLabs"
-  },
-  {
-    "type": "ashby",
-    "org": "harmattan-ai",
-    "name": "Harmattan Ai"
-  },
-  {
-    "type": "ashby",
-    "org": "shield",
-    "name": "Shield"
-  },
-  {
-    "type": "ashby",
-    "org": "thndr",
-    "name": "Thndr"
-  },
-  {
-    "type": "ashby",
-    "org": "the-studio",
-    "name": "The Studio"
-  },
-  {
-    "type": "recruitee",
-    "org": "lenskartcareers",
-    "name": "Lenskartcareers"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "ctm360",
-    "name": "Ctm360"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "hecparisinqatar",
-    "name": "Hecparisinqatar"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "sapitbusinesssysteme",
-    "name": "Sapitbusinesssysteme"
-  },
-  {
-    "type": "lever",
-    "org": "ajax",
-    "name": "Ajax"
-  },
-  {
-    "type": "lever",
-    "org": "flowlife",
-    "name": "Flowlife"
-  },
-  {
-    "type": "lever",
-    "org": "titanwh",
-    "name": "Titanwh"
-  },
-  {
-    "type": "lever",
-    "org": "trendyol",
-    "name": "Trendyol"
-  },
-  {
-    "type": "greenhouse",
-    "org": "point72",
-    "name": "Point72"
-  },
-  {
-    "type": "greenhouse",
-    "org": "mongodb",
-    "name": "Mongodb"
-  },
-  {
-    "type": "greenhouse",
-    "org": "sentinellabs",
-    "name": "Sentinellabs"
-  },
-  {
-    "type": "ashby",
-    "org": "alan",
-    "name": "Alan"
-  },
-  {
-    "type": "ashby",
-    "org": "alcazar-energy",
-    "name": "Alcazar Energy"
-  },
-  {
-    "type": "ashby",
-    "org": "column",
-    "name": "Column"
-  },
-  {
-    "type": "ashby",
-    "org": "gecko-robotics",
-    "name": "Gecko Robotics"
-  },
-  {
-    "type": "ashby",
-    "org": "kong",
-    "name": "Kong"
-  },
-  {
-    "type": "ashby",
-    "org": "openai-deployment-company",
-    "name": "Openai Deployment Company"
-  },
-  {
-    "type": "recruitee",
-    "org": "mrmarinegroup",
-    "name": "Mrmarinegroup"
-  },
-  {
-    "type": "recruitee",
-    "org": "rwg",
-    "name": "Rwg"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "InformaGroupPlc",
-    "name": "InformaGroupPlc"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "alhaleesgroup",
-    "name": "Alhaleesgroup"
-  },
-  {
-    "type": "workable",
-    "org": "abu-dhabi-investment-council",
-    "name": "Abu Dhabi Investment Council"
-  },
-  {
-    "type": "workable",
-    "org": "whitecollarshrm",
-    "name": "Whitecollarshrm"
-  },
-  {
-    "type": "lever",
-    "org": "lalamove",
-    "name": "Lalamove"
-  },
-  {
-    "type": "greenhouse",
-    "org": "purestorage",
-    "name": "Purestorage"
-  },
-  {
-    "type": "greenhouse",
-    "org": "vaticlabs",
-    "name": "Vaticlabs"
-  },
-  {
-    "type": "ashby",
-    "org": "Rogo",
-    "name": "Rogo"
-  },
-  {
-    "type": "ashby",
-    "org": "airwallex",
-    "name": "Airwallex"
-  },
-  {
-    "type": "ashby",
-    "org": "immersivelabs",
-    "name": "Immersivelabs"
-  },
-  {
-    "type": "ashby",
-    "org": "takein",
-    "name": "Takein"
-  },
-  {
-    "type": "ashby",
-    "org": "whoop",
-    "name": "Whoop"
-  },
-  {
-    "type": "recruitee",
-    "org": "aurorajetfueldmcc",
-    "name": "Aurorajetfueldmcc"
-  },
-  {
-    "type": "recruitee",
-    "org": "castolin",
-    "name": "Castolin"
-  },
-  {
-    "type": "recruitee",
-    "org": "flyingbisons",
-    "name": "Flyingbisons"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "Workhint",
-    "name": "Workhint"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "SGS",
-    "name": "SGS"
-  },
-  {
-    "type": "smartrecruiters",
-    "org": "boschqa",
-    "name": "Boschqa"
-  }
+ {
+  "type": "greenhouse",
+  "org": "careem",
+  "name": "Careem"
+ },
+ {
+  "type": "greenhouse",
+  "org": "deliveroo",
+  "name": "Deliveroo"
+ },
+ {
+  "type": "greenhouse",
+  "org": "tamara",
+  "name": "Tamara"
+ },
+ {
+  "type": "ashby",
+  "org": "rain",
+  "name": "Rain"
+ },
+ {
+  "type": "ashby",
+  "org": "ziina",
+  "name": "Ziina"
+ },
+ {
+  "type": "workable",
+  "org": "foodics",
+  "name": "Foodics"
+ },
+ {
+  "type": "workable",
+  "org": "salla",
+  "name": "Salla"
+ },
+ {
+  "type": "workable",
+  "org": "nbk",
+  "name": "NBK"
+ },
+ {
+  "type": "workable",
+  "org": "agility",
+  "name": "Agility"
+ },
+ {
+  "type": "recruitee",
+  "org": "unifonic",
+  "name": "Unifonic"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "NMCHealthcare",
+  "name": "NMC Healthcare"
+ },
+ {
+  "type": "workable",
+  "org": "wethaq-1",
+  "name": "Wethaq",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "seven-7",
+  "name": "SEVEN",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "almajed-4-oud",
+  "name": "Almajed 4 Oud",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "rgheeb",
+  "name": "Rgheeb",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "segadty",
+  "name": "Segadty",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "maharahjobs",
+  "name": "Maharah Human Resources Company",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "umg-careers",
+  "name": "United Motors Group",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "bayutdubizzle",
+  "name": "Bayut | dubizzle",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "syarah",
+  "name": "Syarah",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "emirates-investment-authority",
+  "name": "Emirates Investment Authority",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "kaffu-salla",
+  "name": "Kaffu Salla",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "experts-plus",
+  "name": "Experts Plus Recruitment Services",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "ebra",
+  "name": "Ebra",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "abc-center",
+  "name": "ABC Center",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "aanaab",
+  "name": "Aanaab",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "ananinja",
+  "name": "Ninja",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "hayat-universal-school-hubs",
+  "name": "Hayat Universal School (HUBS)",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "adia",
+  "name": "Abu Dhabi Investment Authority",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "stsmiddleeast",
+  "name": "Specialized Technical Services – STS",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "waad-education",
+  "name": "Waad Education",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "alomar-holding-company",
+  "name": "Alomar Holding Company",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "alkaffary-group",
+  "name": "Alkaffary Group",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "linah-group",
+  "name": "Linah Group",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "aofgroup-1",
+  "name": "Aofgroup",
+  "arabicOnly": true
+ },
+ {
+  "type": "workable",
+  "org": "jasarapmc",
+  "name": "Jasarapmc"
+ },
+ {
+  "type": "workable",
+  "org": "abis",
+  "name": "Abis"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "GhobashGroup",
+  "name": "GhobashGroup"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "vams",
+  "name": "Vams"
+ },
+ {
+  "type": "workable",
+  "org": "capitex",
+  "name": "Capitex"
+ },
+ {
+  "type": "recruitee",
+  "org": "unitedalsaqergroup",
+  "name": "Unitedalsaqergroup"
+ },
+ {
+  "type": "recruitee",
+  "org": "hudsonmanpower",
+  "name": "Hudsonmanpower"
+ },
+ {
+  "type": "workable",
+  "org": "tajhr",
+  "name": "Tajhr"
+ },
+ {
+  "type": "lever",
+  "org": "aldar",
+  "name": "Aldar"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "EtihadAirways5",
+  "name": "EtihadAirways5"
+ },
+ {
+  "type": "recruitee",
+  "org": "palazzoversacedubai",
+  "name": "Palazzoversacedubai"
+ },
+ {
+  "type": "workable",
+  "org": "sihamco",
+  "name": "Sihamco"
+ },
+ {
+  "type": "recruitee",
+  "org": "saudigeophysical",
+  "name": "Saudigeophysical"
+ },
+ {
+  "type": "workable",
+  "org": "ahsproperties",
+  "name": "Ahsproperties"
+ },
+ {
+  "type": "workable",
+  "org": "robusta",
+  "name": "Robusta"
+ },
+ {
+  "type": "ashby",
+  "org": "analog",
+  "name": "Analog"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "Masdar",
+  "name": "Masdar"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "MEDHUNTRECRUITMENTLTD",
+  "name": "MEDHUNTRECRUITMENTLTD"
+ },
+ {
+  "type": "workable",
+  "org": "talentspoc-llc",
+  "name": "Talentspoc Llc"
+ },
+ {
+  "type": "ashby",
+  "org": "uipath",
+  "name": "Uipath"
+ },
+ {
+  "type": "recruitee",
+  "org": "azmtalent",
+  "name": "Azmtalent"
+ },
+ {
+  "type": "recruitee",
+  "org": "amsaccelerateit",
+  "name": "Amsaccelerateit"
+ },
+ {
+  "type": "workable",
+  "org": "masterworksco",
+  "name": "Masterworksco"
+ },
+ {
+  "type": "workable",
+  "org": "arabicai",
+  "name": "Arabicai"
+ },
+ {
+  "type": "workable",
+  "org": "smarttechsa",
+  "name": "Smarttechsa"
+ },
+ {
+  "type": "ashby",
+  "org": "wjb",
+  "name": "Wjb"
+ },
+ {
+  "type": "workable",
+  "org": "driven-properties-1",
+  "name": "Driven Properties 1"
+ },
+ {
+  "type": "greenhouse",
+  "org": "andurilindustries",
+  "name": "Andurilindustries"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "DeliveryHero",
+  "name": "DeliveryHero"
+ },
+ {
+  "type": "lever",
+  "org": "stanleygroup",
+  "name": "Stanleygroup"
+ },
+ {
+  "type": "workable",
+  "org": "intellecthq",
+  "name": "Intellecthq"
+ },
+ {
+  "type": "ashby",
+  "org": "echeloncareers",
+  "name": "Echeloncareers"
+ },
+ {
+  "type": "ashby",
+  "org": "lilt-production",
+  "name": "Lilt Production"
+ },
+ {
+  "type": "lever",
+  "org": "aleph",
+  "name": "Aleph"
+ },
+ {
+  "type": "lever",
+  "org": "ifm-us",
+  "name": "Ifm Us"
+ },
+ {
+  "type": "workable",
+  "org": "clear-4",
+  "name": "Clear 4"
+ },
+ {
+  "type": "lever",
+  "org": "soum",
+  "name": "Soum"
+ },
+ {
+  "type": "ashby",
+  "org": "qlub",
+  "name": "Qlub"
+ },
+ {
+  "type": "recruitee",
+  "org": "lincolnksa",
+  "name": "Lincolnksa"
+ },
+ {
+  "type": "workable",
+  "org": "advansys-esc-1",
+  "name": "Advansys Esc 1"
+ },
+ {
+  "type": "lever",
+  "org": "pingwind",
+  "name": "Pingwind"
+ },
+ {
+  "type": "lever",
+  "org": "zeeco",
+  "name": "Zeeco"
+ },
+ {
+  "type": "ashby",
+  "org": "mexdigital",
+  "name": "Mexdigital"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "AccorHotel",
+  "name": "AccorHotel"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "BESIX",
+  "name": "BESIX"
+ },
+ {
+  "type": "workable",
+  "org": "careers-imdad",
+  "name": "Careers Imdad"
+ },
+ {
+  "type": "ashby",
+  "org": "lndmrk",
+  "name": "Lndmrk"
+ },
+ {
+  "type": "ashby",
+  "org": "paradox",
+  "name": "Paradox"
+ },
+ {
+  "type": "recruitee",
+  "org": "fundamentalhospitality",
+  "name": "Fundamentalhospitality"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "EgisGroup",
+  "name": "EgisGroup"
+ },
+ {
+  "type": "lever",
+  "org": "capital",
+  "name": "Capital"
+ },
+ {
+  "type": "lever",
+  "org": "econstruct",
+  "name": "Econstruct"
+ },
+ {
+  "type": "lever",
+  "org": "global-cxm",
+  "name": "Global Cxm"
+ },
+ {
+  "type": "ashby",
+  "org": "cognition",
+  "name": "Cognition"
+ },
+ {
+  "type": "ashby",
+  "org": "sarjai",
+  "name": "Sarjai"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "AECOM2",
+  "name": "AECOM2"
+ },
+ {
+  "type": "workable",
+  "org": "horizontal-digital",
+  "name": "Horizontal Digital"
+ },
+ {
+  "type": "lever",
+  "org": "rws",
+  "name": "Rws"
+ },
+ {
+  "type": "ashby",
+  "org": "brainco",
+  "name": "Brainco"
+ },
+ {
+  "type": "ashby",
+  "org": "lakeora",
+  "name": "Lakeora"
+ },
+ {
+  "type": "recruitee",
+  "org": "infoprolearning",
+  "name": "Infoprolearning"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "sanacommerce",
+  "name": "Sanacommerce"
+ },
+ {
+  "type": "greenhouse",
+  "org": "stripe",
+  "name": "Stripe"
+ },
+ {
+  "type": "ashby",
+  "org": "Cohere",
+  "name": "Cohere"
+ },
+ {
+  "type": "ashby",
+  "org": "checkout.com",
+  "name": "Checkout Com"
+ },
+ {
+  "type": "ashby",
+  "org": "mistral.ai",
+  "name": "Mistral Ai"
+ },
+ {
+  "type": "ashby",
+  "org": "uptimeai",
+  "name": "Uptimeai"
+ },
+ {
+  "type": "recruitee",
+  "org": "ninjasinpyjamas",
+  "name": "Ninjasinpyjamas"
+ },
+ {
+  "type": "recruitee",
+  "org": "riderlevettbucknall",
+  "name": "Riderlevettbucknall"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "SamsungEnA",
+  "name": "SamsungEnA"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "ignitechangeconsultancy-fzco",
+  "name": "Ignitechangeconsultancy Fzco"
+ },
+ {
+  "type": "workable",
+  "org": "aubh",
+  "name": "Aubh"
+ },
+ {
+  "type": "workable",
+  "org": "rawafid",
+  "name": "Rawafid"
+ },
+ {
+  "type": "greenhouse",
+  "org": "thunes",
+  "name": "Thunes"
+ },
+ {
+  "type": "ashby",
+  "org": "ElevenLabs",
+  "name": "ElevenLabs"
+ },
+ {
+  "type": "ashby",
+  "org": "harmattan-ai",
+  "name": "Harmattan Ai"
+ },
+ {
+  "type": "ashby",
+  "org": "shield",
+  "name": "Shield"
+ },
+ {
+  "type": "ashby",
+  "org": "thndr",
+  "name": "Thndr"
+ },
+ {
+  "type": "ashby",
+  "org": "the-studio",
+  "name": "The Studio"
+ },
+ {
+  "type": "recruitee",
+  "org": "lenskartcareers",
+  "name": "Lenskartcareers"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "ctm360",
+  "name": "Ctm360"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "hecparisinqatar",
+  "name": "Hecparisinqatar"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "sapitbusinesssysteme",
+  "name": "Sapitbusinesssysteme"
+ },
+ {
+  "type": "lever",
+  "org": "ajax",
+  "name": "Ajax"
+ },
+ {
+  "type": "lever",
+  "org": "flowlife",
+  "name": "Flowlife"
+ },
+ {
+  "type": "lever",
+  "org": "titanwh",
+  "name": "Titanwh"
+ },
+ {
+  "type": "lever",
+  "org": "trendyol",
+  "name": "Trendyol"
+ },
+ {
+  "type": "greenhouse",
+  "org": "point72",
+  "name": "Point72"
+ },
+ {
+  "type": "greenhouse",
+  "org": "mongodb",
+  "name": "Mongodb"
+ },
+ {
+  "type": "greenhouse",
+  "org": "sentinellabs",
+  "name": "Sentinellabs"
+ },
+ {
+  "type": "ashby",
+  "org": "alan",
+  "name": "Alan"
+ },
+ {
+  "type": "ashby",
+  "org": "alcazar-energy",
+  "name": "Alcazar Energy"
+ },
+ {
+  "type": "ashby",
+  "org": "column",
+  "name": "Column"
+ },
+ {
+  "type": "ashby",
+  "org": "gecko-robotics",
+  "name": "Gecko Robotics"
+ },
+ {
+  "type": "ashby",
+  "org": "kong",
+  "name": "Kong"
+ },
+ {
+  "type": "ashby",
+  "org": "openai-deployment-company",
+  "name": "Openai Deployment Company"
+ },
+ {
+  "type": "recruitee",
+  "org": "mrmarinegroup",
+  "name": "Mrmarinegroup"
+ },
+ {
+  "type": "recruitee",
+  "org": "rwg",
+  "name": "Rwg"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "InformaGroupPlc",
+  "name": "InformaGroupPlc"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "alhaleesgroup",
+  "name": "Alhaleesgroup"
+ },
+ {
+  "type": "workable",
+  "org": "abu-dhabi-investment-council",
+  "name": "Abu Dhabi Investment Council"
+ },
+ {
+  "type": "workable",
+  "org": "whitecollarshrm",
+  "name": "Whitecollarshrm"
+ },
+ {
+  "type": "lever",
+  "org": "lalamove",
+  "name": "Lalamove"
+ },
+ {
+  "type": "greenhouse",
+  "org": "purestorage",
+  "name": "Purestorage"
+ },
+ {
+  "type": "greenhouse",
+  "org": "vaticlabs",
+  "name": "Vaticlabs"
+ },
+ {
+  "type": "ashby",
+  "org": "Rogo",
+  "name": "Rogo"
+ },
+ {
+  "type": "ashby",
+  "org": "airwallex",
+  "name": "Airwallex"
+ },
+ {
+  "type": "ashby",
+  "org": "immersivelabs",
+  "name": "Immersivelabs"
+ },
+ {
+  "type": "ashby",
+  "org": "takein",
+  "name": "Takein"
+ },
+ {
+  "type": "ashby",
+  "org": "whoop",
+  "name": "Whoop"
+ },
+ {
+  "type": "recruitee",
+  "org": "aurorajetfueldmcc",
+  "name": "Aurorajetfueldmcc"
+ },
+ {
+  "type": "recruitee",
+  "org": "castolin",
+  "name": "Castolin"
+ },
+ {
+  "type": "recruitee",
+  "org": "flyingbisons",
+  "name": "Flyingbisons"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "Workhint",
+  "name": "Workhint"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "SGS",
+  "name": "SGS"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "boschqa",
+  "name": "Boschqa"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "ASASRecruiting",
+  "name": "ASAS Recruiting"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "ethratatwer",
+  "name": "Ethra Tatwer"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "Kayishha",
+  "name": "Kayishha"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "Travelstart",
+  "name": "Travelstart"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "HayatAlMadina",
+  "name": "Hayat Al Madina"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "archirodongroup",
+  "name": "Archirodon"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "novabykornferry",
+  "name": "Nova by Korn Ferry"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "01systems",
+  "name": "01 Systems"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "BTranz",
+  "name": "BTranz"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "virtuaadvancedsolution",
+  "name": "Virtua Advanced Solutions"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "GermanInternationalSchoolDubai",
+  "name": "German International School Dubai"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "ikea-alhomaizilimited",
+  "name": "IKEA Al Homaizi"
+ },
+ {
+  "type": "smartrecruiters",
+  "org": "sellanycarcom",
+  "name": "SellAnyCar"
+ },
+ {
+  "type": "workable",
+  "org": "careers-sixflags-and-aquarabia",
+  "name": "Six Flags and Aquarabia"
+ },
+ {
+  "type": "workable",
+  "org": "eramtalent-1",
+  "name": "Eram Talent"
+ },
+ {
+  "type": "workable",
+  "org": "nass",
+  "name": "Nass"
+ },
+ {
+  "type": "workable",
+  "org": "searchplus-hr-4",
+  "name": "SearchPlus HR"
+ },
+ {
+  "type": "workable",
+  "org": "goodman-masson-muscat",
+  "name": "Goodman Masson Muscat"
+ },
+ {
+  "type": "workable",
+  "org": "radiant-hospitality",
+  "name": "Radiant Hospitality"
+ },
+ {
+  "type": "ashby",
+  "org": "leantech",
+  "name": "Lean Technologies"
+ },
+ {
+  "type": "recruitee",
+  "org": "alewijnse",
+  "name": "Alewijnse"
+ },
+ {
+  "type": "lever",
+  "org": "daos-hub",
+  "name": "DAOS Hub"
+ }
 ]
