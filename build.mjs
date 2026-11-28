@@ -79,6 +79,8 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
       <button class="btn" type="submit" id="searchBtn">بحث</button>
     </form>
     <nav class="nav" id="nav">
+      <a href="${rel}scholarships/index.html">منح دراسية</a>
+      <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
       <a href="${rel}articles/index.html">المقالات</a>
       <a href="${rel}cv.html">أنشئ سيرتك</a>
       <a href="${rel}post.html">انشر وظيفة</a>
@@ -103,6 +105,8 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <h3>روابط</h3>
         <a href="${rel}index.html#jobs">كل الوظائف</a>
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
+        <a href="${rel}scholarships/index.html">منح دراسية</a>
+        <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
         <a href="${rel}articles/index.html">مقالات التوظيف</a>
         <a href="${rel}cv.html">منشئ السيرة الذاتية</a>
         <a href="${rel}post.html">انشر وظيفة</a>
@@ -605,6 +609,8 @@ const cvBody = `<main><section class="job-hero"><div class="container"><div clas
 fs.writeFileSync(path.join(OUT, 'cv.html'), page({ title: `منشئ السيرة الذاتية المجاني بدون حساب | ${site.brand.nameAr}`, desc: 'أنشئ سيرة ذاتية عربية أو إنجليزية نظيفة من نموذج بسيط، وحمّلها PDF أو HTML. بدون تسجيل، وبياناتك تبقى في متصفحك.', body: cvBody, canonical: site.baseUrl + '/cv.html', jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'منشئ السيرة الذاتية', url: site.baseUrl + '/cv.html', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }).replace('</body>', `<script src="cv.js" defer></script>\n</body>`));
 articleSitemap.push([site.baseUrl + '/cv.html', TODAY]);
 extraSitemapPages.push(...articleSitemap);
+import { buildSections } from './sections.mjs';
+extraSitemapPages.push(...buildSections({ page, esc, AD, site, OUT }));
 
 // ---------- انشر وظيفة ----------
 const postBody = `
