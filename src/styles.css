@@ -319,3 +319,5 @@ h1, h2, h3, .job-card h3 a, .job-hero h1 { overflow-wrap: anywhere; }
   #cvOut, #cvOut * { visibility: visible; }
   #cvOut { position: absolute; inset: 0; border: 0; box-shadow: none; padding: 0; }
 }
+
+.job-card__orig,.job-orig{margin:2px 0 0;font-size:.82rem;color:var(--muted,#6b7280);direction:ltr;text-align:start;unicode-bidi:plaintext}.job-orig{font-size:.95rem;margin-bottom:6px}

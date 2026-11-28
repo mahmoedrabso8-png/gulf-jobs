@@ -1,5 +1,6 @@
 // digest.mjs — يبني docs/digest.json: وظائف آخر 24 ساعة (أول ظهور) جاهزة للنشر
 import fs from 'fs';
+import { titleAr } from './src/titles.mjs';
 const BASE = JSON.parse(fs.readFileSync('data/site.json', 'utf8')).baseUrl;
 const jobs = JSON.parse(fs.readFileSync('data/jobs.json', 'utf8'));
 const seenPath = 'data/seen.json';
@@ -22,11 +23,20 @@ if (!fresh.length) { // أول تشغيل أو يوم هادئ: أحدث الو�
 }
 const counts = {};
 for (const j of fresh) counts[j.country] = (counts[j.country] || 0) + 1;
-const score = (j) => (j.lang === 'ar' ? 0 : 1);
+// العربية أولًا: كل وظائف العربية الجديدة، ثم يُكمَّل حتى 8 بأحدث وظائف عربية متاحة (غير جديدة) إن لزم
+const freshIds = new Set(fresh.map((j) => j.id));
+const arFresh = fresh.filter((j) => j.lang === 'ar');
+let arPick = arFresh.slice(0, 12);
+if (arPick.length < 8) {
+  const extra = jobs.filter((j) => j.lang === 'ar' && !freshIds.has(j.id)).sort((x, y) => (y.posted || '').localeCompare(x.posted || '')).slice(0, 8 - arPick.length);
+  arPick = arPick.concat(extra);
+}
 const byC = {};
-for (const j of fresh.sort((a, b) => score(a) - score(b))) (byC[j.country] ||= []).push(j);
-const picked = [];
-for (let r = 0; picked.length < 20 && r < 5; r++) for (const c of Object.keys(byC)) if (byC[c][r] && picked.length < 20) picked.push(byC[c][r]);
+for (const j of fresh.filter((x) => x.lang !== 'ar')) (byC[j.country] ||= []).push(j);
+const enPick = [];
+for (let r = 0; enPick.length < 12 && r < 5; r++) for (const c of Object.keys(byC)) if (byC[c][r] && enPick.length < 12) enPick.push(byC[c][r]);
+const picked = [...arPick, ...enPick];
+const slug = (c) => ({ AE: 'uae', SA: 'saudi', QA: 'qatar', BH: 'bahrain', KW: 'kuwait', OM: 'oman' })[c];
 const out = {
   date: today,
   generated_at: now.toISOString(),
@@ -34,8 +44,9 @@ const out = {
   basis,
   total_new: fresh.length,
   counts_by_country: counts,
-  arabic_count: fresh.filter((j) => j.lang === 'ar').length,
-  items: picked.map((j) => ({ title: j.title, link: `${BASE}/jobs/${j.id}.html`, country_slug: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], company: j.company, country: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], country_ar: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
+  arabic_count: arPick.length,
+  arabic_new_count: arFresh.length,
+  items: picked.map((j) => ({ fresh: freshIds.has(j.id), title: (titleAr(j.title).ok ? titleAr(j.title).ar : j.title), title_ar: titleAr(j.title).ok ? titleAr(j.title).ar : '', title_en: j.lang === 'ar' ? '' : j.title, link: `${BASE}/jobs/${j.id}.html`, country_slug: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], company: j.company, country: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], country_ar: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
 };
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/digest.json', JSON.stringify(out, null, 2));

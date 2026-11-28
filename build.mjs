@@ -8,6 +8,8 @@ const OUT = path.join(ROOT, 'docs');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
 const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+import { titleAr } from './src/titles.mjs';
+for (const j of jobs) { const r = titleAr(j.title); j.titleAr = r.ok ? r.ar : ''; }
 const CATS = site.categories;
 const catName = (id) => CATS.find((c) => c.id === id)?.ar || 'أخرى';
 
@@ -147,11 +149,11 @@ ${footer(rel, lang)}
 }
 
 function card(j, rel = '') {
-  return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc((j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
+  return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc(((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">${esc(initials(j.company))}</div>
       <div>
-        <h3><a dir="auto" href="${rel}jobs/${j.id}.html">${esc(j.title)}</a></h3>
+        <h3><a dir="auto" href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a></h3>${j.titleAr && j.titleAr !== j.title ? `<p class="job-card__orig" dir="auto">${esc(j.title)}</p>` : ''}
         <p class="job-card__meta">${esc(j.company)} · ${esc(j.city)}</p>
       </div>
     </div>
@@ -367,7 +369,7 @@ for (const j of jobs) {
   <section class="job-hero">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${cslug ? `<a href="../country/${cslug}.html">وظائف ${esc(j.country)}</a> / ` : ''}<a href="../category/${j.category}.html">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
-      <h1 dir="auto">${esc(j.title)}</h1>
+      <h1 dir="auto">${esc(j.titleAr || j.title)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig" dir="auto">${esc(j.title)}</p>` : ''}
       <div class="job-hero__meta">
         <span>${esc(j.company)}</span>
         <span>·</span>
@@ -416,7 +418,7 @@ for (const j of jobs) {
   fs.writeFileSync(
     path.join(OUT, 'jobs', `${j.id}.html`),
     page({
-      title: `${j.title} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
+      title: `${j.titleAr || j.title} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
       desc: `وظيفة ${j.title} لدى ${j.company} في ${j.city || ''}${j.country ? '، ' + j.country : ''}. ${j.summary}`.replace(/\s+/g, ' ').slice(0, 158),
       ogType: 'article',
       body,
@@ -514,7 +516,7 @@ for (const cid of presentCats) {
 // فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
 fs.writeFileSync(
   path.join(OUT, 'jobs-index.json'),
-  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', s: (j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
+  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, ta: j.titleAr || '', c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', s: ((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
 );
 
 

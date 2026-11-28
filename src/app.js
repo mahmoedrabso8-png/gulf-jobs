@@ -58,7 +58,7 @@
   function cardHtml(j) {
     var init = (j.c || 'و').trim().split(/\s+/).slice(0, 2).map(function (p) { return p[0]; }).join('');
     return '<article class="job-card"><div class="job-card__head"><div class="avatar" aria-hidden="true">' + esc(init) + '</div><div>' +
-      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.t) + '</a></h3><p class="job-card__meta">' + esc(j.c) + ' · ' + esc(j.l) + '</p></div></div>' +
+      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '<p class="job-card__meta">' + esc(j.c) + ' · ' + esc(j.l) + '</p></div></div>' +
       '<div class="job-card__tags"><span class="tag tag--brand">' + esc(CATS[j.g] || '') + '</span><span class="tag' + (j.y === 'عن بعد' ? ' tag--remote' : '') + '">' + esc(j.y) + '</span><span class="tag">' + esc(j.k) + '</span></div>' +
       '<div class="job-card__foot"><span class="salary is-empty">التفاصيل في الإعلان</span><span class="posted">' + esc(ago(j.p)) + '</span></div></article>';
   }
