@@ -22,19 +22,23 @@ const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
 import { titleAr } from './src/titles.mjs';
 for (const j of jobs) { const r = titleAr(j.title); j.titleAr = r.ok ? r.ar : ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
-const CO_FIX = { EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
+const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
 const cleanCompany = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO_FIX[c]; c = c.replace(/\s+\d+$/, ''); if (/^[A-Za-z]+$/.test(c) && /[a-z][A-Z]/.test(c) && !/^[A-Z]+[a-z]*[A-Z]+$/.test(c)) c = c.replace(/([a-z])([A-Z])/g, '$1 $2'); return c; };
 const CITY_AR = { 'dubai': 'دبي', 'abu dhabi': 'أبوظبي', 'sharjah': 'الشارقة', 'ajman': 'عجمان', 'ras al khaimah': 'رأس الخيمة', 'fujairah': 'الفجيرة', 'al ain': 'العين', 'riyadh': 'الرياض', 'jeddah': 'جدة', 'dammam': 'الدمام', 'khobar': 'الخبر', 'al khobar': 'الخبر', 'jubail': 'الجبيل', 'al jubail': 'الجبيل', 'makkah': 'مكة المكرمة', 'mecca': 'مكة المكرمة', 'madinah': 'المدينة المنورة', 'al madinah': 'المدينة المنورة', 'medina': 'المدينة المنورة', 'abha': 'أبها', 'neom': 'نيوم', 'dhahran': 'الظهران', 'doha': 'الدوحة', 'manama': 'المنامة', 'muscat': 'مسقط', 'kuwait': 'الكويت', 'kuwait city': 'مدينة الكويت', 'al ahmadi': 'الأحمدي', 'al ahmadi governorate of kuwait': 'الأحمدي', 'jazan': 'جازان', 'rabigh': 'رابغ', 'al hofuf': 'الهفوف', 'khafji': 'الخفجي', 'thuwal': 'ثول', 'riffa': 'الرفاع', 'sitra': 'سترة', 'al hidd': 'الحد', 'salmabad': 'سلماباد', 'badr': 'بدر', 'yanbu': 'ينبع', 'jebel ali': 'جبل علي', 'taif': 'الطائف', 'tabuk': 'تبوك', 'abqaiq': 'بقيق', 'salmiya': 'السالمية', 'hawalli': 'حولي' };
 const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahrain|oman|gcc|remote)$/i;
 const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
+Object.assign(CITY_AR, { askar: 'عسكر', haradh: 'حرض', "ma'ameer": 'المعامير', hofuf: 'الهفوف' });
+const CITY_KEYS = Object.keys(CITY_AR).sort((a, b) => b.length - a.length);
+const COUNTRY_NAMES = new Set(['الإمارات', 'السعودية', 'قطر', 'الكويت', 'البحرين', 'عُمان']);
+// قائمة بيضاء: لا تُعرض إلا مدينة معروفة في CITY_AR، وأي شيء آخر (شارع، منطقة، اسم غير مدينة) يصبح غير محدد
 const cleanCity = (raw, country) => {
-  let c = String(raw || '').split(/[|\/]/)[0].replace(/,\s*[a-z]{2}$/i, '').split(',')[0].trim().toLowerCase().replace(/\s+/g, ' ');
-  c = c.replace(/\b(office|remote|uae|saudi arabia|saudi|united arab emirates|street|hq)\b/g, '').replace(/\s+/g, ' ').trim();
-  if (CITY_AR[c]) return CITY_AR[c];
-  { const hit = Object.keys(CITY_AR).filter((k) => k.length > 3 && c.includes(k)).sort((a, b) => b.length - a.length)[0]; if (hit && c.split(' ').length <= 4) return CITY_AR[hit]; }
-  if (!c || CTRY_WORD.test(c) || /^[a-z]{2}$/.test(c) || !country) return '';
-  if (/london|^uk$|new york|singapore|india|middle east|all cities|industrial area/.test(c)) return '';
-  return c.replace(/\b\w/g, (m) => m.toUpperCase());
+  const parts = String(raw || '').toLowerCase().split(/[|\/,;]/).map((p) => p.replace(/\b(office|remote|street|hq|industrial area)\b/g, ' ').replace(/[^a-z' ]+/g, ' ').replace(/\s+/g, ' ').trim()).filter(Boolean);
+  for (const p of parts) {
+    let hit = CITY_AR[p];
+    if (!hit) { const k = CITY_KEYS.find((k) => k.length > 3 && new RegExp(`(^| )${k}( |$)`).test(p)); if (k) hit = CITY_AR[k]; }
+    if (hit && !COUNTRY_NAMES.has(hit)) return hit;
+  }
+  return '';
 };
 for (const j of jobs) {
   j.company = cleanCompany(j.company);
@@ -139,6 +143,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <a href="${rel}index.html#jobs">كل الوظائف</a>
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
         <a href="${rel}scholarships/index.html">منح دراسية</a>
+        <a href="${rel}hiring/this-week.html">الأكثر توظيفًا</a>
         <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
         <a href="${rel}articles/index.html">مقالات التوظيف</a>
         <a href="${rel}cv.html">منشئ السيرة الذاتية</a>
@@ -1116,6 +1121,24 @@ for (const [c, sl] of COMP_SLUG) {
     crumbName: `وظائف ${c}`,
     crumbUrl: url,
   });
+}
+
+// ---- أكثر الشركات توظيفًا هذا الأسبوع (تُبنى تلقائيًا من العدادات الحية في كل تحديث) ----
+fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
+{
+  const wk = jobs.filter((j) => j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) / 864e5 <= 7);
+  const rows = new Map();
+  for (const j of jobs) { const r = rows.get(j.company) || { c: j.company, all: 0, wk: 0, cities: {}, cats: {}, ctry: {} }; r.all++; if (wk.includes(j)) r.wk++; if (j.city) r.cities[j.city] = (r.cities[j.city] || 0) + 1; r.cats[j.category] = (r.cats[j.category] || 0) + 1; r.ctry[j.country] = (r.ctry[j.country] || 0) + 1; rows.set(j.company, r); }
+  const top1 = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
+  const ranked = [...rows.values()].filter((r) => r.wk > 0).sort((a, b) => b.wk - a.wk || b.all - a.all).slice(0, 25);
+  const url = `${site.baseUrl}/hiring/this-week.html`;
+  const tr = ranked.map((r, i) => `<tr><td>${i + 1}</td><td>${COMP_SLUG.has(r.c) ? `<a href="../company/${COMP_SLUG.get(r.c)}.html">${esc(r.c)}</a>` : esc(r.c)}</td><td>${r.wk}</td><td>${r.all}</td><td>${esc(top1(r.ctry) || '')}${top1(r.cities) ? '، ' + esc(top1(r.cities)) : ''}</td><td><a href="../category/${top1(r.cats)}.html">${esc(catName(top1(r.cats)))}</a></td></tr>`).join('');
+  const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
+<div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p></div>
+<div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
+${AD}<div class="panel"><h2>تصفح حسب</h2><p>${countryLinks}<br>${catLinks}</p></div></div></main>`;
+  fs.writeFileSync(path.join(OUT, 'hiring/this-week.html'), page({ title: `أكثر الشركات توظيفًا في الخليج هذا الأسبوع | ${site.brand.nameAr}`, desc: `ترتيب أكثر ${ranked.length} شركة نشرت وظائف في الخليج خلال آخر 7 أيام، من ${wk.length} وظيفة جديدة على صفحات التوظيف الرسمية.`, body, rel: '../', canonical: url, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: 'أكثر الشركات توظيفًا', item: url }] } }));
+  landingUrls.push(url);
 }
 
 fs.mkdirSync(path.join(OUT, 'city'), { recursive: true });
