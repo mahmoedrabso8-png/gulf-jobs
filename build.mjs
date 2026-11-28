@@ -8,6 +8,17 @@ const OUT = path.join(ROOT, 'docs');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
 const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+// ملخص البطاقة: نتجاوز فقرات تعريف صاحب العمل المكررة بين إعلانات عدة
+{
+  const key = (p) => p.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 120);
+  const freq = new Map();
+  for (const j of jobs) for (const p of new Set((j.paragraphs || []).map(key))) freq.set(p, (freq.get(p) || 0) + 1);
+  for (const j of jobs) {
+    const ps = (j.paragraphs || []).map((p) => p.replace(/^[•\-*\s]+/, '').trim()).filter((p) => p.length > 60 && freq.get(key(p)) < 2);
+    const t = ps.slice(0, 2).join(' ').replace(/\s+/g, ' ');
+    j.summary = t ? (t.length > 220 ? t.slice(0, 220).replace(/[\s,;:.،-]+$/, '') + '…' : t) : 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.';
+  }
+}
 import { titleAr } from './src/titles.mjs';
 for (const j of jobs) { const r = titleAr(j.title); j.titleAr = r.ok ? r.ar : ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
@@ -431,7 +442,7 @@ function roleGuide(j) {
 for (const j of jobs) {
   const len = (j.paragraphs || []).join(' ').length;
   const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
-  j.facts = facts; j.lowValue = j.thin || len < 1200 || facts < 3;
+  j.facts = facts; j.lowValue = j.thin || (j.lang === 'ar' ? len < 600 || facts < 2 : len < 1500 || facts < 4);
 }
 
 // ---------- صفحات الوظائف ----------
