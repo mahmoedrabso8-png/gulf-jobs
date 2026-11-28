@@ -1,11 +1,11 @@
 {
   "date": "2026-11-28",
-  "generated_at": "2026-11-28T18:49:01.135Z",
+  "generated_at": "2026-11-28T19:07:01.038Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 80,
+  "total_new": 82,
   "counts_by_country": {
-    "الإمارات": 67,
+    "الإمارات": 69,
     "قطر": 4,
     "الكويت": 1,
     "السعودية": 7,
@@ -339,10 +339,10 @@
     },
     {
       "fresh": true,
-      "title": "Utilities Inspector",
-      "title_ar": "",
-      "title_en": "Utilities Inspector",
-      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164131119.html",
+      "title": "مساح كميات أول",
+      "title_ar": "مساح كميات أول",
+      "title_en": "Senior Quantity Surveyor",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164133589.html",
       "country_slug": "uae",
       "company": "AECOM2",
       "country": "uae",
@@ -351,8 +351,8 @@
       "city": "Dubai, ae",
       "lang": "en",
       "posted": "2026-11-28",
-      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164131119.html",
-      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164131119"
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164133589.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164133589"
     }
   ]
 }
