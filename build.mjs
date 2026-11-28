@@ -108,7 +108,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -133,6 +133,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
       </div>
       <div>
         <h3>معلومات</h3>
+        <a href="${rel}about.html">عن الموقع وكيف نجمع الوظائف</a>
         <a href="${rel}privacy.html">سياسة الخصوصية</a>
         <p>التقديم يتم على موقع الشركة الأصلي.</p>
       </div>
@@ -367,6 +368,20 @@ function arSummary(j) {
   return out;
 }
 
+
+// ---- شروط الأهلية كما وردت حرفيًا في الإعلان (جنسية، تأشيرة، إقامة، رخصة قيادة، تنقل، الخ) ----
+const ELIG_RE = /(\bnational(s|ity)?\b|\bcitizen(s|ship)?\b|\bemirati\b|\bsaudi\b[^.]{0,25}\b(national|citizen)|\bvisa\b|\bresiden(cy|t)\b|\bwork permit\b|\bnoc\b|\bdriving licen[sc]e\b|\bown (car|vehicle|transport)\b|\brelocat|\bright to work\b|\beligible\b|\bmust (be|hold|have) (a )?(valid|based|located|resident|available)|\bmale\b|\bfemale\b|\bage\b.{0,10}\d|جنسية|مواطن|إقامة|تأشيرة|رخصة قيادة)/i;
+function eligibility(j) {
+  const sents = (j.paragraphs || []).join('\n').split(/\n|(?<=[.!?؟])\s+/).map((x) => x.replace(/^[•\-*\s]+/, '').trim()).filter((x) => x.length >= 20 && x.length <= 260);
+  const seen = new Set(); const out = [];
+  for (const t of [j.title, ...sents]) {
+    if (!ELIG_RE.test(t) || /equal opportunit|discriminat|regardless of|without regard|privacy|cookies/i.test(t)) continue;
+    const k = t.toLowerCase(); if (seen.has(k)) continue; seen.add(k); out.push(t);
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
@@ -448,6 +463,7 @@ for (const j of jobs) {
     <div class="job-layout">
       <div>
         ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
+        ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
         <div class="panel">
           <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
           ${bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}، ${esc(j.city)}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`}
@@ -457,7 +473,8 @@ for (const j of jobs) {
           </div>
         </div>
         <div class="panel">
-          <h2>ملاحظة</h2>
+          <h2>تنبيه من الاحتيال</h2>
+          <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه.</p>
           <p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>
         </div>
         <div class="panel guides-box"><h2>أدلة تفيدك قبل التقديم</h2><ul class="guide-links">
@@ -725,6 +742,31 @@ for (const l of ['ar', 'en']) {
 <p>${l === 'ar' ? `جاهز للتقديم؟ <a href="${rel}cv.html">أنشئ سيرتك الذاتية</a> ثم راجع <a href="${rel}articles/how-to-write-a-cv.html">دليل كتابة السيرة</a> و<a href="${rel}articles/interview-preparation.html">التحضير للمقابلة</a>، ثم <a href="${rel}index.html#jobs">تصفح الوظائف</a>.` : `Ready to apply? <a href="${rel}cv.html">Build your CV</a>, read the <a href="${rel}en/articles/how-to-write-a-cv.html">CV guide</a>, then <a href="${rel}index.html#jobs">browse jobs</a>.`}</p></div></div></main>`;
   fs.writeFileSync(path.join(dir, 'job-ad-terms.html'), page({ title: `${title} | ${l === 'ar' ? site.brand.nameAr : site.brand.nameEn}`, desc, body, rel, canonical: url, lang: l, jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, inLanguage: l, datePublished: REVIEW_DATE, dateModified: REVIEW_DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.brand.nameAr }, publisher: { '@type': 'Organization', name: site.brand.nameAr } }], alternates: [{ hreflang: 'ar', href: `${site.baseUrl}/guides/job-ad-terms.html` }, { hreflang: 'en', href: `${site.baseUrl}/en/guides/job-ad-terms.html` }, { hreflang: 'x-default', href: `${site.baseUrl}/guides/job-ad-terms.html` }] }));
   extraSitemapPages.push([url, REVIEW_DATE]);
+}
+
+
+// ---------- عن الموقع والمنهجية ----------
+{
+  const url = `${site.baseUrl}/about.html`;
+  const nCo = new Set(jobs.map((j) => j.company)).size;
+  const body = `<main>
+<section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / عن الموقع</div><h1>عن ${esc(site.brand.nameAr)} وكيف نجمع الوظائف</h1></div></section>
+<div class="container"><div class="panel prose" style="margin-top:20px">
+<h2>من نحن</h2><p>${esc(site.brand.nameAr)} موقع عربي يجمع إعلانات التوظيف في الإمارات والسعودية وقطر والبحرين والكويت وعُمان في مكان واحد، ويرسلك إلى الإعلان الأصلي لدى الشركة للتقديم. نحن لسنا شركة توظيف ولا نستقبل طلبات التقديم ولا نأخذ أي مقابل من الباحثين عن عمل.</p>
+<h2>كيف نجمع الإعلانات</h2><ul>
+<li>نقرأ صفحات التوظيف العامة لشركات محددة (${nCo} شركة حاليًا) عبر الواجهات العامة التي توفرها أنظمة التوظيف نفسها مثل Greenhouse وLever وAshby وWorkable وSmartRecruiters وRecruitee.</li>
+<li>لا ننسخ إعلانات من مواقع وسطاء أو لوحات وظائف أخرى، ولا نختلق إعلانات. كل وظيفة لها رابط تقديم أصلي على موقع صاحب العمل.</li>
+<li>نحدد الدولة من الموقع المكتوب في الإعلان. ونستبعد الإعلانات التي يشير عنوانها إلى منطقة خارج الخليج أو يصف وصفها منشأة في دولة خليجية أخرى.</li>
+<li>التحديث تلقائي كل ساعة. نستبعد الإعلانات التي مر على نشرها أكثر من 90 يومًا، وتختفي الوظيفة من الموقع عندما تسحبها الشركة من صفحتها.</li>
+<li>نعرض نص الإعلان كما نشرته الشركة، وغالبًا بالإنجليزية. نضيف ملخصًا عربيًا آليًا يقتصر على ما ورد في النص (المستوى والخبرة والمؤهل واللغات والأدوات)، ونبرز الجمل المتعلقة بالجنسية والتأشيرة والإقامة بنصها الأصلي. لا نضيف شروطًا من عندنا.</li>
+<li>تاريخ النشر المعروض هو التاريخ الذي يعطيه المصدر. وبعض المصادر تعطي تاريخ آخر تعديل.</li></ul>
+<h2>المحتوى الإرشادي</h2><p>المقالات وصفحات المنح والتأشيرات مبنية على مصادر رسمية مذكورة في أسفل كل صفحة مع تاريخ آخر مراجعة. نكتب "لم يُعلن بعد" عندما لا يكون الموعد معلنًا، ولا نخمّن مواعيد أو رسومًا.</p>
+<h2>تنبيه من الاحتيال</h2><p>لا تدفع أي مبلغ لأي جهة مقابل وظيفة أو مقابلة أو تأشيرة. تأكد أن رابط التقديم يقود إلى موقع الشركة نفسه، ولا ترسل بيانات جواز السفر أو الحساب البنكي قبل التأكد من العرض الرسمي.</p>
+<h2>إزالة الإعلان</h2><p>تختفي الوظيفة تلقائيًا من الموقع عند سحبها من صفحة التوظيف الأصلية للشركة خلال ساعات.</p>
+<h2>الإعلانات والخصوصية</h2><p>يعرض الموقع إعلانات Google AdSense. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
+</div></div></main>`;
+  fs.writeFileSync(path.join(OUT, 'about.html'), page({ title: `عن الموقع وكيف نجمع الوظائف | ${site.brand.nameAr}`, desc: 'كيف يجمع الموقع إعلانات الوظائف من صفحات التوظيف الرسمية للشركات في الخليج، وكيف نحدد الدولة ونستبعد الإعلانات القديمة، وتنبيه من الاحتيال.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `عن ${site.brand.nameAr}`, url, inLanguage: 'ar' }] }));
+  extraSitemapPages.push([url, TODAY]);
 }
 
 extraSitemapPages.push(...buildSections({ page, esc, AD, site, OUT }));

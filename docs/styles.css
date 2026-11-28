@@ -494,3 +494,6 @@ h1, h2, h3 { letter-spacing: -.2px; }
 table.terms { width: 100%; border-collapse: collapse; font-size: .95rem; }
 table.terms th, table.terms td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.terms th { background: #f3f7f6; font-weight: 800; }
+
+.elig-box { border-color: #f1d9a8; background: #fffaf0; }
+.elig-box ul { display: grid; gap: 8px; }
