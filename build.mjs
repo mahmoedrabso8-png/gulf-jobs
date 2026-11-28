@@ -278,12 +278,22 @@ fs.writeFileSync(
 for (const j of jobs) {
   const related = jobs.filter((x) => x.id !== j.id && x.category === j.category).slice(0, 3);
   const paras = (j.paragraphs || []).filter((p) => p && p.length > 1);
-  const bullets = paras.filter((p) => /^[•\-*]\s/.test(p.trim()));
-  const texts = paras.filter((p) => !/^[•\-*]\s/.test(p.trim()));
-  const bodyHtml = [
-    texts.map((p) => `<p dir="auto">${esc(p)}</p>`).join(''),
-    bullets.length ? `<ul>${bullets.map((b) => `<li dir="auto">${esc(b.replace(/^[•\s]+/, ''))}</li>`).join('')}</ul>` : '',
-  ].join('');
+  const cleanEmoji = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
+  let bodyHtml = '';
+  let listItems = [];
+  const flushList = () => {
+    if (listItems.length) {
+      bodyHtml += `<ul>${listItems.map((b) => `<li dir="auto">${esc(b)}</li>`).join('')}</ul>`;
+      listItems = [];
+    }
+  };
+  for (const raw of paras) {
+    const p = raw.trim();
+    if (/^[•\-*]\s/.test(p)) { listItems.push(cleanEmoji(p.replace(/^[•\-*]\s+/, ''))); continue; }
+    flushList();
+    bodyHtml += `<p dir="auto">${esc(cleanEmoji(p))}</p>`;
+  }
+  flushList();
 
   const jsonld = {
     '@context': 'https://schema.org',
