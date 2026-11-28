@@ -401,6 +401,10 @@ for (const j of jobs) {
         <div class="panel">
           <h2>تفاصيل الوظيفة</h2>
           ${bodyHtml || `<p dir="auto">${esc(j.summary)}</p><p>التفاصيل الكاملة موجودة في صفحة الإعلان الأصلي.</p>`}
+          <div class="apply-box">
+            <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
+            <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
+          </div>
         </div>
         <div class="panel">
           <h2>ملاحظة</h2>
@@ -421,8 +425,6 @@ for (const j of jobs) {
             <div><dt>الراتب</dt><dd>${esc(j.salary || 'حسب الإعلان')}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
           </dl>
-          <a class="btn btn--block" style="margin-top:18px" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
-          <p style="font-size:.78rem;color:var(--muted);margin:10px 0 0">يفتح في نافذة جديدة على موقع الشركة.</p>
         </div>
       </aside>
     </div>
