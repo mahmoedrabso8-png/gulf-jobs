@@ -743,3 +743,19 @@ fs.writeFileSync(
 );
 
 console.log(`built ${jobs.length} jobs -> ${OUT}`);
+
+// ---------- روابط نظيفة: Cloudflare Pages يحوّل x.html إلى /x بـ308، فنجعل canonical والـsitemap والروابط تشير للنسخة النظيفة ----------
+{
+  const clean = (u) => u.replace(/\/index\.html(?=$|[?#"'<])/g, '/').replace(/\.html(?=$|[?#"'<])/g, '');
+  const base = site.baseUrl.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const absRe = new RegExp(base + '/[^"\'<\\s)]*', 'g');
+  const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+  for (const f of walk(OUT)) {
+    if (!/\.(html|xml)$/.test(f) || /google6238/.test(f) || path.basename(f) === '404.html') continue;
+    let t = fs.readFileSync(f, 'utf8');
+    const o = t;
+    t = t.replace(absRe, (m) => clean(m));
+    if (f.endsWith('.html')) t = t.replace(/href="((?!https?:|mailto:|tel:|#)[^"]*?)"/g, (m, h) => (/\.html(?:$|[?#])/.test(h) ? 'href="' + h.replace(/(^|\/)index\.html(?=$|[?#])/, '$1').replace(/\.html(?=$|[?#])/, '').replace(/^(?=$|[?#])/, './') + '"' : m));
+    if (t !== o) fs.writeFileSync(f, t);
+  }
+}
