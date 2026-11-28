@@ -18,18 +18,20 @@ const COUNTRY_RULES = [
 ];
 
 const CATEGORY_RULES = [
-  { id: 'hr', kw: ['recruiter', 'recruitment', 'people', 'human resources', 'talent', 'توظيف', 'موارد بشرية'] },
-  { id: 'tech', kw: ['engineer', 'developer', 'software', 'backend', 'frontend', 'data', 'devops', 'security', 'architect', 'qa', 'sre', 'platform', 'mobile', 'ios', 'android', 'مطور', 'مهندس برمجيات'] },
-  { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'مدني', 'ميكانيكا', 'كهرباء'] },
-  { id: 'sales', kw: ['sales', 'account executive', 'business development', 'partnership', 'مبيعات', 'تطوير أعمال'] },
-  { id: 'marketing', kw: ['marketing', 'growth', 'brand', 'content', 'social media', 'seo', 'communications', 'تسويق', 'محتوى'] },
-  { id: 'finance', kw: ['finance', 'accountant', 'accounting', 'tax', 'treasury', 'audit', 'payroll', 'محاسب', 'مالية'] },
-  { id: 'design', kw: ['designer', 'design', 'ux', 'ui', 'مصمم', 'تصميم'] },
-  { id: 'healthcare', kw: ['nurse', 'nursing', 'doctor', 'physician', 'pharmacist', 'clinical', 'medical', 'تمريض', 'طبيب', 'صيدلي'] },
-  { id: 'logistics', kw: ['logistics', 'operations', 'supply chain', 'warehouse', 'fleet', 'delivery', 'procurement', 'لوجستيات', 'عمليات', 'مشتريات'] },
-  { id: 'education', kw: ['teacher', 'instructor', 'tutor', 'education', 'مدرس', 'تعليم'] },
-  { id: 'hospitality', kw: ['hotel', 'hospitality', 'waiter', 'chef', 'housekeeping', 'front desk', 'فندق', 'ضيافة'] },
-  { id: 'admin', kw: ['admin', 'assistant', 'secretary', 'office manager', 'receptionist', 'إداري', 'سكرتير'] },
+  { id: 'other', kw: ['security guard', 'security officer', 'guard', 'cleaner', 'janitor', 'labourer', 'laborer'] },
+  { id: 'tech', kw: ['software', 'developer', 'devops', 'sre', 'backend', 'back end', 'frontend', 'front end', 'full stack', 'fullstack', 'machine learning', 'data engineer', 'data scientist', 'cloud', 'cybersecurity', 'information security', 'it support', 'network engineer', 'systems engineer', 'ios', 'android', 'qa engineer', 'مطور', 'مهندس برمجيات'] },
+  { id: 'hr', kw: ['recruiter', 'recruitment', 'talent acquisition', 'human resources', 'hr', 'people operations', 'people partner', 'talent', 'emiratisation', 'saudization', 'توظيف', 'موارد بشرية'] },
+  { id: 'hospitality', kw: ['hotel', 'hospitality', 'outlet', 'restaurant', 'f&b', 'food and beverage', 'food & beverage', 'waiter', 'waitress', 'chef', 'cook', 'kitchen', 'barista', 'bartender', 'hostess', 'host', 'housekeeping', 'front desk', 'front office', 'guest', 'concierge', 'resort', 'villa', 'spa', 'catering', 'banquet', 'reservations', 'rooms', 'events coordinator', 'groups & events', 'day auditor', 'cashier', 'pool', 'فندق', 'ضيافة', 'مطعم'] },
+  { id: 'healthcare', kw: ['nurse', 'nursing', 'doctor', 'physician', 'pharmacist', 'pharmacy', 'clinical', 'medical', 'dentist', 'dental', 'surgeon', 'surgery', 'psychiatr', 'anesth', 'cardi', 'neonat', 'hematolog', 'nephrolog', 'gastroenter', 'pathology', 'podiatr', 'prosthodont', 'oncolog', 'dermatolog', 'pediatric', 'paediatric', 'ophthalm', 'orthopedic', 'urolog', 'neurolog', 'obstetric', 'gynae', 'endocrin', 'physiotherap', 'midwife', 'hospital', 'healthcare', 'ent specialist', 'specialist - ent', 'radiolog', 'therapist', 'patient', 'تمريض', 'طبيب', 'صيدلي'] },
+  { id: 'education', kw: ['teacher', 'instructor', 'tutor', 'lecturer', 'professor', 'education', 'curriculum', 'مدرس', 'معلم', 'تعليم'] },
+  { id: 'sales', kw: ['sales', 'account executive', 'account manager', 'business development', 'partnership', 'relationship manager', 'merchant acquisition', 'مبيعات', 'تطوير أعمال'] },
+  { id: 'finance', kw: ['finance', 'financial', 'accountant', 'accounting', 'accounts payable', 'accounts receivable', 'tax', 'treasury', 'audit', 'payroll', 'controller', 'investment', 'banking', 'credit', 'risk', 'compliance', 'محاسب', 'مالية'] },
+  { id: 'marketing', kw: ['marketing', 'growth', 'brand', 'content', 'social media', 'seo', 'communications', 'public relations', 'pr', 'تسويق', 'محتوى'] },
+  { id: 'admin', kw: ['administrative', 'administrator', 'admin', 'executive assistant', 'personal assistant', 'office assistant', 'office manager', 'secretary', 'receptionist', 'data entry', 'document controller', 'إداري', 'سكرتير'] },
+  { id: 'logistics', kw: ['logistics', 'supply chain', 'warehouse', 'fleet', 'delivery', 'driver', 'procurement', 'purchasing', 'dispatch', 'inventory', 'operations', 'لوجستيات', 'مشتريات', 'عمليات'] },
+  { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'piping', 'hvac', 'mep', 'instrumentation', 'process engineer', 'petroleum', 'geotechnical', 'quantity surveyor', 'surveyor', 'foreman', 'plumber', 'duct fitter', 'electrician', 'mechanic', 'welder', 'carpenter', 'pipefitter', 'fitter', 'safety', 'hse', 'ehs', 'urban', 'planning', 'stormwater', 'rigger', 'technician', 'construction', 'project engineer', 'engineer', 'مدني', 'ميكانيكا', 'كهرباء', 'مهندس'] },
+  { id: 'design', kw: ['designer', 'design', 'ux', 'ui', 'creative', 'animator', 'illustrator', 'مصمم', 'تصميم'] },
+  { id: 'tech2', kw: ['data', 'platform', 'mobile', 'security', 'architect', 'qa', 'technology', 'it'] },
 ];
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#x27': "'", '#8217': '’', '#8211': '–', '#8212': '—', '#160': ' ' };
@@ -80,8 +82,8 @@ function matchCountry(locationText = '') {
 
 const kwHit = (t, k) => (/^[a-z ]+$/.test(k) ? new RegExp(`(^|[^a-z])${k}([^a-z]|$)`, 'i').test(t) : t.includes(k));
 function matchCategory(title = '') {
-  const t = title.toLowerCase();
-  for (const c of CATEGORY_RULES) if (c.kw.some((k) => kwHit(t, k))) return c.id;
+  const t = ' ' + title.toLowerCase() + ' ';
+  for (const c of CATEGORY_RULES) if (c.kw.some((k) => kwHit(t, k))) return c.id === 'tech2' ? 'tech' : c.id;
   return 'other';
 }
 

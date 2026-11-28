@@ -385,6 +385,13 @@ function eligibility(j) {
   return out;
 }
 
+// ---- سياسة الفهرسة: لا نفهرس إلا الصفحات التي فيها محتوى كافٍ وحقائق مستخرجة ----
+for (const j of jobs) {
+  const len = (j.paragraphs || []).join(' ').length;
+  const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
+  j.lowValue = j.thin || len < 600 || facts < 2;
+}
+
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
@@ -519,7 +526,7 @@ for (const j of jobs) {
       body,
       rel: '../',
       canonical: `${site.baseUrl}/jobs/${j.id}.html`,
-      jsonld, noindex: !!j.thin,
+      jsonld, noindex: !!j.lowValue,
     })
   );
 }
@@ -535,7 +542,48 @@ const topCompanies = (list, n = 8) => {
   for (const j of list) m[j.company] = (m[j.company] || 0) + 1;
   return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n);
 };
-function landingPage({ file, h1, title, desc, list, intro, extraLinks, crumbName, crumbUrl }) {
+
+// ---- نظرة على السوق: أرقام محسوبة من إعلاناتنا نحن فقط ----
+const med = (a) => { const b = [...a].sort((x, y) => x - y); const m = b.length >> 1; return b.length % 2 ? b[m] : Math.round((b[m - 1] + b[m]) / 2); };
+function marketNotes(list) {
+  if (list.length < 5) return '';
+  const rows = [];
+  const cities = {}; list.forEach((j) => { cities[j.city] = (cities[j.city] || 0) + 1; });
+  const topC = Object.entries(cities).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  rows.push(`أكثر المدن إعلانًا: ${topC.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}.`);
+  const remote = list.filter((j) => j.remote).length;
+  if (remote) rows.push(`${remote} من ${list.length} إعلانًا (${Math.round((remote / list.length) * 100)}٪) يذكر العمل عن بعد.`);
+  const en = list.filter((j) => j.lang === 'en').length;
+  rows.push(`${Math.round((en / list.length) * 100)}٪ من الإعلانات مكتوبة بالإنجليزية، فاحرص على سيرة ذاتية إنجليزية محدثة. ${list.filter((j) => /arabic[^.\n]{0,40}(fluen|native|proficien|speak)|(fluen|native|proficien|speak)[^.\n]{0,30}arabic/i.test((j.paragraphs || []).join(' '))).length} إعلانًا منها يذكر إتقان العربية.`);
+  const ys = []; list.forEach((j) => { const t = (j.paragraphs || []).join('\n'); const m = t.match(/(\d{1,2})\s*\+?\s*(?:years|yrs)\b[^.\n]{0,50}experience/i) || t.match(/experience[^.\n]{0,40}?(\d{1,2})\s*\+?\s*(?:years|yrs)/i); if (m && +m[1] >= 1 && +m[1] <= 25) ys.push(+m[1]); });
+  if (ys.length >= 10) rows.push(`ذكر ${ys.length} إعلانًا عدد سنوات الخبرة المطلوبة، والرقم المتوسط بينها ${med(ys)} سنوات.`);
+  const sk = {}; list.forEach((j) => { const t = (j.paragraphs || []).join('\n'); for (const k of SKILLS) if (skillRe(k).test(t)) sk[k] = (sk[k] || 0) + 1; });
+  const topS = Object.entries(sk).filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  if (topS.length) rows.push(`أكثر الأدوات والشهادات ذكرًا في نصوص الإعلانات: ${topS.map(([k, n]) => `${esc(k)} (${n})`).join('، ')}.`);
+  const pays = list.filter((j) => j.pay);
+  const g = {}; pays.forEach((j) => { const k = j.pay.cur + '|' + j.pay.unit; (g[k] = g[k] || []).push(j.pay); });
+  const best = Object.entries(g).sort((a, b) => b[1].length - a[1].length)[0];
+  if (best && best[1].length >= 3) { const [cur, unit] = best[0].split('|'); const lo = Math.min(...best[1].map((x) => x.min)); const hi = Math.max(...best[1].map((x) => x.max)); rows.push(`الرواتب المعلنة قليلة: ${pays.length} إعلانًا فقط. في ${best[1].length} منها بالعملة ${cur} ${PAY_UNIT[unit] || ''} تراوح الراتب بين ${lo.toLocaleString('en')} و${hi.toLocaleString('en')}. هذه أرقام إعلانات محددة وليست متوسط سوق.`); }
+  else rows.push('معظم الإعلانات لا تذكر الراتب، لذلك لا نعرض متوسطات رواتب لا يسندها مصدر.');
+  return `<div class="panel market-box"><h2>نظرة على السوق من إعلاناتنا (حتى ${esc(fmtDate(TODAY))})</h2><ul>${rows.map((r) => `<li>${r}</li>`).join('')}</ul><p class="muted-note">الأرقام محسوبة من الإعلانات المعروضة عندنا الآن فقط وتتغير كل ساعة. ليست إحصاءات رسمية للسوق.</p></div>`;
+}
+const CAT_GUIDE = {
+  tech: ['وظائف التقنية تطلب غالبًا أمثلة عملية: رابط مشاريع أو مستودع أكواد أو وصفًا لنظام عملت عليه ونتيجته. اذكر الأدوات بأسمائها كما تظهر في الإعلان لأن أنظمة الفرز تبحث عنها.', 'جهّز نفسك لمقابلة تقنية ومقابلة سلوكية. اقرأ دليل المقابلة وتدرّب على شرح قرار تقني اتخذته ولماذا.'],
+  engineering: ['في الهندسة والإنشاءات اذكر نوع المشاريع وحجمها ودورك فيها، والبرامج التي تتقنها، وأي ترخيص أو عضوية مهنية. الإعلانات تذكر غالبًا سنوات الخبرة في الموقع نفسه.', 'قارن شروط الإعلان بخبرتك بدقة، فبعض الإعلانات تحدد جنسية أو إقامة أو خبرة خليجية.'],
+  sales: ['في المبيعات الأرقام هي سيرتك: حجم المبيعات والنسبة التي حققتها من الهدف وعدد العملاء. اكتبها بصيغة قابلة للتحقق.', 'جهّز مثالًا لصفقة صعبة أغلقتها وكيف تابعت العميل، فهذا السؤال متكرر في المقابلات.'],
+  marketing: ['في التسويق اعرض حملات حقيقية بنتائجها: وصول، تحويلات، تكلفة. أرفق روابط أعمالك أو ملفًا قصيرًا بها.', 'تأكد من لغة الإعلان: بعض الوظائف تطلب محتوى عربيًا وبعضها إنجليزيًا، ولكل منها سيرة مناسبة.'],
+  finance: ['في المالية والمحاسبة اذكر المعايير والأنظمة التي عملت بها (مثل IFRS وSAP) والشهادات المهنية إن وجدت، وحجم الميزانيات أو الحسابات التي أدرتها.', 'أرقام الدقة والالتزام بالمواعيد مهمة: اذكر إنجازًا مثل تقليص زمن الإقفال الشهري إن كان صحيحًا.'],
+  design: ['في التصميم يسبق ملف الأعمال السيرة: رابط واضح وأفضل 4 إلى 6 أعمال مع شرح المشكلة والحل.', 'اقرأ الإعلان لتعرف الأدوات المطلوبة مثل Figma أو Photoshop وركّز عليها في السيرة.'],
+  healthcare: ['في الوظائف الصحية تتحقق الجهات المعنية عادةً من التراخيص والمؤهلات. اقرأ شروط الإعلان وجهّز المستندات المطلوبة قبل التقديم، ولا تفترض أن ترخيصًا في بلد يعمل في بلد آخر.', 'اذكر التخصص وسنوات الخبرة والمرافق التي عملت فيها بوضوح.'],
+  logistics: ['في اللوجستيات والمشتريات اذكر حجم العمليات التي أدرتها: عدد الشحنات أو الموردين أو قيمة المشتريات، والأنظمة التي تستخدمها.', 'جهّز مثالًا لحل مشكلة تأخير أو نقص في سلسلة الإمداد.'],
+  hospitality: ['في الضيافة والفنادق تهتم الشركات بالمظهر والخبرة مع الضيوف واللغات. اذكر أسماء الفنادق أو المطاعم السابقة ومستواها ومدة العمل في كل منها.', 'تحقق من نظام العمل بالورديات والسكن إن ذكره الإعلان.'],
+  admin: ['في الوظائف الإدارية اذكر إتقان برامج المكتب واللغات وسرعة الكتابة إن كانت مطلوبة، وأمثلة على تنظيم مواعيد أو ملفات لمدير أو فريق.', 'السيرة المرتبة بلا أخطاء إملائية هي أهم ما تُقيَّم به هذه الوظائف.'],
+  hr: ['في الموارد البشرية والتوظيف اذكر عدد الوظائف التي أغلقتها والقطاعات التي وظفت فيها والأنظمة المستخدمة.', 'جهّز أمثلة على التعامل مع موقف صعب مع موظف أو مدير.'],
+  education: ['في التعليم اذكر المراحل والمناهج التي درّستها والشهادات والتراخيص التعليمية، وأمثلة على نتائج طلابك.', 'اقرأ شروط الإعلان بشأن الجنسية واللغة قبل التقديم.'],
+  other: ['راجع شروط كل إعلان بدقة: المؤهل وسنوات الخبرة واللغة وأي شرط للجنسية أو الإقامة، وخصّص سيرتك على أساسها.', 'تأكد دائمًا أن رابط التقديم يقود إلى موقع الشركة نفسه ولا تدفع أي مبلغ.'],
+};
+
+function landingPage({ file, cid, cc, h1, title, desc, list, intro, extraLinks, crumbName, crumbUrl }) {
   const comps = topCompanies(list);
   const body = `
 <main>
@@ -550,6 +598,10 @@ function landingPage({ file, h1, title, desc, list, intro, extraLinks, crumbName
     <div class="panel" style="margin-top:20px"><p>${esc(intro)}</p>
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
+    ${marketNotes(list)}
+    ${cid ? `<div class="panel"><h2>نصائح للتقديم في مجال ${esc(catName(cid))}</h2>${(CAT_GUIDE[cid] || CAT_GUIDE.other).map((t) => `<p>${esc(t)}</p>`).join('')}<p>اقرأ أيضًا: <a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> · <a href="../articles/cover-letter-guide.html">خطاب التقديم</a> · <a href="../articles/interview-preparation.html">التحضير للمقابلة</a> · <a href="../articles/salary-negotiation.html">التفاوض على الراتب</a> · <a href="../guides/job-ad-terms.html">مصطلحات الإعلانات</a></p></div>` : ''}
+    ${cc === 'الإمارات' ? `<div class="panel"><h2>قبل التقديم في الإمارات</h2><p>مقالاتنا المبنية على مصادر حكومية رسمية: <a href="../articles/uae-job-offer-contract-work-permit.html">عرض العمل والعقد وتصريح العمل</a> · <a href="../articles/uae-end-of-service-gratuity.html">مكافأة نهاية الخدمة</a>.</p></div>` : ''}
+    ${cc === 'السعودية' ? `<div class="panel"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
     <div class="jobs-grid" style="margin-top:20px">${list.slice(0, LAND_N).map((j) => card(j, '../')).join('\n')}</div>
     ${list.length > LAND_N ? `<p class="coverage-note">يعرض هذا الصفحة أحدث ${LAND_N} وظيفة من ${list.length}. استخدم البحث في <a href="../index.html#jobs">الصفحة الرئيسية</a> للوصول لبقية الوظائف.</p>` : ''}
     ${AD}
@@ -580,7 +632,7 @@ for (const c of countryOrder) {
   const url = `${site.baseUrl}/country/${CSLUG[c]}.html`;
   landingUrls.push(url);
   landingPage({
-    file: `country/${CSLUG[c]}.html`,
+    file: `country/${CSLUG[c]}.html`, cc: c,
     h1: `وظائف ${c}`,
     title: `وظائف ${c} اليوم: ${list.length} وظيفة محدّثة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية للشركات مع رابط التقديم الأصلي.`,
@@ -596,7 +648,7 @@ for (const cid of presentCats) {
   const url = `${site.baseUrl}/category/${cid}.html`;
   landingUrls.push(url);
   landingPage({
-    file: `category/${cid}.html`,
+    file: `category/${cid}.html`, cid,
     h1: `وظائف ${catName(cid)} في الخليج`,
     title: `وظائف ${catName(cid)} في دول الخليج: ${list.length} وظيفة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة في مجال ${catName(cid)} في الإمارات والسعودية وقطر والبحرين والكويت وعُمان، مع رابط التقديم الأصلي لكل إعلان.`,
@@ -911,7 +963,7 @@ const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
-const sitemapJobs = jobs.filter((j) => !j.thin);
+const sitemapJobs = jobs.filter((j) => !j.lowValue);
 const jobMaps = [];
 for (let i = 0; i * JOBS_PER_MAP < sitemapJobs.length; i++) {
   const name = `sitemap-jobs-${i + 1}.xml`;
