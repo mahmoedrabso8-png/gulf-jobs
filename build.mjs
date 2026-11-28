@@ -339,7 +339,12 @@ for (const j of jobs) {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: j.title,
-    description: plain.slice(0, 5000) || j.summary,
+    description: (() => {
+      const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let html = paras.join('\n').slice(0, 5000).split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => '<p>' + e(x) + '</p>').join('');
+      if (html.replace(/<[^>]+>/g, '').length < 120) html += '<p>' + e(`${j.title} - ${j.company}${j.city ? '، ' + j.city : ''}${j.country ? '، ' + j.country : ''}. ${j.summary || ''} للتفاصيل الكاملة والتقديم راجع الإعلان الأصلي لدى صاحب العمل.`) + '</p>';
+      return html;
+    })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
     validThrough: addDays(j.posted || TODAY, 60) + 'T23:59:59+00:00',
