@@ -148,24 +148,31 @@ ${footer(rel, lang)}
 </html>`;
 }
 
+const hueOf = (s) => { let h = 0; for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
+const cityClean = (c) => String(c || '').replace(/,\s*[a-z]{2}$/i, '').replace(/,\s*(Saudi Arabia|United Arab Emirates|UAE|Qatar|Kuwait|Bahrain|Oman)$/i, '').trim();
+const GENERIC = /^تفاصيل الوظيفة على/;
 function card(j, rel = '') {
+  const hue = hueOf(j.company);
+  const fresh = j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) / 86400000 <= 2;
+  const showSum = j.summary && !GENERIC.test(j.summary);
   return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc(((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
-      <div class="avatar" aria-hidden="true">${esc(initials(j.company))}</div>
-      <div>
+      <div class="avatar" style="--h:${hue}" aria-hidden="true">${esc(initials(j.company))}</div>
+      <div class="job-card__title">
         <h3><a dir="auto" href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a></h3>${j.titleAr && j.titleAr !== j.title ? `<p class="job-card__orig" dir="auto">${esc(j.title)}</p>` : ''}
-        <p class="job-card__meta">${esc(j.company)} · ${esc(j.city)}</p>
       </div>
+      ${fresh ? '<span class="badge-new">جديد</span>' : ''}
     </div>
-    <p class="job-card__summary" dir="auto">${esc(j.summary)}</p>
+    <p class="job-card__meta">${esc(j.company)}<span class="dot"></span>${esc(cityClean(j.city))}</p>
+    ${showSum ? `<p class="job-card__summary" dir="auto">${esc(j.summary)}</p>` : ''}
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
       <span class="tag">${esc(j.country)}</span>
     </div>
     <div class="job-card__foot">
-      <span class="salary${j.salary ? '' : ' is-empty'}">${esc(j.salary || 'التفاصيل في الإعلان')}</span>
       <span class="posted">${esc(daysAgo(j.posted))}</span>
+      <span class="cta-link">عرض الوظيفة ←</span>
     </div>
   </article>`;
 }
@@ -175,11 +182,12 @@ const HOME_N = 36;
 const countryOrder = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const byCountry = {};
 for (const j of jobs) byCountry[j.country] = (byCountry[j.country] || 0) + 1;
+const FLAG = { 'الإمارات': 'AE', 'السعودية': 'SA', 'الكويت': 'KW', 'قطر': 'QA', 'البحرين': 'BH', 'عُمان': 'OM' };
 const countryCards = countryOrder
   .map((c) => {
     const n = byCountry[c] || 0;
     const label = n ? `${n} وظيفة` : 'قريبًا';
-    return `<a class="country-card${n ? '' : ' is-empty'}" href="${n ? `country/${CSLUG[c]}.html` : '#countries'}">${esc(c)} <span>${label}</span></a>`;
+    return `<a class="country-card${n ? '' : ' is-empty'}" href="${n ? `country/${CSLUG[c]}.html` : '#countries'}"><i class="flag">${FLAG[c] || ''}</i><b>${esc(c)}</b><span>${label}</span></a>`;
   })
   .join('');
 

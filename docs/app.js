@@ -55,12 +55,15 @@
     return 'منذ ' + d + ' يومًا';
   }
 
+  function hue(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 360; return h; }
   function cardHtml(j) {
     var init = (j.c || 'و').trim().split(/\s+/).slice(0, 2).map(function (p) { return p[0]; }).join('');
-    return '<article class="job-card"><div class="job-card__head"><div class="avatar" aria-hidden="true">' + esc(init) + '</div><div>' +
-      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '<p class="job-card__meta">' + esc(j.c) + ' · ' + esc(j.l) + '</p></div></div>' +
+    var days = j.p ? Math.floor((Date.now() - new Date(j.p + 'T00:00:00Z').getTime()) / 86400000) : 99;
+    return '<article class="job-card"><div class="job-card__head"><div class="avatar" style="--h:' + hue(j.c || '') + '" aria-hidden="true">' + esc(init) + '</div><div class="job-card__title">' +
+      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '</div>' + (days <= 2 ? '<span class="badge-new">جديد</span>' : '') + '</div>' +
+      '<p class="job-card__meta"><span class="ico">🏢</span>' + esc(j.c) + '<span class="dot"></span><span class="ico">📍</span>' + esc(j.l) + '</p>' +
       '<div class="job-card__tags"><span class="tag tag--brand">' + esc(CATS[j.g] || '') + '</span><span class="tag' + (j.y === 'عن بعد' ? ' tag--remote' : '') + '">' + esc(j.y) + '</span><span class="tag">' + esc(j.k) + '</span></div>' +
-      '<div class="job-card__foot"><span class="salary is-empty">التفاصيل في الإعلان</span><span class="posted">' + esc(ago(j.p)) + '</span></div></article>';
+      '<div class="job-card__foot"><span class="posted">' + esc(ago(j.p)) + '</span><span class="cta-link">عرض الوظيفة ←</span></div></article>';
   }
 
   function render(append) {
