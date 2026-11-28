@@ -108,6 +108,25 @@ async function getJson(url, timeoutMs = 25000, plainUA = false) {
   }
 }
 
+const addrOf = (street, region, postal) => {
+  const o = {};
+  if (street && String(street).trim().length > 3) o.street = String(street).trim();
+  if (region && String(region).trim().length > 1) o.region = String(region).trim();
+  if (postal && /^[A-Za-z0-9 -]{3,10}$/.test(String(postal).trim())) o.postal = String(postal).trim();
+  return Object.keys(o).length ? o : undefined;
+};
+const UNIT = { year: 'YEAR', yearly: 'YEAR', annual: 'YEAR', 'per-year-salary': 'YEAR', '1 year': 'YEAR', month: 'MONTH', monthly: 'MONTH', 'per-month-salary': 'MONTH', '1 month': 'MONTH', hour: 'HOUR', hourly: 'HOUR', 'per-hour-wage': 'HOUR', '1 hour': 'HOUR', week: 'WEEK', day: 'DAY' };
+const payOf = (c, kind) => {
+  if (!c) return undefined;
+  let min, max, cur, unit;
+  if (kind === 'ashby') { min = c.minValue; max = c.maxValue; cur = c.currencyCode; unit = UNIT[String(c.interval || '').toLowerCase()]; }
+  else if (kind === 'lever') { min = c.min; max = c.max; cur = c.currency; unit = UNIT[String(c.interval || '').toLowerCase()]; }
+  else { min = Number(c.min); max = Number(c.max); cur = c.currency; unit = UNIT[String(c.period || '').toLowerCase()]; }
+  min = Number(min) || 0; max = Number(max) || 0;
+  if (!cur || !unit || !(min || max)) return undefined;
+  return { min: min || max, max: max || min, cur: String(cur).toUpperCase(), unit };
+};
+
 // ---------- المحوّلات ----------
 const adapters = {
   async greenhouse(src) {
@@ -145,6 +164,8 @@ const adapters = {
         applyUrl: j.applyUrl || j.jobUrl,
         paragraphs: j.descriptionPlain ? String(j.descriptionPlain).split('\n').map((s) => s.trim()).filter(Boolean) : toParagraphs(j.descriptionHtml),
         salary: comp,
+        addr: addrOf(j.address?.postalAddress?.streetAddress, j.address?.postalAddress?.addressRegion, j.address?.postalAddress?.postalCode),
+        pay: payOf((j.compensation?.summaryComponents || []).find((c) => /salary/i.test(c.compensationType || '') && (c.minValue || c.maxValue)), 'ashby'),
       };
     });
   },
@@ -165,6 +186,7 @@ const adapters = {
         (j.lists || []).flatMap((l) => [l.text, ...(l.content || '').split('\n')])
       ).flatMap((s) => String(s).split('\n')).map((s) => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean),
       salary: '',
+      pay: payOf(j.salaryRange, 'lever'),
     }));
   },
 
@@ -184,6 +206,7 @@ const adapters = {
       applyUrl: j.url || j.shortlink,
       paragraphs: toParagraphs(j.description),
       salary: '',
+      addr: addrOf('', j.state, ''),
     }));
   },
 
@@ -201,6 +224,8 @@ const adapters = {
       applyUrl: j.careers_url || j.careers_apply_url,
       paragraphs: toParagraphs([j.description, ...(Array.isArray(j.requirements) ? j.requirements : [])].join('\n')),
       salary: '',
+      addr: addrOf('', j.state_name, j.postal_code),
+      pay: payOf(j.salary, 'recruitee'),
     }));
   },
 
@@ -222,6 +247,7 @@ const adapters = {
           applyUrl: `https://jobs.smartrecruiters.com/${src.org}/${j.id}`,
           paragraphs: [],
           salary: '',
+          addr: addrOf(j.location?.address, j.location?.region, j.location?.postalCode),
         });
       }
       if (rows.length < 100) break;
@@ -263,6 +289,8 @@ for (const src of sources) {
         type: j.type || 'دوام كامل',
         category: cat,
         salary: j.salary || '',
+        addr: j.addr,
+        pay: j.pay,
         posted: j.posted || '',
         summary: pickSummary(paragraphs) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.',
         paragraphs: paragraphs.slice(0, 40),

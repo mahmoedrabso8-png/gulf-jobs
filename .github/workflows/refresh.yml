@@ -1,11 +1,13 @@
 name: refresh-jobs
 on:
   schedule:
-    - cron: '15 3 * * *'
-    - cron: '15 15 * * *'
+    - cron: '17 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: refresh-jobs
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest

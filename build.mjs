@@ -352,11 +352,12 @@ for (const j of jobs) {
     hiringOrganization: { '@type': 'Organization', name: j.company },
     jobLocation: {
       '@type': 'Place',
-      address: { '@type': 'PostalAddress', addressLocality: j.city, addressCountry: j.countryCode || undefined },
+      address: { '@type': 'PostalAddress', addressLocality: j.city, addressCountry: j.countryCode || undefined, streetAddress: j.addr?.street, addressRegion: j.addr?.region, postalCode: j.addr?.postal },
     },
     url: jobUrl,
     directApply: false,
   };
+  if (j.pay) posting.baseSalary = { '@type': 'MonetaryAmount', currency: j.pay.cur, value: j.pay.min === j.pay.max ? { '@type': 'QuantitativeValue', value: j.pay.min, unitText: j.pay.unit } : { '@type': 'QuantitativeValue', minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } };
   if (j.remote) posting.jobLocationType = 'TELECOMMUTE';
   const crumbs = {
     '@context': 'https://schema.org',
