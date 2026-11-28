@@ -1,12 +1,12 @@
 {
   "date": "2026-11-28",
-  "generated_at": "2026-11-28T11:30:01.990Z",
+  "generated_at": "2026-11-28T11:58:34.816Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 82,
+  "total_new": 84,
   "counts_by_country": {
+    "قطر": 3,
     "الإمارات": 71,
-    "قطر": 1,
     "الكويت": 1,
     "السعودية": 7,
     "البحرين": 2
@@ -152,6 +152,23 @@
     },
     {
       "fresh": true,
+      "title": "MFL Lead Technician- Tank Inspection",
+      "title_ar": "",
+      "title_en": "MFL Lead Technician- Tank Inspection",
+      "link": "https://jobs.maelumatii.com/jobs/sr-sgs-744000164126299.html",
+      "country_slug": "qatar",
+      "company": "SGS",
+      "country": "qatar",
+      "country_ar": "قطر",
+      "countryCode": "QA",
+      "city": "Doha, qa",
+      "lang": "en",
+      "posted": "2026-11-28",
+      "url": "https://jobs.maelumatii.com/jobs/sr-sgs-744000164126299.html",
+      "original_url": "https://jobs.smartrecruiters.com/SGS/744000164126299"
+    },
+    {
+      "fresh": true,
       "title": "Clinical Psychologist - Western Qualified",
       "title_ar": "",
       "title_en": "Clinical Psychologist - Western Qualified",
@@ -166,23 +183,6 @@
       "posted": "2026-11-27",
       "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-382737c658.html",
       "original_url": "https://apply.workable.com/j/382737C658"
-    },
-    {
-      "fresh": true,
-      "title": "Consultant Acute Medicine Australian Board-Government & Private Healthcare",
-      "title_ar": "",
-      "title_en": "Consultant Acute Medicine Australian Board-Government & Private Healthcare",
-      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-3474aa34e5.html",
-      "country_slug": "qatar",
-      "company": "SearchPlus HR",
-      "country": "qatar",
-      "country_ar": "قطر",
-      "countryCode": "QA",
-      "city": "Doha, Qatar",
-      "lang": "en",
-      "posted": "2026-11-27",
-      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-3474aa34e5.html",
-      "original_url": "https://apply.workable.com/j/3474AA34E5"
     },
     {
       "fresh": true,
@@ -237,6 +237,23 @@
     },
     {
       "fresh": true,
+      "title": "PAUT/TOFD Lead Technician - Level 2",
+      "title_ar": "",
+      "title_en": "PAUT/TOFD Lead Technician - Level 2",
+      "link": "https://jobs.maelumatii.com/jobs/sr-sgs-744000164126240.html",
+      "country_slug": "qatar",
+      "company": "SGS",
+      "country": "qatar",
+      "country_ar": "قطر",
+      "countryCode": "QA",
+      "city": "Doha, qa",
+      "lang": "en",
+      "posted": "2026-11-28",
+      "url": "https://jobs.maelumatii.com/jobs/sr-sgs-744000164126240.html",
+      "original_url": "https://jobs.smartrecruiters.com/SGS/744000164126240"
+    },
+    {
+      "fresh": true,
       "title": "مستشار",
       "title_ar": "مستشار",
       "title_en": "Consultant - Aesthetic Surgeon - UK CCT Leading Private Hospital",
@@ -288,6 +305,23 @@
     },
     {
       "fresh": true,
+      "title": "Consultant Acute Medicine Australian Board-Government & Private Healthcare",
+      "title_ar": "",
+      "title_en": "Consultant Acute Medicine Australian Board-Government & Private Healthcare",
+      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-3474aa34e5.html",
+      "country_slug": "qatar",
+      "company": "SearchPlus HR",
+      "country": "qatar",
+      "country_ar": "قطر",
+      "countryCode": "QA",
+      "city": "Doha, Qatar",
+      "lang": "en",
+      "posted": "2026-11-27",
+      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-3474aa34e5.html",
+      "original_url": "https://apply.workable.com/j/3474AA34E5"
+    },
+    {
+      "fresh": true,
       "title": "مستشار",
       "title_ar": "مستشار",
       "title_en": "Consultant - Cardiac Anesthesia - Western Qualified",
@@ -319,40 +353,6 @@
       "posted": "2026-11-24",
       "url": "https://jobs.maelumatii.com/jobs/sr-btranz-744000163396694.html",
       "original_url": "https://jobs.smartrecruiters.com/BTranz/744000163396694"
-    },
-    {
-      "fresh": true,
-      "title": "مستشار",
-      "title_ar": "مستشار",
-      "title_en": "Consultant - Hand Surgery - Western Qualified",
-      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-d086171c58.html",
-      "country_slug": "uae",
-      "company": "SearchPlus HR",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Abu Dhabi, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-11-27",
-      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-d086171c58.html",
-      "original_url": "https://apply.workable.com/j/D086171C58"
-    },
-    {
-      "fresh": true,
-      "title": "Electrical & Reliability Engineer (Project Execution)",
-      "title_ar": "",
-      "title_en": "Electrical & Reliability Engineer (Project Execution)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-bd8dadb7f5.html",
-      "country_slug": "saudi",
-      "company": "Eram Talent",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Dhahran, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-11-23",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-bd8dadb7f5.html",
-      "original_url": "https://apply.workable.com/j/BD8DADB7F5"
     }
   ]
 }
