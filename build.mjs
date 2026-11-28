@@ -402,12 +402,12 @@ function arSummary(j) {
 
 
 // ---- شروط الأهلية كما وردت حرفيًا في الإعلان (جنسية، تأشيرة، إقامة، رخصة قيادة، تنقل، الخ) ----
-const ELIG_RE = /(\bnational(s|ity)?\b|\bcitizen(s|ship)?\b|\bemirati\b|\bsaudi\b[^.]{0,25}\b(national|citizen)|\bvisa\b|\bresiden(cy|t)\b|\bwork permit\b|\bnoc\b|\bdriving licen[sc]e\b|\bown (car|vehicle|transport)\b|\brelocat|\bright to work\b|\beligible\b|\bmust (be|hold|have) (a )?(valid|based|located|resident|available)|\bmale\b|\bfemale\b|\bage\b.{0,10}\d|جنسية|مواطن|إقامة|تأشيرة|رخصة قيادة)/i;
+const ELIG_RE = /(\bnational(s|ity)?\b|\bcitizen(s|ship)?\b|\bemirati\b|\bsaudi\b[^.]{0,25}\b(national|citizen)|\bvisa\b|\bresiden(cy|t)\b|\bwork permit\b|\bnoc\b|\bdriving licen[sc]e\b|\bown (car|vehicle|transport)\b|\b(willing|able|ready) to relocat|\brelocat(e|ion) (to|is|required)|\bright to work\b|\beligible\b|\bmust (be|hold|have) (a )?(valid|based|located|resident|available)|\bmale\b|\bfemale\b|\bage\b.{0,10}\d|جنسية|مواطن|إقامة|تأشيرة|رخصة قيادة)/i;
 function eligibility(j) {
   const sents = (j.paragraphs || []).join('\n').split(/\n|(?<=[.!?؟])\s+/).map((x) => x.replace(/^[•\-*\s]+/, '').trim()).filter((x) => x.length >= 20 && x.length <= 260);
   const seen = new Set(); const out = [];
   for (const t of [j.title, ...sents]) {
-    if (!ELIG_RE.test(t) || /equal opportunit|discriminat|regardless of|without regard|privacy|cookies/i.test(t)) continue;
+    if (!ELIG_RE.test(t) || /equal opportunit|discriminat|regardless of|without regard|privacy|cookies|benefits (vary|include)|perks|may include|vary by (country|location)|we offer|health ?care|insurance|paid (leave|time)|wellness/i.test(t)) continue;
     const k = t.toLowerCase(); if (seen.has(k)) continue; seen.add(k); out.push(t);
     if (out.length >= 4) break;
   }
@@ -1079,7 +1079,7 @@ fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
 { // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)
   const todo = new Set(); let nj = 0;
-  for (const j of jobs) if (nj < 90 && j.lang !== 'ar' && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!AR_TR[l]) todo.add(l);
+  for (const j of jobs) if (nj < 150 && j.lang !== 'ar' && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
 }
 const sitemapJobs = jobs.filter((j) => !j.lowValue);
