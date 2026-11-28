@@ -478,3 +478,8 @@ h1, h2, h3 { letter-spacing: -.2px; }
 .prose a.btn:hover{color:#fff}
 .panel.prose.wide{max-width:none}
 .prose a.btn,.panel a.btn{text-decoration:none}
+
+.country-card.is-weak { background: #fbfcfd; }
+.country-card.is-weak b { font-weight: 700; }
+.country-card.is-weak span { color: var(--muted); font-size: .76rem; }
+.country-card.is-weak::before { background: #eef1f4; }

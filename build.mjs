@@ -194,11 +194,11 @@ const countryOrder = ['الإمارات', 'السعودية', 'الكويت', '�
 const byCountry = {};
 for (const j of jobs) byCountry[j.country] = (byCountry[j.country] || 0) + 1;
 const FLAG = { 'الإمارات': 'AE', 'السعودية': 'SA', 'الكويت': 'KW', 'قطر': 'QA', 'البحرين': 'BH', 'عُمان': 'OM' };
-const countryCards = countryOrder
+const countryCards = [...countryOrder].sort((a, b) => (byCountry[b] || 0) - (byCountry[a] || 0))
   .map((c) => {
     const n = byCountry[c] || 0;
-    const label = n ? `${n} وظيفة` : 'قريبًا';
-    return `<a class="country-card${n ? '' : ' is-empty'}" href="${n ? `country/${CSLUG[c]}.html` : '#countries'}"><i class="flag">${FLAG[c] || ''}</i><b>${esc(c)}</b><span>${label}</span></a>`;
+    const label = n ? (n < 60 ? `${n} وظيفة · تغطية محدودة` : `${n} وظيفة`) : 'قريبًا';
+    return `<a class="country-card${n ? (n < 60 ? ' is-weak' : '') : ' is-empty'}" href="${n ? `country/${CSLUG[c]}.html` : '#countries'}"><i class="flag">${FLAG[c] || ''}</i><b>${esc(c)}</b><span>${label}</span></a>`;
   })
   .join('');
 
@@ -211,7 +211,7 @@ const indexBody = `
     <div class="container">
       <span class="hero__eyebrow">وظائف محدَّثة من إعلانات الشركات</span>
       <h1>وظائف الخليج <span>في مكان واحد</span></h1>
-      <p class="lead">ابحث في إعلانات التوظيف المنشورة على صفحات الشركات في الإمارات والسعودية والكويت وقطر والبحرين وعُمان، وانتقل مباشرة إلى الإعلان الأصلي للتقديم.</p>
+      <p class="lead">ابحث في إعلانات التوظيف المنشورة على صفحات الشركات في الإمارات والسعودية وبقية دول الخليج، وانتقل مباشرة إلى الإعلان الأصلي للتقديم.</p>
       <div class="hero__stats">
         <div class="stat"><b>${jobs.length}</b><span>وظيفة معروضة</span></div>
         <div class="stat"><b>${new Set(jobs.map((j) => j.company)).size}</b><span>شركة</span></div>
@@ -351,7 +351,7 @@ for (const j of jobs) {
     })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
-    validThrough: addDays(j.posted || TODAY, 60) + 'T23:59:59+00:00',
+    validThrough: [addDays(j.posted || TODAY, 60), addDays(TODAY, 14)].sort().pop() + 'T23:59:59+00:00',
     employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
     hiringOrganization: { '@type': 'Organization', name: j.company },
     jobLocation: {
@@ -372,7 +372,8 @@ for (const j of jobs) {
       { '@type': 'ListItem', position: cslug ? 3 : 2, name: j.title, item: jobUrl },
     ],
   };
-  const jsonld = [posting, crumbs];
+  const realDesc = paras.join(' ').length >= 200;
+  const jsonld = realDesc ? [posting, crumbs] : [crumbs];
 
   const body = `
 <main>

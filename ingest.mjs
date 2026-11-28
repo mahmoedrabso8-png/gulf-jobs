@@ -18,6 +18,7 @@ const COUNTRY_RULES = [
 ];
 
 const CATEGORY_RULES = [
+  { id: 'hr', kw: ['recruiter', 'recruitment', 'people', 'human resources', 'talent', 'توظيف', 'موارد بشرية'] },
   { id: 'tech', kw: ['engineer', 'developer', 'software', 'backend', 'frontend', 'data', 'devops', 'security', 'architect', 'qa', 'sre', 'platform', 'mobile', 'ios', 'android', 'مطور', 'مهندس برمجيات'] },
   { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'مدني', 'ميكانيكا', 'كهرباء'] },
   { id: 'sales', kw: ['sales', 'account executive', 'business development', 'partnership', 'مبيعات', 'تطوير أعمال'] },
@@ -29,7 +30,6 @@ const CATEGORY_RULES = [
   { id: 'education', kw: ['teacher', 'instructor', 'tutor', 'education', 'مدرس', 'تعليم'] },
   { id: 'hospitality', kw: ['hotel', 'hospitality', 'waiter', 'chef', 'housekeeping', 'front desk', 'فندق', 'ضيافة'] },
   { id: 'admin', kw: ['admin', 'assistant', 'secretary', 'office manager', 'receptionist', 'إداري', 'سكرتير'] },
-  { id: 'hr', kw: ['recruiter', 'recruitment', 'people', 'human resources', 'talent', 'توظيف', 'موارد بشرية'] },
 ];
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#x27': "'", '#8217': '’', '#8211': '–', '#8212': '—', '#160': ' ' };
@@ -70,7 +70,7 @@ function matchCountry(locationText = '') {
   const s = ' ' + locationText.toLowerCase() + ' ';
   for (const c of COUNTRY_RULES) {
     for (const kw of c.kw) {
-      if (kw.length <= 4) {
+      if (/^[a-z ]+$/.test(kw)) {
         if (new RegExp(`(^|[^a-z])${kw}([^a-z]|$)`, 'i').test(s)) return c;
       } else if (s.includes(kw)) return c;
     }
@@ -78,10 +78,26 @@ function matchCountry(locationText = '') {
   return null;
 }
 
+const kwHit = (t, k) => (/^[a-z ]+$/.test(k) ? new RegExp(`(^|[^a-z])${k}([^a-z]|$)`, 'i').test(t) : t.includes(k));
 function matchCategory(title = '') {
   const t = title.toLowerCase();
-  for (const c of CATEGORY_RULES) if (c.kw.some((k) => t.includes(k))) return c.id;
+  for (const c of CATEGORY_RULES) if (c.kw.some((k) => kwHit(t, k))) return c.id;
   return 'other';
+}
+
+// عمر الإعلان الأقصى بالأيام: الأقدم يُستبعد من القوائم والخريطة والصفحات
+const MAX_AGE_DAYS = 90;
+const ageDays = (d) => (d ? (Date.now() - new Date(d).getTime()) / 864e5 : 0);
+// عنوان يشير لمنطقة خارج الخليج بدون ذكر أي بلد خليجي = إعلان لا يخص الخليج
+const OTHER_REGION = /(north america|\busa\b|\bu\.s\.|united states|\bcanada\b|\beurope\b|\bemea\b(?!.*(uae|saudi))|\bapac\b|latam|\bindia\b|\bpakistan\b|\buk\b|united kingdom)/i;
+const GULF_WORD = /(uae|emirates|dubai|abu dhabi|saudi|ksa|riyadh|jeddah|qatar|doha|kuwait|bahrain|oman|muscat|gcc|mena|middle east)/i;
+// الموقع المعلن دولة، لكن نص الإعلان يصف منشأة في دولة خليجية أخرى
+function descCountryMismatch(country, text) {
+  const t = ' ' + text.toLowerCase() + ' ';
+  const count = (c) => c.kw.filter((k) => /^[a-z ]+$/.test(k)).reduce((n, k) => n + (t.match(new RegExp(`(^|[^a-z])${k}([^a-z]|$)`, 'g')) || []).length, 0);
+  const own = count(country);
+  if (own > 0) return false;
+  return COUNTRY_RULES.some((c) => c.code !== country.code && count(c) >= 2);
 }
 
 const TYPE_AR = {
@@ -246,6 +262,7 @@ const adapters = {
           posted: (j.releasedDate || '').slice(0, 10),
           applyUrl: `https://jobs.smartrecruiters.com/${src.org}/${j.id}`,
           paragraphs: [],
+          srRef: j.ref,
           salary: '',
           addr: addrOf(j.location?.address, j.location?.region, j.location?.postalCode),
         });
@@ -274,11 +291,22 @@ for (const src of sources) {
       const country = matchCountry(j.location || '');
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
       if (!country) continue;
+      if (j.posted && ageDays(j.posted) > MAX_AGE_DAYS) { line.old = (line.old || 0) + 1; continue; }
+      if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; continue; }
+      if (descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
       const key = j.applyUrl.split('?')[0];
       if (seen.has(key)) continue;
       seen.add(key);
-      const paragraphs = j.paragraphs || [];
-      const cat = matchCategory(j.title + ' ' + (j.department || ''));
+      let paragraphs = j.paragraphs || [];
+      if (!paragraphs.length && j.srRef) {
+        try {
+          const d = await getJson(j.srRef, 15000);
+          const secs = d.jobAd?.sections || {};
+          paragraphs = ['companyDescription', 'jobDescription', 'qualifications', 'additionalInformation'].flatMap((k) => (secs[k]?.text ? [secs[k].title || '', ...toParagraphs(secs[k].text)] : [])).filter(Boolean);
+          if (descCountryMismatch(country, paragraphs.join(' '))) continue;
+        } catch {}
+      }
+      const cat = (() => { const c = matchCategory(j.title); return c !== 'other' ? c : matchCategory(j.department || ''); })();
       jobs.push({
         id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
         title: j.title.trim(),
