@@ -1,14 +1,14 @@
 {
   "date": "2026-11-28",
-  "generated_at": "2026-11-28T09:45:55.766Z",
+  "generated_at": "2026-11-28T11:00:18.901Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 82,
+  "total_new": 83,
   "counts_by_country": {
+    "السعودية": 8,
     "الإمارات": 71,
     "قطر": 1,
     "الكويت": 1,
-    "السعودية": 7,
     "البحرين": 2
   },
   "arabic_count": 8,
@@ -152,6 +152,23 @@
     },
     {
       "fresh": true,
+      "title": "Tamayyaz – Guest Service Agent – Saudis Only",
+      "title_ar": "",
+      "title_en": "Tamayyaz – Guest Service Agent – Saudis Only",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164125879.html",
+      "country_slug": "saudi",
+      "company": "AccorHotel",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Jeddah, sa",
+      "lang": "en",
+      "posted": "2026-11-28",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164125879.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000164125879"
+    },
+    {
+      "fresh": true,
       "title": "Clinical Psychologist - Western Qualified",
       "title_ar": "",
       "title_en": "Clinical Psychologist - Western Qualified",
@@ -203,23 +220,6 @@
     },
     {
       "fresh": true,
-      "title": "أخصائي",
-      "title_ar": "أخصائي",
-      "title_en": "Specialist / Consultant Otolaryngologist (ENT) - Government Healthcare Sector",
-      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-dad27ba3ee.html",
-      "country_slug": "saudi",
-      "company": "SearchPlus HR",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Badr, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-11-27",
-      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-dad27ba3ee.html",
-      "original_url": "https://apply.workable.com/j/DAD27BA3EE"
-    },
-    {
-      "fresh": true,
       "title": "Mini-Bus Driver",
       "title_ar": "",
       "title_en": "Mini-Bus Driver",
@@ -234,6 +234,23 @@
       "posted": "2026-11-23",
       "url": "https://jobs.maelumatii.com/jobs/wk-nass-04778d564b.html",
       "original_url": "https://apply.workable.com/j/04778D564B"
+    },
+    {
+      "fresh": true,
+      "title": "أخصائي",
+      "title_ar": "أخصائي",
+      "title_en": "Specialist / Consultant Otolaryngologist (ENT) - Government Healthcare Sector",
+      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-dad27ba3ee.html",
+      "country_slug": "saudi",
+      "company": "SearchPlus HR",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Badr, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-11-27",
+      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-dad27ba3ee.html",
+      "original_url": "https://apply.workable.com/j/DAD27BA3EE"
     },
     {
       "fresh": true,
@@ -254,23 +271,6 @@
     },
     {
       "fresh": true,
-      "title": "أخصائي حسابات مدينة قانوني التحصيل",
-      "title_ar": "أخصائي حسابات مدينة قانوني التحصيل",
-      "title_en": "Accounts Receivable & Legal Collections Specialist",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-4849036031.html",
-      "country_slug": "saudi",
-      "company": "Eram Talent",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Al Khobar, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-11-26",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-4849036031.html",
-      "original_url": "https://apply.workable.com/j/4849036031"
-    },
-    {
-      "fresh": true,
       "title": "Shovel Operator",
       "title_ar": "",
       "title_en": "Shovel Operator",
@@ -285,6 +285,23 @@
       "posted": "2026-11-23",
       "url": "https://jobs.maelumatii.com/jobs/wk-nass-555f5d4501.html",
       "original_url": "https://apply.workable.com/j/555F5D4501"
+    },
+    {
+      "fresh": true,
+      "title": "أخصائي حسابات مدينة قانوني التحصيل",
+      "title_ar": "أخصائي حسابات مدينة قانوني التحصيل",
+      "title_en": "Accounts Receivable & Legal Collections Specialist",
+      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-4849036031.html",
+      "country_slug": "saudi",
+      "company": "Eram Talent",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Al Khobar, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-11-26",
+      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-4849036031.html",
+      "original_url": "https://apply.workable.com/j/4849036031"
     },
     {
       "fresh": true,
@@ -336,23 +353,6 @@
       "posted": "2026-11-27",
       "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-d086171c58.html",
       "original_url": "https://apply.workable.com/j/D086171C58"
-    },
-    {
-      "fresh": true,
-      "title": "Electrical & Reliability Engineer (Project Execution)",
-      "title_ar": "",
-      "title_en": "Electrical & Reliability Engineer (Project Execution)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-bd8dadb7f5.html",
-      "country_slug": "saudi",
-      "company": "Eram Talent",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Dhahran, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-11-23",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-bd8dadb7f5.html",
-      "original_url": "https://apply.workable.com/j/BD8DADB7F5"
     }
   ]
 }

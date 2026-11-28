@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T09:44:43.608Z",
+  "runAt": "2026-11-28T10:59:06.718Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -551,7 +551,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 25,
+      "kept": 24,
       "error": ""
     },
     {
@@ -767,7 +767,7 @@
     {
       "source": "ashby:ElevenLabs",
       "ok": true,
-      "fetched": 108,
+      "fetched": 109,
       "kept": 5,
       "error": ""
     },
@@ -1213,11 +1213,11 @@
       "error": ""
     }
   ],
-  "jobs": 2969,
+  "jobs": 2968,
   "byCountry": {
-    "الإمارات": 1306,
+    "الإمارات": 1304,
     "الكويت": 52,
-    "السعودية": 1316,
+    "السعودية": 1317,
     "عُمان": 38,
     "قطر": 130,
     "البحرين": 127
