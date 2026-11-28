@@ -55,7 +55,8 @@ const initials = (s = '') => {
   return parts.map((p) => p[0]).join('');
 };
 
-const nav = (rel) => `
+const nav = (rel, lang = 'ar') => lang === 'en' ? `
+<header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}index.html#jobs">Jobs (Arabic site)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="${rel}index.html" aria-label="${site.brand.nameAr} — الصفحة الرئيسية">
@@ -68,14 +69,15 @@ const nav = (rel) => `
     <nav class="nav" id="nav">
       <a href="${rel}index.html#jobs">الوظائف</a>
       <a href="${rel}index.html#countries">الدول</a>
+      <a href="${rel}articles/index.html">المقالات</a>
+      <a href="${rel}cv.html">أنشئ سيرتك</a>
       <a href="${rel}post.html">انشر وظيفة</a>
-      <a href="${rel}privacy.html">الخصوصية</a>
       <a class="btn" href="${rel}index.html#jobs">ابحث الآن</a>
     </nav>
   </div>
 </header>`;
 
-const footer = (rel) => `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -92,6 +94,8 @@ const footer = (rel) => `
         <h3>روابط</h3>
         <a href="${rel}index.html#jobs">كل الوظائف</a>
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
+        <a href="${rel}articles/index.html">مقالات التوظيف</a>
+        <a href="${rel}cv.html">منشئ السيرة الذاتية</a>
         <a href="${rel}post.html">انشر وظيفة</a>
       </div>
       <div>
@@ -134,9 +138,9 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 ${ADS_HEAD}
 </head>
 <body>
-${nav(rel)}
+${nav(rel, lang)}
 ${body}
-${footer(rel)}
+${footer(rel, lang)}
 <script src="${rel}app.js" defer></script>
 </body>
 </html>`;
@@ -247,6 +251,18 @@ const indexBody = `
       </div>
       <div class="more-wrap"><a class="btn btn--ghost" id="moreBtn" href="country/uae.html">عرض كل الوظائف (${jobs.length})</a></div>
       <div class="empty" id="empty" hidden>لا توجد وظائف مطابقة للبحث. جرّب كلمة أخرى أو أزل الفلاتر.</div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="guides">
+    <div class="container">
+      <div class="section-head"><div><h2>مقالات ومنشئ السيرة الذاتية</h2><p>إرشادات مبنية على مصادر رسمية، وأداة مجانية لإنشاء سيرتك.</p></div><a class="btn btn--ghost" href="articles/index.html">كل المقالات</a></div>
+      <div class="articles-grid">
+        <a class="article-card" href="cv.html"><h3>منشئ السيرة الذاتية المجاني</h3><p>املأ النموذج وحمّل سيرتك PDF بدون حساب.</p></a>
+        <a class="article-card" href="articles/how-to-write-a-cv.html"><h3>كيف تكتب سيرة ذاتية واضحة</h3><p>الأقسام والتنسيق والتخصيص للوظيفة.</p></a>
+        <a class="article-card" href="articles/interview-preparation.html"><h3>التحضير للمقابلة الوظيفية</h3><p>الأسئلة والأمثلة وما تفعله يوم المقابلة.</p></a>
+        <a class="article-card" href="articles/uae-end-of-service-gratuity.html"><h3>مكافأة نهاية الخدمة في الإمارات</h3><p>الشروط وطريقة الحساب من المصدر الرسمي.</p></a>
+      </div>
     </div>
   </section>
 
@@ -501,6 +517,85 @@ fs.writeFileSync(
   JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', s: (j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
 );
 
+
+// ---------- المقالات ومنشئ السيرة ----------
+const { articles, REVIEW_DATE } = await import('./data/articles.mjs');
+fs.mkdirSync(path.join(OUT, 'articles'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'en', 'articles'), { recursive: true });
+const artUrl = (a, l) => `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/${a.slug}.html`;
+const articleSitemap = [];
+const sourcesHtml = (a, l) => `<h2>${l === 'ar' ? 'المصادر' : 'Sources'}</h2><ul class="sources">${a.sources.map((x) => `<li><a href="${x.url}" target="_blank" rel="noopener nofollow">${esc(x.name)}</a></li>`).join('')}</ul><p class="article-meta">${l === 'ar' ? 'تمت مراجعة المصادر بتاريخ' : 'Sources reviewed on'} ${REVIEW_DATE}. ${l === 'ar' ? 'المحتوى إرشادي وليس استشارة قانونية أو ضمانًا للحصول على وظيفة.' : 'The content is informational. It is not legal advice and not a promise of any hiring result.'}</p>`;
+for (const a of articles) {
+  for (const l of ['ar', 'en']) {
+    const t = a[l];
+    const rel = l === 'ar' ? '../' : '../../';
+    const cslug = a.country;
+    const latest = jobs.filter((j) => (cslug ? CSLUG[j.country] === cslug : true) && (cslug || j.category === a.cat)).slice(0, 4);
+    const otherArts = articles.filter((x) => x.slug !== a.slug).slice(0, 4);
+    const body = `
+<main>
+  <section class="job-hero"><div class="container">
+    <div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / <a href="index.html">${l === 'ar' ? 'المقالات' : 'Career guides'}</a></div>
+    <h1>${esc(t.title)}</h1>
+    <p class="article-meta">${l === 'ar' ? 'آخر مراجعة' : 'Last reviewed'}: ${REVIEW_DATE}</p>
+  </div></section>
+  <div class="container"><div class="panel prose">
+    <p><b>${esc(t.intro)}</b></p>
+    ${t.sections.map((sec) => `<h2>${esc(sec.h)}</h2>${(sec.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${sec.ul && sec.ul.length ? `<ul>${sec.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
+    ${sourcesHtml(a, l)}
+    <p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'أنشئ سيرتك الذاتية الآن' : 'Build your CV now'}</a></p>
+  </div>
+  ${AD}
+  ${latest.length ? `<div class="panel"><h2>${l === 'ar' ? (cslug ? 'وظائف حديثة في هذه الدولة' : 'وظائف حديثة في هذا المجال') : 'Recent jobs on the Arabic site'}</h2><div class="jobs-grid">${latest.map((j) => card(j, rel)).join('')}</div>
+    <p>${cslug ? `<a href="${rel}country/${cslug}.html">${l === 'ar' ? 'كل وظائف ' + esc(Object.keys(CSLUG).find((k) => CSLUG[k] === cslug)) : 'All jobs in ' + CEN[cslug]}</a>` : `<a href="${rel}category/${a.cat}.html">${l === 'ar' ? 'كل وظائف ' + esc(catName(a.cat)) : 'All jobs in this field'}</a>`}</p></div>` : ''}
+  <div class="panel"><h2>${l === 'ar' ? 'اقرأ أيضًا' : 'Read next'}</h2><ul>${otherArts.map((x) => `<li><a href="${x.slug}.html">${esc(x[l].title)}</a></li>`).join('')}</ul></div>
+  </div>
+</main>`;
+    const url = artUrl(a, l);
+    const ld = [
+      { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.desc, inLanguage: l, datePublished: REVIEW_DATE, dateModified: REVIEW_DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.brand.nameAr }, publisher: { '@type': 'Organization', name: site.brand.nameAr } },
+      { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: l === 'ar' ? 'الرئيسية' : 'Home', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: l === 'ar' ? 'المقالات' : 'Career guides', item: `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/index.html` }, { '@type': 'ListItem', position: 3, name: t.title, item: url }] },
+    ];
+    fs.writeFileSync(path.join(OUT, l === 'en' ? 'en' : '', 'articles', `${a.slug}.html`), page({ title: `${t.title} | ${l === 'ar' ? site.brand.nameAr : site.brand.nameEn}`, desc: t.desc, body, rel, canonical: url, jsonld: ld, lang: l, ogType: 'article', alternates: [{ hreflang: 'ar', href: artUrl(a, 'ar') }, { hreflang: 'en', href: artUrl(a, 'en') }, { hreflang: 'x-default', href: artUrl(a, 'ar') }] }));
+    articleSitemap.push([url, REVIEW_DATE]);
+  }
+}
+for (const l of ['ar', 'en']) {
+  const rel = l === 'ar' ? '../' : '../../';
+  const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / ${l === 'ar' ? 'المقالات' : 'Career guides'}</div><h1>${l === 'ar' ? 'مقالات التوظيف والسيرة الذاتية' : 'Job search and CV guides'}</h1><p class="article-meta">${l === 'ar' ? 'إرشادات مبنية على مصادر رسمية، بتاريخ مراجعة معلن.' : 'Guidance based on official sources, with a stated review date.'}</p></div></section>
+  <div class="container"><div class="articles-grid" style="margin-top:20px">${articles.map((a) => `<a class="article-card" href="${a.slug}.html"><h3>${esc(a[l].title)}</h3><p>${esc(a[l].desc)}</p></a>`).join('')}</div>
+  <div class="panel" style="margin-top:20px"><p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'منشئ السيرة الذاتية' : 'CV builder'}</a> <a class="btn btn--ghost" href="${l === 'ar' ? '../en/articles/index.html' : '../../articles/index.html'}">${l === 'ar' ? 'English guides' : 'الأدلة بالعربية'}</a></p></div></div></main>`;
+  const url = `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/index.html`;
+  fs.writeFileSync(path.join(OUT, l === 'en' ? 'en' : '', 'articles', 'index.html'), page({ title: l === 'ar' ? `مقالات التوظيف والسيرة الذاتية | ${site.brand.nameAr}` : `Job search and CV guides | ${site.brand.nameEn}`, desc: l === 'ar' ? 'مقالات عن كتابة السيرة الذاتية وخطاب التقديم والمقابلة والتفاوض على الراتب وأساسيات العمل في الإمارات والسعودية.' : 'Guides on CV writing, cover letters, interviews, salary negotiation and work basics in the UAE and Saudi Arabia.', body, rel, canonical: url, lang: l, alternates: [{ hreflang: 'ar', href: `${site.baseUrl}/articles/index.html` }, { hreflang: 'en', href: `${site.baseUrl}/en/articles/index.html` }, { hreflang: 'x-default', href: `${site.baseUrl}/articles/index.html` }] }));
+  articleSitemap.push([url, REVIEW_DATE]);
+}
+// منشئ السيرة الذاتية
+const cvBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / منشئ السيرة الذاتية</div><h1>منشئ السيرة الذاتية المجاني</h1><p class="article-meta">CV builder · بدون حساب · بياناتك تبقى في متصفحك ولا تُرسل لأي مكان</p></div></section>
+<div class="container"><div class="cv-layout">
+<form class="panel cv-form" id="cvForm" onsubmit="return false">
+<label>لغة السيرة / CV language<select name="lang"><option value="ar">العربية (RTL)</option><option value="en">English (LTR)</option></select></label>
+<label>الاسم الكامل / Full name<input name="name" autocomplete="name"></label>
+<label>المسمى المهني / Professional title<input name="title"></label>
+<label>الهاتف / Phone<input name="phone" autocomplete="tel"></label>
+<label>البريد الإلكتروني / Email<input name="email" type="email" autocomplete="email"></label>
+<label>المدينة والدولة / City, country<input name="city"></label>
+<label>رابط LinkedIn أو موقع / Profile link<input name="link"></label>
+<label>نبذة قصيرة / Summary<textarea name="summary" rows="4"></textarea></label>
+<h2 style="margin-top:20px">الخبرة العملية / Experience</h2><div id="expList"></div><button type="button" class="btn btn--ghost" id="addExp" style="margin-top:10px">+ إضافة خبرة / Add</button>
+<h2 style="margin-top:20px">التعليم / Education</h2><div id="eduList"></div><button type="button" class="btn btn--ghost" id="addEdu" style="margin-top:10px">+ إضافة تعليم / Add</button>
+<label>المهارات (افصل بفاصلة) / Skills<textarea name="skills" rows="2"></textarea></label>
+<label>اللغات (افصل بفاصلة) / Languages<textarea name="langs" rows="2"></textarea></label>
+<div class="cv-actions"><button type="button" class="btn" id="printBtn">طباعة / حفظ PDF</button><button type="button" class="btn btn--ghost" id="htmlBtn">تنزيل HTML</button><button type="button" class="btn btn--ghost" id="clearBtn">مسح الكل</button></div>
+<p class="article-meta">للحفظ كملف PDF اختر "حفظ كـ PDF" من نافذة الطباعة. تُحفظ مسودتك تلقائيًا في هذا المتصفح فقط.</p>
+</form>
+<div class="cv-preview-wrap"><div class="cv-paper" id="cvOut" aria-live="polite"></div></div>
+</div>
+<div class="panel prose" style="margin-top:24px"><h2>نصائح قبل أن تحمّل سيرتك</h2><p>راجع <a href="articles/how-to-write-a-cv.html">دليل كتابة السيرة الذاتية</a> و<a href="articles/cover-letter-guide.html">خطاب التقديم</a>. خصّص السيرة لكل وظيفة، وراجع الإملاء، واجعل كل معلومة صحيحة وقابلة للتحقق. هذه الأداة تنسّق ما تكتبه أنت ولا تضيف معلومات من عندها.</p></div>
+</div></main>`;
+fs.writeFileSync(path.join(OUT, 'cv.html'), page({ title: `منشئ السيرة الذاتية المجاني بدون حساب | ${site.brand.nameAr}`, desc: 'أنشئ سيرة ذاتية عربية أو إنجليزية نظيفة من نموذج بسيط، وحمّلها PDF أو HTML. بدون تسجيل، وبياناتك تبقى في متصفحك.', body: cvBody, canonical: site.baseUrl + '/cv.html', jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'منشئ السيرة الذاتية', url: site.baseUrl + '/cv.html', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }).replace('</body>', `<script src="cv.js" defer></script>\n</body>`));
+articleSitemap.push([site.baseUrl + '/cv.html', TODAY]);
+extraSitemapPages.push(...articleSitemap);
+
 // ---------- انشر وظيفة ----------
 const postBody = `
 <main>
@@ -604,6 +699,7 @@ fs.writeFileSync(
 // ---------- ملفات مساعدة ----------
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(OUT, 'app.js'));
+fs.copyFileSync(path.join(ROOT, 'src', 'cv.js'), path.join(OUT, 'cv.js'));
 fs.writeFileSync(
   path.join(OUT, 'favicon.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e7c66"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="17" width="26" height="20" rx="3"/><path d="M19 17v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M11 26h26"/></g></svg>`
