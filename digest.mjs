@@ -1,0 +1,42 @@
+// digest.mjs — يبني docs/digest.json: وظائف آخر 24 ساعة (أول ظهور) جاهزة للنشر
+import fs from 'fs';
+const BASE = JSON.parse(fs.readFileSync('data/site.json', 'utf8')).baseUrl;
+const jobs = JSON.parse(fs.readFileSync('data/jobs.json', 'utf8'));
+const seenPath = 'data/seen.json';
+const seen = fs.existsSync(seenPath) ? JSON.parse(fs.readFileSync(seenPath, 'utf8')) : null;
+const now = new Date();
+const today = now.toISOString().slice(0, 10);
+const first = seen || {};
+for (const j of jobs) if (!first[j.id]) first[j.id] = seen ? now.toISOString() : 'seed';
+const ids = new Set(jobs.map((j) => j.id));
+for (const k of Object.keys(first)) if (!ids.has(k) && first[k] !== 'seed') { /* keep history */ }
+fs.writeFileSync(seenPath, JSON.stringify(first));
+const cutoff = now.getTime() - 24 * 3600e3;
+const weekAgo = new Date(now.getTime() - 7 * 86400e3).toISOString().slice(0, 10);
+let fresh = jobs.filter((j) => first[j.id] !== 'seed' && new Date(first[j.id]).getTime() >= cutoff && (!j.posted || j.posted >= weekAgo));
+let basis = 'first_seen_24h';
+if (!fresh.length) { // أول تشغيل أو يوم هادئ: أحدث الوظائف حسب تاريخ النشر
+  const d2 = new Date(now.getTime() - 2 * 86400e3).toISOString().slice(0, 10);
+  fresh = jobs.filter((j) => j.posted && j.posted >= d2);
+  basis = 'posted_last_2_days';
+}
+const counts = {};
+for (const j of fresh) counts[j.country] = (counts[j.country] || 0) + 1;
+const score = (j) => (j.lang === 'ar' ? 0 : 1);
+const byC = {};
+for (const j of fresh.sort((a, b) => score(a) - score(b))) (byC[j.country] ||= []).push(j);
+const picked = [];
+for (let r = 0; picked.length < 20 && r < 5; r++) for (const c of Object.keys(byC)) if (byC[c][r] && picked.length < 20) picked.push(byC[c][r]);
+const out = {
+  date: today,
+  generated_at: now.toISOString(),
+  site: BASE + '/',
+  basis,
+  total_new: fresh.length,
+  counts_by_country: counts,
+  arabic_count: fresh.filter((j) => j.lang === 'ar').length,
+  items: picked.map((j) => ({ title: j.title, company: j.company, country: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
+};
+fs.mkdirSync('docs', { recursive: true });
+fs.writeFileSync('docs/digest.json', JSON.stringify(out, null, 2));
+console.log(out.total_new, basis, picked.length);

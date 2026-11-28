@@ -15,11 +15,12 @@ jobs:
           node-version: '20'
       - run: node ingest.mjs
       - run: node build.mjs
+      - run: node digest.mjs
       - name: Commit refreshed pages
         run: |
           git config user.name "jobs-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/jobs.json data/ingest-report.json docs
+          git add data/jobs.json data/ingest-report.json data/seen.json docs
           git diff --cached --quiet || git commit -m "chore: refresh jobs from sources"
           git push
       - name: Deploy to Cloudflare Pages
