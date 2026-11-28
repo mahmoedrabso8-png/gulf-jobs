@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T19:42:19.690Z",
+  "runAt": "2026-11-28T20:03:19.282Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -337,8 +337,8 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 89,
-      "kept": 43,
+      "fetched": 87,
+      "kept": 41,
       "error": "",
       "old": 3
     },
@@ -801,7 +801,7 @@
     {
       "source": "smartrecruiters:SamsungEnA",
       "ok": true,
-      "fetched": 83,
+      "fetched": 82,
       "kept": 7,
       "error": "",
       "dup": 1,
@@ -1331,11 +1331,11 @@
       "old": 3
     }
   ],
-  "jobs": 1359,
+  "jobs": 1357,
   "byCountry": {
-    "الإمارات": 765,
+    "الإمارات": 762,
     "الكويت": 26,
-    "السعودية": 474,
+    "السعودية": 475,
     "عُمان": 17,
     "قطر": 30,
     "البحرين": 47
