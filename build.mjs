@@ -57,6 +57,7 @@ const initials = (s = '') => {
   return parts.map((p) => p[0]).join('');
 };
 
+const HDR_COUNTRIES = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const nav = (rel, lang = 'ar') => lang === 'en' ? `
 <header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}index.html#jobs">Jobs (Arabic site)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
 <header class="site-header">
@@ -68,13 +69,19 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
       <span>${site.brand.nameAr}<small>${site.brand.tagline}</small></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">☰</button>
+    <form class="header-search" id="searchForm" data-home="${rel}index.html" onsubmit="return false" role="search">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="q" placeholder="ابحث عن وظيفة أو شركة" aria-label="بحث" />
+      <select id="countryFilter" aria-label="الدولة">
+        <option value="">كل الخليج</option>
+        ${HDR_COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
+      </select>
+      <button class="btn" type="submit" id="searchBtn">بحث</button>
+    </form>
     <nav class="nav" id="nav">
-      <a href="${rel}index.html#jobs">الوظائف</a>
-      <a href="${rel}index.html#countries">الدول</a>
       <a href="${rel}articles/index.html">المقالات</a>
       <a href="${rel}cv.html">أنشئ سيرتك</a>
       <a href="${rel}post.html">انشر وظيفة</a>
-      <a class="btn" href="${rel}index.html#jobs">ابحث الآن</a>
     </nav>
   </div>
 </header>`;
@@ -201,21 +208,6 @@ const indexBody = `
       <span class="hero__eyebrow">وظائف محدَّثة من إعلانات الشركات</span>
       <h1>وظائف الخليج <span>في مكان واحد</span></h1>
       <p class="lead">ابحث في إعلانات التوظيف المنشورة على صفحات الشركات في الإمارات والسعودية والكويت وقطر والبحرين وعُمان، وانتقل مباشرة إلى الإعلان الأصلي للتقديم.</p>
-      <form class="searchbar" id="searchForm" onsubmit="return false">
-        <div class="searchbar__field">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" id="q" placeholder="المسمى الوظيفي أو الشركة أو المدينة" aria-label="بحث" />
-        </div>
-        <div class="searchbar__divider"></div>
-        <div class="searchbar__field">
-          <select id="countryFilter" aria-label="الدولة">
-            <option value="">كل دول الخليج</option>
-            ${countryOrder.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
-            ${byCountry['عن بعد'] ? `<option value="عن بعد">عن بعد</option>` : ''}
-          </select>
-        </div>
-        <button class="btn" type="button" id="searchBtn">ابحث</button>
-      </form>
       <div class="hero__stats">
         <div class="stat"><b>${jobs.length}</b><span>وظيفة معروضة</span></div>
         <div class="stat"><b>${new Set(jobs.map((j) => j.company)).size}</b><span>شركة</span></div>

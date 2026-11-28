@@ -439,3 +439,20 @@ h1, h2, h3 { letter-spacing: -.2px; }
 .apply-box .apply-btn { height: 54px; font-size: 1.1rem; border-radius: 14px; max-width: 420px; margin-inline: auto; display: flex; align-items: center; justify-content: center; }
 .apply-note { margin: 10px 0 0; font-size: .82rem; color: var(--ink-soft); }
 @media (max-width: 720px) { .apply-box { margin-inline: -4px; padding: 16px; } .apply-box .apply-btn { max-width: none; } }
+
+/* بحث في الرأس */
+.header-inner { gap: 16px; }
+.header-search { flex: 1 1 360px; max-width: 560px; display: flex; align-items: center; gap: 6px; background: #f1f5f8; border: 1px solid var(--line); border-radius: 14px; padding: 4px 6px 4px 4px; margin-inline: auto; transition: border-color .15s, box-shadow .15s, background .15s; }
+.header-search:focus-within { background: #fff; border-color: #8fd3bf; box-shadow: 0 0 0 4px rgba(11,138,111,.12); }
+.header-search svg { flex: 0 0 auto; margin-inline-start: 10px; color: var(--muted); }
+.header-search input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; outline: 0; font: inherit; font-size: .95rem; padding: 8px 6px; color: var(--ink); }
+.header-search select { flex: 0 0 auto; max-width: 118px; border: 0; border-inline-start: 1px solid var(--line); background: transparent; outline: 0; font: inherit; font-size: .88rem; font-weight: 700; color: var(--ink-soft); padding: 6px 8px; cursor: pointer; }
+.header-search .btn { height: 38px; padding: 0 18px; border-radius: 10px; box-shadow: none; font-size: .92rem; }
+.nav { gap: 18px; margin-inline-start: 0; }
+@media (max-width: 900px) {
+  .header-inner { height: auto; flex-wrap: wrap; padding-block: 10px; row-gap: 10px; }
+  .header-search { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
+  .nav-toggle { margin-inline-start: auto; }
+  .toolbar { position: static; }
+}
+@media (max-width: 480px) { .header-search select { max-width: 92px; font-size: .8rem; } .header-search .btn { padding: 0 12px; } }
