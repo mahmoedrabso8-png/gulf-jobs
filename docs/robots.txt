@@ -1,4 +1,4 @@
 User-Agent: *
 Allow: /
 
-Sitemap: https://gulf-jobs.pages.dev/sitemap.xml
+Sitemap: https://jobs.maelumatii.com/sitemap.xml
