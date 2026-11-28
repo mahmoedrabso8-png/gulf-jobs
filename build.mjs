@@ -139,11 +139,11 @@ function card(j) {
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">${esc(initials(j.company))}</div>
       <div>
-        <h3><a href="jobs/${j.id}.html">${esc(j.title)}</a></h3>
+        <h3><a dir="auto" href="jobs/${j.id}.html">${esc(j.title)}</a></h3>
         <p class="job-card__meta">${esc(j.company)} · ${esc(j.city)}</p>
       </div>
     </div>
-    <p class="job-card__summary">${esc(j.summary)}</p>
+    <p class="job-card__summary" dir="auto">${esc(j.summary)}</p>
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
@@ -278,11 +278,11 @@ fs.writeFileSync(
 for (const j of jobs) {
   const related = jobs.filter((x) => x.id !== j.id && x.category === j.category).slice(0, 3);
   const paras = (j.paragraphs || []).filter((p) => p && p.length > 1);
-  const bullets = paras.filter((p) => p.startsWith('• '));
-  const texts = paras.filter((p) => !p.startsWith('• '));
+  const bullets = paras.filter((p) => /^[•\-*]\s/.test(p.trim()));
+  const texts = paras.filter((p) => !/^[•\-*]\s/.test(p.trim()));
   const bodyHtml = [
-    texts.map((p) => `<p>${esc(p)}</p>`).join(''),
-    bullets.length ? `<ul>${bullets.map((b) => `<li>${esc(b.slice(2))}</li>`).join('')}</ul>` : '',
+    texts.map((p) => `<p dir="auto">${esc(p)}</p>`).join(''),
+    bullets.length ? `<ul>${bullets.map((b) => `<li dir="auto">${esc(b.replace(/^[•\s]+/, ''))}</li>`).join('')}</ul>` : '',
   ].join('');
 
   const jsonld = {
@@ -306,12 +306,14 @@ for (const j of jobs) {
   <section class="job-hero">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../index.html#jobs">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
-      <h1>${esc(j.title)}</h1>
+      <h1 dir="auto">${esc(j.title)}</h1>
       <div class="job-hero__meta">
-        <span>🏢 ${esc(j.company)}</span>
-        <span>📍 ${esc(j.city)}${j.country && j.country !== 'عن بعد' ? '، ' + esc(j.country) : ''}</span>
-        <span>🕒 ${esc(j.type)}</span>
-        ${j.posted ? `<span>📅 ${esc(fmtDate(j.posted))}</span>` : ''}
+        <span>${esc(j.company)}</span>
+        <span>·</span>
+        <span>${esc(j.city)}${j.country && j.country !== 'عن بعد' ? '، ' + esc(j.country) : ''}</span>
+        <span>·</span>
+        <span>${esc(j.type)}</span>
+        ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
     </div>
   </section>
@@ -321,7 +323,7 @@ for (const j of jobs) {
       <div>
         <div class="panel">
           <h2>تفاصيل الوظيفة</h2>
-          ${bodyHtml || `<p>${esc(j.summary)}</p><p>التفاصيل الكاملة موجودة في صفحة الإعلان الأصلي.</p>`}
+          ${bodyHtml || `<p dir="auto">${esc(j.summary)}</p><p>التفاصيل الكاملة موجودة في صفحة الإعلان الأصلي.</p>`}
         </div>
         <div class="panel">
           <h2>ملاحظة</h2>
