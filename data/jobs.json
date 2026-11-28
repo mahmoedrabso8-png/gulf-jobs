@@ -113,7 +113,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "عقد",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "UAE"
@@ -460,7 +460,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "عقد",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "UAE"
@@ -6288,7 +6288,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "عقد",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "UAE"
@@ -14507,7 +14507,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Abu Dhabi Emirate"
@@ -15958,7 +15958,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Abu Dhabi Emirate"
@@ -22215,7 +22215,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Abu Dhabi Emirate"
@@ -25503,7 +25503,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -25652,7 +25652,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -25698,7 +25698,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -26617,7 +26617,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Abu Dhabi Emirate"
@@ -27175,7 +27175,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -28287,7 +28287,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Riyadh Province"
@@ -30833,7 +30833,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Abu Dhabi"
@@ -32649,7 +32649,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Riyadh Province"
@@ -37126,7 +37126,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "logistics",
+    "category": "engineering",
     "salary": "",
     "posted": "2026-10-29",
     "summary": "Every car Soum hands over carries our name, so its condition has to be exactly what we promised. The Vehicle Inspection Specialist owns the technical truth about each vehicle: you inspect it when it first comes in, ident…",
@@ -38565,7 +38565,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "tech",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Makkah Province"
@@ -38742,7 +38742,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -38901,7 +38901,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Riyadh Province"
@@ -39067,7 +39067,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "tech",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province",
@@ -39194,7 +39194,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province",
@@ -39236,7 +39236,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "street": "Asab"
@@ -39993,7 +39993,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Makkah Province"
@@ -48403,7 +48403,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "posted": "2026-10-11",
     "summary": "e.construct is an engineering firm that specializes in providing elegant engineering solutions for complex challenges. e.construct is a fast-growing firm with 7 offices around the world. At our core, we question how the…",
@@ -52661,7 +52661,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -53618,7 +53618,7 @@
     "countryCode": "BH",
     "country": "البحرين",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Southern Governorate"
@@ -59983,7 +59983,7 @@
     "countryCode": "AE",
     "country": "الإمارات",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Dubai"
@@ -60621,7 +60621,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "tech",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -60730,7 +60730,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -60792,7 +60792,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -60854,7 +60854,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -60916,7 +60916,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "other",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Eastern Province"
@@ -64360,7 +64360,7 @@
     "countryCode": "SA",
     "country": "السعودية",
     "type": "دوام كامل",
-    "category": "finance",
+    "category": "admin",
     "salary": "",
     "addr": {
       "region": "Riyadh Province"
@@ -66641,7 +66641,7 @@
     "countryCode": "BH",
     "country": "البحرين",
     "type": "دوام كامل",
-    "category": "tech",
+    "category": "engineering",
     "salary": "",
     "addr": {
       "region": "Southern Governorate"

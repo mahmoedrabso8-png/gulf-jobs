@@ -391,6 +391,42 @@ function eligibility(j) {
   return out;
 }
 
+// ---- دليل الوظيفة: محتوى منظم مبني على بيانات الإعلان فقط ----
+function keyDuties(j) {
+  const ps = (j.paragraphs || []).map((x) => x.replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
+  const i = ps.findIndex((p) => p.length < 60 && /responsib|duties|what you.?ll do|the role|key tasks|your role|المهام|المسؤوليات/i.test(p));
+  if (i < 0) return [];
+  const out = [];
+  for (const p of ps.slice(i + 1, i + 12)) {
+    if (p.length < 60 && /qualif|requirement|skills|about you|what we offer|benefits|المؤهلات|المتطلبات/i.test(p)) break;
+    if (p.length >= 25 && p.length <= 220) out.push(p);
+    if (out.length >= 4) break;
+  }
+  return out;
+}
+function roleGuide(j) {
+  const sm = Object.fromEntries(arSummary(j));
+  const who = [];
+  if (sm['المستوى حسب العنوان']) who.push(`المستوى حسب العنوان: ${sm['المستوى حسب العنوان']}`);
+  if (sm['الخبرة المذكورة']) who.push(`خبرة: ${sm['الخبرة المذكورة']}`);
+  if (sm['المؤهل المذكور']) who.push(`مؤهل: ${sm['المؤهل المذكور']}`);
+  if (sm['اللغات المذكورة']) who.push(`لغات: ${sm['اللغات المذكورة']}`);
+  if (sm['أدوات ومهارات مذكورة']) who.push(`أدوات: ${sm['أدوات ومهارات مذكورة']}`);
+  const duties = keyDuties(j);
+  const where = `${j.city}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + j.country : ''}`;
+  const steps = [
+    'افتح الإعلان الأصلي عبر زر التقديم واقرأه كاملًا، فهو المرجع الوحيد للشروط.',
+    sm['أدوات ومهارات مذكورة'] ? `عدّل سيرتك الذاتية لتبرز ما ينطبق عليك فعلًا من: ${sm['أدوات ومهارات مذكورة']}.` : 'عدّل سيرتك الذاتية لتطابق كلمات الإعلان التي تنطبق عليك فعلًا.',
+    `قدّم عبر صفحة ${j.company} الرسمية. لا تدفع أي رسوم لأحد مقابل التقديم.`,
+  ];
+  return `<div class="panel role-guide"><h2>عن الوظيفة ولمن تناسب</h2>
+    <p><b>${esc(j.titleAr || j.title)}</b> لدى ${esc(j.company)}، في ${esc(where)}، ${esc(j.type)}${j.remote ? '، ويذكر الإعلان العمل عن بعد' : ''}. الوظيفة ضمن مجال «${esc(catName(j.category))}».</p>
+    ${duties.length ? `<h3>أبرز المهام كما ذكرها الإعلان</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
+    ${who.length ? `<h3>ما الذي يذكره الإعلان عن المتقدم</h3><ul>${who.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : '<p>لم يحدد الإعلان خبرة أو مؤهلًا بشكل واضح، راجع النص الأصلي.</p>'}
+    <h3>خطوات التقديم</h3><ol>${steps.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
+    <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
+}
+
 // ---- سياسة الفهرسة: لا نفهرس إلا الصفحات التي فيها محتوى كافٍ وحقائق مستخرجة ----
 for (const j of jobs) {
   const len = (j.paragraphs || []).join(' ').length;
@@ -479,6 +515,7 @@ for (const j of jobs) {
     <div class="job-layout">
       <div>
         ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
+        ${roleGuide(j)}
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
         <div class="panel">
           <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>

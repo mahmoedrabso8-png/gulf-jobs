@@ -19,6 +19,7 @@ const COUNTRY_RULES = [
 
 const CATEGORY_RULES = [
   { id: 'other', kw: ['security guard', 'security officer', 'guard', 'cleaner', 'janitor', 'labourer', 'laborer'] },
+  { id: 'admin', kw: ['document controller', 'document control'] },
   { id: 'tech', kw: ['software', 'developer', 'devops', 'sre', 'backend', 'back end', 'frontend', 'front end', 'full stack', 'fullstack', 'machine learning', 'data engineer', 'data scientist', 'cloud', 'cybersecurity', 'information security', 'it support', 'network engineer', 'systems engineer', 'ios', 'android', 'qa engineer', 'مطور', 'مهندس برمجيات'] },
   { id: 'hr', kw: ['recruiter', 'recruitment', 'talent acquisition', 'human resources', 'hr', 'people operations', 'people partner', 'talent', 'emiratisation', 'saudization', 'توظيف', 'موارد بشرية'] },
   { id: 'hospitality', kw: ['hotel', 'hospitality', 'outlet', 'restaurant', 'f&b', 'food and beverage', 'food & beverage', 'waiter', 'waitress', 'chef', 'cook', 'kitchen', 'barista', 'bartender', 'hostess', 'host', 'housekeeping', 'front desk', 'front office', 'guest', 'concierge', 'resort', 'villa', 'spa', 'catering', 'banquet', 'reservations', 'rooms', 'events coordinator', 'groups & events', 'day auditor', 'cashier', 'pool', 'فندق', 'ضيافة', 'مطعم'] },
@@ -29,7 +30,7 @@ const CATEGORY_RULES = [
   { id: 'marketing', kw: ['marketing', 'growth', 'brand', 'content', 'social media', 'seo', 'communications', 'public relations', 'pr', 'تسويق', 'محتوى'] },
   { id: 'admin', kw: ['administrative', 'administrator', 'admin', 'executive assistant', 'personal assistant', 'office assistant', 'office manager', 'secretary', 'receptionist', 'data entry', 'document controller', 'إداري', 'سكرتير'] },
   { id: 'logistics', kw: ['logistics', 'supply chain', 'warehouse', 'fleet', 'delivery', 'driver', 'procurement', 'purchasing', 'dispatch', 'inventory', 'operations', 'لوجستيات', 'مشتريات', 'عمليات'] },
-  { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'piping', 'hvac', 'mep', 'instrumentation', 'process engineer', 'petroleum', 'geotechnical', 'quantity surveyor', 'surveyor', 'foreman', 'plumber', 'duct fitter', 'electrician', 'mechanic', 'welder', 'carpenter', 'pipefitter', 'fitter', 'safety', 'hse', 'ehs', 'urban', 'planning', 'stormwater', 'rigger', 'technician', 'construction', 'project engineer', 'engineer', 'مدني', 'ميكانيكا', 'كهرباء', 'مهندس'] },
+  { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'piping', 'hvac', 'mep', 'instrumentation', 'process engineer', 'petroleum', 'geotechnical', 'quantity surveyor', 'surveyor', 'foreman', 'plumber', 'duct fitter', 'electrician', 'mechanic', 'welder', 'carpenter', 'pipefitter', 'fitter', 'safety', 'hse', 'ehs', 'urban', 'planning', 'stormwater', 'rigger', 'technician', 'inspector', 'inspection', 'qa/qc', 'qc ', 'draughtsman', 'draftsman', 'cad ', 'estimator', 'commissioning', 'scaffold', 'roads', 'highway', 'bridge', 'construction', 'project engineer', 'engineer', 'مدني', 'ميكانيكا', 'كهرباء', 'مهندس'] },
   { id: 'design', kw: ['designer', 'design', 'ux', 'ui', 'creative', 'animator', 'illustrator', 'مصمم', 'تصميم'] },
   { id: 'tech2', kw: ['data', 'platform', 'mobile', 'security', 'architect', 'qa', 'technology', 'it'] },
 ];
