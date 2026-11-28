@@ -431,7 +431,7 @@ function roleGuide(j) {
 for (const j of jobs) {
   const len = (j.paragraphs || []).join(' ').length;
   const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
-  j.lowValue = j.thin || len < 600 || facts < 2;
+  j.facts = facts; j.lowValue = j.thin || len < 1200 || facts < 3;
 }
 
 // ---------- صفحات الوظائف ----------
