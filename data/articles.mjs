@@ -10,6 +10,9 @@ const UAE_PERMITS = { name: 'UAE Government portal: Work permits', url: 'https:/
 const UAE_EOS = { name: 'UAE Government portal: End of service benefits for workers in the private sector', url: 'https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector' };
 const KSA_EOS = { name: 'Saudi Ministry of Human Resources and Social Development: End-of-service award regulations', url: 'https://www.hrsd.gov.sa/en/knowledge-centre/articles/317' };
 const KSA_TRANSFER = { name: 'Saudi Ministry of Human Resources and Social Development: Transferring expatriate worker service', url: 'https://www.hrsd.gov.sa/en/ministry-services/services/%D9%86%D9%82%D9%84-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B9%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%81%D8%AF' };
+const QA_LAW = { name: 'Al Meezan (Qatar Legal Portal): Law No. 14 of 2004, Labour Law, Chapter Four (Articles 54 and 56)', url: 'https://www.almeezan.qa/LawArticles.aspx?LawTreeSectionID=12642&language=en&lawId=3961' };
+const BH_SIO = { name: 'Social Insurance Organization (Bahrain): End of Service Gratuity for non-Bahrainis', url: 'https://www.sio.gov.bh/en/end-of-service-gratuity-for-non-bahrainis' };
+const OM_LAW = { name: 'Royal Decree 53/2023 Issuing the Labour Law (decree.om), Articles 40 and 61', url: 'https://decree.om/2023/rd20230053/' };
 
 export const REVIEW_DATE = REVIEWED;
 export const articles = [
@@ -235,6 +238,100 @@ export const articles = [
         { h: 'What counts as wage here', p: ['The ministry defines wage as the basic wage plus other due increases set for the effort or risks of the job under the contract or labour regulations. The parties may agree to exclude some commissions and variable percentages from the calculation base.'] },
         { h: 'Transferring an expatriate worker', p: ['The ministry lists an electronic service for employers to hire a non-Saudi employee who currently works for another employer in Saudi Arabia. Steps: log in to the e-services portal, select the expatriate worker transfer service, enter the worker\'s iqama number and submit the request. The service is free and immediate, according to the page. The page also lists a service that lets a resident employee move to a new employer without the current employer\'s approval. For details and conditions, check the Qiwa platform and the ministry.'] },
         { h: 'Note', p: ['This is a general summary, not legal advice. Exact transfer conditions depend on your case, so verify on the official platform.'] },
+      ],
+    },
+  },
+  {
+    slug: 'qatar-end-of-service-gratuity',
+    cat: 'finance',
+    country: 'qatar',
+    sources: [QA_LAW],
+    ar: {
+      title: 'قطر: مكافأة نهاية الخدمة في قانون العمل (المادة 54)',
+      desc: 'ما تنص عليه المادة 54 من قانون العمل القطري عن مكافأة نهاية الخدمة: سنة خدمة، ثلاثة أسابيع عن كل سنة كحد أدنى، الأجر الأساسي الأخير، وأنظمة التقاعد البديلة.',
+      intro: 'هذا ملخص لنص قانون العمل القطري رقم 14 لسنة 2004 كما يعرضه موقع الميزان (البوابة القانونية القطرية)، مراجَع بتاريخ ' + REVIEWED + '. قد تُعدَّل المواد، فتأكد من آخر نسخة. ليس استشارة قانونية.',
+      sections: [
+        { h: 'من يستحقها', p: ['تنص المادة 54 على أن صاحب العمل يدفع عند انتهاء العقد مكافأة نهاية الخدمة، إضافة إلى أي مبالغ أخرى مستحقة، للعامل الذي أمضى سنة أو أكثر في العمل.'] },
+        { h: 'كم تبلغ', p: ['يتفق الطرفان على المكافأة بشرط ألا تقل عن أجر ثلاثة أسابيع عن كل سنة عمل. ويستحق العامل مكافأة عن كسور السنة بما يتناسب مع المدة. ويؤخذ آخر أجر أساسي أساسًا للحساب.'] },
+        { h: 'الخدمة المتصلة', p: ['تعتبر خدمة العامل متصلة إذا انتهت في غير الحالات المذكورة في المادة 61 من القانون ثم عاد للعمل خلال شهرين من انتهائها.'] },
+        { h: 'الخصم', p: ['للمادة حكم يتيح لصاحب العمل أن يخصم من المكافأة المبلغ الذي يستحقه على العامل.'] },
+        { h: 'نظام تقاعد أو ادخار لدى صاحب العمل', p: ['بحسب المادة 56، إذا كان لدى صاحب العمل نظام تقاعد أو نظام مشابه يمنح العامل منفعة أكبر من المكافأة، فلا يلتزم بدفع المكافأة مع منفعة النظام. وإذا كانت المنفعة الصافية أقل من المكافأة، يدفع المكافأة ويعيد للعامل ما ساهم به في النظام، ويمكن للعامل اختيار المكافأة أو منفعة النظام.'] },
+        { h: 'مثال حسابي توضيحي', p: ['مثال من عندنا وليس من المصدر: إذا كان آخر أجر أساسي 5,000 ريال شهريًا وخدمة 4 سنوات، يكون أجر الأسبوع نحو 5,000 × 12 ÷ 52 = 1,154 ريالًا تقريبًا، والحد الأدنى = 3 × 1,154 × 4 ≈ 13,846 ريالًا. طريقة حساب أجر الأسبوع قد تختلف، فتأكد منها من الجهة المختصة.'] },
+      ],
+    },
+    en: {
+      title: 'Qatar: end-of-service gratuity under the Labour Law (Article 54)',
+      desc: 'What Article 54 of the Qatari Labour Law says about end-of-service gratuity: one year of service, at least three weeks of pay per year, the last basic wage, and alternative retirement schemes.',
+      intro: 'A summary of Qatar Labour Law No. 14 of 2004 as shown on Al Meezan (the Qatari Legal Portal), reviewed ' + REVIEWED + '. Articles can be amended, so check the latest version. Not legal advice.',
+      sections: [
+        { h: 'Who is entitled', p: ['Article 54 says the employer pays the end-of-service gratuity at the date of termination, in addition to any other amounts due, to a worker who has spent one year or more in employment.'] },
+        { h: 'How much', p: ['The two parties agree the gratuity, provided it is not less than three weeks of remuneration for every year of employment. The worker gets gratuity for fractions of a year in proportion to the duration of employment. The last basic wage is the basis of the calculation.'] },
+        { h: 'Continuous service', p: ['Employment is considered continuous if it ended in cases other than those in Article 61 of the law and the worker returned to work within two months.'] },
+        { h: 'Deductions', p: ['The article lets the employer deduct from the gratuity any amount the worker owes the employer.'] },
+        { h: 'A retirement or savings scheme at the employer', p: ['Under Article 56, an employer who runs a retirement system giving the worker a greater benefit than the gratuity does not have to pay the gratuity as well. If the net benefit is lower, the employer pays the gratuity and returns what the worker contributed, and the worker may choose either the gratuity or the scheme benefit.'] },
+        { h: 'Illustrative calculation', p: ['An example of ours, not from the source: with a last basic wage of QAR 5,000 a month and 4 years of service, a week of wage is about 5,000 × 12 ÷ 52 = QAR 1,154, so the minimum is 3 × 1,154 × 4, about QAR 13,846. The way a weekly wage is derived may differ, so confirm it with the authority.'] },
+      ],
+    },
+  },
+  {
+    slug: 'bahrain-end-of-service-gratuity-expats',
+    cat: 'finance',
+    country: 'bahrain',
+    sources: [BH_SIO],
+    ar: {
+      title: 'البحرين: مكافأة نهاية الخدمة للعاملين غير البحرينيين عبر التأمينات الاجتماعية',
+      desc: 'ما تذكره الهيئة العامة للتأمين الاجتماعي في البحرين عن مكافأة نهاية الخدمة للعامل الأجنبي: اشتراك صاحب العمل 4.2% و8.4%، 15 يومًا ثم شهر عن كل سنة، وطلب الصرف.',
+      intro: 'ملخص لصفحة الأسئلة الشائعة للهيئة العامة للتأمين الاجتماعي في البحرين (SIO)، مراجَع بتاريخ ' + REVIEWED + '. ليس استشارة قانونية.',
+      sections: [
+        { h: 'ما هي', p: ['مبلغ مقطوع يُدفع للمؤمَّن عليه في نهاية فترة عمله لدى صاحب العمل مقابل خدمته.'] },
+        { h: 'اشتراك صاحب العمل', p: ['يلتزم صاحب العمل باشتراك شهري يعادل 4.2% من أجر الموظف الشهري عن كل سنة من السنوات الثلاث الأولى، و8.4% من الأجر الشهري عن السنوات التالية حتى نهاية الخدمة. وصاحب العمل هو الملزم بدفع هذه الاشتراكات.'] },
+        { h: 'كيف تُحسب', p: ['تُحسب على أساس الأجر الأساسي مضافًا إليه العلاوة الاجتماعية إن وجدت: أجر 15 يومًا عن كل سنة من السنوات الثلاث الأولى، وأجر شهر عن كل سنة بعدها. ولا تشمل البدلات والمزايا الأخرى. وتُحسب على آخر أجر تقاضاه الموظف قبل انتهاء العقد.'] },
+        { h: 'من يشملهم النظام', p: ['كل الموظفين الأجانب في القطاع الخاص الذين تشملهم أحكام فرع التأمين ضد إصابات العمل في قانون التأمين الاجتماعي.'] },
+        { h: 'التقديم والصرف', p: [], ul: ['يمكن التقديم فور انتهاء علاقة العمل، عبر موقع الهيئة بالدخول بالمفتاح الإلكتروني (المستوى المتقدم).', 'المطلوب نسخة من رقم الحساب المصرفي.', 'تُصرف المكافأة خلال 5 أيام عمل من تقديم الطلب، دفعة واحدة وليس على أقساط، وبدون رسوم.', 'للموظف المكافأة عن مدة خدمته في الشركة السابقة حتى لو انتقل إلى شركة أخرى.', 'المعلومات الناقصة أو الخاطئة قد تؤخر الطلب أو ترفضه.'] },
+        { h: 'إذا رفض صاحب العمل الدفع', p: ['تذكر الهيئة أن للموظف تقديم شكوى إلى مركز حماية العمالة الوافدة التابع لهيئة تنظيم سوق العمل في شمال السيف.'] },
+      ],
+    },
+    en: {
+      title: 'Bahrain: end-of-service gratuity for non-Bahrainis through social insurance',
+      desc: 'What the Bahrain Social Insurance Organization says about end-of-service gratuity for expatriate workers: employer contributions of 4.2% and 8.4%, 15 days then one month per year, and how to apply.',
+      intro: 'A summary of the FAQ page of the Social Insurance Organization (SIO) of Bahrain, reviewed ' + REVIEWED + '. Not legal advice.',
+      sections: [
+        { h: 'What it is', p: ['A lump sum paid to the insured employee at the end of the employment period with the employer, in consideration of the service.'] },
+        { h: 'Employer contribution', p: ['The employer must pay a monthly subscription equal to 4.2% of the employee\u2019s monthly wages for each of the first three years of service, and 8.4% of monthly wages for subsequent years until the end of employment. The employer is the one obliged to pay these contributions.'] },
+        { h: 'How it is calculated', p: ['It is based on the basic salary plus the social allowance, if any: 15 days\u2019 salary for each year of the first three years, and one month\u2019s salary for each year after that. Other allowances and benefits are not included. It uses the last wages received before the contract ended.'] },
+        { h: 'Who is covered', p: ['All expatriate employees in the private sector covered by the provisions of the employment injuries insurance branch of the Social Insurance Law.'] },
+        { h: 'Applying and payment', p: [], ul: ['You can apply as soon as the employment relationship ends, through the SIO website, logging in with the electronic key (advanced level).', 'You must attach your bank account number.', 'Payment is made within 5 working days of submitting the application, as a lump sum and not in instalments, with no charges.', 'You are entitled to the gratuity for service in a previous company even if you moved to another company.', 'Incomplete or incorrect information may delay or lead to rejection of the application.'] },
+        { h: 'If the employer refuses to pay', p: ['The SIO says the employee may file a complaint with the Expatriate Protection Centre of the Labour Market Regulatory Authority, located in North Seha.'] },
+      ],
+    },
+  },
+  {
+    slug: 'oman-end-of-service-gratuity-labour-law-2023',
+    cat: 'finance',
+    country: 'oman',
+    sources: [OM_LAW],
+    ar: {
+      title: 'عُمان: مكافأة نهاية الخدمة في قانون العمل الصادر بالمرسوم السلطاني 53/2023',
+      desc: 'ما ينص عليه قانون العمل العُماني (المرسوم السلطاني 53/2023): المادة 61 عن مكافأة نهاية الخدمة، وحالات الفصل بدون مكافأة في المادة 40، وشهادة نهاية الخدمة.',
+      intro: 'ملخص لنص المرسوم السلطاني 53/2023 بإصدار قانون العمل كما نُشر على موقع المراسيم السلطانية (decree.om) بتاريخ 25 يوليو 2023، ومراجَع بتاريخ ' + REVIEWED + '. ليس استشارة قانونية.',
+      sections: [
+        { h: 'المكافأة بحسب المادة 61', p: ['عند انتهاء علاقة العمل مع العمال الذين لا يستفيدون من أحكام قانون الحماية الاجتماعية، يدفع صاحب العمل للعامل مكافأة عن مدة خدمته لا تقل عن الأجر الأساسي عن كل سنة خدمة. ويستحق العامل المكافأة عن كسور السنة بما يتناسب مع المدة، ويؤخذ آخر أجر أساسي أساسًا للحساب. وتدخل مدة الخدمة التي بدأت قبل نفاذ القانون في حساب المدة.'] },
+        { h: 'مدة سريان الحكم', p: ['تنص المادة على أن أحكامها تسري إلى حين دخول نظام الادخار المنصوص عليه في قانون الحماية الاجتماعية حيز النفاذ. ويجوز لصاحب العمل تسوية حقوق العامل عن مدة خدمته قبل بدء نظام الادخار، بالحساب على الأجر الأساسي بتاريخ التسوية.'] },
+        { h: 'برنامج ادخار لدى صاحب العمل', p: ['إذا كان لدى صاحب العمل برنامج ادخار للعمال ونصت لائحته على أن ما يدفعه عن العامل بدل التزامه بالمكافأة، وكان يعادل المكافأة أو يزيد عليها، يُدفع هذا المبلغ للعامل بدل المكافأة، وإلا استحقت المكافأة. وإذا ساهم العامل في صندوق البرنامج فله مستحقاته منه والمكافأة معًا.'] },
+        { h: 'الفصل بدون إشعار وبدون مكافأة', p: ['تحدد المادة 40 حالات يجوز فيها لصاحب العمل فصل العامل بدون إشعار وبدون مكافأة، منها انتحال هوية كاذبة أو التزوير للحصول على الوظيفة، والغياب بدون عذر مقبول أكثر من 7 أيام متصلة أو 10 أيام متقطعة في السنة بعد إنذار كتابي بحسب النص، وإفشاء أسرار المنشأة. راجع المادة كاملة.'] },
+        { h: 'شهادة نهاية الخدمة', p: ['بحسب المادة 62، يعطي صاحب العمل العامل عند طلبه ودون مقابل شهادة نهاية خدمة تبين تاريخ بدء الخدمة وتاريخ تركها ونوع العمل والأجر وأي مستحقات أخرى.'] },
+      ],
+    },
+    en: {
+      title: 'Oman: end-of-service gratuity under the Labour Law (Royal Decree 53/2023)',
+      desc: 'What the Omani Labour Law (Royal Decree 53/2023) says: Article 61 on end-of-service gratuity, dismissal without gratuity under Article 40, and the end-of-service certificate.',
+      intro: 'A summary of Royal Decree 53/2023 issuing the Labour Law as published on the royal decrees site (decree.om) on 25 July 2023, reviewed ' + REVIEWED + '. Not legal advice.',
+      sections: [
+        { h: 'The gratuity under Article 61', p: ['When employment ends, for workers who do not benefit from the Social Protection Law, the employer pays a gratuity for the period of service of not less than the basic wage for each year of service. The worker is entitled to the gratuity for fractions of a year in proportion to the time served, and the final basic wage is the basis. Service that began before the law came into force counts.'] },
+        { h: 'How long this rule applies', p: ['The article says its provisions apply until the savings system in the Social Protection Law comes into force. The employer may settle the worker\u2019s rights for the period before the savings system starts, calculated at the basic wage on the date of settlement.'] },
+        { h: 'A savings programme at the employer', p: ['If the employer has a savings programme for workers and its rules say what the employer pays in it is in lieu of the gratuity, and it equals or exceeds the gratuity, that amount is paid instead; otherwise the gratuity is due. If the worker also contributes to the programme, he is entitled to both his programme dues and the gratuity.'] },
+        { h: 'Dismissal without notice and without gratuity', p: ['Article 40 lists cases where an employer may dismiss without notice and without gratuity, including assuming a false identity or forgery to get the job, absence without an acceptable excuse for more than 7 consecutive or 10 intermittent days in a year (after a written warning, as the text sets out), and divulging establishment secrets. Read the full article.'] },
+        { h: 'End-of-service certificate', p: ['Under Article 62, the employer must give the worker on request and free of charge an end-of-service certificate stating the start date, the leaving date, the type of work, the wage and other gratuities or benefits.'] },
       ],
     },
   },
