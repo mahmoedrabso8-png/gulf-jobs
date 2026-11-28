@@ -335,6 +335,38 @@ fs.writeFileSync(
   })
 );
 
+
+// ---- ملخص عربي آلي مبني فقط على ما ورد في نص الإعلان ----
+const SKILLS = ['Excel', 'SQL', 'Python', 'Java', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'AWS', 'Azure', 'Kubernetes', 'Docker', 'Power BI', 'Tableau', 'SAP', 'Oracle', 'Salesforce', 'HubSpot', 'AutoCAD', 'Revit', 'Primavera', 'MS Project', 'Figma', 'Photoshop', 'Illustrator', 'SEO', 'Google Analytics', 'CRM', 'ERP', 'IFRS', 'PMP', 'CPA', 'ACCA', 'CFA', 'Agile', 'Scrum', 'Jira', 'Go', 'Kotlin', 'Swift', 'PHP', 'C++', '.NET', 'Linux', 'Terraform', 'Excel'];
+const skillRe = (k) => new RegExp('(^|[^A-Za-z0-9+#.])' + k.replace(/[.+]/g, '\\$&') + '(?![A-Za-z0-9+#])', k === 'Go' ? '' : 'i');
+const LEVELS = [[/\b(intern|internship|trainee)\b/i, 'تدريب'], [/\b(graduate|junior|entry)\b/i, 'مبتدئ / خريج جديد'], [/\b(head of|director|vp|vice president|chief)\b/i, 'إدارة عليا'], [/\b(manager|lead|principal|supervisor)\b/i, 'إشراف / إدارة'], [/\bsenior\b/i, 'خبرة متقدمة (Senior)']];
+const PAY_UNIT = { YEAR: 'سنويًا', MONTH: 'شهريًا', HOUR: 'بالساعة', WEEK: 'أسبوعيًا', DAY: 'يوميًا' };
+function arSummary(j) {
+  const text = (j.paragraphs || []).join('\n');
+  const out = [];
+  const lv = LEVELS.find(([re]) => re.test(j.title));
+  if (lv) out.push(['المستوى حسب العنوان', lv[1]]);
+  if (j.pay) out.push(['الراتب المعلن', `${j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en')} ${j.pay.cur} ${PAY_UNIT[j.pay.unit] || ''}`.trim()]);
+  else if (j.salary) out.push(['الراتب المعلن', j.salary]);
+  let yrs = text.match(/(\d{1,2})\s*\+?\s*(?:years|yrs)\b[^.\n]{0,50}experience/i) || text.match(/experience[^.\n]{0,40}?(\d{1,2})\s*\+?\s*(?:years|yrs)/i) || text.match(/خبرة[^.\n]{0,30}?(\d{1,2})\s*(?:سنوات|سنة)/);
+  if (yrs && +yrs[1] >= 1 && +yrs[1] <= 25) out.push(['الخبرة المذكورة', `${yrs[1]}${/\+/.test(yrs[0]) ? '+' : ''} سنوات، كما ورد في نص الإعلان`]);
+  const edu = [];
+  if (/\b(ph\.?d|doctorate)\b|دكتوراه/i.test(text)) edu.push('دكتوراه');
+  if (/\bmaster'?s?\b|\bmba\b|ماجستير/i.test(text)) edu.push('ماجستير');
+  if (/\bbachelor'?s?\b|\bb\.?sc\b|بكالوريوس/i.test(text)) edu.push('بكالوريوس');
+  else if (/\b(university )?degree\b|درجة جامعية/i.test(text)) edu.push('درجة جامعية');
+  if (/\bdiploma\b|دبلوم/i.test(text)) edu.push('دبلوم');
+  if (edu.length) out.push(['المؤهل المذكور', edu.join('، ')]);
+  const langs = [];
+  if (/arabic[^.\n]{0,40}(fluen|native|proficien|speak|written|language)|(fluen|native|proficien|speak)[^.\n]{0,30}arabic/i.test(text)) langs.push('العربية');
+  if (/english[^.\n]{0,40}(fluen|native|proficien|speak|written|language)|(fluen|native|proficien|speak)[^.\n]{0,30}english/i.test(text)) langs.push('الإنجليزية');
+  if (langs.length) out.push(['اللغات المذكورة', langs.join('، ')]);
+  const sk = [...new Set(SKILLS.filter((k) => skillRe(k).test(text)))].slice(0, 8);
+  if (sk.length) out.push(['أدوات ومهارات مذكورة', sk.join('، ')]);
+  if (/\b(saudi|emirati|kuwaiti|qatari|omani|bahraini) national/i.test(j.title + ' ' + text.slice(0, 600))) out.push(['ملاحظة', 'يذكر الإعلان مواطنين بعينهم (National). راجع نص الإعلان الأصلي لمعرفة الشرط بدقة']);
+  return out;
+}
+
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
@@ -415,8 +447,9 @@ for (const j of jobs) {
   <div class="container">
     <div class="job-layout">
       <div>
+        ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
         <div class="panel">
-          <h2>تفاصيل الوظيفة</h2>
+          <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
           ${bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}، ${esc(j.city)}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`}
           <div class="apply-box">
             <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
@@ -427,6 +460,15 @@ for (const j of jobs) {
           <h2>ملاحظة</h2>
           <p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>
         </div>
+        <div class="panel guides-box"><h2>أدلة تفيدك قبل التقديم</h2><ul class="guide-links">
+          <li><a href="../articles/how-to-write-a-cv.html">كيف تكتب سيرة ذاتية واضحة</a></li>
+          <li><a href="../articles/cover-letter-guide.html">دليل خطاب التقديم</a></li>
+          <li><a href="../articles/interview-preparation.html">التحضير للمقابلة الوظيفية</a></li>
+          <li><a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف بالإنجليزية بالعربية</a></li>
+          <li><a href="../cv.html">أنشئ سيرتك الذاتية مجانًا</a></li>
+          ${cslug ? `<li><a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a></li>` : ''}
+          <li><a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a></li>
+        </ul></div>
         ${AD}
         ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
       </div>
@@ -599,7 +641,7 @@ for (const l of ['ar', 'en']) {
   const rel = l === 'ar' ? '../' : '../../';
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / ${l === 'ar' ? 'المقالات' : 'Career guides'}</div><h1>${l === 'ar' ? 'مقالات التوظيف والسيرة الذاتية' : 'Job search and CV guides'}</h1><p class="article-meta">${l === 'ar' ? 'إرشادات مبنية على مصادر رسمية، بتاريخ مراجعة معلن.' : 'Guidance based on official sources, with a stated review date.'}</p></div></section>
   <div class="container"><div class="articles-grid" style="margin-top:20px">${articles.map((a) => `<a class="article-card" href="${a.slug}.html"><h3>${esc(a[l].title)}</h3><p>${esc(a[l].desc)}</p></a>`).join('')}</div>
-  <div class="panel" style="margin-top:20px"><p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'منشئ السيرة الذاتية' : 'CV builder'}</a> <a class="btn btn--ghost" href="${l === 'ar' ? '../en/articles/index.html' : '../../articles/index.html'}">${l === 'ar' ? 'English guides' : 'الأدلة بالعربية'}</a></p></div></div></main>`;
+  <div class="panel" style="margin-top:20px"><p><a href="${l === 'en' ? rel + 'en/' : rel}guides/job-ad-terms.html">${l === 'ar' ? 'مصطلحات إعلانات الوظائف بالعربية' : 'Job ad terms with Arabic translations'}</a></p><p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'منشئ السيرة الذاتية' : 'CV builder'}</a> <a class="btn btn--ghost" href="${l === 'ar' ? '../en/articles/index.html' : '../../articles/index.html'}">${l === 'ar' ? 'English guides' : 'الأدلة بالعربية'}</a></p></div></div></main>`;
   const url = `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/index.html`;
   fs.writeFileSync(path.join(OUT, l === 'en' ? 'en' : '', 'articles', 'index.html'), page({ title: l === 'ar' ? `مقالات التوظيف والسيرة الذاتية | ${site.brand.nameAr}` : `Job search and CV guides | ${site.brand.nameEn}`, desc: l === 'ar' ? 'مقالات عن كتابة السيرة الذاتية وخطاب التقديم والمقابلة والتفاوض على الراتب وأساسيات العمل في الإمارات والسعودية.' : 'Guides on CV writing, cover letters, interviews, salary negotiation and work basics in the UAE and Saudi Arabia.', body, rel, canonical: url, lang: l, alternates: [{ hreflang: 'ar', href: `${site.baseUrl}/articles/index.html` }, { hreflang: 'en', href: `${site.baseUrl}/en/articles/index.html` }, { hreflang: 'x-default', href: `${site.baseUrl}/articles/index.html` }] }));
   articleSitemap.push([url, REVIEW_DATE]);
@@ -631,6 +673,60 @@ fs.writeFileSync(path.join(OUT, 'cv.html'), page({ title: `منشئ السيرة
 articleSitemap.push([site.baseUrl + '/cv.html', TODAY]);
 extraSitemapPages.push(...articleSitemap);
 import { buildSections } from './sections.mjs';
+
+// ---------- دليل مصطلحات إعلانات الوظائف (عربي / English) ----------
+const TERMS = [
+  ['Full-time', 'دوام كامل', 'ساعات عمل كاملة حسب سياسة الشركة.'],
+  ['Part-time', 'دوام جزئي', 'ساعات أقل من الدوام الكامل.'],
+  ['Contract / Fixed-term', 'عقد محدد المدة', 'وظيفة لمدة معلنة في الإعلان أو العقد.'],
+  ['Permanent', 'عقد دائم / غير محدد المدة', 'وظيفة بلا تاريخ انتهاء محدد.'],
+  ['Internship', 'تدريب', 'فترة تدريب غالبًا للطلاب والخريجين الجدد.'],
+  ['Remote', 'عن بعد', 'العمل من خارج مقر الشركة.'],
+  ['Hybrid', 'نظام هجين', 'جزء من الأسبوع في المكتب وجزء عن بعد.'],
+  ['On-site', 'في موقع العمل', 'الحضور الفعلي مطلوب.'],
+  ['Job description', 'الوصف الوظيفي', 'شرح للمهام والمتطلبات.'],
+  ['Responsibilities / Duties', 'المسؤوليات / المهام', 'ما ستقوم به يوميًا في الوظيفة.'],
+  ['Requirements / Qualifications', 'المتطلبات / المؤهلات', 'الشروط التي يطلبها صاحب العمل.'],
+  ['Preferred / Nice to have', 'يُفضّل / ميزة إضافية', 'ليس شرطًا إلزاميًا عادةً، لكنه يعزز طلبك.'],
+  ['Must have', 'شرط أساسي', 'ما يتوقعه صاحب العمل من كل متقدم.'],
+  ['Years of experience', 'سنوات الخبرة', 'عدد السنوات المطلوبة في المجال أو الدور.'],
+  ['Bachelor\'s degree', 'درجة البكالوريوس', 'مؤهل جامعي أول.'],
+  ['Master\'s degree / MBA', 'ماجستير / ماجستير إدارة أعمال', 'دراسة عليا.'],
+  ['Fluent in Arabic and English', 'إتقان العربية والإنجليزية', 'تحدثًا وكتابة، حسب نص الإعلان.'],
+  ['Compensation package', 'الراتب والمزايا', 'الراتب مع البدلات والمزايا الأخرى.'],
+  ['Benefits', 'المزايا', 'مثل التأمين الصحي أو الإجازات أو بدلات أخرى، كما يحددها الإعلان.'],
+  ['Housing allowance', 'بدل سكن', 'مبلغ أو ميزة للسكن إن ذكرها الإعلان.'],
+  ['Transportation allowance', 'بدل مواصلات', 'بدل للتنقل إن ذكره الإعلان.'],
+  ['Annual leave', 'الإجازة السنوية', 'اسأل عن عدد الأيام في العرض الرسمي.'],
+  ['Probation period', 'فترة التجربة', 'مدة أولية في بداية العمل، تُحدد في العقد.'],
+  ['Notice period', 'فترة الإشعار', 'المدة بين إبلاغ الإدارة بالاستقالة وآخر يوم عمل. راجع العقد.'],
+  ['Visa sponsorship', 'رعاية التأشيرة', 'يعني عادةً أن الشركة تتولى إجراءات التأشيرة. تأكد من الإعلان وعرض العمل.'],
+  ['Reporting to', 'يتبع إداريًا لـ', 'المدير المباشر للوظيفة.'],
+  ['Cross-functional', 'متعدد الأقسام', 'عمل مع فرق من أقسام مختلفة.'],
+  ['Stakeholders', 'الأطراف المعنية', 'من يتأثرون بالعمل أو يتابعونه من داخل الشركة وخارجها.'],
+  ['KPIs', 'مؤشرات الأداء الرئيسية', 'أرقام تقيس نجاحك في الوظيفة.'],
+  ['Shortlisted', 'ضمن القائمة المختصرة', 'اختارتك الشركة لمرحلة المقابلات.'],
+  ['ATS (Applicant Tracking System)', 'نظام تتبع المتقدمين', 'برنامج تستخدمه الشركات لاستقبال السير وفرزها.'],
+  ['Join immediately / ASAP', 'الالتحاق فورًا', 'تحتاج الشركة موظفًا في أقرب وقت.'],
+  ['Saudi nationals / Emiratis only', 'للمواطنين فقط', 'وظيفة مخصصة لجنسية معينة. اقرأ الإعلان لتعرف الشرط.'],
+];
+for (const l of ['ar', 'en']) {
+  const rel = l === 'en' ? '../../' : '../';
+  const dir = path.join(OUT, l === 'en' ? 'en' : '', 'guides');
+  fs.mkdirSync(dir, { recursive: true });
+  const url = `${site.baseUrl}/${l === 'en' ? 'en/' : ''}guides/job-ad-terms.html`;
+  const title = l === 'ar' ? 'مصطلحات إعلانات الوظائف بالإنجليزية وترجمتها العربية' : 'Job ad terms in English with Arabic translations';
+  const desc = l === 'ar' ? 'قاموس مختصر لأشهر مصطلحات إعلانات الوظائف في الخليج بالإنجليزية مع معناها بالعربية: الدوام، المتطلبات، بدل السكن، فترة التجربة، رعاية التأشيرة وغيرها.' : 'A short glossary of common Gulf job-ad terms in English with Arabic meanings: contract types, requirements, allowances, probation, visa sponsorship and more.';
+  const rows = TERMS.map(([en, ar, note]) => l === 'ar' ? `<tr><td dir="ltr">${esc(en)}</td><td>${esc(ar)}</td><td>${esc(note)}</td></tr>` : `<tr><td>${esc(en)}</td><td dir="rtl">${esc(ar)}</td></tr>`).join('');
+  const body = `<main>
+<section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / <a href="${rel}articles/index.html">${l === 'ar' ? 'المقالات' : 'Guides'}</a></div><h1>${esc(title)}</h1></div></section>
+<div class="container"><div class="panel prose" style="margin-top:20px"><p>${l === 'ar' ? 'معظم إعلانات الوظائف في الخليج مكتوبة بالإنجليزية. هذا الجدول يشرح العبارات الأكثر تكرارًا بمعناها العام. المعنى الدقيق يحدده نص الإعلان وعقد العمل، وليس هذا الجدول، وهو ليس استشارة قانونية.' : 'Most Gulf job ads are written in English. This table explains the phrases you will see most often. The exact meaning is set by the ad and your contract, and this is not legal advice.'}</p>
+<div style="overflow-x:auto"><table class="terms"><thead><tr><th>English</th><th>${l === 'ar' ? 'بالعربية' : 'Arabic'}</th>${l === 'ar' ? '<th>المعنى العام</th>' : ''}</tr></thead><tbody>${rows}</tbody></table></div>
+<p>${l === 'ar' ? `جاهز للتقديم؟ <a href="${rel}cv.html">أنشئ سيرتك الذاتية</a> ثم راجع <a href="${rel}articles/how-to-write-a-cv.html">دليل كتابة السيرة</a> و<a href="${rel}articles/interview-preparation.html">التحضير للمقابلة</a>، ثم <a href="${rel}index.html#jobs">تصفح الوظائف</a>.` : `Ready to apply? <a href="${rel}cv.html">Build your CV</a>, read the <a href="${rel}en/articles/how-to-write-a-cv.html">CV guide</a>, then <a href="${rel}index.html#jobs">browse jobs</a>.`}</p></div></div></main>`;
+  fs.writeFileSync(path.join(dir, 'job-ad-terms.html'), page({ title: `${title} | ${l === 'ar' ? site.brand.nameAr : site.brand.nameEn}`, desc, body, rel, canonical: url, lang: l, jsonld: [{ '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, inLanguage: l, datePublished: REVIEW_DATE, dateModified: REVIEW_DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.brand.nameAr }, publisher: { '@type': 'Organization', name: site.brand.nameAr } }], alternates: [{ hreflang: 'ar', href: `${site.baseUrl}/guides/job-ad-terms.html` }, { hreflang: 'en', href: `${site.baseUrl}/en/guides/job-ad-terms.html` }, { hreflang: 'x-default', href: `${site.baseUrl}/guides/job-ad-terms.html` }] }));
+  extraSitemapPages.push([url, REVIEW_DATE]);
+}
+
 extraSitemapPages.push(...buildSections({ page, esc, AD, site, OUT }));
 
 // ---------- انشر وظيفة ----------
