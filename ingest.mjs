@@ -236,7 +236,7 @@ const seen = new Set();
 const jobs = [];
 
 for (const src of sources) {
-  await new Promise((r) => setTimeout(r, 600));
+  if (src.type === 'workable') await new Promise((r) => setTimeout(r, 600));
   const adapter = adapters[src.type];
   const line = { source: `${src.type}:${src.org}`, ok: false, fetched: 0, kept: 0, error: '' };
   if (!adapter) { line.error = 'unknown adapter'; report.sources.push(line); continue; }
