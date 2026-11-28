@@ -365,6 +365,15 @@ for (const j of jobs) compCount.set(j.company, (compCount.get(j.company) || 0) +
 const COMP_SLUG = new Map();
 { const used = new Set();
   for (const [c, n] of compCount) { if (n < 3 || !slugify(c)) continue; let sl = slugify(c); while (used.has(sl)) sl += '-2'; used.add(sl); COMP_SLUG.set(c, sl); } }
+
+// ---- مراكز المدن والدولة × المجال ----
+const CITY_SLUG = new Map();
+{ const cnt = new Map(); for (const j of jobs) cnt.set(j.city, (cnt.get(j.city) || 0) + 1);
+  const used = new Set();
+  for (const [c, n] of cnt) { if (n < 8) continue; const k = Object.keys(CITY_AR).find((e) => CITY_AR[e] === c && !used.has(e.replace(/\s+/g, '-'))); if (!k) continue; const sl = k.replace(/\s+/g, '-'); used.add(sl); CITY_SLUG.set(c, sl); } }
+const COMBO = new Map();
+{ const cnt = new Map(); for (const j of jobs) { const k = j.country + '|' + j.category; cnt.set(k, (cnt.get(k) || 0) + 1); }
+  for (const [k, n] of cnt) { if (n < 5) continue; const [c, cat] = k.split('|'); if (CSLUG[c]) COMBO.set(k, `${CSLUG[c]}-${cat}`); } }
 const titleGroups = new Map();
 for (const j of jobs) { const k = `${j.titleAr || j.title}|${j.company}|${j.city}`.toLowerCase(); (titleGroups.get(k) || titleGroups.set(k, []).get(k)).push(j); }
 for (const g of titleGroups.values()) if (g.length > 1) g.forEach((j) => { j.titleSuffix = ` (رقم ${j.id.slice(-5)})`; });
@@ -587,7 +596,7 @@ for (const j of jobs) {
           const sameCity = pick(jobs.filter((x) => x.city === j.city), 6);
           const grp = (h, arr) => (arr.length ? `<div><h3>${h}</h3><ul class="link-list">${arr.map(L).join('')}</ul></div>` : '');
           const cs = COMP_SLUG.get(j.company);
-          const hub = [`<a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a>`, cslug ? `<a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a>` : '', cs ? `<a href="../company/${cs}.html">كل وظائف ${esc(j.company)}</a>` : '', '<a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a>', '<a href="../articles/interview-preparation.html">التحضير للمقابلة</a>', '<a href="../articles/salary-negotiation.html">التفاوض على الراتب</a>', '<a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف</a>', '<a href="../cv.html">منشئ السيرة الذاتية</a>', '<a href="../scholarships/index.html">منح دراسية</a>', '<a href="../visas/index.html">تأشيرات وهجرة</a>'].filter(Boolean);
+          const hub = [`<a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a>`, cslug ? `<a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a>` : '', cs ? `<a href="../company/${cs}.html">كل وظائف ${esc(j.company)}</a>` : '', CITY_SLUG.get(j.city) ? `<a href="../city/${CITY_SLUG.get(j.city)}.html">وظائف ${esc(j.city)}</a>` : '', COMBO.get(j.country + '|' + j.category) ? `<a href="../hub/${COMBO.get(j.country + '|' + j.category)}.html">وظائف ${esc(catName(j.category))} في ${esc(j.country)}</a>` : '', '<a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a>', '<a href="../articles/interview-preparation.html">التحضير للمقابلة</a>', '<a href="../articles/salary-negotiation.html">التفاوض على الراتب</a>', '<a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف</a>', '<a href="../cv.html">منشئ السيرة الذاتية</a>', '<a href="../scholarships/index.html">منح دراسية</a>', '<a href="../visas/index.html">تأشيرات وهجرة</a>'].filter(Boolean);
           return `<div class="panel more-links"><h2>استكشف المزيد</h2>${grp(`وظائف أخرى لدى ${esc(j.company)}`, sameCo)}${grp(`في مجال ${esc(catName(j.category))} داخل ${esc(j.country)}`, sameCat)}${grp(`وظائف في ${esc(cityClean(j.city))}`, sameCity)}<div><h3>صفحات مفيدة</h3><p class="hub-links">${hub.join(' · ')}</p></div></div>`;
         })()}
         ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
@@ -676,7 +685,22 @@ const CAT_GUIDE = {
   other: ['راجع شروط كل إعلان بدقة: المؤهل وسنوات الخبرة واللغة وأي شرط للجنسية أو الإقامة، وخصّص سيرتك على أساسها.', 'تأكد دائمًا أن رابط التقديم يقود إلى موقع الشركة نفسه ولا تدفع أي مبلغ.'],
 };
 
-function landingPage({ file, cid, cc, h1, title, desc, list, intro, extraLinks, crumbName, crumbUrl }) {
+
+function hubSnapshot(list, skip = {}) {
+  const top = (f, n = 8) => { const m = new Map(); for (const j of list) { const k = f(j); if (k) m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]).slice(0, n); };
+  const cats = skip.cat ? [] : top((j) => j.category);
+  const cities = skip.city ? [] : top((j) => j.city);
+  const comps = skip.co ? [] : top((j) => (COMP_SLUG.has(j.company) ? j.company : ''), 8);
+  const parts = [];
+  if (cats.length) parts.push(`<div><h3>المجالات</h3><p class="hub-links">${cats.map(([c, n]) => `<a href="../category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p></div>`);
+  if (cities.length) parts.push(`<div><h3>المدن</h3><p class="hub-links">${cities.map(([c, n]) => (CITY_SLUG.has(c) ? `<a href="../city/${CITY_SLUG.get(c)}.html">${esc(c)} (${n})</a>` : `${esc(c)} (${n})`)).join(' · ')}</p></div>`);
+  if (comps.length) parts.push(`<div><h3>شركات توظّف هنا</h3><p class="hub-links">${comps.map(([c, n]) => `<a href="../company/${COMP_SLUG.get(c)}.html">${esc(c)} (${n})</a>`).join(' · ')}</p></div>`);
+  const lv = list.filter((j) => /\b(intern|trainee|graduate|junior|entry)\b/i.test(j.title)).length;
+  const sr = list.filter((j) => /\b(senior|lead|manager|head|director|principal)\b/i.test(j.title)).length;
+  parts.push(`<div><h3>مستوى الوظائف حسب العناوين</h3><p>${sr} وظيفة بمسمى إشرافي أو أول من ${list.length}، و${lv} للمبتدئين أو الخريجين أو المتدربين. التصنيف من عناوين الإعلانات فقط.</p></div>`);
+  return `<div class="panel more-links"><h2>نظرة سريعة على الوظائف المعروضة</h2>${parts.join('')}</div>`;
+}
+function landingPage({ file, cid, cc, extraHtml = '', h1, title, desc, list, intro, extraLinks, crumbName, crumbUrl }) {
   const comps = topCompanies(list);
   const body = `
 <main>
@@ -692,6 +716,7 @@ function landingPage({ file, cid, cc, h1, title, desc, list, intro, extraLinks, 
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
     ${marketNotes(list)}
+    ${extraHtml}
     ${cc ? `<div class="panel"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
     ${cid ? `<div class="panel"><h2>نصائح للتقديم في مجال ${esc(catName(cid))}</h2>${(CAT_GUIDE[cid] || CAT_GUIDE.other).map((t) => `<p>${esc(t)}</p>`).join('')}<p>اقرأ أيضًا: <a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> · <a href="../articles/cover-letter-guide.html">خطاب التقديم</a> · <a href="../articles/interview-preparation.html">التحضير للمقابلة</a> · <a href="../articles/salary-negotiation.html">التفاوض على الراتب</a> · <a href="../guides/job-ad-terms.html">مصطلحات الإعلانات</a></p></div>` : ''}
     ${cc === 'الإمارات' ? `<div class="panel"><h2>قبل التقديم في الإمارات</h2><p>مقالاتنا المبنية على مصادر حكومية رسمية: <a href="../articles/uae-job-offer-contract-work-permit.html">عرض العمل والعقد وتصريح العمل</a> · <a href="../articles/uae-end-of-service-gratuity.html">مكافأة نهاية الخدمة</a>.</p></div>` : ''}
@@ -732,7 +757,7 @@ for (const c of countryOrder) {
     desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية للشركات مع رابط التقديم الأصلي.`,
     list,
     intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
-    extraLinks: `${countryLinks}<br>${catLinks}`,
+    extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.startsWith(c + '|')).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(k.split('|')[1]))} في ${esc(c)}</a>`).join(' · ')}<br>${[...CITY_SLUG].filter(([ct]) => jobs.find((j) => j.city === ct)?.country === c).map(([ct, sl]) => `<a href="../city/${sl}.html">وظائف ${esc(ct)}</a>`).join(' · ')}`,
     crumbName: `وظائف ${c}`,
     crumbUrl: url,
   });
@@ -748,7 +773,7 @@ for (const cid of presentCats) {
     desc: `${list.length} وظيفة في مجال ${catName(cid)} في الإمارات والسعودية وقطر والبحرين والكويت وعُمان، مع رابط التقديم الأصلي لكل إعلان.`,
     list,
     intro: `وظائف مجال ${catName(cid)} المنشورة حاليًا في دول الخليج على صفحات التوظيف الرسمية للشركات.`,
-    extraLinks: `${countryLinks}<br>${catLinks}`,
+    extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.endsWith('|' + cid)).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(cid))} في ${esc(k.split('|')[0])}</a>`).join(' · ')}`,
     crumbName: `وظائف ${catName(cid)}`,
     crumbUrl: url,
   });
@@ -1063,7 +1088,7 @@ for (const [c, sl] of COMP_SLUG) {
   landingUrls.push(url);
   const cities = [...new Set(list.map((j) => cityClean(j.city)))].slice(0, 4).join('، ');
   landingPage({
-    file: `company/${sl}.html`,
+    file: `company/${sl}.html`, extraHtml: hubSnapshot(list, { co: true }),
     h1: `وظائف ${c}`,
     title: `وظائف ${c}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة لدى ${c} في ${cities}، منقولة من صفحة التوظيف الرسمية للشركة مع رابط التقديم الأصلي.`,
@@ -1072,6 +1097,41 @@ for (const [c, sl] of COMP_SLUG) {
     extraLinks: `${countryLinks}<br>${catLinks}`,
     crumbName: `وظائف ${c}`,
     crumbUrl: url,
+  });
+}
+
+fs.mkdirSync(path.join(OUT, 'city'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'hub'), { recursive: true });
+for (const [city, sl] of CITY_SLUG) {
+  const list = jobs.filter((j) => j.city === city);
+  const url = `${site.baseUrl}/city/${sl}.html`;
+  landingUrls.push(url);
+  const ctry = list[0].country;
+  landingPage({
+    file: `city/${sl}.html`, extraHtml: hubSnapshot(list, { city: true }),
+    h1: `وظائف ${city}`,
+    title: `وظائف ${city} اليوم: ${list.length} وظيفة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة في ${city}، ${ctry}، من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية مع رابط التقديم الأصلي.`,
+    list, cid: undefined, cc: ctry,
+    intro: `الوظائف المعلنة حاليًا في ${city} (${ctry}) من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: `وظائف ${city}`, crumbUrl: url,
+  });
+}
+for (const [k, sl] of COMBO) {
+  const [c, cat] = k.split('|');
+  const list = jobs.filter((j) => j.country === c && j.category === cat);
+  const url = `${site.baseUrl}/hub/${sl}.html`;
+  landingUrls.push(url);
+  landingPage({
+    file: `hub/${sl}.html`, cid: cat, cc: c, extraHtml: hubSnapshot(list, { cat: true }),
+    h1: `وظائف ${catName(cat)} في ${c}`,
+    title: `وظائف ${catName(cat)} في ${c}: ${list.length} وظيفة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة في مجال ${catName(cat)} داخل ${c} من ${new Set(list.map((j) => j.company)).size} شركة، مع رابط التقديم الأصلي ونصائح التقديم.`,
+    list,
+    intro: `وظائف مجال ${catName(cat)} المعلنة حاليًا في ${c}، مجمّعة من صفحات التوظيف الرسمية للشركات.`,
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: `${catName(cat)} في ${c}`, crumbUrl: url,
   });
 }
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];

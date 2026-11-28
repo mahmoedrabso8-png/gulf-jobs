@@ -20,6 +20,7 @@ const COUNTRY_RULES = [
 const CATEGORY_RULES = [
   { id: 'other', kw: ['security guard', 'security officer', 'guard', 'cleaner', 'janitor', 'labourer', 'laborer'] },
   { id: 'admin', kw: ['document controller', 'document control'] },
+  { id: 'sales', kw: ['commercial manager', 'commercial director', 'commercial project manager', 'commercial property', 'property consultant', 'real estate', 'corporate commercial'] },
   { id: 'tech', kw: ['software', 'developer', 'devops', 'sre', 'backend', 'back end', 'frontend', 'front end', 'full stack', 'fullstack', 'machine learning', 'data engineer', 'data scientist', 'cloud', 'cybersecurity', 'information security', 'it support', 'network engineer', 'systems engineer', 'ios', 'android', 'qa engineer', 'مطور', 'مهندس برمجيات'] },
   { id: 'hr', kw: ['recruiter', 'recruitment', 'talent acquisition', 'human resources', 'hr', 'people operations', 'people partner', 'talent', 'emiratisation', 'saudization', 'توظيف', 'موارد بشرية'] },
   { id: 'hospitality', kw: ['hotel', 'hospitality', 'outlet', 'restaurant', 'f&b', 'food and beverage', 'food & beverage', 'waiter', 'waitress', 'chef', 'cook', 'kitchen', 'barista', 'bartender', 'hostess', 'host', 'housekeeping', 'front desk', 'front office', 'guest', 'concierge', 'resort', 'villa', 'spa', 'catering', 'banquet', 'reservations', 'rooms', 'events coordinator', 'groups & events', 'day auditor', 'cashier', 'pool', 'فندق', 'ضيافة', 'مطعم'] },
