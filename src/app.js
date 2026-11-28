@@ -18,6 +18,7 @@
   var q = document.getElementById('q');
   var country = document.getElementById('countryFilter');
   var type = document.getElementById('typeFilter');
+  var lang = document.getElementById('langFilter');
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat]'));
@@ -39,6 +40,7 @@
     var term = normalize(q ? q.value : '');
     var c = country ? country.value : '';
     var t = type ? type.value : '';
+    var lg = lang ? lang.value : '';
     var shown = 0;
 
     cards.forEach(function (card) {
@@ -46,6 +48,7 @@
       if (term && normalize(card.dataset.text).indexOf(term) === -1) ok = false;
       if (ok && c && card.dataset.country !== c) ok = false;
       if (ok && t && card.dataset.type !== t) ok = false;
+      if (ok && lg && card.dataset.lang !== lg) ok = false;
       if (ok && activeCat && card.dataset.cat !== activeCat) ok = false;
       card.style.display = ok ? '' : 'none';
       if (ok) shown++;
@@ -58,6 +61,7 @@
   if (q) q.addEventListener('input', apply);
   if (country) country.addEventListener('change', apply);
   if (type) type.addEventListener('change', apply);
+  if (lang) lang.addEventListener('change', apply);
 
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {

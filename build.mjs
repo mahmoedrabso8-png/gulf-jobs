@@ -135,7 +135,7 @@ ${footer(rel)}
 }
 
 function card(j) {
-  return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-text="${esc((j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
+  return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc((j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">${esc(initials(j.company))}</div>
       <div>
@@ -218,6 +218,11 @@ const indexBody = `
           <button class="chip is-active" data-cat="">كل التخصصات</button>
           ${catChips}
         </div>
+        <select id="langFilter" aria-label="لغة الإعلان">
+          <option value="">كل اللغات</option>
+          <option value="ar">إعلانات بالعربية</option>
+          <option value="en">إعلانات بالإنجليزية</option>
+        </select>
         <select id="typeFilter" aria-label="نوع الدوام">
           <option value="">كل أنواع الدوام</option>
           <option value="دوام كامل">دوام كامل</option>

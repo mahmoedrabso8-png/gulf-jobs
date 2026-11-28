@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T07:54:01.526Z",
+  "runAt": "2026-11-28T08:31:52.237Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -77,12 +77,180 @@
       "fetched": 4,
       "kept": 4,
       "error": ""
+    },
+    {
+      "source": "workable:wethaq-1",
+      "ok": true,
+      "fetched": 6,
+      "kept": 6,
+      "error": ""
+    },
+    {
+      "source": "workable:seven-7",
+      "ok": true,
+      "fetched": 6,
+      "kept": 6,
+      "error": ""
+    },
+    {
+      "source": "workable:almajed-4-oud",
+      "ok": true,
+      "fetched": 5,
+      "kept": 5,
+      "error": ""
+    },
+    {
+      "source": "workable:rgheeb",
+      "ok": true,
+      "fetched": 5,
+      "kept": 5,
+      "error": ""
+    },
+    {
+      "source": "workable:segadty",
+      "ok": true,
+      "fetched": 4,
+      "kept": 2,
+      "error": ""
+    },
+    {
+      "source": "workable:maharahjobs",
+      "ok": true,
+      "fetched": 3,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "source": "workable:umg-careers",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:bayutdubizzle",
+      "ok": true,
+      "fetched": 2,
+      "kept": 2,
+      "error": ""
+    },
+    {
+      "source": "workable:syarah",
+      "ok": true,
+      "fetched": 2,
+      "kept": 2,
+      "error": ""
+    },
+    {
+      "source": "workable:emirates-investment-authority",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:kaffu-salla",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:experts-plus",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:ebra",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:abc-center",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:aanaab",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:ananinja",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:hayat-universal-school-hubs",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:adia",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:stsmiddleeast",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:waad-education",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:alomar-holding-company",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:alkaffary-group",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:linah-group",
+      "ok": true,
+      "fetched": 4,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:aofgroup-1",
+      "ok": true,
+      "fetched": 0,
+      "kept": 0,
+      "error": ""
     }
   ],
-  "jobs": 111,
+  "jobs": 148,
   "byCountry": {
     "الإمارات": 46,
     "الكويت": 5,
-    "السعودية": 60
+    "السعودية": 97
   }
 }

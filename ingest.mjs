@@ -96,11 +96,11 @@ function normType(v, remote) {
   return TYPE_AR[k] || 'دوام كامل';
 }
 
-async function getJson(url, timeoutMs = 25000) {
+async function getJson(url, timeoutMs = 25000, plainUA = false) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' } });
+    const res = await fetch(url, { signal: ctrl.signal, headers: plainUA ? {} : { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' } });
     if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
     return await res.json();
   } finally {
@@ -169,8 +169,10 @@ const adapters = {
   },
 
   async workable(src) {
-    const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${src.org}?details=true`);
-    return (d.jobs || []).map((j) => ({
+    const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${src.org}?details=true`, 25000, true);
+    const hasAr = (t) => /[\u0600-\u06FF]/.test(t || '');
+    const list = (d.jobs || []).filter((j) => !src.arabicOnly || hasAr(j.title) || hasAr(String(j.description || '').replace(/<[^>]+>/g, ' ').slice(0, 800)));
+    return list.map((j) => ({
       externalId: `wk:${src.org}:${j.shortcode}`,
       title: j.title,
       company: src.name || src.org,
@@ -234,6 +236,7 @@ const seen = new Set();
 const jobs = [];
 
 for (const src of sources) {
+  await new Promise((r) => setTimeout(r, 600));
   const adapter = adapters[src.type];
   const line = { source: `${src.type}:${src.org}`, ok: false, fetched: 0, kept: 0, error: '' };
   if (!adapter) { line.error = 'unknown adapter'; report.sources.push(line); continue; }
@@ -266,6 +269,7 @@ for (const src of sources) {
         applyUrl: j.applyUrl,
         source: j.company,
         remote,
+        lang: /[\u0600-\u06FF]/.test(j.title + ' ' + paragraphs.slice(0, 3).join(' ')) ? 'ar' : 'en',
       });
       line.kept++;
       if (country) report.byCountry[country.ar] = (report.byCountry[country.ar] || 0) + 1;

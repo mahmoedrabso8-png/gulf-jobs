@@ -62,8 +62,8 @@
         <button class="btn" type="button" id="searchBtn">ابحث</button>
       </form>
       <div class="hero__stats">
-        <div class="stat"><b>111</b><span>وظيفة معروضة</span></div>
-        <div class="stat"><b>10</b><span>شركة</span></div>
+        <div class="stat"><b>148</b><span>وظيفة معروضة</span></div>
+        <div class="stat"><b>24</b><span>شركة</span></div>
         <div class="stat"><b>3</b><span>دولة خليجية</span></div>
       </div>
       
@@ -73,7 +73,7 @@
   <section class="section section--tight" id="countries">
     <div class="container">
       <div class="section-head"><div><h2>وظائف حسب الدولة</h2><p>اختر الدولة لعرض الوظائف المتاحة فيها.</p></div></div>
-      <div class="countries"><a class="country-card" href="#jobs" data-country-jump="الإمارات">الإمارات <span>46 وظيفة</span></a><a class="country-card" href="#jobs" data-country-jump="السعودية">السعودية <span>60 وظيفة</span></a><a class="country-card" href="#jobs" data-country-jump="الكويت">الكويت <span>5 وظيفة</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="قطر">قطر <span>قريبًا</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="البحرين">البحرين <span>قريبًا</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="عُمان">عُمان <span>قريبًا</span></a></div>
+      <div class="countries"><a class="country-card" href="#jobs" data-country-jump="الإمارات">الإمارات <span>46 وظيفة</span></a><a class="country-card" href="#jobs" data-country-jump="السعودية">السعودية <span>97 وظيفة</span></a><a class="country-card" href="#jobs" data-country-jump="الكويت">الكويت <span>5 وظيفة</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="قطر">قطر <span>قريبًا</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="البحرين">البحرين <span>قريبًا</span></a><a class="country-card is-empty" href="#jobs" data-country-jump="عُمان">عُمان <span>قريبًا</span></a></div>
       <p class="coverage-note">نجمع الإعلانات من صفحات التوظيف الرسمية للشركات. التغطية الآن أقوى في الإمارات والسعودية والكويت، ونضيف مصادر لبقية دول الخليج باستمرار.</p>
     </div>
   </section>
@@ -84,8 +84,13 @@
       <div class="toolbar">
         <div class="chips">
           <button class="chip is-active" data-cat="">كل التخصصات</button>
-          <button class="chip" data-cat="sales">مبيعات</button><button class="chip" data-cat="other">تخصصات أخرى</button><button class="chip" data-cat="marketing">تسويق</button><button class="chip" data-cat="logistics">لوجستيات وسلاسل إمداد</button><button class="chip" data-cat="tech">تقنية المعلومات</button><button class="chip" data-cat="finance">محاسبة ومالية</button><button class="chip" data-cat="design">تصميم</button><button class="chip" data-cat="hr">موارد بشرية</button><button class="chip" data-cat="healthcare">رعاية صحية</button><button class="chip" data-cat="admin">إداري وسكرتارية</button><button class="chip" data-cat="engineering">هندسة</button>
+          <button class="chip" data-cat="sales">مبيعات</button><button class="chip" data-cat="other">تخصصات أخرى</button><button class="chip" data-cat="admin">إداري وسكرتارية</button><button class="chip" data-cat="finance">محاسبة ومالية</button><button class="chip" data-cat="marketing">تسويق</button><button class="chip" data-cat="logistics">لوجستيات وسلاسل إمداد</button><button class="chip" data-cat="tech">تقنية المعلومات</button><button class="chip" data-cat="design">تصميم</button><button class="chip" data-cat="hr">موارد بشرية</button><button class="chip" data-cat="engineering">هندسة</button><button class="chip" data-cat="healthcare">رعاية صحية</button><button class="chip" data-cat="education">تعليم</button>
         </div>
+        <select id="langFilter" aria-label="لغة الإعلان">
+          <option value="">كل اللغات</option>
+          <option value="ar">إعلانات بالعربية</option>
+          <option value="en">إعلانات بالإنجليزية</option>
+        </select>
         <select id="typeFilter" aria-label="نوع الدوام">
           <option value="">كل أنواع الدوام</option>
           <option value="دوام كامل">دوام كامل</option>
@@ -94,10 +99,10 @@
           <option value="عقد">عقد</option>
           <option value="تدريب">تدريب</option>
         </select>
-        <span class="toolbar__count" id="count">111 وظيفة</span>
+        <span class="toolbar__count" id="count">148 وظيفة</span>
       </div>
       <div class="jobs-grid" id="grid">
-        <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="commercial account executive (uae national) deliveroo dubai, united arab emirates we are looking for an emirati commercial account executive. this is a role based in dubai supporting the abu dhabi account management team with their portfolio of managed accounts, in collaboration with the abu dhabi cit… مبيعات">
+        <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="commercial account executive (uae national) deliveroo dubai, united arab emirates we are looking for an emirati commercial account executive. this is a role based in dubai supporting the abu dhabi account management team with their portfolio of managed accounts, in collaboration with the abu dhabi cit… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -116,7 +121,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="commercial account executive (uae national) deliveroo dubai, united arab emirates we are looking for an emirati commercial account executive . this is a role based in dubai, uae, supporting our kuwait business. your role will consist of supporting the smb team account managers with their portfolio of… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="commercial account executive (uae national) deliveroo dubai, united arab emirates we are looking for an emirati commercial account executive . this is a role based in dubai, uae, supporting our kuwait business. your role will consist of supporting the smb team account managers with their portfolio of… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -135,7 +140,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-text="commercial project manager deliveroo kuwait, kuwait we’re looking for a commercial project manager to join our team. in this role, you will be the engine behind our local growth, leading high-impact commercial projects and using data-driven insights to refine our consumer… تخصصات أخرى">
+<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="commercial project manager deliveroo kuwait, kuwait we’re looking for a commercial project manager to join our team. in this role, you will be the engine behind our local growth, leading high-impact commercial projects and using data-driven insights to refine our consumer… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -154,7 +159,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-text="mid market account manager deliveroo kuwait, kuwait as deliveroo continues to scale, we become a major revenue channel for restaurants - aside from providing best-in-class support, we are restaurant consultants that use data-driven insight and industry knowledge to help o… تخصصات أخرى">
+<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="mid market account manager deliveroo kuwait, kuwait as deliveroo continues to scale, we become a major revenue channel for restaurants - aside from providing best-in-class support, we are restaurant consultants that use data-driven insight and industry knowledge to help o… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -173,7 +178,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="mid market account manager - abu dhabi deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, and looking to answer some of the most interesting questions… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="mid market account manager - abu dhabi deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, and looking to answer some of the most interesting questions… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -192,7 +197,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="sales operations analyst - uae national deliveroo dubai, united arab emirates we are looking for a detail oriented and structured sales operations analyst to own sales lead data quality, ensuring the accuracy, cleanliness, and completeness of our lead pipeline before it is handed over to the sales… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales operations analyst - uae national deliveroo dubai, united arab emirates we are looking for a detail oriented and structured sales operations analyst to own sales lead data quality, ensuring the accuracy, cleanliness, and completeness of our lead pipeline before it is handed over to the sales… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -211,7 +216,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="smb account executive deliveroo dubai, united arab emirates we’re looking for a small medium business account executive to join our dubai team. this is a hybrid role. in this role, you’ll help us support the smb team in developing and executing reporting for a large portfolio of… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="smb account executive deliveroo dubai, united arab emirates we’re looking for a small medium business account executive to join our dubai team. this is a hybrid role. in this role, you’ll help us support the smb team in developing and executing reporting for a large portfolio of… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -230,7 +235,7 @@
       <span class="posted">منذ يوم</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="collections team lead tamara riyadh tamara is the leading fintech platform in saudi arabia and the wider gcc region with a mission to help people make their dreams come true by building the most customer-centric financial super-app on earth. the company se… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="collections team lead tamara riyadh tamara is the leading fintech platform in saudi arabia and the wider gcc region with a mission to help people make their dreams come true by building the most customer-centric financial super-app on earth. the company se… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -249,7 +254,7 @@
       <span class="posted">منذ يومين</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="senior business development manager deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, seeking to answer some of the most interesting questions out… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="senior business development manager deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, seeking to answer some of the most interesting questions out… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -268,7 +273,7 @@
       <span class="posted">منذ يومين</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="senior crm &amp; lifecycle specialist - b2b tamara dubai, united arab emirates we’re looking for a senior crm &amp; lifecycle specialist to own and optimize the b2b merchant lifecycle in the uae. you will be responsible for improving conversion rates across every step of the partner journey, from new s… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior crm &amp; lifecycle specialist - b2b tamara dubai, united arab emirates we’re looking for a senior crm &amp; lifecycle specialist to own and optimize the b2b merchant lifecycle in the uae. you will be responsible for improving conversion rates across every step of the partner journey, from new s… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -287,7 +292,45 @@
       <span class="posted">منذ 3 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-text="marketing executive, crm and ops, uae deliveroo dubai, united arab emirates we’re looking for a crm executive for uae to join our uae team. in this role, you’ll help us play a key role in planning, building, and executing crm campaigns. working closely with stakeholders across marketing, data an… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="ar" data-text="سكرتير تنفيذي wethaq riyadh, saudi arabia نبحث كمجموعة رائدة عن سكرتير تنفيذي يتمتع بمهارات عالية في التنظيم والمتابعة والتواصل الفعال، يكون مسؤولاً عن إدارة ومتابعة الأعمال التنفيذية، تنسيق الاجتماعات، إعداد الملخصات والتقارير، متابعة تنفيذ القرارات والمشروعات… إداري وسكرتارية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-0d9adf9701.html">سكرتير تنفيذي</a></h3>
+        <p class="job-card__meta">Wethaq · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث كمجموعة رائدة عن سكرتير تنفيذي يتمتع بمهارات عالية في التنظيم والمتابعة والتواصل الفعال، يكون مسؤولاً عن إدارة ومتابعة الأعمال التنفيذية، تنسيق الاجتماعات، إعداد الملخصات والتقارير، متابعة تنفيذ القرارات والمشروعات…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">إداري وسكرتارية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 4 أيام</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="ar" data-text="finance director - مدير مالي (real estate) rgheeb riyadh, saudi arabia نبحث عن مدير مالي يمتلك خبرة قوية في التخطيط والتحليل المالي وإدارة العمليات المالية، لقيادة العمليات المالية والإشراف على التخطيط والميزانيات، والتقارير المالية، والتدفقات النقدية، والرقابة المالية، بما يضمن رفع الكفاءة… محاسبة ومالية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-rgheeb-e6bf51d2ff.html">Finance Director - مدير مالي (Real Estate)</a></h3>
+        <p class="job-card__meta">Rgheeb · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن مدير مالي يمتلك خبرة قوية في التخطيط والتحليل المالي وإدارة العمليات المالية، لقيادة العمليات المالية والإشراف على التخطيط والميزانيات، والتقارير المالية، والتدفقات النقدية، والرقابة المالية، بما يضمن رفع الكفاءة…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">محاسبة ومالية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 4 أيام</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="marketing executive, crm and ops, uae deliveroo dubai, united arab emirates we’re looking for a crm executive for uae to join our uae team. in this role, you’ll help us play a key role in planning, building, and executing crm campaigns. working closely with stakeholders across marketing, data an… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -306,7 +349,7 @@
       <span class="posted">منذ 4 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-text="rider engagement associate - uae national deliveroo dubai, united arab emirates we’re looking for an emirati rider engagement associate to join our uae team. in this role, you’ll help us support the execution of rider commercial perks and partnerships, road safety initiatives, and seasonal engagemen… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="rider engagement associate - uae national deliveroo dubai, united arab emirates we’re looking for an emirati rider engagement associate to join our uae team. in this role, you’ll help us support the execution of rider commercial perks and partnerships, road safety initiatives, and seasonal engagemen… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -325,7 +368,7 @@
       <span class="posted">منذ 4 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-text="site operations associate (uae national) deliveroo dubai, united arab emirates we’re looking for an emirati uae site operations associate to join our deliveroo dubai hq team. in this role, you’ll help us: support role for the 3p site operations team. you keep third-party sites in a healthy day-to-d… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="site operations associate (uae national) deliveroo dubai, united arab emirates we’re looking for an emirati uae site operations associate to join our deliveroo dubai hq team. in this role, you’ll help us: support role for the 3p site operations team. you keep third-party sites in a healthy day-to-d… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -344,7 +387,7 @@
       <span class="posted">منذ 4 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="account manager ii - shops careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="account manager ii - shops careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">C</div>
       <div>
@@ -363,7 +406,7 @@
       <span class="posted">منذ 5 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-text="instore operations intern tamara dubai, united arab emirates as a merchant field &amp; marketing intern, you will be tamara's on-ground representative across assigned partner stores. you will help ensure tamara is visible, understood, and confidently recommended by store teams. this i… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="الإمارات" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="instore operations intern tamara dubai, united arab emirates as a merchant field &amp; marketing intern, you will be tamara's on-ground representative across assigned partner stores. you will help ensure tamara is visible, understood, and confidently recommended by store teams. this i… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -382,7 +425,7 @@
       <span class="posted">منذ 5 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="key account manager - restaurants deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, and looking to answer some of the most interesting questions… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="key account manager - restaurants deliveroo dubai, united arab emirates we are a technology-driven company at the forefront of the most rapidly expanding industry in the world. we are still a small team, making a very large impact, and looking to answer some of the most interesting questions… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -401,7 +444,26 @@
       <span class="posted">منذ 5 أيام</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="senior channel partnerships manager tamara dubai, united arab emirates the senior manager, channel partnerships, uae owns the commercial execution and performance of an assigned uae partner portfolio, from identifying and negotiating new opportunities to coordinating launches, enabling part… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="leasing team leader - رئيس فريق التأجير rgheeb riyadh, saudi arabia نبحث عن رئيس فريق تأجير يتمتع بخبرة متميزة في القطاع العقاري، لقيادة عمليات التأجير للعقارات السكنية والتجارية، والإشراف على فريق التأجير، وضمان تحقيق مستهدفات الإشغال والإيرادات الإيجارية، مع التركيز على تحسين الأداء وت… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-rgheeb-14150a1f16.html">Leasing Team Leader - رئيس فريق التأجير</a></h3>
+        <p class="job-card__meta">Rgheeb · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن رئيس فريق تأجير يتمتع بخبرة متميزة في القطاع العقاري، لقيادة عمليات التأجير للعقارات السكنية والتجارية، والإشراف على فريق التأجير، وضمان تحقيق مستهدفات الإشغال والإيرادات الإيجارية، مع التركيز على تحسين الأداء وت…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 9 أيام</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="senior channel partnerships manager tamara dubai, united arab emirates the senior manager, channel partnerships, uae owns the commercial execution and performance of an assigned uae partner portfolio, from identifying and negotiating new opportunities to coordinating launches, enabling part… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -420,7 +482,7 @@
       <span class="posted">منذ 11 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="senior risk and bcm specialist foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior risk and bcm specialist foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -439,7 +501,7 @@
       <span class="posted">منذ 11 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الكويت" data-cat="marketing" data-type="دوام كامل" data-text="marketing executive, merchant marketing, kw deliveroo kuwait, kuwait we’re looking for a marketing executive, restaurant marketing to join our marketing team in kuwait. this is a hybrid role. in this role, you’ll help us grow awareness, demand and orders by delivering best-in-class co-mar… تسويق">
+<article class="job-card" data-country="الكويت" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="marketing executive, merchant marketing, kw deliveroo kuwait, kuwait we’re looking for a marketing executive, restaurant marketing to join our marketing team in kuwait. this is a hybrid role. in this role, you’ll help us grow awareness, demand and orders by delivering best-in-class co-mar… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -458,7 +520,26 @@
       <span class="posted">منذ 12 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-text="business development specialist tamara riyadh, saudi arabia we're seeking a business development specialist for our commercial team. as a business development specialist, you will be crucial in generating new business opportunities, managing inbound leads, and meeting with existi… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="ar" data-text="ممثل مبيعات almajed 4 oud riyadh, saudi arabia عرض المنتجات للعميل ضمن نطاق القسم المسؤول عنه مراجعة وحفظ الوصف والتصنيف للمنتجات وضع (الباركود) متضمن السعر على جميع البضائع داخل المعرض الالتزام بسلامة المعرض ومحتوياته من أي أخطار قد تضر بالمعرض أو الزملاء التعامل مع… مبيعات">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A4</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-almajed-4-oud-9228a262dc.html">ممثل مبيعات</a></h3>
+        <p class="job-card__meta">Almajed 4 Oud · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">عرض المنتجات للعميل ضمن نطاق القسم المسؤول عنه مراجعة وحفظ الوصف والتصنيف للمنتجات وضع (الباركود) متضمن السعر على جميع البضائع داخل المعرض الالتزام بسلامة المعرض ومحتوياته من أي أخطار قد تضر بالمعرض أو الزملاء التعامل مع…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">مبيعات</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 13 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="business development specialist tamara riyadh, saudi arabia we're seeking a business development specialist for our commercial team. as a business development specialist, you will be crucial in generating new business opportunities, managing inbound leads, and meeting with existi… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -477,7 +558,26 @@
       <span class="posted">منذ 13 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="senior forward deployed engineer (fde) foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="governance manager - مدير الحوكمة rgheeb riyadh, saudi arabia نبحث عن مدير حوكمة يتمتع بخبرة مهنية وقيادية في تطوير وتطبيق أطر الحوكمة المؤسسية، وتعزيز الشفافية والمساءلة، وضمان توافق السياسات والإجراءات مع الأنظمة والتشريعات وأفضل الممارسات. • تطوير ومراجعة الهياكل التنظيمية ومستو… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-rgheeb-a767e9b6b5.html">Governance Manager - مدير الحوكمة</a></h3>
+        <p class="job-card__meta">Rgheeb · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن مدير حوكمة يتمتع بخبرة مهنية وقيادية في تطوير وتطبيق أطر الحوكمة المؤسسية، وتعزيز الشفافية والمساءلة، وضمان توافق السياسات والإجراءات مع الأنظمة والتشريعات وأفضل الممارسات. • تطوير ومراجعة الهياكل التنظيمية ومستو…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 16 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="senior forward deployed engineer (fde) foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -496,7 +596,7 @@
       <span class="posted">منذ 16 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="account manager i careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="account manager i careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">C</div>
       <div>
@@ -515,7 +615,7 @@
       <span class="posted">منذ 17 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-text="field sales representative foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="field sales representative foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -534,7 +634,7 @@
       <span class="posted">منذ 17 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="quality specialist careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="quality specialist careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">C</div>
       <div>
@@ -553,7 +653,7 @@
       <span class="posted">منذ 17 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="sales executive careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales executive careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">C</div>
       <div>
@@ -572,7 +672,7 @@
       <span class="posted">منذ 17 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="senior strategy and care transformation manager careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior strategy and care transformation manager careem dubai, united arab emirates careem is building the everything app for the greater middle east — making it easy to move around, order food and groceries, manage payments, and more. our purpose is simple: to simplify and improve people’s lives and bu… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">C</div>
       <div>
@@ -591,7 +691,64 @@
       <span class="posted">منذ 17 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="customer care advisor (non-voice) tamara riyadh, saudi arabia we're seeking a customer care associate for our customer experience team. in this role, you will be crucial in providing answers to customers queries through website and live chat related to tamara’s services. this role… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="اخصائي لوجستي almajed 4 oud riyadh, saudi arabia تتبع الطلبات الشحن والتحقق منها وتحديد أولوياتها و جدولة عمليات الشحن وضمان تسليم البضائع في الوقت المناسب الإشراف على نقل البضائع من موقع إلى آخر، وترتيب استلامها وتسليمها التأكد من أن جميع الأطراف تعمل معًا لضمان تعبئة… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A4</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-almajed-4-oud-24dacbac09.html">اخصائي لوجستي</a></h3>
+        <p class="job-card__meta">Almajed 4 Oud · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تتبع الطلبات الشحن والتحقق منها وتحديد أولوياتها و جدولة عمليات الشحن وضمان تسليم البضائع في الوقت المناسب الإشراف على نقل البضائع من موقع إلى آخر، وترتيب استلامها وتسليمها التأكد من أن جميع الأطراف تعمل معًا لضمان تعبئة…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 18 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="بروموتر - مسوقه wethaq jeddah, saudi arabia تمثيل العلامة التجارية داخل نقاط البيع، شرح مزايا المنتجات للعملاء، تحقيق أهداف البيع الشهرية، إعداد تقارير المبيعات اليومية، والحرص على المظهر اللائق وتطبيق سياسات الشركة. • تمثيل الشركة والعلامة التجارية بصورة احترافية… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-e30fb2920f.html">بروموتر - مسوقه</a></h3>
+        <p class="job-card__meta">Wethaq · Jeddah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تمثيل العلامة التجارية داخل نقاط البيع، شرح مزايا المنتجات للعملاء، تحقيق أهداف البيع الشهرية، إعداد تقارير المبيعات اليومية، والحرص على المظهر اللائق وتطبيق سياسات الشركة. • تمثيل الشركة والعلامة التجارية بصورة احترافية…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 18 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="موظف استقبال almajed 4 oud riyadh, saudi arabia تقديم صورة مشرفة وفخمة للشركة من خلال استقبال الزوار والعملاء بمهنية عالية، وإدارة الاتصالات الواردة بكفاءة، وضمان انسيابية حركة المراجعين داخل المقر الرئيسي بما يليق بهوية &quot;الماجد للعود&quot;. استقبال زوار الشركة (عملاء b2b… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A4</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-almajed-4-oud-f6a29587c0.html">موظف استقبال</a></h3>
+        <p class="job-card__meta">Almajed 4 Oud · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تقديم صورة مشرفة وفخمة للشركة من خلال استقبال الزوار والعملاء بمهنية عالية، وإدارة الاتصالات الواردة بكفاءة، وضمان انسيابية حركة المراجعين داخل المقر الرئيسي بما يليق بهوية &quot;الماجد للعود&quot;. استقبال زوار الشركة (عملاء B2B…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 18 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="customer care advisor (non-voice) tamara riyadh, saudi arabia we're seeking a customer care associate for our customer experience team. in this role, you will be crucial in providing answers to customers queries through website and live chat related to tamara’s services. this role… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -610,7 +767,7 @@
       <span class="posted">منذ 18 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="customer care advisor (voice) tamara riyadh, saudi arabia we're seeking a customer care associate for our customer experience team. in this role, you will be crucial in providing answers to customers queries through phone calls, website and live chat related to tamara’s service… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="customer care advisor (voice) tamara riyadh, saudi arabia we're seeking a customer care associate for our customer experience team. in this role, you will be crucial in providing answers to customers queries through phone calls, website and live chat related to tamara’s service… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -629,7 +786,7 @@
       <span class="posted">منذ 18 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="team leader, customer care tamara riyadh, saudi arabia tamara is the leading fintech platform in saudi arabia and the wider gcc region with a mission to help people make their dreams come true by building the most customer-centric financial super-app on earth. the company se… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="team leader, customer care tamara riyadh, saudi arabia tamara is the leading fintech platform in saudi arabia and the wider gcc region with a mission to help people make their dreams come true by building the most customer-centric financial super-app on earth. the company se… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -648,7 +805,45 @@
       <span class="posted">منذ 18 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-text="accountant-erp foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="ar" data-text="محاسب فرع wethaq al hofuf, saudi arabia إدارة وتنفيذ العمليات المحاسبية اليومية للفرع، وضمان دقة السجلات المالية والتقارير المحاسبية، ومتابعة الإيرادات والمصروفات وفق السياسات المالية المعتمدة. • متابعة المخزون وإجراء المطابقات اللازمة بالتنسيق مع الجهات المخت… محاسبة ومالية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-dc705d1c0b.html">محاسب فرع</a></h3>
+        <p class="job-card__meta">Wethaq · Al Hofuf, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">إدارة وتنفيذ العمليات المحاسبية اليومية للفرع، وضمان دقة السجلات المالية والتقارير المحاسبية، ومتابعة الإيرادات والمصروفات وفق السياسات المالية المعتمدة. • متابعة المخزون وإجراء المطابقات اللازمة بالتنسيق مع الجهات المخت…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">محاسبة ومالية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 19 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مدير مالي (financial manager) wethaq riyadh, saudi arabia • إعداد ومراجعة الموازنات السنوية لجميع شركات المجموعة ومتابعة اعتمادها. • إعداد ورفع تقارير الانحرافات الشهرية وتحليل أسبابها وتقديم التوصيات اللازمة للإدارة. • الإشراف على نظام odoo والتأكد من كفاءة تشغيله وتطويره بما… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-593be0c3e3.html">مدير مالي (Financial Manager)</a></h3>
+        <p class="job-card__meta">Wethaq · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">• إعداد ومراجعة الموازنات السنوية لجميع شركات المجموعة ومتابعة اعتمادها. • إعداد ورفع تقارير الانحرافات الشهرية وتحليل أسبابها وتقديم التوصيات اللازمة للإدارة. • الإشراف على نظام Odoo والتأكد من كفاءة تشغيله وتطويره بما…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 19 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="accountant-erp foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -667,7 +862,7 @@
       <span class="posted">منذ 20 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-text="mid market team lead deliveroo kuwait, kuwait as deliveroo continues to scale, we become a major revenue channel for restaurants - aside from providing best-in-class support, we are restaurant consultants who use data-driven insight and industry knowledge to help ou… تخصصات أخرى">
+<article class="job-card" data-country="الكويت" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="mid market team lead deliveroo kuwait, kuwait as deliveroo continues to scale, we become a major revenue channel for restaurants - aside from providing best-in-class support, we are restaurant consultants who use data-driven insight and industry knowledge to help ou… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -686,7 +881,7 @@
       <span class="posted">منذ 20 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="business development manager - dubai deliveroo dubai, united arab emirates the business development team is the backbone of deliveroo, tasked with signing up the best restaurants in the uae to work with us. as a business development manager, you’ll be responsible for signing up and helping to o… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="business development manager - dubai deliveroo dubai, united arab emirates the business development team is the backbone of deliveroo, tasked with signing up the best restaurants in the uae to work with us. as a business development manager, you’ll be responsible for signing up and helping to o… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -705,7 +900,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="corporate account manager - deliveroo for work deliveroo dubai, united arab emirates deliveroo for work (dfw) is on a mission to deliver amazing experiences in the workplace and improve employee wellbeing. we bring the neighbourhood to your office, partnering with over 20,000 companies across europe and… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="corporate account manager - deliveroo for work deliveroo dubai, united arab emirates deliveroo for work (dfw) is on a mission to deliver amazing experiences in the workplace and improve employee wellbeing. we bring the neighbourhood to your office, partnering with over 20,000 companies across europe and… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -724,7 +919,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="corporate commercial manager, abu dhabi deliveroo dubai, united arab emirates deliveroo for work (dfw) is on a mission to deliver amazing experiences in the workplace and improve employee wellbeing. we bring the neighbourhood to your office, partnering with over 20,000 companies across europe and… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="corporate commercial manager, abu dhabi deliveroo dubai, united arab emirates deliveroo for work (dfw) is on a mission to deliver amazing experiences in the workplace and improve employee wellbeing. we bring the neighbourhood to your office, partnering with over 20,000 companies across europe and… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -743,7 +938,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-text="emiratisation talent pool deliveroo dubai, united arab emirates this isn't a specific job opening — it's a way for uae nationals to register their interest in future opportunities at deliveroo. as part of our commitment to emiratisation, we're building long-term relationships with em… تسويق">
+<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="emiratisation talent pool deliveroo dubai, united arab emirates this isn't a specific job opening — it's a way for uae nationals to register their interest in future opportunities at deliveroo. as part of our commitment to emiratisation, we're building long-term relationships with em… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -762,7 +957,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="design" data-type="دوام كامل" data-text="foodics recruitment open day - relationship management specialist | al madinah foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تصميم">
+<article class="job-card" data-country="السعودية" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="foodics recruitment open day - relationship management specialist | al madinah foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -781,7 +976,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="risk manager - paylink salla al khobar, saudi arabia paylink is seeking a risk manager to lead its enterprise risk management (erm) function as an independent control function. you will develop and maintain the risk management framework, assess risks across the business, a… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="risk manager - paylink salla al khobar, saudi arabia paylink is seeking a risk manager to lead its enterprise risk management (erm) function as an independent control function. you will develop and maintain the risk management framework, assess risks across the business, a… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -800,7 +995,7 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="tamara builders program - data tamara riyadh saudi arabia cohorts: january yearly | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most customer-cent… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="tamara builders program - data tamara riyadh saudi arabia cohorts: january yearly | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most customer-cent… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -819,7 +1014,26 @@
       <span class="posted">منذ 23 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="business development manager - abu dhabi deliveroo dubai, united arab emirates the business development team is the backbone of deliveroo, tasked with signing up the best restaurants in the uae to work with us. as a business development manager, you’ll be responsible for signing up and helping to o… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مسؤول نظم وشبكات almajed 4 oud riyadh, saudi arabia مسؤول عن إدارة وتشغيل وصيانة البنية التحتية التقنية للشركة، بما يشمل الخوادم وأنظمة التشغيل والشبكات والاتصالات، وضمان استمرارية الخدمات التقنية وكفاءتها وأمنها، وتقديم الدعم الفني لمختلف الإدارات والفروع. • بكالوريوس في… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A4</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-almajed-4-oud-eb9b4d4280.html">مسؤول نظم وشبكات</a></h3>
+        <p class="job-card__meta">Almajed 4 Oud · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">مسؤول عن إدارة وتشغيل وصيانة البنية التحتية التقنية للشركة، بما يشمل الخوادم وأنظمة التشغيل والشبكات والاتصالات، وضمان استمرارية الخدمات التقنية وكفاءتها وأمنها، وتقديم الدعم الفني لمختلف الإدارات والفروع. • بكالوريوس في…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 24 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="business development manager - abu dhabi deliveroo dubai, united arab emirates the business development team is the backbone of deliveroo, tasked with signing up the best restaurants in the uae to work with us. as a business development manager, you’ll be responsible for signing up and helping to o… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">D</div>
       <div>
@@ -838,7 +1052,7 @@
       <span class="posted">منذ 24 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-text="sales expansion team leader foodics jeddah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales expansion team leader foodics jeddah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -857,7 +1071,7 @@
       <span class="posted">منذ 24 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-text="senior treasury specialist unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="senior treasury specialist unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">U</div>
       <div>
@@ -876,7 +1090,64 @@
       <span class="posted">منذ 24 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-text="people business partner tamara riyadh, saudi arabia we're seeking a people business partner for our people team. as a people business partner, you will be crucial in providing tactical and strategic consulting on people and organization development strategies in support o… موارد بشرية">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مدير قسم البيانات والذكاء الاصطناعي almajed 4 oud riyadh, saudi arabia • قيادة وتوجيه فريق قسم البيانات والذكاء الاصطناعي لتحقيق أهداف الشركة. • تطوير استراتيجيات البيانات والذكاء الاصطناعي بما يتماشى مع رؤية وأهداف الشركة. • تصميم وتنفيذ حلول تحليلات البيانات والذكاء الاصطناعي لتحسين العمل… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A4</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-almajed-4-oud-14b3b0219c.html">مدير قسم البيانات والذكاء الاصطناعي</a></h3>
+        <p class="job-card__meta">Almajed 4 Oud · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">• قيادة وتوجيه فريق قسم البيانات والذكاء الاصطناعي لتحقيق أهداف الشركة. • تطوير استراتيجيات البيانات والذكاء الاصطناعي بما يتماشى مع رؤية وأهداف الشركة. • تصميم وتنفيذ حلول تحليلات البيانات والذكاء الاصطناعي لتحسين العمل…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 25 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="ar" data-text="finance trainee - tamheer program syarah riyadh, saudi arabia we are seeking a detail-oriented finance trainee to help our finance department. you will get hands-on training in bookkeeping, invoice processing, and financial reporting. نبحث عن متدرب في الدائرة المالية يتميز بدقة الم… محاسبة ومالية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-syarah-207901df11.html">Finance Trainee - Tamheer Program</a></h3>
+        <p class="job-card__meta">Syarah · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">We are seeking a detail-oriented Finance Trainee to help our finance department. You will get hands-on training in bookkeeping, invoice processing, and financial reporting. نبحث عن متدرب في الدائرة المالية يتميز بدقة الم…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">محاسبة ومالية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 25 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-lang="ar" data-text="human resources trainee - tamheer program syarah riyadh, saudi arabia we are looking for an organized hr trainee to support our daily hr operations. you will learn about recruitment, employee onboarding, and hr data management. نبحث عن متدرب موارد بشرية منظم لدعم عملياتنا اليومية. ستتعلم م… موارد بشرية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-syarah-365470bf61.html">Human Resources Trainee - Tamheer Program</a></h3>
+        <p class="job-card__meta">Syarah · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">We are looking for an organized HR Trainee to support our daily HR operations. You will learn about recruitment, employee onboarding, and HR data management. نبحث عن متدرب موارد بشرية منظم لدعم عملياتنا اليومية. ستتعلم م…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">موارد بشرية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 25 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-lang="en" data-text="people business partner tamara riyadh, saudi arabia we're seeking a people business partner for our people team. as a people business partner, you will be crucial in providing tactical and strategic consulting on people and organization development strategies in support o… موارد بشرية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -895,7 +1166,64 @@
       <span class="posted">منذ 26 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="infrastructure engineering manager unifonic riyadh, riyadh province, saudi arabia proudly voted a great place to work®, we are a dynamic startup in the cpaas (communication platform as a service) space that is revolutionizing the way businesses communicate. our team is made up of 400+ energetic and pa… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="ar" data-text="مهندس مدني maharah human resources company riyadh, saudi arabia تعلن الشركة عن توفر شاغر وظيفي بمسمى مهندس مدني ، يتولى مسؤولية تخطيط ومتابعة والإشراف على تنفيذ المشاريع والأعمال الإنشائية في الموقع، والتأكد من مطابقة الأعمال للمخططات والمواصفات الفنية المعتمدة، والالتزام بالجداول ال… هندسة">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">MH</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-maharahjobs-e76dab38b0.html">مهندس مدني</a></h3>
+        <p class="job-card__meta">Maharah Human Resources Company · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تعلن الشركة عن توفر شاغر وظيفي بمسمى مهندس مدني ، يتولى مسؤولية تخطيط ومتابعة والإشراف على تنفيذ المشاريع والأعمال الإنشائية في الموقع، والتأكد من مطابقة الأعمال للمخططات والمواصفات الفنية المعتمدة، والالتزام بالجداول ال…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">هندسة</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 31 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مهندس معماري maharah human resources company riyadh, saudi arabia تعلن الشركة عن توفر شاغر وظيفي بمسمى مهندس معماري ، يتولى مسؤولية إعداد وتطوير التصاميم المعمارية للمشاريع، وتحويل متطلبات المشروع إلى مخططات وتصاميم تجمع بين الجوانب الجمالية والوظيفية، مع التأكد من توافقها مع احتياجات… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">MH</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-maharahjobs-0806f59a18.html">مهندس معماري</a></h3>
+        <p class="job-card__meta">Maharah Human Resources Company · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تعلن الشركة عن توفر شاغر وظيفي بمسمى مهندس معماري ، يتولى مسؤولية إعداد وتطوير التصاميم المعمارية للمشاريع، وتحويل متطلبات المشروع إلى مخططات وتصاميم تجمع بين الجوانب الجمالية والوظيفية، مع التأكد من توافقها مع احتياجات…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 31 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مهندس ميكانيكي maharah human resources company riyadh, saudi arabia تعلن الشركة عن رغبتها في استقطاب مهندس ميكانيكي مؤهل للانضمام إلى فريق العمل، على أن يتولى الإشراف على أعمال الأنظمة الميكانيكية في الموقع، بما يشمل أنظمة التكييف والتهوية، وأنظمة مكافحة الحريق، وأعمال السباكة، والتأكد م… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">MH</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-maharahjobs-8703161bca.html">مهندس ميكانيكي</a></h3>
+        <p class="job-card__meta">Maharah Human Resources Company · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تعلن الشركة عن رغبتها في استقطاب مهندس ميكانيكي مؤهل للانضمام إلى فريق العمل، على أن يتولى الإشراف على أعمال الأنظمة الميكانيكية في الموقع، بما يشمل أنظمة التكييف والتهوية، وأنظمة مكافحة الحريق، وأعمال السباكة، والتأكد م…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 31 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="infrastructure engineering manager unifonic riyadh, riyadh province, saudi arabia proudly voted a great place to work®, we are a dynamic startup in the cpaas (communication platform as a service) space that is revolutionizing the way businesses communicate. our team is made up of 400+ energetic and pa… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">U</div>
       <div>
@@ -914,7 +1242,7 @@
       <span class="posted">منذ 31 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الكويت" data-cat="design" data-type="دوام كامل" data-text="recruitment officer nbk kuwait city, kuwait νβκ, a leading firm in the accounting industry, is seeking a dedicated and detail-oriented recruitment officer to join our dynamic team. this role is pivotal in identifying and attracting top talent to support our compan… تصميم">
+<article class="job-card" data-country="الكويت" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="recruitment officer nbk kuwait city, kuwait νβκ, a leading firm in the accounting industry, is seeking a dedicated and detail-oriented recruitment officer to join our dynamic team. this role is pivotal in identifying and attracting top talent to support our compan… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">N</div>
       <div>
@@ -933,7 +1261,7 @@
       <span class="posted">منذ 32 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="finance" data-type="دوام كامل" data-text="accountant tamara dubai, united arab emirates are you ready to dive into the heart of finance and technology? as our accountant, you'll be at the forefront of our financial operations, ensuring accuracy, efficiency, and compliance every step of the way. we are all a… محاسبة ومالية">
+<article class="job-card" data-country="الإمارات" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="accountant tamara dubai, united arab emirates are you ready to dive into the heart of finance and technology? as our accountant, you'll be at the forefront of our financial operations, ensuring accuracy, efficiency, and compliance every step of the way. we are all a… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -952,7 +1280,7 @@
       <span class="posted">منذ 34 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="government compliance advisor (emirati national) tamara dubai, united arab emirates tamara is saudi arabia’s first fintech unicorn and is backed by sanabil investments, a wholly owned company by the public investment fund (pif), snb capital, checkout.com , amongst others. the company operates from its h… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="government compliance advisor (emirati national) tamara dubai, united arab emirates tamara is saudi arabia’s first fintech unicorn and is backed by sanabil investments, a wholly owned company by the public investment fund (pif), snb capital, checkout.com , amongst others. the company operates from its h… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -971,7 +1299,7 @@
       <span class="posted">منذ 34 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="compliance officer tamara riyadh, saudi arabia serving millions of users and partnering with thousands of merchants, tamara collaborates with leading global and regional brands such as shein, jarir, noon, ikea, h&amp;m, and farfetch, as well as local small and medium bus… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="compliance officer tamara riyadh, saudi arabia serving millions of users and partnering with thousands of merchants, tamara collaborates with leading global and regional brands such as shein, jarir, noon, ikea, h&amp;m, and farfetch, as well as local small and medium bus… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -990,7 +1318,7 @@
       <span class="posted">منذ 37 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="compliance senior associate tamara riyadh, saudi arabia serving millions of users and partnering with thousands of merchants, tamara collaborates with leading global and regional brands such as shein, jarir, noon, ikea, h&amp;m, and farfetch, as well as local small and medium bus… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="compliance senior associate tamara riyadh, saudi arabia serving millions of users and partnering with thousands of merchants, tamara collaborates with leading global and regional brands such as shein, jarir, noon, ikea, h&amp;m, and farfetch, as well as local small and medium bus… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1009,7 +1337,7 @@
       <span class="posted">منذ 37 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="sales executive foodics abu dhabi, united arab emirates we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales executive foodics abu dhabi, united arab emirates we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1028,7 +1356,45 @@
       <span class="posted">منذ 37 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="collections advisor tamara riyadh, saudi arabia as a collection specialist , you will be responsible for managing and recovering overdue payments from customers in the ksa market. the role requires strong communication skills, good at convincing, cultural awareness, a… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="مشرف حركة ونقل wethaq jeddah, saudi arabia الإشراف على أعمال الحركة والصيانة وإدارة فريق العمل لضمان التشغيل الأمثل لأسطول الشركة وتحقيق أعلى مستويات الجاهزية والكفاءة التشغيلية مع الالتزام بمتطلبات السلامة والجودة. • الإشراف على تنفيذ برامج الصيانة الوقائية والت… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-8e0e90ef09.html">مشرف حركة ونقل</a></h3>
+        <p class="job-card__meta">Wethaq · Jeddah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">الإشراف على أعمال الحركة والصيانة وإدارة فريق العمل لضمان التشغيل الأمثل لأسطول الشركة وتحقيق أعلى مستويات الجاهزية والكفاءة التشغيلية مع الالتزام بمتطلبات السلامة والجودة. • الإشراف على تنفيذ برامج الصيانة الوقائية والت…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 38 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="e-commerce store manager | مدير متجر إلكتروني kaffu salla riyadh, saudi arabia إدارة وتشغيل المتجر الإلكتروني بشكل متكامل، وتحسين أدائه التجاري والتشغيلي، ورفع المبيعات وتحسين تجربة العملاء، من خلال إدارة المنتجات والطلبات والمخزون، ومتابعة مؤشرات الأداء، وتنفيذ مبادرات التحسين والنمو المستمر. to m… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">KS</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-kaffu-salla-52f9ce4556.html">E-commerce Store Manager | مدير متجر إلكتروني</a></h3>
+        <p class="job-card__meta">Kaffu Salla · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">إدارة وتشغيل المتجر الإلكتروني بشكل متكامل، وتحسين أدائه التجاري والتشغيلي، ورفع المبيعات وتحسين تجربة العملاء، من خلال إدارة المنتجات والطلبات والمخزون، ومتابعة مؤشرات الأداء، وتنفيذ مبادرات التحسين والنمو المستمر. To m…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 39 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="collections advisor tamara riyadh, saudi arabia as a collection specialist , you will be responsible for managing and recovering overdue payments from customers in the ksa market. the role requires strong communication skills, good at convincing, cultural awareness, a… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1047,7 +1413,7 @@
       <span class="posted">منذ 40 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="عن بعد" data-text="crm &amp; lifecycle specialist ziina dubai ziina is looking for a crm &amp; lifecycle specialist to own lifecycle marketing end-to-end. this is a high-ownership, high-impact role. you'll own the full lifecycle experience for the businesses and individuals who use zii… تسويق">
+<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="عن بعد" data-lang="en" data-text="crm &amp; lifecycle specialist ziina dubai ziina is looking for a crm &amp; lifecycle specialist to own lifecycle marketing end-to-end. this is a high-ownership, high-impact role. you'll own the full lifecycle experience for the businesses and individuals who use zii… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1066,7 +1432,7 @@
       <span class="posted">منذ 40 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-text="merchant acquisition specialist tamara sharjah we are seeking a highly motivated merchant acquisition specialist who will join our in-store operations team and will be responsible for signing new businesses and inspecting our in-store marketing efforts at tamara’s pa… تصميم">
+<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="merchant acquisition specialist tamara sharjah we are seeking a highly motivated merchant acquisition specialist who will join our in-store operations team and will be responsible for signing new businesses and inspecting our in-store marketing efforts at tamara’s pa… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1085,7 +1451,26 @@
       <span class="posted">منذ 40 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="lead software engineer - financial services foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-lang="ar" data-text="government relations ninja riyadh, saudi arabia نبحث عن موظف في العلاقات الحكومية لإدارة المعاملات الحكومية اليومية، وضمان الالتزام بالمتطلبات واللوائح الحكومية، والمحافظة على سريان تراخيص الشركة وتصاريحها، بما في ذلك تراخيص المصانع والشهادات الصحية للعمالة. • إصدار و… موارد بشرية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">N</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-ananinja-400d4eef1c.html">Government Relations</a></h3>
+        <p class="job-card__meta">Ninja · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن موظف في العلاقات الحكومية لإدارة المعاملات الحكومية اليومية، وضمان الالتزام بالمتطلبات واللوائح الحكومية، والمحافظة على سريان تراخيص الشركة وتصاريحها، بما في ذلك تراخيص المصانع والشهادات الصحية للعمالة. • إصدار و…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">موارد بشرية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 44 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="lead software engineer - financial services foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1104,7 +1489,26 @@
       <span class="posted">منذ 44 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="associate data scientist - builders program - (emirati national) tamara dubai, united arab emirates if this sounds like you: curious, driven, and ready to build, we’d love to meet you at tamara, we believe exceptional talent deserves an exceptional launchpad. our flagship builders program is designed for ambitious grad… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="ar" data-text="مدير مبيعات منطقة - regional sales manager wethaq jeddah, saudi arabia شركة متخصصة في الخدمات اللوجستية والنقل عن رغبتها في استقطاب مدير مبيعات منطقة يتمتع بخبرة قيادية ومهارات عالية في تطوير الأعمال وإدارة فرق المبيعات، للمساهمة في تحقيق أهداف النمو والتوسع وتعزيز الحصة السوقية للشركة. • د… مبيعات">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">W</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-wethaq-1-92926be0c1.html">مدير مبيعات منطقة - Regional Sales Manager</a></h3>
+        <p class="job-card__meta">Wethaq · Jeddah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">شركة متخصصة في الخدمات اللوجستية والنقل عن رغبتها في استقطاب مدير مبيعات منطقة يتمتع بخبرة قيادية ومهارات عالية في تطوير الأعمال وإدارة فرق المبيعات، للمساهمة في تحقيق أهداف النمو والتوسع وتعزيز الحصة السوقية للشركة. • د…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">مبيعات</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 47 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="associate data scientist - builders program - (emirati national) tamara dubai, united arab emirates if this sounds like you: curious, driven, and ready to build, we’d love to meet you at tamara, we believe exceptional talent deserves an exceptional launchpad. our flagship builders program is designed for ambitious grad… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1123,7 +1527,7 @@
       <span class="posted">منذ 47 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="finance" data-type="دوام كامل" data-text="financial reporting specialist tamara dubai, united arab emirates ● prepare accurate and timely financial reports and disclosures in compliance with international accounting standards (ifrs). ● manage and execute the consolidation process, ensuring accurate aggregation of financial dat… محاسبة ومالية">
+<article class="job-card" data-country="الإمارات" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="financial reporting specialist tamara dubai, united arab emirates ● prepare accurate and timely financial reports and disclosures in compliance with international accounting standards (ifrs). ● manage and execute the consolidation process, ensuring accurate aggregation of financial dat… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1142,7 +1546,7 @@
       <span class="posted">منذ 47 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="fraud investigator tamara riyadh, saudi arabia we're seeking a fraud investigator for our trust and safety team. as a fraud investigator, you will be crucial in monitoring and investigating suspicious transactions and activities to help protect our company and our cu… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="fraud investigator tamara riyadh, saudi arabia we're seeking a fraud investigator for our trust and safety team. as a fraud investigator, you will be crucial in monitoring and investigating suspicious transactions and activities to help protect our company and our cu… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1161,7 +1565,7 @@
       <span class="posted">منذ 47 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-text="tamara builders program tamara riyadh saudi arabia,   dubai united arab emirates cohorts: june (yearly) | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most customer-centr… تصميم">
+<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="tamara builders program tamara riyadh saudi arabia,   dubai united arab emirates cohorts: june (yearly) | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most customer-centr… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1180,7 +1584,7 @@
       <span class="posted">منذ 47 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="tamara internship program tamara riyadh saudi arabia, dubai united arab emirates cohorts: january &amp; june (yearly) | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most cust… تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="tamara internship program tamara riyadh saudi arabia, dubai united arab emirates cohorts: january &amp; june (yearly) | function: multiple, apply once and tell us where you want to build tamara is saudi arabia's first fintech unicorn, on a mission to help people own their dreams by building the most cust… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">T</div>
       <div>
@@ -1199,7 +1603,7 @@
       <span class="posted">منذ 47 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="design" data-type="دوام كامل" data-text="business continuity specialist - paylink salla jeddah, saudi arabia we are seeking a business continuity specialist to develop, implement, maintain, and test business continuity management (bcm) plans and operational resilience frameworks. the ideal candidate will have hands-on experienc… تصميم">
+<article class="job-card" data-country="السعودية" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="business continuity specialist - paylink salla jeddah, saudi arabia we are seeking a business continuity specialist to develop, implement, maintain, and test business continuity management (bcm) plans and operational resilience frameworks. the ideal candidate will have hands-on experienc… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1218,7 +1622,7 @@
       <span class="posted">منذ 51 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="product manager - storefront salla jeddah, saudi arabia at salla, we are building the digital backbone of commerce in the region, empowering thousands of merchants to start, grow, and scale their businesses. we turn what's complex into something simple, powerful, and scalable… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="product manager - storefront salla jeddah, saudi arabia at salla, we are building the digital backbone of commerce in the region, empowering thousands of merchants to start, grow, and scale their businesses. we turn what's complex into something simple, powerful, and scalable… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1237,7 +1641,7 @@
       <span class="posted">منذ 51 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-text="senior qa engineer (manual &amp; automation) salla makkah, saudi arabia salla is looking for a senior qa engineer to take ownership of product quality across our platform. in this role, you will be responsible for ensuring that every release meets our quality standards, and you will be accou… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-lang="en" data-text="senior qa engineer (manual &amp; automation) salla makkah, saudi arabia salla is looking for a senior qa engineer to take ownership of product quality across our platform. in this role, you will be responsible for ensuring that every release meets our quality standards, and you will be accou… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1256,7 +1660,7 @@
       <span class="posted">منذ 51 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="podiatrist nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="podiatrist nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">NH</div>
       <div>
@@ -1275,7 +1679,7 @@
       <span class="posted">منذ 53 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-text="seo manager salla jeddah, saudi arabia mahally is saudi arabia’s home for local commerce. we bring thousands of saudi stores — across beauty, fashion, home, food, gifting, electronics, and more — into one marketplace and one app, making it easier for customer… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="seo manager salla jeddah, saudi arabia mahally is saudi arabia’s home for local commerce. we bring thousands of saudi stores — across beauty, fashion, home, food, gifting, electronics, and more — into one marketplace and one app, making it easier for customer… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1294,7 +1698,26 @@
       <span class="posted">منذ 53 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-text="marketing communications manager salla jeddah, saudi arabia mahally is a saudi e-commerce marketplace by salla that brings thousands of local stores together in one app, offering customers a wide range of products across fashion, beauty, electronics, home and more. we are looking… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="معلمة لغة عربية للمرحلة التأسيسية للطفولة المبكرة (eyfs) - ستيلر aanaab jeddah, saudi arabia الوصف الوظيفي لمعلمة اللغة العربية للمرحلة التأسيسية للطفولة المبكرة (eyfs) تسعى مدارس دولية إلى استقطاب معلمة مؤهلة لتدريس اللغة العربية في مرحلة الطفولة المبكرة، لديها خبرة في إدارة صفوف تعتمد على التعلّم القائم على ال… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-aanaab-4d7a7c4d96.html">معلمة لغة عربية للمرحلة التأسيسية للطفولة المبكرة (EYFS) - ستيلر</a></h3>
+        <p class="job-card__meta">Aanaab · Jeddah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">الوصف الوظيفي لمعلمة اللغة العربية للمرحلة التأسيسية للطفولة المبكرة (EYFS) تسعى مدارس دولية إلى استقطاب معلمة مؤهلة لتدريس اللغة العربية في مرحلة الطفولة المبكرة، لديها خبرة في إدارة صفوف تعتمد على التعلّم القائم على ال…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 54 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="marketing communications manager salla jeddah, saudi arabia mahally is a saudi e-commerce marketplace by salla that brings thousands of local stores together in one app, offering customers a wide range of products across fashion, beauty, electronics, home and more. we are looking… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1313,7 +1736,7 @@
       <span class="posted">منذ 54 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="healthcare" data-type="دوام كامل" data-text="medical physicist-tld service nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. رعاية صحية">
+<article class="job-card" data-country="الإمارات" data-cat="healthcare" data-type="دوام كامل" data-lang="en" data-text="medical physicist-tld service nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. رعاية صحية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">NH</div>
       <div>
@@ -1332,7 +1755,7 @@
       <span class="posted">منذ 54 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="healthcare" data-type="دوام كامل" data-text="clinical social worker - social worker - uaen nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. رعاية صحية">
+<article class="job-card" data-country="الإمارات" data-cat="healthcare" data-type="دوام كامل" data-lang="en" data-text="clinical social worker - social worker - uaen nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. رعاية صحية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">NH</div>
       <div>
@@ -1351,7 +1774,7 @@
       <span class="posted">منذ 60 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-text="sonographer-ultrasound nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="sonographer-ultrasound nmc healthcare abu dhabi, ae تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">NH</div>
       <div>
@@ -1370,7 +1793,26 @@
       <span class="posted">منذ 60 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="lead backend engineer - paylink salla makkah, saudi arabia we're looking for a hands-on engineering lead who sets technical direction, owns code quality, and builds payment-critical backend services on a modern java stack, while guiding and growing a team of backend engineers. •… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="ar" data-text="فرص مستقبلية في الطائف - future career opportunities with seven - taif seven taif, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… لوجستيات وسلاسل إمداد">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-7c8638a2e5.html">فرص مستقبلية في الطائف - Future Career Opportunities with SEVEN - Taif</a></h3>
+        <p class="job-card__meta">SEVEN · Taif, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">لوجستيات وسلاسل إمداد</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 61 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="lead backend engineer - paylink salla makkah, saudi arabia we're looking for a hands-on engineering lead who sets technical direction, owns code quality, and builds payment-critical backend services on a modern java stack, while guiding and growing a team of backend engineers. •… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1389,7 +1831,7 @@
       <span class="posted">منذ 61 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="senior backend engineer - paylink salla jeddah, saudi arabia you design and build payment-critical backend services end to end on a modern java stack, with a high bar for correctness, reliability and security. • design and build payment-critical backend services and apis on java /… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="senior backend engineer - paylink salla jeddah, saudi arabia you design and build payment-critical backend services end to end on a modern java stack, with a high bar for correctness, reliability and security. • design and build payment-critical backend services and apis on java /… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1408,7 +1850,7 @@
       <span class="posted">منذ 61 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-text="head of marketing foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="head of marketing foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1427,7 +1869,7 @@
       <span class="posted">منذ 62 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="renewals team leader foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="renewals team leader foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1446,7 +1888,7 @@
       <span class="posted">منذ 62 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="operations specialist - foodics pay foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="operations specialist - foodics pay foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1465,7 +1907,83 @@
       <span class="posted">منذ 79 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="relationship management specialist foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="فرص مستقبلية في الرياض- future career opportunities with seven - riyadh seven riyadh, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-9f10437081.html">فرص مستقبلية في الرياض- Future Career Opportunities with SEVEN - Riyadh</a></h3>
+        <p class="job-card__meta">SEVEN · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 81 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="فرص مستقبلية في المدينة المنوره- future career opportunities with seven madina seven madinah, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-96c7a75e23.html">فرص مستقبلية في المدينة المنوره- Future Career Opportunities with SEVEN Madina</a></h3>
+        <p class="job-card__meta">SEVEN · Madinah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 81 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="فرص وظيفية مستقبلية في تبوك -(future career opportunities with seven tabuk) seven tabuk, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-fc93230eaf.html">فرص وظيفية مستقبلية في تبوك -(Future Career Opportunities with SEVEN Tabuk)</a></h3>
+        <p class="job-card__meta">SEVEN · Tabuk, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 81 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="فرص وظيفية مستقبلية في ينبع - (future career opportunities with seven - yanbu) seven yanbu, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-f1697f6443.html">فرص وظيفية مستقبلية في ينبع - (Future Career Opportunities with SEVEN - Yanbu)</a></h3>
+        <p class="job-card__meta">SEVEN · Yanbu, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 81 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="relationship management specialist foodics madinah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1484,7 +2002,7 @@
       <span class="posted">منذ 81 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="strategic account manager unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="strategic account manager unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">U</div>
       <div>
@@ -1503,7 +2021,7 @@
       <span class="posted">منذ 82 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="senior integration support specialist salla makkah, saudi arabia as a sr. integration support specialist at salla, you will play a crucial role in ensuring seamless connectivity and integration between us and our partners. you will work closely with cross-functional teams to design, a… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior integration support specialist salla makkah, saudi arabia as a sr. integration support specialist at salla, you will play a crucial role in ensuring seamless connectivity and integration between us and our partners. you will work closely with cross-functional teams to design, a… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1522,7 +2040,7 @@
       <span class="posted">منذ 83 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="senior product manager - catalog and store salla jeddah, saudi arabia at salla, we are building the digital backbone of commerce in the region, for thousands of merchants starting, growing and scaling their businesses. catalog is the layer underneath everything: storefronts, search, recomm… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior product manager - catalog and store salla jeddah, saudi arabia at salla, we are building the digital backbone of commerce in the region, for thousands of merchants starting, growing and scaling their businesses. catalog is the layer underneath everything: storefronts, search, recomm… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1541,7 +2059,7 @@
       <span class="posted">منذ 87 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="key account manager foodics al khobar, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="key account manager foodics al khobar, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1560,7 +2078,7 @@
       <span class="posted">منذ 88 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="pay expansion executive foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="pay expansion executive foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1579,7 +2097,7 @@
       <span class="posted">منذ 88 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-text="accountant (shipping or logistic) salla makkah, saudi arabia salla is one of the leading e-commerce platforms in the mena region, empowering merchants with innovative digital solutions to start, manage, and grow their businesses. as we continue to scale our logistics and shipping… محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="accountant (shipping or logistic) salla makkah, saudi arabia salla is one of the leading e-commerce platforms in the mena region, empowering merchants with innovative digital solutions to start, manage, and grow their businesses. as we continue to scale our logistics and shipping… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1598,7 +2116,7 @@
       <span class="posted">منذ 94 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="global cybersecurity grc manager foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="global cybersecurity grc manager foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1617,7 +2135,7 @@
       <span class="posted">منذ 94 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-text="vp of fp&amp;a and investor relations foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="vp of fp&amp;a and investor relations foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1636,7 +2154,7 @@
       <span class="posted">منذ 94 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="part-time arabic linguist – ai &amp; tts unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="part-time arabic linguist – ai &amp; tts unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">U</div>
       <div>
@@ -1655,7 +2173,45 @@
       <span class="posted">منذ 97 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="backend engineer, payments platform ziina dubai ziina is looking for a backend engineer to join our team. we laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build out innovative new features, prepare our technology… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="ar" data-text="مندوب مبيعات segadty riyadh, saudi arabia نبحث عن مندوب مبيعات جملة يمتلك سجلاً حقيقياً في بناء وتطوير محفظة عملاء وتحقيق المبيعات ، للانضمام إلى فريق المبيعات لدينا في مدينة الرياض. ستكون مسؤولاً عن إدارة وتطوير العملاء الحاليين والتوسع في استقطاب عملاء جدد ، و… مبيعات">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-segadty-c9209fe43f.html">مندوب مبيعات</a></h3>
+        <p class="job-card__meta">Segadty · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن مندوب مبيعات جملة يمتلك سجلاً حقيقياً في بناء وتطوير محفظة عملاء وتحقيق المبيعات ، للانضمام إلى فريق المبيعات لدينا في مدينة الرياض. ستكون مسؤولاً عن إدارة وتطوير العملاء الحاليين والتوسع في استقطاب عملاء جدد ، و…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">مبيعات</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 102 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-lang="ar" data-text="human resources coop trainee segadty riyadh, saudi arabia نبحث عن متدرب/ـة تدريب تعاوني في إدارة الموارد البشرية للانضمام إلى فريقنا، واكتساب خبرة عملية في بيئة عمل حقيقية والمشاركة في مختلف أعمال وعمليات الموارد البشرية. • طالب/ـة في تخصص الموارد البشرية، إدارة الأعمال أو تخصص… موارد بشرية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-segadty-a50d3f0702.html">Human Resources COOP Trainee</a></h3>
+        <p class="job-card__meta">Segadty · riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن متدرب/ـة تدريب تعاوني في إدارة الموارد البشرية للانضمام إلى فريقنا، واكتساب خبرة عملية في بيئة عمل حقيقية والمشاركة في مختلف أعمال وعمليات الموارد البشرية. • طالب/ـة في تخصص الموارد البشرية، إدارة الأعمال أو تخصص…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">موارد بشرية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 102 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="backend engineer, payments platform ziina dubai ziina is looking for a backend engineer to join our team. we laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build out innovative new features, prepare our technology… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1674,7 +2230,7 @@
       <span class="posted">منذ 108 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="senior backend engineer, payments experience ziina dubai ziina is looking for a senior backend engineer to join our team. we laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build out innovative new features, prepare our tech… تقنية المعلومات">
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="senior backend engineer, payments experience ziina dubai ziina is looking for a senior backend engineer to join our team. we laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build out innovative new features, prepare our tech… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1693,7 +2249,26 @@
       <span class="posted">منذ 108 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="full-stack engineer (internal tools) ziina dubai ziina is looking for a full-stack engineer to join our platform team and help build the internal tools that power our operations. you will improve and extend the tools our teams use today while helping us gradually bring… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="فرص وظيفية مستقبلية في أبها-(future career opportunities with seven - abha) seven abha, saudi arabia at seven , we are creating exciting entertainment destinations and memorable experiences across saudi arabia — and our people are at the heart of everything we do. we believe great experiences start with great people. wh… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">S</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-seven-7-5f9332adf9.html">فرص وظيفية مستقبلية في أبها-(Future Career Opportunities with SEVEN - Abha)</a></h3>
+        <p class="job-card__meta">SEVEN · Abha, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">At SEVEN , we are creating exciting entertainment destinations and memorable experiences across Saudi Arabia — and our people are at the heart of everything we do. We believe great experiences start with great people. Wh…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 109 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="full-stack engineer (internal tools) ziina dubai ziina is looking for a full-stack engineer to join our platform team and help build the internal tools that power our operations. you will improve and extend the tools our teams use today while helping us gradually bring… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1712,7 +2287,7 @@
       <span class="posted">منذ 109 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="ai engineer foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="ai engineer foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1731,7 +2306,26 @@
       <span class="posted">منذ 114 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-text="senior data scientist - salla platforms metrics &amp; analytics salla madinah, saudi arabia we're looking for a senior data scientist to own the metrics and analytics layer of a growing e-commerce platform. you will be the driving force behind how merchants understand and grow their businesses through data — en… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="ar" data-text="finance director - مدير مالي rgheeb riyadh, saudi arabia نبحث عن مدير مالي يمتلك خبرة قوية في التخطيط والتحليل المالي وإدارة العمليات المالية، لقيادة العمليات المالية والإشراف على التخطيط والميزانيات، والتقارير المالية، والتدفقات النقدية، والرقابة المالية، بما يضمن رفع الكفاءة… محاسبة ومالية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-rgheeb-26111a1f5d.html">Finance Director - مدير مالي</a></h3>
+        <p class="job-card__meta">Rgheeb · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن مدير مالي يمتلك خبرة قوية في التخطيط والتحليل المالي وإدارة العمليات المالية، لقيادة العمليات المالية والإشراف على التخطيط والميزانيات، والتقارير المالية، والتدفقات النقدية، والرقابة المالية، بما يضمن رفع الكفاءة…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">محاسبة ومالية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 114 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-lang="en" data-text="senior data scientist - salla platforms metrics &amp; analytics salla madinah, saudi arabia we're looking for a senior data scientist to own the metrics and analytics layer of a growing e-commerce platform. you will be the driving force behind how merchants understand and grow their businesses through data — en… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1750,7 +2344,7 @@
       <span class="posted">منذ 129 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-text="senior lifecycle marketing manager salla jeddah, saudi arabia over 100,000 merchants run their businesses on salla, and every one of them moves through a journey: discovering us, onboarding, publishing a first product, making a first sale, growing or stalling. this role owns that j… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="senior lifecycle marketing manager salla jeddah, saudi arabia over 100,000 merchants run their businesses on salla, and every one of them moves through a journey: discovering us, onboarding, publishing a first product, making a first sale, growing or stalling. this role owns that j… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1769,7 +2363,7 @@
       <span class="posted">منذ 130 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="senior product manager - gcc expansion salla jeddah, saudi arabia over 100,000 merchants run their businesses on salla, and our next phase is expanding across the gcc and beyond. that expansion is not a copy-paste of what we built in saudi arabia. each market has different payment rail… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="senior product manager - gcc expansion salla jeddah, saudi arabia over 100,000 merchants run their businesses on salla, and our next phase is expanding across the gcc and beyond. that expansion is not a copy-paste of what we built in saudi arabia. each market has different payment rail… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1788,7 +2382,7 @@
       <span class="posted">منذ 130 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="database administrator - tamheer program salla madinah, saudi arabia we are looking for a curious, detail-oriented, and ambitious database administrator trainee to join our data platform team through the tamheer program. this role is ideal for someone who enjoys solving complex problems… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="database administrator - tamheer program salla madinah, saudi arabia we are looking for a curious, detail-oriented, and ambitious database administrator trainee to join our data platform team through the tamheer program. this role is ideal for someone who enjoys solving complex problems… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1807,7 +2401,7 @@
       <span class="posted">منذ 131 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="staff product manager - enterprise salla jeddah, saudi arabia over 100,000 merchants run their businesses o n salla. the largest and most complex of them , holding companies, multi-brand groups, franchises, and cross-border operators , have grown into a level of operational complex… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="staff product manager - enterprise salla jeddah, saudi arabia over 100,000 merchants run their businesses o n salla. the largest and most complex of them , holding companies, multi-brand groups, franchises, and cross-border operators , have grown into a level of operational complex… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1826,7 +2420,7 @@
       <span class="posted">منذ 131 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="key account manager unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="key account manager unifonic riyadh, riyadh province, saudi arabia proudly recognized as a great place to work®, we are an ai-native customer experience platform purpose-built for emerging markets. with more than 25 years of conversational ai research and development, we serve over 5,00… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">U</div>
       <div>
@@ -1845,7 +2439,7 @@
       <span class="posted">منذ 135 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-text="senior backend engineer - checkout salla jeddah, saudi arabia we are looking for a senior backend engineer - checkout to join our engineering team focused on fintech, checkout, and promotions. you will design, build, and scale highly available backend systems that power mission-cri… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-lang="en" data-text="senior backend engineer - checkout salla jeddah, saudi arabia we are looking for a senior backend engineer - checkout to join our engineering team focused on fintech, checkout, and promotions. you will design, build, and scale highly available backend systems that power mission-cri… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1864,7 +2458,45 @@
       <span class="posted">منذ 136 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="design" data-type="عن بعد" data-text="product designer ziina dubai ziina is looking for an product designer to join our team. we have laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build engaging new features, who is obsessive about… تصميم">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="legal coordinator (تمهير) bayut | dubizzle riyadh, saudi arabia the legal coordinator (tamheer) supports the legal department in providing administrative and legal assistance. the trainee will gain practical experience by assisting with legal documentation, contract management, compl… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">B|</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-bayutdubizzle-b5725c1a7f.html">Legal Coordinator (تمهير)</a></h3>
+        <p class="job-card__meta">Bayut | dubizzle · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">The Legal Coordinator (Tamheer) supports the Legal Department in providing administrative and legal assistance. The trainee will gain practical experience by assisting with legal documentation, contract management, compl…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 138 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text="regional property manager - مدير إقليمي لإدارة الأملاك rgheeb riyadh, saudi arabia نبحث عن مدير إدارة أملاك يمتلك خبرة قيادية في إدارة المحافظ العقارية السكنية والتجارية، لقيادة عمليات إدارة الأملاك والإشراف على التشغيل، والتأجير، والصيانة، وإدارة علاقات العملاء، بما يضمن رفع كفاءة الأصول وتحقيق أعلى م… تخصصات أخرى">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">R</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-rgheeb-2593b14206.html">Regional Property Manager - مدير إقليمي لإدارة الأملاك</a></h3>
+        <p class="job-card__meta">Rgheeb · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">نبحث عن مدير إدارة أملاك يمتلك خبرة قيادية في إدارة المحافظ العقارية السكنية والتجارية، لقيادة عمليات إدارة الأملاك والإشراف على التشغيل، والتأجير، والصيانة، وإدارة علاقات العملاء، بما يضمن رفع كفاءة الأصول وتحقيق أعلى م…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تخصصات أخرى</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 146 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="الإمارات" data-cat="design" data-type="عن بعد" data-lang="en" data-text="product designer ziina dubai ziina is looking for an product designer to join our team. we have laid a strong foundation upon which we’ve shipped our product. we are looking for someone to help us build engaging new features, who is obsessive about… تصميم">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1883,7 +2515,7 @@
       <span class="posted">منذ 169 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-text="senior content designer ziina dubai we're looking for a senior content designer to be the architect of ziina's product voice — the person who shapes how we communicate at every touchpoint where language makes or breaks the experience. you'll sit inside pro… تسويق">
+<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="senior content designer ziina dubai we're looking for a senior content designer to be the architect of ziina's product voice — the person who shapes how we communicate at every touchpoint where language makes or breaks the experience. you'll sit inside pro… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1902,7 +2534,7 @@
       <span class="posted">منذ 207 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-text="e-commerce talent curator ( tamheer program ) salla makkah, saudi arabia salla is seeking an e-commerce talent curator to support our tamheer program. this role focuses on identifying, nurturing, and developing promising talent in the e-commerce sector to ensure a strong pipeline of capable p… موارد بشرية">
+<article class="job-card" data-country="السعودية" data-cat="hr" data-type="دوام كامل" data-lang="en" data-text="e-commerce talent curator ( tamheer program ) salla makkah, saudi arabia salla is seeking an e-commerce talent curator to support our tamheer program. this role focuses on identifying, nurturing, and developing promising talent in the e-commerce sector to ensure a strong pipeline of capable p… موارد بشرية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1921,7 +2553,7 @@
       <span class="posted">منذ 215 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="platform engineer (developer enablement) ziina dubai ziina is looking for a platform engineer (developer enabelment) to join our team. this is a foundational role with the opportunity to define how internal tooling, developer experience, and backend quality are built at zi… تقنية المعلومات">
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="platform engineer (developer enablement) ziina dubai ziina is looking for a platform engineer (developer enabelment) to join our team. this is a foundational role with the opportunity to define how internal tooling, developer experience, and backend quality are built at zi… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1940,7 +2572,7 @@
       <span class="posted">منذ 221 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="senior platform engineer (infrastructure) ziina dubai ziina is looking for a senior platform engineer, infrastructure &amp; developer experience to join our team. this role is an exciting opportunity to shape the foundation that every ziina engineer builds on: the infrastructur… تقنية المعلومات">
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="senior platform engineer (infrastructure) ziina dubai ziina is looking for a senior platform engineer, infrastructure &amp; developer experience to join our team. this role is an exciting opportunity to shape the foundation that every ziina engineer builds on: the infrastructur… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -1959,7 +2591,7 @@
       <span class="posted">منذ 221 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-text="senior sales executive foodics dubai, united arab emirates we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="senior sales executive foodics dubai, united arab emirates we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -1978,7 +2610,7 @@
       <span class="posted">منذ 237 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="category manager - mahally salla jeddah, saudi arabia salla is one of the fastest-growing e-commerce platforms in the mena region, delivering innovative technology solutions that empower businesses to scale rapidly. as we continue to expand, we are seeking a category manage… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="category manager - mahally salla jeddah, saudi arabia salla is one of the fastest-growing e-commerce platforms in the mena region, delivering innovative technology solutions that empower businesses to scale rapidly. as we continue to expand, we are seeking a category manage… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -1997,7 +2629,7 @@
       <span class="posted">منذ 258 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-text="brand marketing manager ziina dubai ziina is looking for a brand marketing manager to help define the future of one of the region's most loved brands. this is a rare moment to join. our brand strategy is being sharpened, a refresh is on the way, our consum… تسويق">
+<article class="job-card" data-country="الإمارات" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="brand marketing manager ziina dubai ziina is looking for a brand marketing manager to help define the future of one of the region's most loved brands. this is a rare moment to join. our brand strategy is being sharpened, a refresh is on the way, our consum… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -2016,7 +2648,7 @@
       <span class="posted">منذ 268 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-text="sales executive - expansion team foodics jeddah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales executive - expansion team foodics jeddah, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -2035,7 +2667,7 @@
       <span class="posted">منذ 271 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-text="ceo office manager- riyadh foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="ceo office manager- riyadh foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarter in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently se… إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -2054,7 +2686,7 @@
       <span class="posted">منذ 278 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-text="senior accountant salla mecca, saudi arabia salla is one of the fastest-growing e-commerce platforms in the mena region, empowering merchants with the technology they need to build, manage, and scale their businesses. as we expand our presence in the region, we’re… محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="senior accountant salla mecca, saudi arabia salla is one of the fastest-growing e-commerce platforms in the mena region, empowering merchants with the technology they need to build, manage, and scale their businesses. as we expand our presence in the region, we’re… محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -2073,7 +2705,7 @@
       <span class="posted">منذ 313 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-text="senior full-stack engineer (web) ziina dubai ziina is looking for a senior full-stack engineer (web) to join our team. we have laid a strong foundation upon which we've shipped our product. we are looking for someone to help us build engaging new features who is ob… تقنية المعلومات">
+<article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="senior full-stack engineer (web) ziina dubai ziina is looking for a senior full-stack engineer (web) to join our team. we have laid a strong foundation upon which we've shipped our product. we are looking for someone to help us build engaging new features who is ob… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">Z</div>
       <div>
@@ -2092,7 +2724,26 @@
       <span class="posted">منذ 396 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-text="salla online store expert salla jeddah, saudi arabia salla is seeking a highly motivated online store expert to join our team. as an online store expert, you will provide exceptional support to our clients in setting up, managing, and optimizing their e-commerce stores. yo… تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="ar" data-text="sales consultant - real estate (استشاري مبيعات عقاريه) bayut | dubizzle makkah, saudi arabia bayut is the leading real estate portal in the kingdom, connecting millions of users across the country. we are committed to providing the best online search experience. as part of the dubizzle group, bayut works alongsi… مبيعات">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">B|</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-bayutdubizzle-3b8a5c0bf2.html">Sales Consultant - Real Estate (استشاري مبيعات عقاريه)</a></h3>
+        <p class="job-card__meta">Bayut | dubizzle · Makkah, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">Bayut is the leading real estate portal in the Kingdom, connecting millions of users across the country. We are committed to providing the best online search experience. As part of the Dubizzle Group, Bayut works alongsi…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">مبيعات</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 404 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="salla online store expert salla jeddah, saudi arabia salla is seeking a highly motivated online store expert to join our team. as an online store expert, you will provide exceptional support to our clients in setting up, managing, and optimizing their e-commerce stores. yo… تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -2111,7 +2762,7 @@
       <span class="posted">منذ 408 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-text="cloud native data ops salla madinah, saudi arabia we are looking for a senior site reliability engineer (sre) to help design, scale, and secure our rapidly growing platform infrastructure. you will work across all critical systems — from customer-facing applications and… تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="cloud native data ops salla madinah, saudi arabia we are looking for a senior site reliability engineer (sre) to help design, scale, and secure our rapidly growing platform infrastructure. you will work across all critical systems — from customer-facing applications and… تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -2130,7 +2781,7 @@
       <span class="posted">منذ 418 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-text="marketing specialist ( tamheer ) x 3 salla jeddah, saudi arabia join salla as a marketing specialist through the tamheer program, where you will gain hands-on experience and develop your skills in various aspects of marketing. as a marketing specialist at salla, you will have the opp… تسويق">
+<article class="job-card" data-country="السعودية" data-cat="marketing" data-type="دوام كامل" data-lang="en" data-text="marketing specialist ( tamheer ) x 3 salla jeddah, saudi arabia join salla as a marketing specialist through the tamheer program, where you will gain hands-on experience and develop your skills in various aspects of marketing. as a marketing specialist at salla, you will have the opp… تسويق">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">S</div>
       <div>
@@ -2149,7 +2800,45 @@
       <span class="posted">منذ 425 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-text="sales executive - expansion team foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="ar" data-text="محلل أمن نظم من ذوي الإعاقة (سعودي الجنسية) specialized technical services – sts riyadh, saudi arabia تعلن شركة حلول زينتك لتقنية المعلومات عن حاجتها لموظفين من ذوي الاحتياجات الخاصة للعمل بوظيفة محلل امن سيبراني في مكاتبها في مدينة الرياض – المملكة العربية السعودية العمل مع فريق الامن السيبراني في الحفاظ على الوضع الأمن… تقنية المعلومات">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">ST</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-stsmiddleeast-52328e6870.html">محلل أمن نظم من ذوي الإعاقة (سعودي الجنسية)</a></h3>
+        <p class="job-card__meta">Specialized Technical Services – STS · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">تعلن شركة حلول زينتك لتقنية المعلومات عن حاجتها لموظفين من ذوي الاحتياجات الخاصة للعمل بوظيفة محلل امن سيبراني في مكاتبها في مدينة الرياض – المملكة العربية السعودية العمل مع فريق الامن السيبراني في الحفاظ على الوضع الأمن…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تقنية المعلومات</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 496 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="ar" data-text="financial customer care advisor , مستشار خدمة العملاء المالية ebra riyadh, saudi arabia as a financial customer care advisor, you will serve as the first point of contact for debtors engaging with ebra’s platform. you’ll deliver respectful, compliant, and effective support across channels such as whatsapp… محاسبة ومالية">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">E</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-ebra-0c5a5d2afd.html">Financial Customer Care Advisor , مستشار خدمة العملاء المالية</a></h3>
+        <p class="job-card__meta">Ebra · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">As a Financial Customer Care Advisor, you will serve as the first point of contact for debtors engaging with Ebra’s platform. You’ll deliver respectful, compliant, and effective support across channels such as WhatsApp…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">محاسبة ومالية</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 521 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="sales executive - expansion team foodics riyadh, saudi arabia we are foodics! a leading restaurant management ecosystem and payment tech provider. founded in 2014 with headquarters in riyadh and offices across 5 countries, including uae, egypt, jordan and kuwait. we are currently s… مبيعات">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">F</div>
       <div>
@@ -2168,7 +2857,7 @@
       <span class="posted">منذ 648 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-text="electrical mechanical supervisor agility as sulay, saudi arabia the electromechanical supervisor plays a crucial role in overseeing the installation, maintenance, and repair of electromechanical systems and equipment. you will ensure that all operations comply with safety standards a… هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="electrical mechanical supervisor agility as sulay, saudi arabia the electromechanical supervisor plays a crucial role in overseeing the installation, maintenance, and repair of electromechanical systems and equipment. you will ensure that all operations comply with safety standards a… هندسة">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">A</div>
       <div>
@@ -2187,7 +2876,7 @@
       <span class="posted">منذ 664 يومًا</span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-text="welder agility as sulay, saudi arabia the welder will be responsible for performing welding and joining activities as required for various construction projects. • read and interpret blueprints, drawings, and welding symbols • perform various types of weldin… لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="welder agility as sulay, saudi arabia the welder will be responsible for performing welding and joining activities as required for various construction projects. • read and interpret blueprints, drawings, and welding symbols • perform various types of weldin… لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">A</div>
       <div>
@@ -2204,6 +2893,25 @@
     <div class="job-card__foot">
       <span class="salary is-empty">التفاصيل في الإعلان</span>
       <span class="posted">منذ 901 يومًا</span>
+    </div>
+  </article>
+<article class="job-card" data-country="السعودية" data-cat="education" data-type="دوام كامل" data-lang="ar" data-text="assistant teacher مساعدة معلم abc center riyadh, saudi arabia معلمة مساعدة لديها القدرة على التفاعل مع الأطفال في منطقة الألعاب وداخل الصف،، تستطيع تنظيم أنشطة مشوقة للأطفال… تعليم">
+    <div class="job-card__head">
+      <div class="avatar" aria-hidden="true">AC</div>
+      <div>
+        <h3><a dir="auto" href="jobs/wk-abc-center-a54923ef6d.html">Assistant teacher مساعدة معلم</a></h3>
+        <p class="job-card__meta">ABC Center · Riyadh, Saudi Arabia</p>
+      </div>
+    </div>
+    <p class="job-card__summary" dir="auto">معلمة مساعدة لديها القدرة على التفاعل مع الأطفال في منطقة الألعاب وداخل الصف،، تستطيع تنظيم أنشطة مشوقة للأطفال…</p>
+    <div class="job-card__tags">
+      <span class="tag tag--brand">تعليم</span>
+      <span class="tag">دوام كامل</span>
+      <span class="tag">السعودية</span>
+    </div>
+    <div class="job-card__foot">
+      <span class="salary is-empty">التفاصيل في الإعلان</span>
+      <span class="posted">منذ 1469 يومًا</span>
     </div>
   </article>
       </div>
