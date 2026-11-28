@@ -10,6 +10,26 @@ const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
 const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
 import { titleAr } from './src/titles.mjs';
 for (const j of jobs) { const r = titleAr(j.title); j.titleAr = r.ok ? r.ar : ''; }
+// ---- تنظيف أسماء الشركات والمدن ----
+const CO_FIX = { EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
+const cleanCompany = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO_FIX[c]; c = c.replace(/\s+\d+$/, ''); if (/^[A-Za-z]+$/.test(c) && /[a-z][A-Z]/.test(c) && !/^[A-Z]+[a-z]*[A-Z]+$/.test(c)) c = c.replace(/([a-z])([A-Z])/g, '$1 $2'); return c; };
+const CITY_AR = { 'dubai': 'دبي', 'abu dhabi': 'أبوظبي', 'sharjah': 'الشارقة', 'ajman': 'عجمان', 'ras al khaimah': 'رأس الخيمة', 'fujairah': 'الفجيرة', 'al ain': 'العين', 'riyadh': 'الرياض', 'jeddah': 'جدة', 'dammam': 'الدمام', 'khobar': 'الخبر', 'al khobar': 'الخبر', 'jubail': 'الجبيل', 'al jubail': 'الجبيل', 'makkah': 'مكة المكرمة', 'mecca': 'مكة المكرمة', 'madinah': 'المدينة المنورة', 'al madinah': 'المدينة المنورة', 'medina': 'المدينة المنورة', 'abha': 'أبها', 'neom': 'نيوم', 'dhahran': 'الظهران', 'doha': 'الدوحة', 'manama': 'المنامة', 'muscat': 'مسقط', 'kuwait': 'الكويت', 'kuwait city': 'مدينة الكويت', 'al ahmadi': 'الأحمدي', 'al ahmadi governorate of kuwait': 'الأحمدي', 'jazan': 'جازان', 'rabigh': 'رابغ', 'al hofuf': 'الهفوف', 'khafji': 'الخفجي', 'thuwal': 'ثول', 'riffa': 'الرفاع', 'sitra': 'سترة', 'al hidd': 'الحد', 'salmabad': 'سلماباد', 'badr': 'بدر', 'yanbu': 'ينبع', 'jebel ali': 'جبل علي', 'taif': 'الطائف', 'tabuk': 'تبوك', 'abqaiq': 'بقيق', 'salmiya': 'السالمية', 'hawalli': 'حولي' };
+const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahrain|oman|gcc|remote)$/i;
+const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
+const cleanCity = (raw, country) => {
+  let c = String(raw || '').split(/[|\/]/)[0].replace(/,\s*[a-z]{2}$/i, '').split(',')[0].trim().toLowerCase().replace(/\s+/g, ' ');
+  c = c.replace(/\b(office|remote|uae|saudi arabia|saudi|united arab emirates|street|hq)\b/g, '').replace(/\s+/g, ' ').trim();
+  if (CITY_AR[c]) return CITY_AR[c];
+  { const hit = Object.keys(CITY_AR).filter((k) => k.length > 3 && c.includes(k)).sort((a, b) => b.length - a.length)[0]; if (hit && c.split(' ').length <= 4) return CITY_AR[hit]; }
+  if (!c || CTRY_WORD.test(c) || /^[a-z]{2}$/.test(c) || !country) return country || 'الخليج';
+  if (/london|^uk$|new york|singapore|india|middle east|all cities|industrial area/.test(c)) return country;
+  return c.replace(/\b\w/g, (m) => m.toUpperCase());
+};
+for (const j of jobs) {
+  j.company = cleanCompany(j.company);
+  j.city = cleanCity(j.city, j.country === 'عن بعد' ? '' : j.country);
+  j.thin = (j.paragraphs || []).join(' ').length < 200;
+}
 const CATS = site.categories;
 const catName = (id) => CATS.find((c) => c.id === id)?.ar || 'أخرى';
 
@@ -124,7 +144,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
   </div>
 </footer>`;
 
-function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website' }) {
+function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website', noindex = false }) {
   const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -132,7 +152,7 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}" />
+<meta name="description" content="${esc(desc)}" />${noindex ? '\n<meta name="robots" content="noindex, follow" />' : ''}
 <meta name="theme-color" content="#0e7c66" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="${ogType}" />
@@ -397,7 +417,7 @@ for (const j of jobs) {
       <div>
         <div class="panel">
           <h2>تفاصيل الوظيفة</h2>
-          ${bodyHtml || `<p dir="auto">${esc(j.summary)}</p><p>التفاصيل الكاملة موجودة في صفحة الإعلان الأصلي.</p>`}
+          ${bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}، ${esc(j.city)}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`}
           <div class="apply-box">
             <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
             <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
@@ -437,7 +457,7 @@ for (const j of jobs) {
       body,
       rel: '../',
       canonical: `${site.baseUrl}/jobs/${j.id}.html`,
-      jsonld,
+      jsonld, noindex: !!j.thin,
     })
   );
 }
@@ -731,11 +751,12 @@ const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
+const sitemapJobs = jobs.filter((j) => !j.thin);
 const jobMaps = [];
-for (let i = 0; i * JOBS_PER_MAP < jobs.length; i++) {
+for (let i = 0; i * JOBS_PER_MAP < sitemapJobs.length; i++) {
   const name = `sitemap-jobs-${i + 1}.xml`;
   jobMaps.push(name);
-  fs.writeFileSync(path.join(OUT, name), urlset(jobs.slice(i * JOBS_PER_MAP, (i + 1) * JOBS_PER_MAP).map((j) => [`${site.baseUrl}/jobs/${j.id}.html`, j.posted || TODAY])));
+  fs.writeFileSync(path.join(OUT, name), urlset(sitemapJobs.slice(i * JOBS_PER_MAP, (i + 1) * JOBS_PER_MAP).map((j) => [`${site.baseUrl}/jobs/${j.id}.html`, j.posted || TODAY])));
 }
 const maps = ['sitemap-pages.xml', ...jobMaps];
 fs.writeFileSync(
