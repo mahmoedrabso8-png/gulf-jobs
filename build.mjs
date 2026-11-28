@@ -30,6 +30,8 @@ for (const j of jobs) {
   j.city = cleanCity(j.city, j.country === 'عن بعد' ? '' : j.country);
   j.thin = (j.paragraphs || []).join(' ').length < 200;
 }
+// بريد التواصل: يُركَّب بالجافاسكربت لتقليل الجمع الآلي، مع بديل نصي مُشوَّش
+const mailWidget = (label = '') => `<span class="mail-js" data-u="zza570310" data-d="gmail.com" data-l="${esc(label)}"><noscript>zza570310 [at] gmail [dot] com</noscript></span>`;
 const CATS = site.categories;
 const catName = (id) => CATS.find((c) => c.id === id)?.ar || 'أخرى';
 
@@ -108,7 +110,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -134,6 +136,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
       <div>
         <h3>معلومات</h3>
         <a href="${rel}about.html">عن الموقع وكيف نجمع الوظائف</a>
+        <a href="${rel}contact.html">تواصل معنا</a>
         <a href="${rel}privacy.html">سياسة الخصوصية</a>
         <p>التقديم يتم على موقع الشركة الأصلي.</p>
       </div>
@@ -474,7 +477,7 @@ for (const j of jobs) {
         </div>
         <div class="panel">
           <h2>تنبيه من الاحتيال</h2>
-          <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه.</p>
+          <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه، وأبلغنا عنه من صفحة <a href="../contact.html">تواصل معنا</a>.</p>
           <p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>
         </div>
         <div class="panel guides-box"><h2>أدلة تفيدك قبل التقديم</h2><ul class="guide-links">
@@ -762,10 +765,29 @@ for (const l of ['ar', 'en']) {
 <li>تاريخ النشر المعروض هو التاريخ الذي يعطيه المصدر. وبعض المصادر تعطي تاريخ آخر تعديل.</li></ul>
 <h2>المحتوى الإرشادي</h2><p>المقالات وصفحات المنح والتأشيرات مبنية على مصادر رسمية مذكورة في أسفل كل صفحة مع تاريخ آخر مراجعة. نكتب "لم يُعلن بعد" عندما لا يكون الموعد معلنًا، ولا نخمّن مواعيد أو رسومًا.</p>
 <h2>تنبيه من الاحتيال</h2><p>لا تدفع أي مبلغ لأي جهة مقابل وظيفة أو مقابلة أو تأشيرة. تأكد أن رابط التقديم يقود إلى موقع الشركة نفسه، ولا ترسل بيانات جواز السفر أو الحساب البنكي قبل التأكد من العرض الرسمي.</p>
-<h2>إزالة الإعلان</h2><p>تختفي الوظيفة تلقائيًا من الموقع عند سحبها من صفحة التوظيف الأصلية للشركة خلال ساعات.</p>
+<h2>تصحيح أو إزالة إعلان</h2><p>تختفي الوظيفة تلقائيًا من الموقع عند سحبها من صفحة التوظيف الأصلية للشركة خلال ساعات. وإن وجدت خطأ في إعلان أو تريد إزالة إعلان يخص شركتك فراسلنا من صفحة <a href="contact.html">تواصل معنا</a>.</p>
 <h2>الإعلانات والخصوصية</h2><p>يعرض الموقع إعلانات Google AdSense. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
 </div></div></main>`;
   fs.writeFileSync(path.join(OUT, 'about.html'), page({ title: `عن الموقع وكيف نجمع الوظائف | ${site.brand.nameAr}`, desc: 'كيف يجمع الموقع إعلانات الوظائف من صفحات التوظيف الرسمية للشركات في الخليج، وكيف نحدد الدولة ونستبعد الإعلانات القديمة، وتنبيه من الاحتيال.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `عن ${site.brand.nameAr}`, url, inLanguage: 'ar' }] }));
+  extraSitemapPages.push([url, TODAY]);
+}
+
+
+// ---------- تواصل معنا ----------
+{
+  const url = `${site.baseUrl}/contact.html`;
+  const body = `<main>
+<section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / تواصل معنا</div><h1>تواصل معنا</h1></div></section>
+<div class="container"><div class="panel prose" style="margin-top:20px">
+<p>للتصحيحات وطلبات إزالة الإعلانات والإبلاغ عن إعلان مريب أو أي استفسار، راسلنا على البريد التالي:</p>
+<p class="contact-mail">${mailWidget()}</p>
+<h2>ماذا نفعل بالرسالة</h2><ul>
+<li><b>تصحيح بيانات إعلان:</b> اذكر رابط صفحة الوظيفة عندنا وما الخطأ. نراجعه مع الإعلان الأصلي.</li>
+<li><b>إزالة إعلان:</b> إن كنت صاحب العمل وتريد إزالة إعلان، اذكر رابط الصفحة. الإعلان يختفي أيضًا تلقائيًا حين تسحبه من صفحة التوظيف عندك.</li>
+<li><b>إعلان مريب أو احتيال:</b> أرسل الرابط ولا تدفع شيئًا لأي جهة.</li></ul>
+<p>نقرأ الرسائل بالعربية والإنجليزية. لا نستقبل سيرًا ذاتية للتوظيف: التقديم يتم دائمًا على موقع الشركة الأصلي. اقرأ أيضًا <a href="about.html">كيف نجمع الوظائف</a>.</p>
+</div></div></main>`;
+  fs.writeFileSync(path.join(OUT, 'contact.html'), page({ title: `تواصل معنا | ${site.brand.nameAr}`, desc: 'تواصل مع فريق الموقع لتصحيح إعلان أو إزالته أو الإبلاغ عن إعلان مريب.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: 'تواصل معنا', url, inLanguage: 'ar' }] }));
   extraSitemapPages.push([url, TODAY]);
 }
 

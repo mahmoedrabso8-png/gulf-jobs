@@ -196,3 +196,14 @@
     });
   }
 })();
+
+// بريد التواصل: يُركَّب هنا لتقليل الجمع الآلي
+document.querySelectorAll('.mail-js').forEach(function (el) {
+  var a = document.createElement('a');
+  var addr = el.dataset.u + '@' + el.dataset.d;
+  a.href = 'mailto:' + addr;
+  a.textContent = el.dataset.l || addr;
+  a.setAttribute('dir', 'ltr');
+  el.textContent = '';
+  el.appendChild(a);
+});

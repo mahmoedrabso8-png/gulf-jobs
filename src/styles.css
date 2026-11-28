@@ -497,3 +497,6 @@ table.terms th { background: #f3f7f6; font-weight: 800; }
 
 .elig-box { border-color: #f1d9a8; background: #fffaf0; }
 .elig-box ul { display: grid; gap: 8px; }
+
+.contact-mail { font-size: 1.25rem; font-weight: 800; }
+.contact-mail a { color: var(--brand-dark); }
