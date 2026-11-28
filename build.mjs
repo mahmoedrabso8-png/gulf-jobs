@@ -488,6 +488,7 @@ fs.writeFileSync(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e7c66"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="17" width="26" height="20" rx="3"/><path d="M19 17v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M11 26h26"/></g></svg>`
 );
 fs.writeFileSync(path.join(OUT, 'ads.txt'), 'google.com, pub-1982414703735990, DIRECT, f08c47fec0942fa0\n');
+fs.writeFileSync(path.join(OUT, 'google6238420309e24f36.html'), 'google-site-verification: google6238420309e24f36.html');
 fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`
