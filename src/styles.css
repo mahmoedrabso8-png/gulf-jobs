@@ -220,7 +220,7 @@ img { max-width: 100%; }
 
 /* ---------- التذييل ---------- */
 .site-footer { background: #fff; border-top: 1px solid var(--line); padding: 44px 0 28px; margin-top: 20px; }
-.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 28px; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
 .footer-grid h3 { font-size: .9rem; margin: 0 0 12px; }
 .footer-grid a, .footer-grid p { display: block; color: var(--muted); font-size: .88rem; margin: 0 0 8px; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .8rem; }

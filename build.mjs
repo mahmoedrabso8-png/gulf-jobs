@@ -110,7 +110,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://tools.maelumatii.com/">Tools</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -139,6 +139,12 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <a href="${rel}contact.html">تواصل معنا</a>
         <a href="${rel}privacy.html">سياسة الخصوصية</a>
         <p>التقديم يتم على موقع الشركة الأصلي.</p>
+      </div>
+      <div>
+        <h3>مواقعنا (معلوماتي)</h3>
+        <a href="https://www.maelumatii.com/">أسعار الذهب اليوم</a>
+        <a href="https://mobiles.maelumatii.com/">أسعار الموبايلات</a>
+        <a href="https://tools.maelumatii.com/">أدوات: مواقيت الصلاة والعملات</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -599,6 +605,7 @@ function landingPage({ file, cid, cc, h1, title, desc, list, intro, extraLinks, 
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
     ${marketNotes(list)}
+    ${cc ? `<div class="panel"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
     ${cid ? `<div class="panel"><h2>نصائح للتقديم في مجال ${esc(catName(cid))}</h2>${(CAT_GUIDE[cid] || CAT_GUIDE.other).map((t) => `<p>${esc(t)}</p>`).join('')}<p>اقرأ أيضًا: <a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> · <a href="../articles/cover-letter-guide.html">خطاب التقديم</a> · <a href="../articles/interview-preparation.html">التحضير للمقابلة</a> · <a href="../articles/salary-negotiation.html">التفاوض على الراتب</a> · <a href="../guides/job-ad-terms.html">مصطلحات الإعلانات</a></p></div>` : ''}
     ${cc === 'الإمارات' ? `<div class="panel"><h2>قبل التقديم في الإمارات</h2><p>مقالاتنا المبنية على مصادر حكومية رسمية: <a href="../articles/uae-job-offer-contract-work-permit.html">عرض العمل والعقد وتصريح العمل</a> · <a href="../articles/uae-end-of-service-gratuity.html">مكافأة نهاية الخدمة</a>.</p></div>` : ''}
     ${cc === 'السعودية' ? `<div class="panel"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
@@ -691,6 +698,7 @@ for (const a of articles) {
   <div class="container"><div class="panel prose">
     <p><b>${esc(t.intro)}</b></p>
     ${t.sections.map((sec) => `<h2>${esc(sec.h)}</h2>${(sec.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${sec.ul && sec.ul.length ? `<ul>${sec.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
+    ${['salary-negotiation', 'uae-end-of-service-gratuity', 'saudi-end-of-service-and-transfer'].includes(a.slug) ? (l === 'ar' ? `<p>إذا كنت ستحوّل جزءًا من راتبك أو مكافأتك إلى بلدك، فقارن الطرق والرسوم في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس من الخليج</a> على معلوماتي.</p>` : `<p>If you plan to send part of your pay home, compare the options on the <a href="https://www.maelumatii.com/tahweel-folous/">money transfer page</a> (Arabic) on Maelumatii.</p>`) : ''}
     ${sourcesHtml(a, l)}
     <p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'أنشئ سيرتك الذاتية الآن' : 'Build your CV now'}</a></p>
   </div>

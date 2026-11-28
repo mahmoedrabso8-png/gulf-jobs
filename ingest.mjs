@@ -87,6 +87,19 @@ function matchCategory(title = '') {
   return 'other';
 }
 
+// تصنيف احتياطي من نص الإعلان: أكثر فئة تكراراً (حد أدنى 3 إصابات)، بدون القواعد العامة
+function matchCategoryDesc(text = '') {
+  const t = ' ' + text.toLowerCase().slice(0, 2500) + ' ';
+  let best = 'other', bestN = 2;
+  for (const c of CATEGORY_RULES) {
+    if (c.id === 'other' || c.id === 'tech2') continue;
+    const kws = c.kw.filter((k) => k.length > 3);
+    const n = kws.reduce((a, k) => a + (kwHit(t, k) ? 1 : 0), 0);
+    if (n > bestN) { best = c.id; bestN = n; }
+  }
+  return best;
+}
+
 // عمر الإعلان الأقصى بالأيام: الأقدم يُستبعد من القوائم والخريطة والصفحات
 const MAX_AGE_DAYS = 90;
 const ageDays = (d) => (d ? (Date.now() - new Date(d).getTime()) / 864e5 : 0);
@@ -278,6 +291,7 @@ const adapters = {
 // ---------- التشغيل ----------
 const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountry: {} };
 const seen = new Set();
+const seenRole = new Set();
 const jobs = [];
 
 for (const src of sources) {
@@ -308,7 +322,10 @@ for (const src of sources) {
           if (descCountryMismatch(country, paragraphs.join(' '))) continue;
         } catch {}
       }
-      const cat = (() => { const c = matchCategory(j.title); return c !== 'other' ? c : matchCategory(j.department || ''); })();
+      const cat = (() => { let c = matchCategory(j.title); if (c === 'other') c = matchCategory(j.department || ''); if (c === 'other') c = matchCategoryDesc(paragraphs.join(' ')); return c; })();
+      const roleKey = [j.company, j.title, (j.location || "").split(",")[0]].map((x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
+      if (seenRole.has(roleKey)) { line.dup = (line.dup || 0) + 1; continue; }
+      seenRole.add(roleKey);
       jobs.push({
         id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
         title: j.title.trim(),
