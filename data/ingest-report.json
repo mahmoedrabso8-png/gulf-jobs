@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T19:04:23.832Z",
+  "runAt": "2026-11-28T19:28:20.300Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -695,9 +695,9 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 20,
+      "kept": 22,
       "error": "",
-      "dup": 1
+      "dup": 3
     },
     {
       "source": "workable:horizontal-digital",
@@ -1331,9 +1331,9 @@
       "old": 3
     }
   ],
-  "jobs": 1357,
+  "jobs": 1359,
   "byCountry": {
-    "الإمارات": 762,
+    "الإمارات": 764,
     "الكويت": 26,
     "السعودية": 475,
     "عُمان": 17,
