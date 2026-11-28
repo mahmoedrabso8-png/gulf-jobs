@@ -43,6 +43,10 @@ const daysAgo = (iso) => {
   return `منذ ${diff} يومًا`;
 };
 
+const CSLUG = { 'الإمارات': 'uae', 'السعودية': 'saudi', 'الكويت': 'kuwait', 'قطر': 'qatar', 'البحرين': 'bahrain', 'عُمان': 'oman' };
+const CEN = { uae: 'UAE', saudi: 'Saudi Arabia', kuwait: 'Kuwait', qatar: 'Qatar', bahrain: 'Bahrain', oman: 'Oman' };
+const TODAY = new Date().toISOString().slice(0, 10);
+const addDays = (iso, n) => new Date(new Date(iso + 'T00:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const initials = (s = '') => {
   const t = s.trim();
@@ -103,9 +107,10 @@ const footer = (rel) => `
   </div>
 </footer>`;
 
-function page({ title, desc, body, rel = '', canonical = '', jsonld = null }) {
+function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website' }) {
+  const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -113,12 +118,15 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null }) {
 <meta name="description" content="${esc(desc)}" />
 <meta name="theme-color" content="#0e7c66" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
-<meta property="og:type" content="website" />
+<meta property="og:type" content="${ogType}" />
+<meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}" />
+<meta name="twitter:card" content="summary" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:site_name" content="${site.brand.nameAr}" />
-${canonical ? `<link rel="canonical" href="${canonical}" />` : ''}
-${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+${canonical ? `<link rel="canonical" href="${canonical}" />\n<meta property="og:url" content="${canonical}" />` : ''}
+${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`).join('\n')}
+${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -134,12 +142,12 @@ ${footer(rel)}
 </html>`;
 }
 
-function card(j) {
+function card(j, rel = '') {
   return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc((j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
       <div class="avatar" aria-hidden="true">${esc(initials(j.company))}</div>
       <div>
-        <h3><a dir="auto" href="jobs/${j.id}.html">${esc(j.title)}</a></h3>
+        <h3><a dir="auto" href="${rel}jobs/${j.id}.html">${esc(j.title)}</a></h3>
         <p class="job-card__meta">${esc(j.company)} · ${esc(j.city)}</p>
       </div>
     </div>
@@ -157,6 +165,7 @@ function card(j) {
 }
 
 // ---------- الرئيسية ----------
+const HOME_N = 36;
 const countryOrder = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const byCountry = {};
 for (const j of jobs) byCountry[j.country] = (byCountry[j.country] || 0) + 1;
@@ -164,7 +173,7 @@ const countryCards = countryOrder
   .map((c) => {
     const n = byCountry[c] || 0;
     const label = n ? `${n} وظيفة` : 'قريبًا';
-    return `<a class="country-card${n ? '' : ' is-empty'}" href="#jobs" data-country-jump="${esc(c)}">${esc(c)} <span>${label}</span></a>`;
+    return `<a class="country-card${n ? '' : ' is-empty'}" href="${n ? `country/${CSLUG[c]}.html` : '#countries'}">${esc(c)} <span>${label}</span></a>`;
   })
   .join('');
 
@@ -234,8 +243,9 @@ const indexBody = `
         <span class="toolbar__count" id="count">${jobs.length} وظيفة</span>
       </div>
       <div class="jobs-grid" id="grid">
-        ${jobs.map(card).join('\n')}
+        ${jobs.slice(0, HOME_N).map((j) => card(j)).join('\n')}
       </div>
+      <div class="more-wrap"><a class="btn btn--ghost" id="moreBtn" href="country/uae.html">عرض كل الوظائف (${jobs.length})</a></div>
       <div class="empty" id="empty" hidden>لا توجد وظائف مطابقة للبحث. جرّب كلمة أخرى أو أزل الفلاتر.</div>
     </div>
   </section>
@@ -276,12 +286,16 @@ fs.writeFileSync(
     desc: `وظائف الخليج محدَّثة: الإمارات والسعودية والكويت وقطر والبحرين وعُمان. ابحث عن وظيفتك وقدّم على الإعلان الأصلي.`,
     body: indexBody,
     canonical: site.baseUrl + '/',
+    jsonld: [
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: site.brand.nameAr, alternateName: site.brand.nameEn, url: site.baseUrl + '/', inLanguage: 'ar' },
+      { '@context': 'https://schema.org', '@type': 'Organization', name: site.brand.nameAr, url: site.baseUrl + '/', logo: site.baseUrl + '/favicon.svg' },
+    ],
   })
 );
 
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
-  const related = jobs.filter((x) => x.id !== j.id && x.category === j.category).slice(0, 3);
+  const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
   const paras = (j.paragraphs || []).filter((p) => p && p.length > 1);
   const cleanEmoji = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
   let bodyHtml = '';
@@ -300,27 +314,43 @@ for (const j of jobs) {
   }
   flushList();
 
-  const jsonld = {
+  const jobUrl = site.baseUrl + `/jobs/${j.id}.html`;
+  const cslug = CSLUG[j.country];
+  const plain = paras.join('\n');
+  const posting = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
     title: j.title,
-    description: esc(paras.join(' ').slice(0, 4000) || j.summary),
-    datePosted: j.posted || undefined,
+    description: plain.slice(0, 5000) || j.summary,
+    identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
+    datePosted: j.posted || TODAY,
+    validThrough: addDays(j.posted || TODAY, 60) + 'T23:59:59+00:00',
     employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
     hiringOrganization: { '@type': 'Organization', name: j.company },
     jobLocation: {
       '@type': 'Place',
       address: { '@type': 'PostalAddress', addressLocality: j.city, addressCountry: j.countryCode || undefined },
     },
-    url: site.baseUrl + `/jobs/${j.id}.html`,
+    url: jobUrl,
     directApply: false,
   };
+  if (j.remote) posting.jobLocationType = 'TELECOMMUTE';
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' },
+      ...(cslug ? [{ '@type': 'ListItem', position: 2, name: `وظائف ${j.country}`, item: `${site.baseUrl}/country/${cslug}.html` }] : []),
+      { '@type': 'ListItem', position: cslug ? 3 : 2, name: j.title, item: jobUrl },
+    ],
+  };
+  const jsonld = [posting, crumbs];
 
   const body = `
 <main>
   <section class="job-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../index.html#jobs">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${cslug ? `<a href="../country/${cslug}.html">وظائف ${esc(j.country)}</a> / ` : ''}<a href="../category/${j.category}.html">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
       <h1 dir="auto">${esc(j.title)}</h1>
       <div class="job-hero__meta">
         <span>${esc(j.company)}</span>
@@ -345,7 +375,7 @@ for (const j of jobs) {
           <p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>
         </div>
         ${AD}
-        ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map(card).join('')}</div></div>` : ''}
+        ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
       </div>
       <aside class="aside">
         <div class="panel">
@@ -370,8 +400,9 @@ for (const j of jobs) {
   fs.writeFileSync(
     path.join(OUT, 'jobs', `${j.id}.html`),
     page({
-      title: `${j.title} — ${j.company} | ${site.brand.nameAr}`,
-      desc: j.summary.slice(0, 155),
+      title: `${j.title} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
+      desc: `وظيفة ${j.title} لدى ${j.company} في ${j.city || ''}${j.country ? '، ' + j.country : ''}. ${j.summary}`.replace(/\s+/g, ' ').slice(0, 158),
+      ogType: 'article',
       body,
       rel: '../',
       canonical: `${site.baseUrl}/jobs/${j.id}.html`,
@@ -379,6 +410,96 @@ for (const j of jobs) {
     })
   );
 }
+
+
+// ---------- صفحات الدول والتخصصات ----------
+fs.mkdirSync(path.join(OUT, 'country'), { recursive: true });
+fs.mkdirSync(path.join(OUT, 'category'), { recursive: true });
+const LAND_N = 120;
+const extraSitemapPages = [];
+const topCompanies = (list, n = 8) => {
+  const m = {};
+  for (const j of list) m[j.company] = (m[j.company] || 0) + 1;
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n);
+};
+function landingPage({ file, h1, title, desc, list, intro, extraLinks, crumbName, crumbUrl }) {
+  const comps = topCompanies(list);
+  const body = `
+<main>
+  <section class="job-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${esc(crumbName)}</div>
+      <h1>${esc(h1)}</h1>
+      <div class="job-hero__meta"><span>${list.length} وظيفة</span><span>·</span><span>${new Set(list.map((j) => j.company)).size} شركة</span></div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="panel" style="margin-top:20px"><p>${esc(intro)}</p>
+      ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
+    </div>
+    <div class="jobs-grid" style="margin-top:20px">${list.slice(0, LAND_N).map((j) => card(j, '../')).join('\n')}</div>
+    ${list.length > LAND_N ? `<p class="coverage-note">يعرض هذا الصفحة أحدث ${LAND_N} وظيفة من ${list.length}. استخدم البحث في <a href="../index.html#jobs">الصفحة الرئيسية</a> للوصول لبقية الوظائف.</p>` : ''}
+    ${AD}
+    <div class="panel"><h2>تصفح حسب</h2><p>${extraLinks}</p></div>
+  </div>
+</main>`;
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' },
+      { '@type': 'ListItem', position: 2, name: crumbName, item: crumbUrl },
+    ],
+  };
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: list.slice(0, 20).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
+  };
+  fs.writeFileSync(path.join(OUT, file), page({ title, desc, body, rel: '../', canonical: crumbUrl, jsonld: [crumbs, itemList] }));
+}
+const countryLinks = countryOrder.filter((c) => byCountry[c]).map((c) => `<a href="../country/${CSLUG[c]}.html">وظائف ${esc(c)}</a>`).join(' · ');
+const catLinks = presentCats.map((c) => `<a href="../category/${c}.html">${esc(catName(c))}</a>`).join(' · ');
+const landingUrls = [];
+for (const c of countryOrder) {
+  const list = jobs.filter((j) => j.country === c);
+  if (!list.length) continue;
+  const url = `${site.baseUrl}/country/${CSLUG[c]}.html`;
+  landingUrls.push(url);
+  landingPage({
+    file: `country/${CSLUG[c]}.html`,
+    h1: `وظائف ${c}`,
+    title: `وظائف ${c} اليوم: ${list.length} وظيفة محدّثة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية للشركات مع رابط التقديم الأصلي.`,
+    list,
+    intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: `وظائف ${c}`,
+    crumbUrl: url,
+  });
+}
+for (const cid of presentCats) {
+  const list = jobs.filter((j) => j.category === cid);
+  const url = `${site.baseUrl}/category/${cid}.html`;
+  landingUrls.push(url);
+  landingPage({
+    file: `category/${cid}.html`,
+    h1: `وظائف ${catName(cid)} في الخليج`,
+    title: `وظائف ${catName(cid)} في دول الخليج: ${list.length} وظيفة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة في مجال ${catName(cid)} في الإمارات والسعودية وقطر والبحرين والكويت وعُمان، مع رابط التقديم الأصلي لكل إعلان.`,
+    list,
+    intro: `وظائف مجال ${catName(cid)} المنشورة حاليًا في دول الخليج على صفحات التوظيف الرسمية للشركات.`,
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: `وظائف ${catName(cid)}`,
+    crumbUrl: url,
+  });
+}
+
+// فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
+fs.writeFileSync(
+  path.join(OUT, 'jobs-index.json'),
+  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', s: (j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
+);
 
 // ---------- انشر وظيفة ----------
 const postBody = `
@@ -491,14 +612,22 @@ fs.writeFileSync(path.join(OUT, 'ads.txt'), 'google.com, pub-1982414703735990, D
 fs.writeFileSync(path.join(OUT, 'google6238420309e24f36.html'), 'google-site-verification: google6238420309e24f36.html');
 fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`
+  `User-Agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`
 );
-const urls = [site.baseUrl + '/', site.baseUrl + '/post.html', site.baseUrl + '/privacy.html', ...jobs.map((j) => `${site.baseUrl}/jobs/${j.id}.html`)];
+const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.map(([u, m]) => `  <url><loc>${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
+fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
+const JOBS_PER_MAP = 1000;
+const jobMaps = [];
+for (let i = 0; i * JOBS_PER_MAP < jobs.length; i++) {
+  const name = `sitemap-jobs-${i + 1}.xml`;
+  jobMaps.push(name);
+  fs.writeFileSync(path.join(OUT, name), urlset(jobs.slice(i * JOBS_PER_MAP, (i + 1) * JOBS_PER_MAP).map((j) => [`${site.baseUrl}/jobs/${j.id}.html`, j.posted || TODAY])));
+}
+const maps = ['sitemap-pages.xml', ...jobMaps];
 fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-    .map((u) => `  <url><loc>${u}</loc></url>`)
-    .join('\n')}\n</urlset>\n`
+  `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `  <sitemap><loc>${site.baseUrl}/${m}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`
 );
 
 console.log(`built ${jobs.length} jobs -> ${OUT}`);

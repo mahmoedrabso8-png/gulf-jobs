@@ -5,7 +5,7 @@ const jobs = JSON.parse(fs.readFileSync('data/jobs.json', 'utf8'));
 const seenPath = 'data/seen.json';
 const seen = fs.existsSync(seenPath) ? JSON.parse(fs.readFileSync(seenPath, 'utf8')) : null;
 const now = new Date();
-const today = now.toISOString().slice(0, 10);
+const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(now);
 const first = seen || {};
 for (const j of jobs) if (!first[j.id]) first[j.id] = seen ? now.toISOString() : 'seed';
 const ids = new Set(jobs.map((j) => j.id));
@@ -35,7 +35,7 @@ const out = {
   total_new: fresh.length,
   counts_by_country: counts,
   arabic_count: fresh.filter((j) => j.lang === 'ar').length,
-  items: picked.map((j) => ({ title: j.title, company: j.company, country: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
+  items: picked.map((j) => ({ title: j.title, link: `${BASE}/jobs/${j.id}.html`, country_slug: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], company: j.company, country: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], country_ar: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
 };
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/digest.json', JSON.stringify(out, null, 2));

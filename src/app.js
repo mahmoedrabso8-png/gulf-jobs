@@ -14,15 +14,20 @@
   var grid = document.getElementById('grid');
   if (!grid) return;
 
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.job-card'));
   var q = document.getElementById('q');
   var country = document.getElementById('countryFilter');
   var type = document.getElementById('typeFilter');
   var lang = document.getElementById('langFilter');
   var count = document.getElementById('count');
   var empty = document.getElementById('empty');
+  var moreBtn = document.getElementById('moreBtn');
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-cat]'));
   var activeCat = '';
+  var initialHtml = grid.innerHTML;
+  var initialCount = count ? count.textContent : '';
+  var index = null, loading = null, matches = [], shown = 0, STEP = 48;
+  var CATS = {};
+  chips.forEach(function (c) { if (c.dataset.cat) CATS[c.dataset.cat] = c.textContent; });
 
   function normalize(s) {
     return (s || '')
@@ -36,27 +41,76 @@
       .trim();
   }
 
+  function esc(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function ago(iso) {
+    if (!iso) return '';
+    var d = Math.floor((Date.now() - new Date(iso + 'T00:00:00Z').getTime()) / 86400000);
+    if (d <= 0) return 'اليوم';
+    if (d === 1) return 'منذ يوم';
+    if (d === 2) return 'منذ يومين';
+    if (d < 11) return 'منذ ' + d + ' أيام';
+    return 'منذ ' + d + ' يومًا';
+  }
+
+  function cardHtml(j) {
+    var init = (j.c || 'و').trim().split(/\s+/).slice(0, 2).map(function (p) { return p[0]; }).join('');
+    return '<article class="job-card"><div class="job-card__head"><div class="avatar" aria-hidden="true">' + esc(init) + '</div><div>' +
+      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.t) + '</a></h3><p class="job-card__meta">' + esc(j.c) + ' · ' + esc(j.l) + '</p></div></div>' +
+      '<div class="job-card__tags"><span class="tag tag--brand">' + esc(CATS[j.g] || '') + '</span><span class="tag' + (j.y === 'عن بعد' ? ' tag--remote' : '') + '">' + esc(j.y) + '</span><span class="tag">' + esc(j.k) + '</span></div>' +
+      '<div class="job-card__foot"><span class="salary is-empty">التفاصيل في الإعلان</span><span class="posted">' + esc(ago(j.p)) + '</span></div></article>';
+  }
+
+  function render(append) {
+    var slice = matches.slice(shown, shown + STEP);
+    var html = slice.map(cardHtml).join('');
+    if (append) grid.insertAdjacentHTML('beforeend', html); else grid.innerHTML = html;
+    shown += slice.length;
+    if (count) count.textContent = matches.length + ' وظيفة';
+    if (empty) empty.hidden = matches.length !== 0;
+    if (moreBtn) { moreBtn.hidden = shown >= matches.length; moreBtn.textContent = 'عرض المزيد (' + (matches.length - shown) + ')'; moreBtn.removeAttribute('href'); }
+  }
+
+  function load() {
+    if (index) return Promise.resolve(index);
+    if (!loading) loading = fetch('jobs-index.json').then(function (r) { return r.json(); }).then(function (d) {
+      d.forEach(function (j) { j._s = normalize(j.s); });
+      index = d; return d;
+    });
+    return loading;
+  }
+
   function apply() {
     var term = normalize(q ? q.value : '');
     var c = country ? country.value : '';
     var t = type ? type.value : '';
     var lg = lang ? lang.value : '';
-    var shown = 0;
-
-    cards.forEach(function (card) {
-      var ok = true;
-      if (term && normalize(card.dataset.text).indexOf(term) === -1) ok = false;
-      if (ok && c && card.dataset.country !== c) ok = false;
-      if (ok && t && card.dataset.type !== t) ok = false;
-      if (ok && lg && card.dataset.lang !== lg) ok = false;
-      if (ok && activeCat && card.dataset.cat !== activeCat) ok = false;
-      card.style.display = ok ? '' : 'none';
-      if (ok) shown++;
+    if (!term && !c && !t && !lg && !activeCat) {
+      grid.innerHTML = initialHtml; if (count) count.textContent = initialCount; if (empty) empty.hidden = true;
+      if (moreBtn) { moreBtn.hidden = true; }
+      return;
+    }
+    load().then(function (d) {
+      matches = d.filter(function (j) {
+        if (term && j._s.indexOf(term) === -1) return false;
+        if (c && j.k !== c) return false;
+        if (t && j.y !== t) return false;
+        if (lg && j.a !== lg) return false;
+        if (activeCat && j.g !== activeCat) return false;
+        return true;
+      });
+      shown = 0;
+      render(false);
     });
-
-    if (count) count.textContent = shown + ' وظيفة';
-    if (empty) empty.hidden = shown !== 0;
   }
+
+  if (moreBtn) moreBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+    if (!matches.length) { load().then(function (d) { matches = d.slice(); shown = 0; render(false); }); return; }
+    render(true);
+  });
 
   if (q) q.addEventListener('input', apply);
   if (country) country.addEventListener('change', apply);

@@ -279,3 +279,19 @@ img { max-width: 100%; }
 
 /* زر القائمة يجب أن يظل أبيض على الأخضر */
 .nav a.btn, .nav a.btn:hover { color: #fff; }
+
+/* SEO/UX polish */
+h1, h2, h3, .job-card h3 a, .job-hero h1 { overflow-wrap: anywhere; }
+.job-card, .stat b, .toolbar__count, .country-card span { font-variant-numeric: tabular-nums; }
+.more-wrap { text-align: center; margin-top: 22px; }
+.jobs-grid { min-height: 120px; }
+.prose { max-width: 760px; line-height: 1.95; font-size: 1.05rem; }
+.prose h2 { margin-top: 1.8em; }
+.prose a { color: var(--brand); text-decoration: underline; text-underline-offset: 3px; }
+.sources li { margin-bottom: 6px; overflow-wrap: anywhere; }
+.article-meta { color: var(--muted); font-size: .9rem; margin: 8px 0 0; }
+.articles-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.article-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-sm); }
+.article-card h3 { margin: 0 0 8px; font-size: 1.05rem; line-height: 1.5; }
+.article-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+[dir=ltr] .prose, [dir=ltr] .article-card { text-align: left; }
