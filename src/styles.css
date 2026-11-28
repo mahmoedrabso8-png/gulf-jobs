@@ -503,3 +503,9 @@ table.terms th { background: #f3f7f6; font-weight: 800; }
 
 .market-box { margin-top: 18px; border-color: #cfe5dc; background: #f7fcfa; }
 .market-box ul { display: grid; gap: 8px; }
+
+.more-links { display: grid; gap: 18px; }
+.more-links h3 { font-size: .95rem; margin: 0 0 8px; }
+.link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.link-list a, .hub-links a { color: var(--brand, #0f766e); font-size: .9rem; }
+.orig-ad > summary { cursor: pointer; font-weight: 600; margin-bottom: 10px; }

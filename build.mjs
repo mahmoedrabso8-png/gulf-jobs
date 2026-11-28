@@ -357,6 +357,18 @@ fs.writeFileSync(
 );
 
 
+
+// ---- صفحات الشركات وعناوين فريدة ----
+const slugify = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+const compCount = new Map();
+for (const j of jobs) compCount.set(j.company, (compCount.get(j.company) || 0) + 1);
+const COMP_SLUG = new Map();
+{ const used = new Set();
+  for (const [c, n] of compCount) { if (n < 3 || !slugify(c)) continue; let sl = slugify(c); while (used.has(sl)) sl += '-2'; used.add(sl); COMP_SLUG.set(c, sl); } }
+const titleGroups = new Map();
+for (const j of jobs) { const k = `${j.titleAr || j.title}|${j.company}|${j.city}`.toLowerCase(); (titleGroups.get(k) || titleGroups.set(k, []).get(k)).push(j); }
+for (const g of titleGroups.values()) if (g.length > 1) g.forEach((j) => { j.titleSuffix = ` (رقم ${j.id.slice(-5)})`; });
+
 // ---- ملخص عربي آلي مبني فقط على ما ورد في نص الإعلان ----
 const SKILLS = ['Excel', 'SQL', 'Python', 'Java', 'JavaScript', 'TypeScript', 'React', 'Node.js', 'AWS', 'Azure', 'Kubernetes', 'Docker', 'Power BI', 'Tableau', 'SAP', 'Oracle', 'Salesforce', 'HubSpot', 'AutoCAD', 'Revit', 'Primavera', 'MS Project', 'Figma', 'Photoshop', 'Illustrator', 'SEO', 'Google Analytics', 'CRM', 'ERP', 'IFRS', 'PMP', 'CPA', 'ACCA', 'CFA', 'Agile', 'Scrum', 'Jira', 'Go', 'Kotlin', 'Swift', 'PHP', 'C++', '.NET', 'Linux', 'Terraform', 'Excel'];
 const skillRe = (k) => new RegExp('(^|[^A-Za-z0-9+#.])' + k.replace(/[.+]/g, '\\$&') + '(?![A-Za-z0-9+#])', k === 'Go' ? '' : 'i');
@@ -403,17 +415,29 @@ function eligibility(j) {
 }
 
 // ---- دليل الوظيفة: محتوى منظم مبني على بيانات الإعلان فقط ----
-function keyDuties(j) {
+function sectionLines(j, startRe, stopRe) {
   const ps = (j.paragraphs || []).map((x) => x.replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
-  const i = ps.findIndex((p) => p.length < 60 && /responsib|duties|what you.?ll do|the role|key tasks|your role|المهام|المسؤوليات/i.test(p));
+  const i = ps.findIndex((p) => p.length < 60 && startRe.test(p));
   if (i < 0) return [];
   const out = [];
-  for (const p of ps.slice(i + 1, i + 12)) {
-    if (p.length < 60 && /qualif|requirement|skills|about you|what we offer|benefits|المؤهلات|المتطلبات/i.test(p)) break;
+  for (const p of ps.slice(i + 1, i + 14)) {
+    if (p.length < 60 && stopRe.test(p)) break;
     if (p.length >= 25 && p.length <= 220) out.push(p);
-    if (out.length >= 4) break;
+    if (out.length >= 3) break;
   }
   return out;
+}
+const DUTY_RE = /responsib|duties|what you.?ll do|the role|key tasks|your role|المهام|المسؤوليات/i;
+const REQ_RE = /qualif|requirement|about you|what you.?ll bring|what we.?re looking|skills|experience|المؤهلات|المتطلبات/i;
+const keyDuties = (j) => sectionLines(j, DUTY_RE, REQ_RE);
+const keyReqs = (j) => sectionLines(j, REQ_RE, /benefit|what we offer|about us|why join|apply|المزايا/i);
+const AR_TR = fs.existsSync(path.join(DATA, 'ar-translations.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-translations.json'), 'utf8')) : {};
+// ترجمة سطر إعلان إنجليزي: نستخدم الترجمة المخزنة فقط إذا كان النص الإنجليزي مطابقًا تمامًا
+const trLine = (en) => AR_TR[en] || '';
+function arLines(j) {
+  const d = keyDuties(j).map(trLine).filter(Boolean);
+  const r = keyReqs(j).map(trLine).filter(Boolean);
+  return { d, r, n: d.length + r.length };
 }
 function roleGuide(j) {
   const sm = Object.fromEntries(arSummary(j));
@@ -423,7 +447,8 @@ function roleGuide(j) {
   if (sm['المؤهل المذكور']) who.push(`مؤهل: ${sm['المؤهل المذكور']}`);
   if (sm['اللغات المذكورة']) who.push(`لغات: ${sm['اللغات المذكورة']}`);
   if (sm['أدوات ومهارات مذكورة']) who.push(`أدوات: ${sm['أدوات ومهارات مذكورة']}`);
-  const duties = keyDuties(j);
+  const tl = j.lang === 'ar' ? null : arLines(j);
+  const duties = tl ? tl.d : keyDuties(j);
   const where = `${j.city}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + j.country : ''}`;
   const steps = [
     'افتح الإعلان الأصلي عبر زر التقديم واقرأه كاملًا، فهو المرجع الوحيد للشروط.',
@@ -432,7 +457,8 @@ function roleGuide(j) {
   ];
   return `<div class="panel role-guide"><h2>عن الوظيفة ولمن تناسب</h2>
     <p><b>${esc(j.titleAr || j.title)}</b> لدى ${esc(j.company)}، في ${esc(where)}، ${esc(j.type)}${j.remote ? '، ويذكر الإعلان العمل عن بعد' : ''}. الوظيفة ضمن مجال «${esc(catName(j.category))}».</p>
-    ${duties.length ? `<h3>أبرز المهام كما ذكرها الإعلان</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
+    ${duties.length ? `<h3>أبرز المهام${tl ? ' (ترجمة عربية لأسطر الإعلان)' : ' كما ذكرها الإعلان'}</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
+    ${tl && tl.r.length ? `<h3>أبرز المتطلبات (ترجمة عربية لأسطر الإعلان)</h3><ul>${tl.r.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${who.length ? `<h3>ما الذي يذكره الإعلان عن المتقدم</h3><ul>${who.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : '<p>لم يحدد الإعلان خبرة أو مؤهلًا بشكل واضح، راجع النص الأصلي.</p>'}
     <h3>خطوات التقديم</h3><ol>${steps.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
     <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
@@ -442,7 +468,7 @@ function roleGuide(j) {
 for (const j of jobs) {
   const len = (j.paragraphs || []).join(' ').length;
   const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
-  j.facts = facts; j.lowValue = j.thin || (j.lang === 'ar' ? len < 600 || facts < 2 : len < 1500 || facts < 4);
+  j.facts = facts; j.arN = j.lang === 'ar' ? 99 : arLines(j).n; j.lowValue = j.thin || (j.lang === 'ar' ? len < 600 || facts < 2 : len < 1500 || facts < 4 || j.arN < 3);
 }
 
 // ---------- صفحات الوظائف ----------
@@ -530,7 +556,8 @@ for (const j of jobs) {
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
         <div class="panel">
           <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
-          ${bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}، ${esc(j.city)}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`}
+          ${j.lang === 'en' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad"><summary>عرض نص الإعلان الأصلي بالإنجليزية</summary>${bodyHtml}</details>` : ''}
+          ${!(j.lang === 'en' && j.arN >= 3 && bodyHtml) ? (bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}، ${esc(j.city)}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`) : ''}
           <div class="apply-box">
             <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
             <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
@@ -551,6 +578,18 @@ for (const j of jobs) {
           <li><a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a></li>
         </ul></div>
         ${AD}
+        ${(() => {
+          const L = (x) => `<li><a dir="auto" href="${x.id}.html">${esc(x.titleAr || x.title)}${x.company !== j.company ? ' — ' + esc(x.company) : ''}</a></li>`;
+          const used = new Set([j.id, ...related.map((x) => x.id)]);
+          const pick = (arr, n) => arr.filter((x) => !used.has(x.id)).slice(0, n).map((x) => (used.add(x.id), x));
+          const sameCo = pick(jobs.filter((x) => x.company === j.company), 6);
+          const sameCat = pick(jobs.filter((x) => x.category === j.category && x.country === j.country), 6);
+          const sameCity = pick(jobs.filter((x) => x.city === j.city), 6);
+          const grp = (h, arr) => (arr.length ? `<div><h3>${h}</h3><ul class="link-list">${arr.map(L).join('')}</ul></div>` : '');
+          const cs = COMP_SLUG.get(j.company);
+          const hub = [`<a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a>`, cslug ? `<a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a>` : '', cs ? `<a href="../company/${cs}.html">كل وظائف ${esc(j.company)}</a>` : '', '<a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a>', '<a href="../articles/interview-preparation.html">التحضير للمقابلة</a>', '<a href="../articles/salary-negotiation.html">التفاوض على الراتب</a>', '<a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف</a>', '<a href="../cv.html">منشئ السيرة الذاتية</a>', '<a href="../scholarships/index.html">منح دراسية</a>', '<a href="../visas/index.html">تأشيرات وهجرة</a>'].filter(Boolean);
+          return `<div class="panel more-links"><h2>استكشف المزيد</h2>${grp(`وظائف أخرى لدى ${esc(j.company)}`, sameCo)}${grp(`في مجال ${esc(catName(j.category))} داخل ${esc(j.country)}`, sameCat)}${grp(`وظائف في ${esc(cityClean(j.city))}`, sameCity)}<div><h3>صفحات مفيدة</h3><p class="hub-links">${hub.join(' · ')}</p></div></div>`;
+        })()}
         ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
       </div>
       <aside class="aside">
@@ -574,7 +613,7 @@ for (const j of jobs) {
   fs.writeFileSync(
     path.join(OUT, 'jobs', `${j.id}.html`),
     page({
-      title: `${j.titleAr || j.title} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
+      title: `${j.titleAr || j.title}${j.titleSuffix || ''} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
       desc: `وظيفة ${j.title} لدى ${j.company} في ${j.city || ''}${j.country ? '، ' + j.country : ''}. ${j.summary}`.replace(/\s+/g, ' ').slice(0, 158),
       ogType: 'article',
       body,
@@ -1016,9 +1055,33 @@ fs.writeFileSync(
   `User-Agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`
 );
 const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.map(([u, m]) => `  <url><loc>${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+
+fs.mkdirSync(path.join(OUT, 'company'), { recursive: true });
+for (const [c, sl] of COMP_SLUG) {
+  const list = jobs.filter((j) => j.company === c);
+  const url = `${site.baseUrl}/company/${sl}.html`;
+  landingUrls.push(url);
+  const cities = [...new Set(list.map((j) => cityClean(j.city)))].slice(0, 4).join('، ');
+  landingPage({
+    file: `company/${sl}.html`,
+    h1: `وظائف ${c}`,
+    title: `وظائف ${c}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة لدى ${c} في ${cities}، منقولة من صفحة التوظيف الرسمية للشركة مع رابط التقديم الأصلي.`,
+    list,
+    intro: `الوظائف المعلنة حاليًا لدى ${c} في ${cities}، كما وردت في صفحة التوظيف الرسمية للشركة. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: `وظائف ${c}`,
+    crumbUrl: url,
+  });
+}
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
+{ // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)
+  const todo = new Set(); let nj = 0;
+  for (const j of jobs) if (nj < 90 && j.lang !== 'ar' && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!AR_TR[l]) todo.add(l);
+  fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
+}
 const sitemapJobs = jobs.filter((j) => !j.lowValue);
 const jobMaps = [];
 for (let i = 0; i * JOBS_PER_MAP < sitemapJobs.length; i++) {
