@@ -1,0 +1,285 @@
+// ingest.mjs — يسحب وظائف الخليج من مصادر عامة ويحوّلها إلى data/jobs.json
+// المصادر: واجهات لوحات الوظائف العامة (Greenhouse / Ashby / Lever / Workable / SmartRecruiters)
+// التشغيل: node ingest.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const DATA = path.join(ROOT, 'data');
+const sources = JSON.parse(fs.readFileSync(path.join(DATA, 'sources.json'), 'utf8'));
+
+const COUNTRY_RULES = [
+  { code: 'AE', ar: 'الإمارات', kw: ['dubai', 'abu dhabi', 'sharjah', 'ajman', 'ras al khaimah', 'fujairah', 'umm al quwain', 'uae', 'united arab emirates', 'دبي', 'أبوظبي', 'ابوظبي', 'الشارقة', 'الإمارات'] },
+  { code: 'SA', ar: 'السعودية', kw: ['riyadh', 'jeddah', 'dammam', 'khobar', 'makkah', 'mecca', 'medina', 'medinah', 'neom', 'jubail', 'abha', 'as sulay', 'sulay', 'saudi', 'ksa', 'الرياض', 'جدة', 'الدمام', 'الخبر', 'مكة', 'المدينة', 'السعودية'] },
+  { code: 'KW', ar: 'الكويت', kw: ['kuwait', 'الكويت'] },
+  { code: 'QA', ar: 'قطر', kw: ['qatar', 'doha', 'قطر', 'الدوحة'] },
+  { code: 'BH', ar: 'البحرين', kw: ['bahrain', 'manama', 'البحرين', 'المنامة'] },
+  { code: 'OM', ar: 'عُمان', kw: ['oman', 'muscat', 'عُمان', 'مسقط'] },
+];
+
+const CATEGORY_RULES = [
+  { id: 'tech', kw: ['engineer', 'developer', 'software', 'backend', 'frontend', 'data', 'devops', 'security', 'architect', 'qa', 'sre', 'platform', 'mobile', 'ios', 'android', 'مطور', 'مهندس برمجيات'] },
+  { id: 'engineering', kw: ['civil', 'mechanical', 'electrical', 'structural', 'site engineer', 'مدني', 'ميكانيكا', 'كهرباء'] },
+  { id: 'sales', kw: ['sales', 'account executive', 'business development', 'partnership', 'مبيعات', 'تطوير أعمال'] },
+  { id: 'marketing', kw: ['marketing', 'growth', 'brand', 'content', 'social media', 'seo', 'communications', 'تسويق', 'محتوى'] },
+  { id: 'finance', kw: ['finance', 'accountant', 'accounting', 'tax', 'treasury', 'audit', 'payroll', 'محاسب', 'مالية'] },
+  { id: 'design', kw: ['designer', 'design', 'ux', 'ui', 'مصمم', 'تصميم'] },
+  { id: 'healthcare', kw: ['nurse', 'nursing', 'doctor', 'physician', 'pharmacist', 'clinical', 'medical', 'تمريض', 'طبيب', 'صيدلي'] },
+  { id: 'logistics', kw: ['logistics', 'operations', 'supply chain', 'warehouse', 'fleet', 'delivery', 'procurement', 'لوجستيات', 'عمليات', 'مشتريات'] },
+  { id: 'education', kw: ['teacher', 'instructor', 'tutor', 'education', 'مدرس', 'تعليم'] },
+  { id: 'hospitality', kw: ['hotel', 'hospitality', 'waiter', 'chef', 'housekeeping', 'front desk', 'فندق', 'ضيافة'] },
+  { id: 'admin', kw: ['admin', 'assistant', 'secretary', 'office manager', 'receptionist', 'إداري', 'سكرتير'] },
+  { id: 'hr', kw: ['recruiter', 'recruitment', 'people', 'human resources', 'talent', 'توظيف', 'موارد بشرية'] },
+];
+
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', '#39': "'", '#x27': "'", '#8217': '’', '#8211': '–', '#8212': '—', '#160': ' ' };
+
+function unescapeHtml(s = '') {
+  return String(s)
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(parseInt(d, 10)))
+    .replace(/&([a-z]+);/gi, (m, n) => ENTITIES[n.toLowerCase()] ?? m);
+}
+
+function toParagraphs(html = '') {
+  const text = unescapeHtml(unescapeHtml(html))
+    .replace(/<\s*br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|li|h[1-6]|tr)>/gi, '\n')
+    .replace(/<li[^>]*>/gi, '• ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/[ \t\u00a0]+/g, ' ')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l.length > 1);
+  return text;
+}
+
+const BOILERPLATE = /(is now part of|about us|about tamara|is a leading|was founded|our story|join us in our mission|our mission is|we are on a mission|من نحن|تأسست)/i;
+
+function pickSummary(paras) {
+  const useful = paras.filter((p) => p.length > 60 && !BOILERPLATE.test(p));
+  return shortText(useful.length ? useful.slice(0, 3) : paras);
+}
+
+function shortText(paras, max = 220) {
+  const t = paras.join(' ').replace(/\s+/g, ' ').trim();
+  return t.length > max ? t.slice(0, max).replace(/[\s,;:.،-]+$/, '') + '…' : t;
+}
+
+function matchCountry(locationText = '') {
+  const s = ' ' + locationText.toLowerCase() + ' ';
+  for (const c of COUNTRY_RULES) {
+    for (const kw of c.kw) {
+      if (kw.length <= 4) {
+        if (new RegExp(`(^|[^a-z])${kw}([^a-z]|$)`, 'i').test(s)) return c;
+      } else if (s.includes(kw)) return c;
+    }
+  }
+  return null;
+}
+
+function matchCategory(title = '') {
+  const t = title.toLowerCase();
+  for (const c of CATEGORY_RULES) if (c.kw.some((k) => t.includes(k))) return c.id;
+  return 'other';
+}
+
+const TYPE_AR = {
+  fulltime: 'دوام كامل', full_time: 'دوام كامل', 'full-time': 'دوام كامل', permanent: 'دوام كامل',
+  parttime: 'دوام جزئي', part_time: 'دوام جزئي', 'part-time': 'دوام جزئي',
+  contract: 'عقد', temporary: 'عقد', internship: 'تدريب', intern: 'تدريب', freelance: 'عمل حر',
+};
+
+function normType(v, remote) {
+  if (remote) return 'عن بعد';
+  const k = String(v || '').toLowerCase().replace(/\s+/g, '');
+  return TYPE_AR[k] || 'دوام كامل';
+}
+
+async function getJson(url, timeoutMs = 25000) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, headers: { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' } });
+    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    return await res.json();
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+// ---------- المحوّلات ----------
+const adapters = {
+  async greenhouse(src) {
+    const d = await getJson(`https://boards-api.greenhouse.io/v1/boards/${src.org}/jobs?content=true`);
+    return (d.jobs || []).map((j) => ({
+      externalId: `gh:${src.org}:${j.id}`,
+      title: j.title,
+      company: src.name || src.org,
+      location: j.location?.name || (j.offices || []).map((o) => o.name).join(', '),
+      department: (j.departments || [])[0]?.name || '',
+      type: 'دوام كامل',
+      remote: /remote/i.test(j.location?.name || ''),
+      posted: (j.updated_at || '').slice(0, 10),
+      applyUrl: j.absolute_url,
+      paragraphs: toParagraphs(j.content),
+      salary: '',
+    }));
+  },
+
+  async ashby(src) {
+    const d = await getJson(`https://api.ashbyhq.com/posting-api/job-board/${src.org}?includeCompensation=true`);
+    return (d.jobs || []).map((j) => {
+      const extra = (j.secondaryLocations || []).map((l) => l.location).filter(Boolean);
+      const loc = [j.location, ...extra].filter(Boolean).join(' / ');
+      const comp = j.compensation?.compensationTierSummary || j.compensation?.summary || '';
+      return {
+        externalId: `ashby:${src.org}:${j.id}`,
+        title: j.title,
+        company: src.name || src.org,
+        location: loc,
+        department: j.department || j.team || '',
+        type: normType(j.employmentType, j.isRemote),
+        remote: !!j.isRemote,
+        posted: (j.publishedAt || '').slice(0, 10),
+        applyUrl: j.applyUrl || j.jobUrl,
+        paragraphs: j.descriptionPlain ? String(j.descriptionPlain).split('\n').map((s) => s.trim()).filter(Boolean) : toParagraphs(j.descriptionHtml),
+        salary: comp,
+      };
+    });
+  },
+
+  async lever(src) {
+    const d = await getJson(`https://api.lever.co/v0/postings/${src.org}?mode=json`);
+    return (d || []).map((j) => ({
+      externalId: `lever:${src.org}:${j.id}`,
+      title: j.text,
+      company: src.name || src.org,
+      location: j.categories?.location || '',
+      department: j.categories?.team || '',
+      type: normType(j.categories?.commitment, /remote/i.test(j.categories?.location || '')),
+      remote: /remote/i.test(j.categories?.location || ''),
+      posted: j.createdAt ? new Date(j.createdAt).toISOString().slice(0, 10) : '',
+      applyUrl: j.hostedUrl || j.applyUrl,
+      paragraphs: (j.descriptionPlain ? [j.descriptionPlain] : toParagraphs(j.description)).concat(
+        (j.lists || []).flatMap((l) => [l.text, ...(l.content || '').split('\n')])
+      ).flatMap((s) => String(s).split('\n')).map((s) => s.replace(/<[^>]+>/g, '').trim()).filter(Boolean),
+      salary: '',
+    }));
+  },
+
+  async workable(src) {
+    const d = await getJson(`https://apply.workable.com/api/v1/widget/accounts/${src.org}?details=true`);
+    return (d.jobs || []).map((j) => ({
+      externalId: `wk:${src.org}:${j.shortcode}`,
+      title: j.title,
+      company: src.name || src.org,
+      location: [j.city, j.country].filter(Boolean).join(', '),
+      department: j.department || '',
+      type: normType(j.type, j.telecommuting),
+      remote: !!j.telecommuting,
+      posted: (j.created_at || '').slice(0, 10),
+      applyUrl: j.url || j.shortlink,
+      paragraphs: toParagraphs(j.description),
+      salary: '',
+    }));
+  },
+
+  async recruitee(src) {
+    const d = await getJson(`https://${src.org}.recruitee.com/api/offers/`);
+    return (d.offers || []).map((j) => ({
+      externalId: `rc:${src.org}:${j.id}`,
+      title: j.title,
+      company: src.name || j.company_name || src.org,
+      location: j.location || [j.city, j.country].filter(Boolean).join(', '),
+      department: j.department || '',
+      type: normType(j.employment_type, /remote/i.test(j.location || '')),
+      remote: /remote/i.test(j.location || ''),
+      posted: (j.created_at || '').slice(0, 10),
+      applyUrl: j.careers_url || j.careers_apply_url,
+      paragraphs: toParagraphs([j.description, ...(Array.isArray(j.requirements) ? j.requirements : [])].join('\n')),
+      salary: '',
+    }));
+  },
+
+  async smartrecruiters(src) {
+    const out = [];
+    for (let offset = 0; offset < 200; offset += 100) {
+      const d = await getJson(`https://api.smartrecruiters.com/v1/companies/${src.org}/postings?limit=100&offset=${offset}`);
+      const rows = d.content || [];
+      for (const j of rows) {
+        out.push({
+          externalId: `sr:${src.org}:${j.id}`,
+          title: j.name,
+          company: src.name || j.company?.name || src.org,
+          location: [j.location?.city, j.location?.country].filter(Boolean).join(', '),
+          department: j.department?.label || '',
+          type: normType(j.typeOfEmployment?.label, false),
+          remote: !!j.location?.remote,
+          posted: (j.releasedDate || '').slice(0, 10),
+          applyUrl: `https://jobs.smartrecruiters.com/${src.org}/${j.id}`,
+          paragraphs: [],
+          salary: '',
+        });
+      }
+      if (rows.length < 100) break;
+    }
+    return out;
+  },
+};
+
+// ---------- التشغيل ----------
+const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountry: {} };
+const seen = new Set();
+const jobs = [];
+
+for (const src of sources) {
+  const adapter = adapters[src.type];
+  const line = { source: `${src.type}:${src.org}`, ok: false, fetched: 0, kept: 0, error: '' };
+  if (!adapter) { line.error = 'unknown adapter'; report.sources.push(line); continue; }
+  try {
+    const raw = await adapter(src);
+    line.fetched = raw.length;
+    for (const j of raw) {
+      if (!j.applyUrl || !j.title) continue;
+      const country = matchCountry(j.location || '');
+      const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
+      if (!country) continue;
+      const key = j.applyUrl.split('?')[0];
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const paragraphs = j.paragraphs || [];
+      const cat = matchCategory(j.title + ' ' + (j.department || ''));
+      jobs.push({
+        id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
+        title: j.title.trim(),
+        company: (j.company || '').trim(),
+        city: (j.location || (remote ? 'عن بعد' : '')).split('/')[0].trim() || country?.ar || 'الخليج',
+        countryCode: country?.code || '',
+        country: country?.ar || 'عن بعد',
+        type: j.type || 'دوام كامل',
+        category: cat,
+        salary: j.salary || '',
+        posted: j.posted || '',
+        summary: pickSummary(paragraphs) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.',
+        paragraphs: paragraphs.slice(0, 40),
+        applyUrl: j.applyUrl,
+        source: j.company,
+        remote,
+      });
+      line.kept++;
+      if (country) report.byCountry[country.ar] = (report.byCountry[country.ar] || 0) + 1;
+    }
+    line.ok = true;
+  } catch (e) {
+    line.error = String(e.message || e);
+  }
+  report.sources.push(line);
+}
+
+jobs.sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.title.localeCompare(b.title, 'ar'));
+report.jobs = jobs.length;
+
+fs.writeFileSync(path.join(DATA, 'jobs.json'), JSON.stringify(jobs, null, 2));
+fs.writeFileSync(path.join(DATA, 'ingest-report.json'), JSON.stringify(report, null, 2));
+console.log(JSON.stringify(report, null, 2));

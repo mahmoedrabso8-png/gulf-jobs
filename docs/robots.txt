@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mahmoedrabso8-png.github.io/jobs/sitemap.xml

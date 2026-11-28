@@ -1,0 +1,88 @@
+{
+  "runAt": "2026-11-28T07:54:01.526Z",
+  "sources": [
+    {
+      "source": "greenhouse:careem",
+      "ok": true,
+      "fetched": 9,
+      "kept": 5,
+      "error": ""
+    },
+    {
+      "source": "greenhouse:deliveroo",
+      "ok": true,
+      "fetched": 197,
+      "kept": 19,
+      "error": ""
+    },
+    {
+      "source": "greenhouse:tamara",
+      "ok": true,
+      "fetched": 37,
+      "kept": 21,
+      "error": ""
+    },
+    {
+      "source": "ashby:rain",
+      "ok": true,
+      "fetched": 46,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "ashby:ziina",
+      "ok": true,
+      "fetched": 10,
+      "kept": 10,
+      "error": ""
+    },
+    {
+      "source": "workable:foodics",
+      "ok": true,
+      "fetched": 30,
+      "kept": 21,
+      "error": ""
+    },
+    {
+      "source": "workable:salla",
+      "ok": true,
+      "fetched": 28,
+      "kept": 23,
+      "error": ""
+    },
+    {
+      "source": "workable:nbk",
+      "ok": true,
+      "fetched": 1,
+      "kept": 1,
+      "error": ""
+    },
+    {
+      "source": "workable:agility",
+      "ok": true,
+      "fetched": 5,
+      "kept": 2,
+      "error": ""
+    },
+    {
+      "source": "recruitee:unifonic",
+      "ok": true,
+      "fetched": 13,
+      "kept": 5,
+      "error": ""
+    },
+    {
+      "source": "smartrecruiters:NMCHealthcare",
+      "ok": true,
+      "fetched": 4,
+      "kept": 4,
+      "error": ""
+    }
+  ],
+  "jobs": 111,
+  "byCountry": {
+    "الإمارات": 46,
+    "الكويت": 5,
+    "السعودية": 60
+  }
+}

@@ -1,0 +1,13 @@
+[
+  { "type": "greenhouse", "org": "careem", "name": "Careem" },
+  { "type": "greenhouse", "org": "deliveroo", "name": "Deliveroo" },
+  { "type": "greenhouse", "org": "tamara", "name": "Tamara" },
+  { "type": "ashby", "org": "rain", "name": "Rain" },
+  { "type": "ashby", "org": "ziina", "name": "Ziina" },
+  { "type": "workable", "org": "foodics", "name": "Foodics" },
+  { "type": "workable", "org": "salla", "name": "Salla" },
+  { "type": "workable", "org": "nbk", "name": "NBK" },
+  { "type": "workable", "org": "agility", "name": "Agility" },
+  { "type": "recruitee", "org": "unifonic", "name": "Unifonic" },
+  { "type": "smartrecruiters", "org": "NMCHealthcare", "name": "NMC Healthcare" }
+]
