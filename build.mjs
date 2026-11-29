@@ -61,7 +61,7 @@ const AD = `<div class="ad-slot">
      data-page-url="https://www.uaewazyef.xyz/"
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
-<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+<script>(function(){var s=document.currentScript,el=s&&s.previousElementSibling,t=Date.now();function p(){if(!el||el.offsetWidth>0||Date.now()-t>10000){(window.adsbygoogle=window.adsbygoogle||[]).push({});}else{requestAnimationFrame(p);}}requestAnimationFrame(p);})();</script>
 </div>`;
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -192,7 +192,9 @@ ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="${rel}styles.css" />
 ${ADS_HEAD}
 </head>

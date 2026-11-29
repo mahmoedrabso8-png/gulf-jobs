@@ -2,7 +2,7 @@
 :root {
   --ink: #0b1b2b;
   --ink-soft: #33475b;
-  --muted: #61748a;
+  --muted: #5a6c80;
   --bg: #f5f8f9;
   --card: #ffffff;
   --line: #e2e9ee;
@@ -226,7 +226,8 @@ img { max-width: 100%; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .8rem; }
 
 /* ---------- فتحة الإعلان ---------- */
-.ad-slot { margin: 28px 0; min-height: 90px; display: grid; place-items: center; }
+.ad-slot { margin: 28px 0; min-height: 90px; text-align: center; }
+.ad-slot .adsbygoogle { width: 100%; }
 
 /* ---------- استجابة الشاشات ---------- */
 @media (max-width: 900px) {
@@ -323,7 +324,7 @@ h1, h2, h3, .job-card h3 a, .job-hero h1 { overflow-wrap: anywhere; }
 .job-card__orig,.job-orig{margin:2px 0 0;font-size:.82rem;color:var(--muted,#6b7280);direction:ltr;text-align:start;unicode-bidi:plaintext}.job-orig{font-size:.95rem;margin-bottom:6px}
 
 /* ================= إعادة التصميم v2 ================= */
-:root { --brand: #0b8a6f; --brand-dark: #076a55; --brand-soft: #e3f5ef; --navy: #071a2b; --navy-2: #0d2b43; --gold: #f2b84b; --bg: #f3f6f8; --radius: 18px; }
+:root { --brand: #0e7c66; --brand-dark: #0a5d4d; --brand-soft: #e3f5ef; --navy: #071a2b; --navy-2: #0d2b43; --gold: #f2b84b; --bg: #f3f6f8; --radius: 18px; }
 body { background: var(--bg); font-feature-settings: "tnum"; }
 h1, h2, h3 { letter-spacing: -.2px; }
 .site-header { background: rgba(255,255,255,.92); box-shadow: 0 1px 0 rgba(7,26,43,.06); }
