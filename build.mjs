@@ -359,6 +359,7 @@ fs.writeFileSync(
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: site.brand.nameAr, alternateName: site.brand.nameEn, url: site.baseUrl + '/', inLanguage: 'ar' },
       { '@context': 'https://schema.org', '@type': 'Organization', name: site.brand.nameAr, url: site.baseUrl + '/', logo: site.baseUrl + '/favicon.svg' },
+      { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: jobs.slice(0, HOME_N).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.titleAr || j.title })) },
     ],
   })
 );
