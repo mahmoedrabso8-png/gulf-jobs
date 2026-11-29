@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T23:46:30.080Z",
+  "runAt": "2026-11-28T23:57:16.490Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1198,10 +1198,10 @@
       "source": "smartrecruiters:archirodongroup",
       "ok": true,
       "fetched": 161,
-      "kept": 43,
+      "kept": 42,
       "error": "",
       "dup": 3,
-      "old": 67
+      "old": 68
     },
     {
       "source": "smartrecruiters:novabykornferry",
@@ -1331,9 +1331,9 @@
       "old": 3
     }
   ],
-  "jobs": 1357,
+  "jobs": 1356,
   "byCountry": {
-    "الإمارات": 763,
+    "الإمارات": 762,
     "الكويت": 26,
     "السعودية": 474,
     "عُمان": 17,
