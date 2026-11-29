@@ -1,12 +1,12 @@
 {
   "date": "2026-11-29",
-  "generated_at": "2026-11-29T12:18:39.417Z",
+  "generated_at": "2026-11-29T13:16:40.276Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 33,
+  "total_new": 38,
   "counts_by_country": {
-    "السعودية": 13,
-    "قطر": 7,
+    "السعودية": 16,
+    "قطر": 9,
     "الإمارات": 11,
     "البحرين": 2
   },
@@ -338,20 +338,20 @@
     },
     {
       "fresh": true,
-      "title": "أخصائي النمو",
-      "title_ar": "أخصائي النمو",
-      "title_en": "Growth Specialist",
-      "link": "https://jobs.maelumatii.com/jobs/ashby-qlub-7d7eb9b1-22df-4e72-99cd-8aa5ebe41d05.html",
+      "title": "مفتش كهربائي",
+      "title_ar": "مفتش كهربائي",
+      "title_en": "Electrical inspector",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164176699.html",
       "country_slug": "saudi",
-      "company": "Qlub",
+      "company": "AECOM2",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Riyadh, KSA",
+      "city": "Riyadh, sa",
       "lang": "en",
       "posted": "2026-11-29",
-      "url": "https://jobs.maelumatii.com/jobs/ashby-qlub-7d7eb9b1-22df-4e72-99cd-8aa5ebe41d05.html",
-      "original_url": "https://jobs.ashbyhq.com/qlub/7d7eb9b1-22df-4e72-99cd-8aa5ebe41d05/application"
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164176699.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164176699"
     }
   ]
 }
