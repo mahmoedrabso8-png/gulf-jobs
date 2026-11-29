@@ -725,7 +725,13 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
   if (!first && !noindex) landingUrls.push(urlP);
   const pageList = list.slice((pg - 1) * PAGE_SIZE, pg * PAGE_SIZE);
   const pager = np > 1 ? `<nav class="pager" aria-label="صفحات الوظائف" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0">${pg > 1 ? `<a class="btn" href="${pfile(pg - 1)}">السابق</a>` : ''}${Array.from({ length: np }, (_, i) => i + 1).map((n) => (n === pg ? `<b class="btn btn--primary" aria-current="page">${n}</b>` : `<a class="btn" href="${pfile(n)}">${n}</a>`)).join('')}${pg < np ? `<a class="btn" href="${pfile(pg + 1)}">التالي</a>` : ''}</nav>` : '';
-  if (!first) { h1 = `${h1} - صفحة ${pg}`; title = `${title.split(' | ')[0]} - صفحة ${pg} | ${site.brand.nameAr}`; }
+  if (!first) {
+    h1 = `${h1} - صفحة ${pg}`;
+    title = `${title.split(' | ')[0]} - صفحة ${pg} | ${site.brand.nameAr}`;
+    const from = (pg - 1) * PAGE_SIZE + 1;
+    const to = Math.min(pg * PAGE_SIZE, list.length);
+    desc = `صفحة ${pg} من ${np}: الوظائف من ${from} إلى ${to} ضمن ${list.length} إعلانًا. ${desc}`;
+  }
   const comps = topCompanies(list);
   const body = `
 <main>
@@ -1071,7 +1077,7 @@ const postBody = `
 </main>`;
 fs.writeFileSync(
   path.join(OUT, 'post.html'),
-  page({ title: `انشر وظيفة | ${site.brand.nameAr}`, desc: 'أضف إعلان وظيفة مجانًا على موقع وظائف الخليج.', body: postBody, canonical: site.baseUrl + '/post.html' })
+  page({ title: `انشر وظيفة | ${site.brand.nameAr}`, desc: 'أضف إعلان وظيفة مجانًا على موقع وظائف الخليج.', body: postBody, canonical: site.baseUrl + '/post.html', noindex: true })
 );
 
 // ---------- الخصوصية ----------
@@ -1130,6 +1136,7 @@ fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'styles.css
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(OUT, 'app.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'cv.js'), path.join(OUT, 'cv.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
+fs.copyFileSync(path.join(ROOT, 'src', '_headers'), path.join(OUT, '_headers'));
 fs.writeFileSync(
   path.join(OUT, 'favicon.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e7c66"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="17" width="26" height="20" rx="3"/><path d="M19 17v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M11 26h26"/></g></svg>`
@@ -1143,14 +1150,24 @@ fs.writeFileSync(
 const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.map(([u, m]) => `  <url><loc>${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 
 fs.mkdirSync(path.join(OUT, 'company'), { recursive: true });
+const coJobs = new Map();
+for (const j of jobs) { if (!COMP_SLUG.has(j.company)) continue; if (!coJobs.has(j.company)) coJobs.set(j.company, []); coJobs.get(j.company).push(j); }
+const coByCountry = new Map();
+for (const [rc, rl] of coJobs) { for (const ctry of new Set(rl.map((j) => j.country))) { if (!coByCountry.has(ctry)) coByCountry.set(ctry, []); coByCountry.get(ctry).push(rc); } }
+for (const arr of coByCountry.values()) arr.sort();
 for (const [c, sl] of COMP_SLUG) {
   const list = jobs.filter((j) => j.company === c);
   const url = `${site.baseUrl}/company/${sl}.html`;
   const thinCo = list.length < 3;
   if (!thinCo) landingUrls.push(url);
   const cities = [...new Set(list.map((j) => cityClean(j.city)).filter(Boolean))].slice(0, 4).join('، ');
+  const coCountry = (() => { const m = new Map(); for (const j of list) m.set(j.country, (m.get(j.country) || 0) + 1); return [...m].sort((a, b) => b[1] - a[1])[0]?.[0] || ''; })();
+  const ring = coByCountry.get(coCountry) || [];
+  const related = [];
+  if (ring.length > 1) { const idx = ring.indexOf(c); for (let k = 1; k <= Math.min(8, ring.length - 1); k++) related.push(ring[(idx + k) % ring.length]); }
+  const relPanel = related.length ? `<div class="panel"><h2>شركات أخرى توظّف${coCountry ? ` في ${esc(coCountry)}` : ''}</h2><p class="hub-links">${related.map((rc) => `<a href="../company/${COMP_SLUG.get(rc)}.html">وظائف ${esc(rc)}</a>`).join(' · ')}</p></div>` : '';
   landingPage({
-    file: `company/${sl}.html`, noindex: thinCo, extraHtml: thinCo ? '' : hubSnapshot(list, { co: true }),
+    file: `company/${sl}.html`, noindex: thinCo, extraHtml: (thinCo ? '' : hubSnapshot(list, { co: true })) + relPanel,
     h1: `وظائف ${c}`,
     title: `وظائف ${c}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة لدى ${c} في ${cities}، منقولة من صفحة التوظيف الرسمية للشركة مع رابط التقديم الأصلي.`,

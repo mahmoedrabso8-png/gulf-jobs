@@ -66,7 +66,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'How to write a clear CV: sections, format and tailoring to the job',
+      title: 'How to write a clear CV: sections, format and tailoring',
       desc: 'A short guide to writing a CV: core sections, formatting, tailoring it to each job advert, and the STAR method for showing achievements. Based on official sources.',
       intro: 'A CV is your first chance to present yourself to an employer. Employers receive many CVs and decide quickly who to interview, so clarity and easy reading come first.',
       sections: [
@@ -83,7 +83,7 @@ export const articles = [
     cat: 'tech',
     sources: [COS_CL, NCS_CV],
     ar: {
-      title: 'الكتابة بالذكاء الاصطناعي: ماذا يفعل في السيرة وخطاب التقديم وماذا لا يفعل',
+      title: 'السيرة بالذكاء الاصطناعي: ما ينفع فيها وما لا ينفع',
       desc: 'كيف تستخدم أدوات الذكاء الاصطناعي في مسودة السيرة الذاتية وخطاب التقديم، وما الذي يجب أن تراجعه بنفسك. مع مصادر رسمية.',
       intro: 'أدوات الذكاء الاصطناعي تسرّع كتابة المسودة الأولى، لكنها لا تعرف خبرتك الحقيقية ولا ما يريده صاحب العمل بالضبط. القرار والمراجعة عليك.',
       sections: [
@@ -94,7 +94,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Using AI to write your CV: what it does and what it does not do',
+      title: 'Using AI to write your CV: what it does and does not do',
       desc: 'How to use AI tools for a CV or cover letter draft, and what you still have to check yourself. With official sources.',
       intro: 'AI tools can speed up a first draft, but they do not know your real experience or exactly what an employer wants. The decisions and the checking are yours.',
       sections: [
@@ -120,7 +120,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Cover letter guide: when to write one and how to fit it in 3 to 4 paragraphs',
+      title: 'Cover letters: when to write one and how, in 3-4 paragraphs',
       desc: 'When you need a cover letter, which sections it has and a sensible length. A summary of CareerOneStop guidance.',
       intro: 'A cover letter is where you present your skills and show interest in a position. Many employers do not ask for one, but in some cases it helps you.',
       sections: [
@@ -135,7 +135,7 @@ export const articles = [
     cat: 'hr',
     sources: [COS_INT, NCS_STAR],
     ar: {
-      title: 'التحضير للمقابلة الوظيفية: الأسئلة والأمثلة وما تفعله يوم المقابلة',
+      title: 'التحضير للمقابلة الوظيفية: الأسئلة وما تفعله يوم المقابلة',
       desc: 'كيف تستعد للمقابلة الوظيفية: مراجعة الأسئلة الشائعة، تجهيز أمثلة بطريقة STAR، أسئلة تسألها أنت، وتنظيم يوم المقابلة. مبني على مصادر رسمية.',
       intro: 'المقابلة فرصة لعرض مهاراتك ولمعرفة هل الوظيفة والشركة مناسبتان لك. التحضير المسبق أهم من الحفظ.',
       sections: [
@@ -146,7 +146,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Interview preparation: questions, examples and what to do on the day',
+      title: 'Interview preparation: questions and what to do on the day',
       desc: 'How to prepare for a job interview: review common questions, prepare STAR examples, questions to ask, and the day itself. Based on official sources.',
       intro: 'An interview is a chance to show your skills and to find out whether the job and company are right for you. Preparing ahead matters more than memorising.',
       sections: [
@@ -173,7 +173,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Salary negotiation: how to read an offer and what to ask about in the Gulf',
+      title: 'Salary negotiation: read an offer and what to ask in the Gulf',
       desc: 'Salary negotiation tips from CareerOneStop, plus a UAE point: end-of-service pay is based on basic salary, not allowances.',
       intro: 'When a job offer arrives, it helps to take time to think even if you plan to accept. Negotiating is not a fight. It is asking clearly and politely, based on the value you bring.',
       sections: [
@@ -202,7 +202,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'UAE: job offer, employment contract and work permit step by step',
+      title: 'UAE: job offer, contract and work permit step by step',
       desc: 'How a private sector job works in the UAE: job offer, employment contract, work permit then work visa, and the types of work permit. From the official UAE Government portal.',
       intro: 'Before you start a private sector job in the UAE you go through several official steps. This is a summary of what the official UAE Government portal says (reviewed ' + REVIEWED + '). Rules change, so check the source before any decision.',
       sections: [
@@ -232,7 +232,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'UAE: end-of-service gratuity in the private sector and how it is calculated',
+      title: 'UAE: end-of-service gratuity and how it is calculated',
       desc: 'A short explanation of end-of-service gratuity for UAE private sector workers: one year of service, 21 days and 30 days, basic salary, payment deadline and the optional savings scheme.',
       intro: 'This summarises what the official UAE Government portal says about end-of-service gratuity for private sector workers (reviewed ' + REVIEWED + '). It is not legal advice. For special cases, check with the ministry.',
       sections: [
@@ -262,7 +262,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Saudi Arabia: end-of-service award and transferring an expatriate worker (iqama)',
+      title: 'Saudi Arabia: end-of-service award and iqama transfer',
       desc: 'What the Saudi Ministry of Human Resources says about the end-of-service award (half month and one month), resignation cases, and the expatriate worker transfer service.',
       intro: 'A summary of pages from the Saudi Ministry of Human Resources and Social Development (reviewed ' + REVIEWED + '). The award page is dated 19 August 2020 on the ministry site, so check the latest version of the law before relying on it.',
       sections: [
@@ -293,7 +293,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Qatar: end-of-service gratuity under the Labour Law (Article 54)',
+      title: 'Qatar: end-of-service gratuity under Labour Law Art. 54',
       desc: 'What Article 54 of the Qatari Labour Law says about end-of-service gratuity: one year of service, at least three weeks of pay per year, the last basic wage, and alternative retirement schemes.',
       intro: 'A summary of Qatar Labour Law No. 14 of 2004 as shown on Al Meezan (the Qatari Legal Portal), reviewed ' + REVIEWED + '. Articles can be amended, so check the latest version. Not legal advice.',
       sections: [
@@ -312,7 +312,7 @@ export const articles = [
     country: 'bahrain',
     sources: [BH_SIO],
     ar: {
-      title: 'البحرين: مكافأة نهاية الخدمة للعاملين غير البحرينيين عبر التأمينات الاجتماعية',
+      title: 'البحرين: مكافأة نهاية الخدمة للعاملين غير البحرينيين',
       desc: 'ما تذكره الهيئة العامة للتأمين الاجتماعي في البحرين عن مكافأة نهاية الخدمة للعامل الأجنبي: اشتراك صاحب العمل 4.2% و8.4%، 15 يومًا ثم شهر عن كل سنة، وطلب الصرف.',
       intro: 'ملخص لصفحة الأسئلة الشائعة للهيئة العامة للتأمين الاجتماعي في البحرين (SIO)، مراجَع بتاريخ ' + REVIEWED + '. ليس استشارة قانونية.',
       sections: [
@@ -325,7 +325,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Bahrain: end-of-service gratuity for non-Bahrainis through social insurance',
+      title: 'Bahrain: end-of-service gratuity for non-Bahrainis',
       desc: 'What the Bahrain Social Insurance Organization says about end-of-service gratuity for expatriate workers: employer contributions of 4.2% and 8.4%, 15 days then one month per year, and how to apply.',
       intro: 'A summary of the FAQ page of the Social Insurance Organization (SIO) of Bahrain, reviewed ' + REVIEWED + '. Not legal advice.',
       sections: [
@@ -344,7 +344,7 @@ export const articles = [
     country: 'oman',
     sources: [OM_LAW],
     ar: {
-      title: 'عُمان: مكافأة نهاية الخدمة في قانون العمل الصادر بالمرسوم السلطاني 53/2023',
+      title: 'عُمان: مكافأة نهاية الخدمة في قانون العمل 53/2023',
       desc: 'ما ينص عليه قانون العمل العُماني (المرسوم السلطاني 53/2023): المادة 61 عن مكافأة نهاية الخدمة، وحالات الفصل بدون مكافأة في المادة 40، وشهادة نهاية الخدمة.',
       intro: 'ملخص لنص المرسوم السلطاني 53/2023 بإصدار قانون العمل كما نُشر على موقع المراسيم السلطانية (decree.om) بتاريخ 25 يوليو 2023، ومراجَع بتاريخ ' + REVIEWED + '. ليس استشارة قانونية.',
       sections: [
@@ -356,7 +356,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Oman: end-of-service gratuity under the Labour Law (Royal Decree 53/2023)',
+      title: 'Oman: end-of-service gratuity under Labour Law 53/2023',
       desc: 'What the Omani Labour Law (Royal Decree 53/2023) says: Article 61 on end-of-service gratuity, dismissal without gratuity under Article 40, and the end-of-service certificate.',
       intro: 'A summary of Royal Decree 53/2023 issuing the Labour Law as published on the royal decrees site (decree.om) on 25 July 2023, reviewed ' + REVIEWED + '. Not legal advice.',
       sections: [
@@ -386,7 +386,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Absher jobs: how to find and apply for government jobs through Absher',
+      title: 'Absher jobs: find and apply for government jobs via Absher',
       desc: 'A guide to Absher jobs: what the platform is, how to apply for military and security sector vacancies, and how to check admission results. Based on official sources.',
       intro: 'Absher is the official e-services platform of the Saudi Ministry of Interior. The term Absher jobs refers to the jobs and admission section inside it, where military and security sector vacancies are announced. This guide explains applying and checking results from official sources.',
       sections: [
@@ -416,7 +416,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Government jobs in Saudi Arabia: official portals and how to apply',
+      title: 'Government jobs in Saudi Arabia: the official portals',
       desc: 'A guide to Saudi government jobs: the Masar platform (Jadara), Taqat, and the official recruitment portals of ministries and authorities in one place.',
       intro: 'Saudi government jobs are not published in one place: civil jobs go through the Masar platform (Jadara), military ones through Absher, and each ministry and authority has its own portal. This guide collects the official channels in one page.',
       sections: [
@@ -434,7 +434,7 @@ export const articles = [
     country: 'saudi',
     sources: [ALMARAI, ALMARAI_SF],
     ar: {
-      title: 'توظيف المراعي: طريقة التقديم على وظائف شركة المراعي من القناة الرسمية',
+      title: 'توظيف المراعي: التقديم على الوظائف من القناة الرسمية',
       desc: 'كيف تقدم على وظائف المراعي: موقع التوظيف الرسمي وبوابة الوظائف، وظائف الثانوية، وتنبيه من رسائل التوظيف المزيفة.',
       intro: 'شركة المراعي تستقبل طلبات التوظيف عبر موقعها الرسمي فقط. هذا الدليل يشرح القناة المعتمدة وخطوات التقديم، ويجيب عن الأسئلة الشائعة مثل وظائف الثانوية ورقم التوظيف.',
       sections: [
@@ -445,7 +445,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Almarai careers: how to apply for Almarai jobs through the official channel',
+      title: 'Almarai careers: apply through the official channel',
       desc: 'How to apply for Almarai jobs: the official careers site and job portal, secondary certificate jobs, and a warning about fake hiring messages.',
       intro: 'Almarai accepts job applications through its official website only. This guide explains the official channel and application steps, and answers common questions about secondary-certificate jobs and hiring phone numbers.',
       sections: [
@@ -472,7 +472,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Panda and Marjan jobs: applying through the official Panda Retail careers site',
+      title: 'Panda and Marjan jobs: the official Panda careers site',
       desc: 'Panda and Marjan jobs: the official application channel of Panda Retail Company, and the steps to apply for store, warehouse and office roles.',
       intro: 'Panda, including Hyper Panda and Marjan, is one of the largest retailers in Saudi Arabia, and its hiring happens through its official careers site. This guide explains the channel and how to apply.',
       sections: [
@@ -488,7 +488,7 @@ export const articles = [
     country: 'saudi',
     sources: [NGHA, SANG, ABSHER],
     ar: {
-      title: 'الحرس الوطني التوظيف: وظائف الشؤون الصحية والقبول العسكري من المصدر الرسمي',
+      title: 'الحرس الوطني التوظيف: الشؤون الصحية والقبول العسكري',
       desc: 'توظيف الحرس الوطني: بوابة وظائف الشؤون الصحية بوزارة الحرس الوطني، والقبول العسكري في وزارة الحرس الوطني، وخطوات التقديم.',
       intro: '«الحرس الوطني التوظيف» مساران مختلفان: وظائف مدنية وصحية في الشؤون الصحية بوزارة الحرس الوطني، وقبول عسكري في وزارة الحرس الوطني. لكل مسار بوابته الرسمية، وهذا الدليل يوضحها.',
       sections: [
@@ -498,7 +498,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'National Guard jobs in Saudi Arabia: Health Affairs careers and military admission from official sources',
+      title: 'National Guard jobs: Health Affairs careers, official sources',
       desc: 'Saudi National Guard hiring: the National Guard Health Affairs careers portal, military admission at the National Guard Ministry, and how to apply.',
       intro: 'National Guard hiring has two different tracks: civil and medical jobs at National Guard Health Affairs, and military admission at the National Guard Ministry. Each track has its own official portal, explained here.',
       sections: [
@@ -514,7 +514,7 @@ export const articles = [
     country: 'saudi',
     sources: [MOENERGY],
     ar: {
-      title: 'وزارة الطاقة توظيف: وظائف وزارة الطاقة السعودية وطريقة التقديم الرسمية',
+      title: 'وزارة الطاقة توظيف: الوظائف وطريقة التقديم الرسمية',
       desc: 'وظائف وزارة الطاقة السعودية: بوابة التوظيف الرسمية للوزارة، طريقة التسجيل والتقديم على الإعلانات المتاحة.',
       intro: 'وزارة الطاقة السعودية تستقبل طلبات التوظيف عبر بوابتها الرسمية للوظائف. هذا الدليل يشرح طريقة التسجيل والتقديم من المصدر الرسمي.',
       sections: [
@@ -524,7 +524,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Ministry of Energy jobs in Saudi Arabia: the official careers portal and how to apply',
+      title: 'Ministry of Energy jobs: the official careers portal',
       desc: 'Saudi Ministry of Energy jobs: the ministry official careers portal, and how to register and apply for available announcements.',
       intro: 'The Saudi Ministry of Energy accepts job applications through its official careers portal. This guide explains registration and application from the official source.',
       sections: [
@@ -551,7 +551,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'HADAF Taqat: registration, private-sector jobs and support programs',
+      title: 'HADAF Taqat: registration, jobs and support programs',
       desc: 'A guide to the Taqat platform run by the Human Resources Development Fund (HADAF): registration, job search, and employment and training support programs, from official sources.',
       intro: 'Taqat is the national employment platform of the Saudi Human Resources Development Fund, known as HADAF. People searching for hadaf taqat or taqat jobs mean this platform, which brings together private-sector vacancies and employment and training support programs.',
       sections: [
@@ -579,7 +579,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'NEOM jobs: applying through the project official careers portal',
+      title: 'NEOM jobs: applying through the official careers portal',
       desc: 'A guide to NEOM jobs: the official careers portal, the kinds of roles advertised, and the correct application steps. From official sources only.',
       intro: 'NEOM is a major national project in northwest Saudi Arabia, and NEOM jobs are among the most searched in the Kingdom. Applications go exclusively through the project official careers portal; this guide shows the right path.',
       sections: [
@@ -596,7 +596,7 @@ export const articles = [
     country: 'saudi',
     sources: [ARAMCO],
     ar: {
-      title: 'وظائف أرامكو السعودية: التقديم عبر البوابة الرسمية للمتقدمين السعوديين',
+      title: 'وظائف أرامكو: التقديم عبر البوابة الرسمية للمتقدمين',
       desc: 'دليل وظائف أرامكو: بوابة التقديم الرسمية للمتقدمين السعوديين، برامج الخريجين والمتدربين، وخطوات التقديم، من المصدر الرسمي.',
       intro: 'أرامكو السعودية من أكبر جهات العمل في المملكة، و«ارامكو توظيف» من أعلى عبارات البحث في مجال الوظائف. التقديم يتم عبر البوابة الرسمية للشركة فقط، وهذا الدليل يلخص القنوات والخطوات.',
       sections: [
@@ -607,7 +607,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Saudi Aramco jobs: applying through the official portal for Saudi applicants',
+      title: 'Saudi Aramco jobs: the official portal for Saudi applicants',
       desc: 'A guide to Aramco jobs: the official application portal for Saudi applicants, graduate and internship programs, and the application steps. From the official source.',
       intro: 'Saudi Aramco is one of the largest employers in the Kingdom, and Aramco hiring is among the top job searches. Applications go through the company official portal only; this guide summarizes the channels and steps.',
       sections: [
@@ -652,7 +652,7 @@ export const articles = [
     country: 'saudi',
     sources: [STC],
     ar: {
-      title: 'وظائف stc: التقديم على بوابة التوظيف الرسمية لمجموعة الاتصالات السعودية',
+      title: 'وظائف stc: بوابة التوظيف الرسمية لمجموعة الاتصالات',
       desc: 'دليل وظائف stc: بوابة التوظيف الرسمية، برامج الخريجين والتدريب، وخطوات التقديم، من المصدر الرسمي فقط.',
       intro: 'مجموعة stc أكبر مشغل اتصالات في السعودية، ووظائف stc من أكثر ما يبحث عنه الخريجون وأصحاب الخبرة في التقنية. التقديم يتم عبر بوابة التوظيف الرسمية للمجموعة، وهذا الدليل يشرح الطريق.',
       sections: [
@@ -663,7 +663,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'stc jobs: applying through the Saudi telecom group official careers portal',
+      title: 'stc jobs: the Saudi telecom group official careers portal',
       desc: 'A guide to stc jobs: the official careers portal, graduate and training programs, and application steps. From the official source only.',
       intro: 'The stc group is the largest telecom operator in Saudi Arabia, and stc jobs are among the most searched by graduates and technology professionals. Applications go through the group official careers portal; this guide shows the way.',
       sections: [
@@ -680,7 +680,7 @@ export const articles = [
     country: 'saudi',
     sources: [ALRAJHI, SNB, ALINMA],
     ar: {
-      title: 'وظائف بنوك في السعودية: بوابات التوظيف الرسمية للراجحي والأهلي والإنماء',
+      title: 'وظائف بنوك في السعودية: الراجحي والأهلي والإنماء',
       desc: 'دليل وظائف البنوك السعودية: بوابات توظيف مصرف الراجحي والبنك الأهلي السعودي ومصرف الإنماء، وكيفية التقديم الصحيحة، من المصادر الرسمية.',
       intro: 'القطاع المصرفي السعودي من أكبر القطاعات توظيفًا، وعبارات مثل «وظائف بنوك» و«وظائف بنك الراجحي» و«وظائف البنك الأهلي» و«وظائف بنك الانماء» من الأكثر بحثًا. هذا الدليل يجمع بوابات التوظيف الرسمية لأكبر البنوك في صفحة واحدة.',
       sections: [
@@ -691,7 +691,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Bank jobs in Saudi Arabia: official careers portals of Al Rajhi, SNB and Alinma',
+      title: 'Bank jobs in Saudi Arabia: Al Rajhi, SNB and Alinma',
       desc: 'A guide to Saudi bank jobs: the official hiring portals of Al Rajhi Bank, Saudi National Bank and Alinma Bank, and how to apply correctly. From official sources.',
       intro: 'The Saudi banking sector is one of the biggest employers, and searches like bank jobs, Al Rajhi Bank jobs and Alinma Bank jobs are among the most common. This guide gathers the official hiring portals of the biggest banks in one page.',
       sections: [
@@ -708,7 +708,7 @@ export const articles = [
     country: 'saudi',
     sources: [KFSHRC],
     ar: {
-      title: 'وظائف مستشفى الملك فيصل التخصصي: بوابة التوظيف الرسمية وطريقة التقديم',
+      title: 'وظائف مستشفى الملك فيصل التخصصي: بوابة التوظيف الرسمية',
       desc: 'دليل وظائف مستشفى الملك فيصل التخصصي ومركز الأبحاث: بوابة التوظيف الرسمية، أنواع الوظائف الطبية والإدارية، وخطوات التقديم.',
       intro: 'مستشفى الملك فيصل التخصصي ومركز الأبحاث من أبرز المؤسسات الصحية في السعودية، و«وظائف مستشفى الملك فيصل التخصصي» و«وظائف التخصصي» من أكثر عبارات البحث في المجال الصحي. التقديم عبر البوابة الرسمية للمستشفى فقط.',
       sections: [
@@ -719,7 +719,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'King Faisal Specialist Hospital jobs: the official careers portal and how to apply',
+      title: 'King Faisal Specialist Hospital jobs: official careers portal',
       desc: 'A guide to King Faisal Specialist Hospital and Research Centre jobs: the official careers portal, types of medical and administrative roles, and application steps.',
       intro: 'King Faisal Specialist Hospital and Research Centre is one of the leading health institutions in Saudi Arabia, and its jobs are among the most searched in the health field. Applications go through the hospital official portal only.',
       sections: [
@@ -736,7 +736,7 @@ export const articles = [
     country: 'saudi',
     sources: [MOI_CAREERS, ABSHER, MOI],
     ar: {
-      title: 'وظائف وزارة الداخلية: قوى الأمن والأمن العام والأحوال المدنية وطريقة التقديم',
+      title: 'وظائف وزارة الداخلية: قوى الأمن والأحوال المدنية',
       desc: 'دليل وظائف وزارة الداخلية السعودية: بوابة التوظيف، وظائف قوى الأمن والأمن العام والأحوال المدنية، والتقديم عبر أبشر، من المصادر الرسمية.',
       intro: 'تُعلن وزارة الداخلية السعودية وظائفها المدنية والعسكرية عبر قنوات رسمية محددة: صفحة التوظيف على موقع الوزارة ومنصة أبشر للقبول والتسجيل. من يبحث عن «وزارة الداخلية توظيف» أو «وظائف قوى الامن» أو «وظائف الامن العام» أو «وظائف الاحوال المدنية» يجد طريقه هنا.',
       sections: [
@@ -747,7 +747,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Ministry of Interior jobs: security forces, public security and civil affairs, and how to apply',
+      title: 'Ministry of Interior jobs: security forces and civil affairs',
       desc: 'A guide to Saudi Ministry of Interior jobs: the careers portal, security forces, public security and civil affairs vacancies, and applying through Absher. From official sources.',
       intro: 'The Saudi Ministry of Interior announces its civilian and military jobs through set official channels: the careers page on the ministry site and the Absher platform for admission and registration. People searching for interior ministry jobs, security forces jobs or civil affairs jobs will find the route here.',
       sections: [
@@ -764,7 +764,7 @@ export const articles = [
     country: 'saudi',
     sources: [MOD, GOV_RECRUIT, ABSHER],
     ar: {
-      title: 'وظائف وزارة الدفاع: التجنيد الموحد والوظائف العسكرية وطريقة التقديم',
+      title: 'وظائف وزارة الدفاع: التجنيد الموحد وطريقة التقديم',
       desc: 'دليل وظائف وزارة الدفاع السعودية: بوابة التجنيد الموحد، الوظائف العسكرية للرجال والنساء، وخطوات التقديم، من المصادر الرسمية.',
       intro: 'تُعلن وزارة الدفاع السعودية عن الوظائف العسكرية عبر بوابة التجنيد الموحد على المنصة الوطنية، وعبارات مثل «وزارة الدفاع توظيف» و«وظائف عسكرية» و«وظائف عسكرية للنساء» من الأكثر بحثًا. هذا الدليل يشرح القناة الرسمية والخطوات.',
       sections: [
@@ -775,7 +775,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Ministry of Defense jobs: unified recruitment, military roles and how to apply',
+      title: 'Ministry of Defense jobs: unified recruitment, how to apply',
       desc: 'A guide to Saudi Ministry of Defense jobs: the unified recruitment portal, military roles for men and women, and application steps. From official sources.',
       intro: 'The Saudi Ministry of Defense announces military jobs through the unified recruitment portal on the national platform, and searches like defense ministry hiring and military jobs are among the most common. This guide explains the official channel and steps.',
       sections: [
@@ -792,7 +792,7 @@ export const articles = [
     country: 'saudi',
     sources: [SAUDIA],
     ar: {
-      title: 'وظائف الخطوط السعودية: بوابة التوظيف الرسمية وبرامج الطيران والضيافة',
+      title: 'وظائف الخطوط السعودية: بوابة التوظيف وبرامج الطيران',
       desc: 'دليل وظائف الخطوط الجوية السعودية: بوابة التوظيف الرسمية، وظائف الضيافة الجوية وبرامج الطيارين والخريجين، وخطوات التقديم.',
       intro: 'الخطوط الجوية السعودية الناقل الوطني للمملكة، و«وظائف الخطوط السعودية» من أكثر عبارات البحث في قطاع الطيران. التقديم عبر بوابة التوظيف الرسمية للشركة، وهذا الدليل يشرح الخطوات وأنواع الفرص.',
       sections: [
@@ -803,7 +803,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Saudia Airlines jobs: the official careers portal and flight and cabin crew programs',
+      title: 'Saudia Airlines jobs: careers portal and crew programs',
       desc: 'A guide to Saudia Airlines jobs: the official careers portal, cabin crew roles and pilot and graduate programs, and application steps.',
       intro: 'Saudia is the Kingdom flag carrier, and Saudia jobs are among the most searched in aviation. Applications go through the company official careers portal; this guide explains the steps and opportunity types.',
       sections: [
@@ -831,7 +831,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Jarir Bookstore jobs: the official job opportunities page and how to apply',
+      title: 'Jarir Bookstore jobs: the official page and how to apply',
       desc: 'A guide to Jarir jobs: the official job opportunities page of Jarir Bookstore, the types of roles available, and application steps. From the official source only.',
       intro: 'Jarir Bookstore is one of the largest retailers in Saudi Arabia, and Jarir jobs are a common search. The company has an official job opportunities page on its site; this guide explains how to reach it and apply.',
       sections: [
@@ -848,7 +848,7 @@ export const articles = [
     country: 'saudi',
     sources: [SEC, SEC_JOBS],
     ar: {
-      title: 'وظائف شركة الكهرباء: بوابة التوظيف الرسمية للشركة السعودية للكهرباء',
+      title: 'وظائف شركة الكهرباء: بوابة التوظيف الرسمية',
       desc: 'دليل وظائف الشركة السعودية للكهرباء: بوابة الوظائف الرسمية، برامج الخريجين والتدريب الصناعي، وخطوات التقديم، من المصادر الرسمية.',
       intro: 'الشركة السعودية للكهرباء من أكبر شركات المرافق في المنطقة، و«وظائف شركة الكهرباء» من عبارات البحث الدائمة. للشركة صفحة توظيف رسمية وبوابة وظائف مستقلة، وهذا الدليل يشرح الطريق الصحيح.',
       sections: [
@@ -887,7 +887,7 @@ export const articles = [
       ],
     },
     en: {
-      title: 'noon jobs: the official joinnoon careers portal and how to apply',
+      title: 'noon jobs: the official joinnoon portal, how to apply',
       desc: 'A guide to noon jobs: the official joinnoon portal, types of roles in technology, operations and warehouses, and application steps. From the official source.',
       intro: 'noon is one of the largest e-commerce platforms in the region, and noon jobs are a common search in Saudi Arabia and the UAE. The company runs an official careers portal called joinnoon; this guide explains how to apply through it.',
       sections: [
