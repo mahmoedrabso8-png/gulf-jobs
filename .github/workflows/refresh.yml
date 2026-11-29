@@ -23,9 +23,9 @@ jobs:
         run: |
           git config user.name "jobs-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/jobs.json data/ingest-report.json data/seen.json docs
+          git add -A
           git diff --cached --quiet || git commit -m "chore: refresh jobs from sources"
-          git pull --rebase origin main
+          git pull --rebase --autostash origin main
           git push
       - name: Deploy to Cloudflare Pages
         env:
