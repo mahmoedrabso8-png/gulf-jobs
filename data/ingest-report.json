@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-29T20:04:51.160Z",
+  "runAt": "2026-11-29T20:59:52.285Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -840,7 +840,7 @@
     {
       "source": "ashby:ElevenLabs",
       "ok": true,
-      "fetched": 109,
+      "fetched": 108,
       "kept": 3,
       "error": "",
       "old": 2
@@ -1021,7 +1021,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 146,
+      "fetched": 145,
       "kept": 3,
       "error": ""
     },
@@ -1334,9 +1334,9 @@
   ],
   "jobs": 1360,
   "byCountry": {
-    "الإمارات": 755,
+    "الإمارات": 754,
     "الكويت": 26,
-    "السعودية": 473,
+    "السعودية": 474,
     "عُمان": 17,
     "قطر": 38,
     "البحرين": 51
