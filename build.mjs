@@ -182,6 +182,7 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />${noindex ? '\n<meta name="robots" content="noindex, follow" />' : ''}
 <meta name="theme-color" content="#0e7c66" />
+<link rel="icon" href="${rel}favicon.ico" sizes="any" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="${ogType}" />
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}" />
@@ -1128,6 +1129,7 @@ fs.writeFileSync(
 fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'styles.css'));
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(OUT, 'app.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'cv.js'), path.join(OUT, 'cv.js'));
+fs.copyFileSync(path.join(ROOT, 'src', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
 fs.writeFileSync(
   path.join(OUT, 'favicon.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e7c66"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="17" width="26" height="20" rx="3"/><path d="M19 17v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M11 26h26"/></g></svg>`
