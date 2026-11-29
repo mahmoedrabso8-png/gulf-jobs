@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-29T22:58:31.978Z",
+  "runAt": "2026-11-29T23:56:58.180Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -58,8 +58,8 @@
     {
       "source": "workable:nbk",
       "ok": true,
-      "fetched": 1,
-      "kept": 1,
+      "fetched": 0,
+      "kept": 0,
       "error": ""
     },
     {
@@ -494,7 +494,7 @@
     {
       "source": "lever:stanleygroup",
       "ok": true,
-      "fetched": 86,
+      "fetched": 87,
       "kept": 0,
       "error": ""
     },
@@ -770,7 +770,7 @@
     {
       "source": "ashby:mistral.ai",
       "ok": true,
-      "fetched": 268,
+      "fetched": 269,
       "kept": 4,
       "error": "",
       "old": 1
@@ -1332,11 +1332,11 @@
       "old": 3
     }
   ],
-  "jobs": 1360,
+  "jobs": 1359,
   "byCountry": {
-    "الإمارات": 755,
-    "الكويت": 26,
-    "السعودية": 474,
+    "الإمارات": 754,
+    "الكويت": 25,
+    "السعودية": 475,
     "عُمان": 16,
     "قطر": 38,
     "البحرين": 51
