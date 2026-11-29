@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-29T21:58:26.768Z",
+  "runAt": "2026-11-29T22:58:31.978Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -855,7 +855,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 685,
+      "fetched": 686,
       "kept": 4,
       "error": ""
     },
@@ -906,10 +906,11 @@
     },
     {
       "source": "lever:ajax",
-      "ok": false,
-      "fetched": 0,
-      "kept": 0,
-      "error": "This operation was aborted"
+      "ok": true,
+      "fetched": 182,
+      "kept": 2,
+      "error": "",
+      "old": 1
     },
     {
       "source": "lever:flowlife",
@@ -1331,9 +1332,9 @@
       "old": 3
     }
   ],
-  "jobs": 1358,
+  "jobs": 1360,
   "byCountry": {
-    "الإمارات": 753,
+    "الإمارات": 755,
     "الكويت": 26,
     "السعودية": 474,
     "عُمان": 16,
