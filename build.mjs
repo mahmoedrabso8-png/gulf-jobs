@@ -214,7 +214,7 @@ const cityClean = (c) => String(c || '').replace(/,\s*[a-z]{2}$/i, '').replace(/
 const GENERIC = /^تفاصيل الوظيفة على/;
 function card(j, rel = '') {
   const hue = hueOf(j.company);
-  const fresh = j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) / 86400000 <= 2;
+  const fresh = j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) < 86400000;
   const showSum = j.summary && !GENERIC.test(j.summary);
   return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc(((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
@@ -1080,6 +1080,7 @@ const privacyBody = `
     <div class="container">
       <div class="breadcrumb"><a href="index.html">الرئيسية</a> / سياسة الخصوصية</div>
       <h1>سياسة الخصوصية</h1>
+      <div class="job-hero__meta"><span>آخر تحديث: ${TODAY}</span></div>
     </div>
   </section>
   <div class="container">
@@ -1089,6 +1090,8 @@ const privacyBody = `
         <p>الموقع صفحة ثابتة، ولا يطلب منك تسجيل حساب ولا يخزّن سيرتك الذاتية. لا نجمع بيانات شخصية عند التصفح.</p>
         <h2>الإعلانات وملفات تعريف الارتباط</h2>
         <p>نستخدم Google AdSense لعرض الإعلانات. تستخدم Google وشركاؤها ملفات تعريف الارتباط (Cookies) لعرض إعلانات بناءً على زياراتك السابقة لهذا الموقع ومواقع أخرى.</p>
+        <h2>الجهات الخارجية</h2>
+        <p>قد تعرض صفحات الموقع خدمات من جهات خارجية مثل شبكات الإعلان وأدوات قياس الزيارات. هذه الجهات قد تجمع معلومات تقنية عن زيارتك وفق سياسات الخصوصية الخاصة بها، ولا نتحكم في تلك البيانات. يمكنك تعطيل ملفات تعريف الارتباط من إعدادات متصفحك في أي وقت.</p>
         <h2>الوظائف ومصادرها</h2>
         <p>إعلانات الوظائف تُجمع من صفحات التوظيف الرسمية للشركات، والتقديم يتم على موقع الشركة الأصلي. لا نتحكم في محتوى تلك الصفحات أو في طريقة معالجتها لبياناتك.</p>
         <h2>التواصل</h2>

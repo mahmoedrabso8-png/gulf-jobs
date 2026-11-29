@@ -29,6 +29,23 @@ const PANDA = { name: 'Panda Retail Company: official careers site', url: 'https
 const NGHA = { name: 'National Guard Health Affairs (Saudi Arabia): official careers portal', url: 'https://careers.ngha.med.sa/ar/' };
 const SANG = { name: 'Saudi Arabian National Guard Ministry (official site)', url: 'https://www.sang.gov.sa/' };
 const MOENERGY = { name: 'Saudi Ministry of Energy: official careers portal', url: 'https://careers.moenergy.gov.sa/ar/' };
+const NEOM = { name: 'NEOM: official careers portal', url: 'https://careers.neom.com/' };
+const SABIC = { name: 'SABIC: official jobs portal', url: 'https://jobs.sabic.com/' };
+const ARAMCO = { name: 'Saudi Aramco: careers for Saudi applicants (official site)', url: 'https://www.aramco.com/ar/careers/for-saudi-applicants' };
+const STC = { name: 'stc: official careers portal', url: 'https://careers.stc.com.sa/' };
+const KFSHRC = { name: 'King Faisal Specialist Hospital and Research Centre: careers (official site)', url: 'https://www.kfshrc.edu.sa/ar/careers' };
+const MOI_CAREERS = { name: 'Saudi Ministry of Interior: careers page (official site)', url: 'https://moi.gov.sa/Pages/Careers' };
+const MOD = { name: 'Saudi Ministry of Defense (official site)', url: 'https://www.mod.gov.sa/' };
+const GOV_RECRUIT = { name: 'Saudi national platform: unified military recruitment service', url: 'https://my.gov.sa/en/services/938899' };
+const SAUDIA = { name: 'Saudia Airlines: official careers portal', url: 'https://careers.saudia.com/' };
+const JARIR = { name: 'Jarir Bookstore: job opportunities page (official site)', url: 'https://www.jarir.com/job-opportunities' };
+const SEC = { name: 'Saudi Electricity Company: careers (official site)', url: 'https://www.se.com.sa/en/careers' };
+const SEC_JOBS = { name: 'Saudi Electricity Company: jobs portal', url: 'https://jobs.se.com.sa/' };
+const NOON = { name: 'noon: official jobs portal (joinnoon)', url: 'https://joinnoon.com/jobs' };
+const ALRAJHI = { name: 'Al Rajhi Bank: official careers portal', url: 'https://careers.alrajhibank.com.sa/ar/' };
+const SNB = { name: 'Saudi National Bank (AlAhli): careers page (official site)', url: 'https://www.alahli.com/ar/pages/about-us/careers' };
+const ALINMA = { name: 'Alinma Bank: official careers portal', url: 'https://career.alinma.com/jobs' };
+const SFDA = { name: 'Saudi Food and Drug Authority: careers portal', url: 'https://careers.sfda.gov.sa/' };
 
 export const REVIEW_DATE = REVIEWED;
 export const articles = [
@@ -514,6 +531,370 @@ export const articles = [
         { h: 'The official careers portal', p: ['The Ministry of Energy has an official careers portal where available announcements are published with the requirements of each role. You apply by registering as a job seeker on the portal, then applying to the role that matches your education and experience.'] },
         { h: 'Application steps', p: [], ul: ['Open the official Ministry of Energy careers portal.', 'Register as a job seeker and complete your profile and CV.', 'Browse the available jobs and read the requirements of each.', 'Apply for the role and track your application status from your account.'] },
         { h: 'Warning', p: ['The only approved hiring channel is the official portal. There are no application fees, and anyone asking for money in exchange for a ministry job is not an official channel.'] },
+      ],
+    },
+  },
+  {
+    slug: 'taqat-hadaf',
+    cat: 'other',
+    country: 'saudi',
+    sources: [TAQAT, HRSD_PLATFORMS],
+    ar: {
+      title: 'هدف طاقات: التسجيل والبحث عن وظائف القطاع الخاص وبرامج الدعم',
+      desc: 'دليل منصة طاقات التابعة لصندوق تنمية الموارد البشرية (هدف): التسجيل، البحث عن الوظائف، وبرامج دعم التوظيف والتدريب، من المصادر الرسمية.',
+      intro: 'طاقات هي منصة التوظيف الوطنية التابعة لصندوق تنمية الموارد البشرية المعروف بـ«هدف». من يبحث عن «هدف طاقات» أو «هدف للتوظيف» أو «طاقات للتوظيف» يقصد هذه المنصة التي تجمع وظائف القطاع الخاص وبرامج دعم التوظيف والتدريب في السعودية.',
+      sections: [
+        { h: 'ما هي منصة طاقات؟', p: ['طاقات منصة وطنية تديرها الجهات الحكومية المعنية بسوق العمل السعودي، وتجمع في مكان واحد وظائف القطاع الخاص وبرامج دعم التوظيف مثل دعم الأجور وبرامج التدريب على رأس العمل. التسجيل والاستخدام للباحثين عن عمل مجاني عبر الموقع الرسمي.'] },
+        { h: 'التسجيل وبناء الملف', p: ['خطوات البدء على المنصة:'], ul: ['أنشئ حسابًا على منصة طاقات بحساب النفاذ الوطني الموحد.', 'أكمل ملفك: المؤهل والخبرة والمهارات والمدينة المفضلة.', 'فعّل إشعارات الوظائف المناسبة لتصلك الفرص الجديدة أولًا.', 'قدّم على الإعلانات من داخل المنصة وتتبع حالة كل طلب.'] },
+        { h: 'برامج الدعم المتاحة عبر هدف', p: ['إلى جانب إعلانات الوظائف، تعلن المنصة عن برامج صندوق تنمية الموارد البشرية مثل برامج دعم التوظيف ودعم التدريب. تختلف شروط كل برنامج وفترات التقديم فيه، فراجع صفحة البرنامج على الموقع الرسمي قبل التقديم.'] },
+        { h: 'تنبيه مهم', p: ['منصة طاقات الرسمية لا تطلب أي رسوم مقابل التسجيل أو التوظيف. احذر أي جهة تستخدم اسم «هدف» أو «طاقات» وتطلب مبالغ مالية، واعتمد فقط على الرابط الرسمي المذكور في المصادر أدناه.'] },
+      ],
+    },
+    en: {
+      title: 'HADAF Taqat: registration, private-sector jobs and support programs',
+      desc: 'A guide to the Taqat platform run by the Human Resources Development Fund (HADAF): registration, job search, and employment and training support programs, from official sources.',
+      intro: 'Taqat is the national employment platform of the Saudi Human Resources Development Fund, known as HADAF. People searching for hadaf taqat or taqat jobs mean this platform, which brings together private-sector vacancies and employment and training support programs.',
+      sections: [
+        { h: 'What is Taqat?', p: ['Taqat is a national platform run by the bodies responsible for the Saudi labor market. It brings private-sector jobs and support programs such as wage support and on-the-job training into one place. Registration and use are free for job seekers on the official site.'] },
+        { h: 'Registration and profile', p: ['Getting started:'], ul: ['Create an account using the national single sign-on.', 'Complete your profile: education, experience, skills and preferred city.', 'Turn on alerts for suitable vacancies.', 'Apply inside the platform and track each application.'] },
+        { h: 'HADAF support programs', p: ['Alongside job ads, the platform announces HADAF programs such as employment support and training support. Each program has its own conditions and application windows, so read its page on the official site before applying.'] },
+        { h: 'Important warning', p: ['The official Taqat platform never charges fees for registration or hiring. Beware of anyone using the HADAF or Taqat name and asking for money; use only the official link in the sources below.'] },
+      ],
+    },
+  },
+  {
+    slug: 'neom-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [NEOM],
+    ar: {
+      title: 'وظائف نيوم: التقديم على بوابة التوظيف الرسمية لمشروع NEOM',
+      desc: 'دليل وظائف نيوم: بوابة التوظيف الرسمية، أنواع الفرص المتاحة، وخطوات التقديم الصحيحة، من المصدر الرسمي فقط.',
+      intro: 'نيوم مشروع وطني كبير في شمال غرب السعودية، ووظائف نيوم من أكثر ما يبحث عنه الباحثون عن عمل في المملكة. التقديم يتم حصريًا عبر بوابة التوظيف الرسمية للمشروع، وهذا الدليل يشرح الطريق الصحيح.',
+      sections: [
+        { h: 'أين تُعلن وظائف نيوم؟', p: ['المكان الوحيد المعتمد لإعلانات وظائف نيوم هو بوابة التوظيف الرسمية على موقع المشروع. تنشر البوابة الشواغر في مجالات متنوعة مثل الهندسة والتقنية والضيافة والعمليات، وتُحدَّث باستمرار كلما فُتحت فرص جديدة.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني بالكامل عبر البوابة:'], ul: ['افتح بوابة وظائف نيوم الرسمية من المصادر أدناه.', 'ابحث بالكلمة المفتاحية أو صفِّ حسب القسم والموقع.', 'اقرأ الوصف والمتطلبات كاملة قبل التقديم.', 'أنشئ حسابًا وارفع سيرتك الذاتية وأكمل بياناتك.', 'تابع حالة طلبك من حسابك على البوابة نفسها.'] },
+        { h: 'نصائح قبل التقديم', p: ['جهّز سيرة ذاتية محدثة بالإنجليزية توضح خبرتك ومشاريعك، لأن معظم الإعلانات تُنشر بها. اقرأ متطلبات كل وظيفة بعناية؛ بعض الأدوار تتطلب خبرة محددة أو إقامة داخل مواقع المشروع.'] },
+        { h: 'تنبيه مهم', p: ['نيوم لا توظف عبر مكاتب أو أفراد يطلبون رسومًا. أي إعلان يطلب مبلغًا مقابل التوظيف في نيوم غير رسمي، والتقديم المجاني الوحيد يكون عبر بوابة المشروع.'] },
+      ],
+    },
+    en: {
+      title: 'NEOM jobs: applying through the project official careers portal',
+      desc: 'A guide to NEOM jobs: the official careers portal, the kinds of roles advertised, and the correct application steps. From official sources only.',
+      intro: 'NEOM is a major national project in northwest Saudi Arabia, and NEOM jobs are among the most searched in the Kingdom. Applications go exclusively through the project official careers portal; this guide shows the right path.',
+      sections: [
+        { h: 'Where are NEOM jobs advertised?', p: ['The only approved place for NEOM vacancies is the official careers portal on the project website. It lists roles across fields such as engineering, technology, hospitality and operations, and is updated as new roles open.'] },
+        { h: 'How to apply', p: ['Applications are fully electronic through the portal:'], ul: ['Open the official NEOM careers portal from the sources below.', 'Search by keyword or filter by department and location.', 'Read the full description and requirements first.', 'Create an account, upload your CV and complete your details.', 'Track your application status in the same portal.'] },
+        { h: 'Before you apply', p: ['Prepare an updated English CV showing your experience and projects, since most ads are published in English. Read each role requirements carefully; some need specific experience or relocation to project sites.'] },
+        { h: 'Important warning', p: ['NEOM does not hire through offices or individuals charging fees. Any ad asking for money for a NEOM job is unofficial; the only free route is the project portal.'] },
+      ],
+    },
+  },
+  {
+    slug: 'aramco-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [ARAMCO],
+    ar: {
+      title: 'وظائف أرامكو السعودية: التقديم عبر البوابة الرسمية للمتقدمين السعوديين',
+      desc: 'دليل وظائف أرامكو: بوابة التقديم الرسمية للمتقدمين السعوديين، برامج الخريجين والمتدربين، وخطوات التقديم، من المصدر الرسمي.',
+      intro: 'أرامكو السعودية من أكبر جهات العمل في المملكة، و«ارامكو توظيف» من أعلى عبارات البحث في مجال الوظائف. التقديم يتم عبر البوابة الرسمية للشركة فقط، وهذا الدليل يلخص القنوات والخطوات.',
+      sections: [
+        { h: 'بوابة التقديم الرسمية', p: ['تخصص أرامكو صفحة للمتقدمين السعوديين على موقعها الرسمي تُعرض فيها الفرص المتاحة وبرامج التوظيف. لا تعتمد الشركة مكاتب توظيف خارجية ولا تطلب رسومًا في أي مرحلة.'] },
+        { h: 'أنواع الفرص', p: ['تنشر البوابة وظائف لأصحاب الخبرة في تخصصات مثل الهندسة والتقنية والإدارة، إضافة إلى برامج مخصصة للخريجين الجدد وبرامج تدريبية للطلاب بحسب ما يُعلن في كل فترة. تختلف الشروط من فرصة لأخرى، فاقرأ صفحة كل إعلان بتمعن.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح صفحة المتقدمين السعوديين من المصادر أدناه.', 'استعرض الفرص واختر المناسب لتخصصك وخبرتك.', 'أنشئ ملفك وأرفق سيرتك الذاتية والمستندات المطلوبة.', 'تابع بريدك وحسابك على البوابة لأي تحديث.'] },
+        { h: 'تنبيه مهم', p: ['تنبّه أرامكو رسميًا من رسائل وإعلانات مزيفة تنتحل اسمها وتطلب أموالًا أو بيانات. القناة الوحيدة المعتمدة هي موقع الشركة الرسمي، وأي عرض يصلك برسالة يطلب مبلغًا فهو احتيال.'] },
+      ],
+    },
+    en: {
+      title: 'Saudi Aramco jobs: applying through the official portal for Saudi applicants',
+      desc: 'A guide to Aramco jobs: the official application portal for Saudi applicants, graduate and internship programs, and the application steps. From the official source.',
+      intro: 'Saudi Aramco is one of the largest employers in the Kingdom, and Aramco hiring is among the top job searches. Applications go through the company official portal only; this guide summarizes the channels and steps.',
+      sections: [
+        { h: 'The official application portal', p: ['Aramco dedicates a page for Saudi applicants on its official site showing current opportunities and hiring programs. The company does not use external hiring offices and charges no fees at any stage.'] },
+        { h: 'Types of opportunities', p: ['The portal lists experienced-hire roles in fields like engineering, technology and management, plus programs for new graduates and student internships as announced each period. Conditions differ per opening, so read each page carefully.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the Saudi applicants page from the sources below.', 'Browse openings and pick what fits your specialty and experience.', 'Create your profile and attach your CV and required documents.', 'Watch your email and portal account for updates.'] },
+        { h: 'Important warning', p: ['Aramco officially warns of fake messages and ads using its name to ask for money or data. The only approved channel is the company official site; any offer asking for a payment is a scam.'] },
+      ],
+    },
+  },
+  {
+    slug: 'sabic-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [SABIC],
+    ar: {
+      title: 'وظائف سابك: التقديم على بوابة الوظائف الرسمية لشركة SABIC',
+      desc: 'دليل وظائف سابك: بوابة الوظائف الرسمية، التخصصات المطلوبة، وخطوات التقديم الصحيحة، من المصدر الرسمي فقط.',
+      intro: 'سابك من كبرى شركات البتروكيماويات في العالم ومقرها الرياض، و«سابك توظيف» و«وظائف سابك» من أكثر عمليات البحث في السعودية. التقديم يتم عبر بوابة الوظائف الرسمية للشركة، وهذا الدليل يشرح الخطوات.',
+      sections: [
+        { h: 'أين تجد وظائف سابك؟', p: ['المكان المعتمد الوحيد هو بوابة الوظائف الرسمية على موقع سابك، وتتوفر بواجهة عربية. تُنشر عليها الشواغر في مقرات الشركة ومواقعها الصناعية داخل السعودية وخارجها، وتُحدَّث كلما فتحت وظائف جديدة.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني بالكامل:'], ul: ['افتح بوابة وظائف سابك من المصادر أدناه.', 'ابحث بالتخصص أو المدينة وصفِّ النتائج.', 'اقرأ الوصف الوظيفي والمتطلبات كاملة.', 'سجّل حسابًا وأرفق سيرتك الذاتية وأكمل الطلب.', 'تابع حالة الطلب من حسابك على البوابة.'] },
+        { h: 'التخصصات الشائعة', p: ['تتركز أغلب الفرص في التخصصات الهندسية والفنية والتشغيلية المرتبطة بالصناعة، إضافة إلى وظائف إدارية وتقنية. بعض المواقع الصناعية تشترط الاستعداد للعمل بنظام المناوبات، ويوضح كل إعلان شروطه بدقة.'] },
+        { h: 'تنبيه مهم', p: ['سابك لا تطلب أي رسوم مقابل التقديم أو التوظيف. تجاهل أي إعلان أو حساب يدّعي تمثيل الشركة ويطلب مبالغ، واعتمد فقط على البوابة الرسمية.'] },
+      ],
+    },
+    en: {
+      title: 'SABIC jobs: applying through the company official jobs portal',
+      desc: 'A guide to SABIC jobs: the official jobs portal, in-demand specialties, and the correct application steps. From the official source only.',
+      intro: 'SABIC is one of the world largest petrochemical companies, headquartered in Riyadh, and SABIC jobs are among the most searched in Saudi Arabia. Applications go through the company official jobs portal; this guide explains the steps.',
+      sections: [
+        { h: 'Where to find SABIC jobs', p: ['The only approved place is the official jobs portal on the SABIC website, available in Arabic. It lists vacancies at the company head office and industrial sites inside and outside Saudi Arabia, updated as roles open.'] },
+        { h: 'How to apply', p: ['Applications are fully electronic:'], ul: ['Open the SABIC jobs portal from the sources below.', 'Search by specialty or city and filter results.', 'Read the full job description and requirements.', 'Register an account, attach your CV and complete the application.', 'Track your application status in the portal.'] },
+        { h: 'Common specialties', p: ['Most openings are in engineering, technical and operational specialties tied to industry, plus administrative and technology roles. Some industrial sites require shift work; each ad states its conditions precisely.'] },
+        { h: 'Important warning', p: ['SABIC charges no fees for applying or hiring. Ignore any ad or account claiming to represent the company and asking for money; rely only on the official portal.'] },
+      ],
+    },
+  },
+  {
+    slug: 'stc-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [STC],
+    ar: {
+      title: 'وظائف stc: التقديم على بوابة التوظيف الرسمية لمجموعة الاتصالات السعودية',
+      desc: 'دليل وظائف stc: بوابة التوظيف الرسمية، برامج الخريجين والتدريب، وخطوات التقديم، من المصدر الرسمي فقط.',
+      intro: 'مجموعة stc أكبر مشغل اتصالات في السعودية، ووظائف stc من أكثر ما يبحث عنه الخريجون وأصحاب الخبرة في التقنية. التقديم يتم عبر بوابة التوظيف الرسمية للمجموعة، وهذا الدليل يشرح الطريق.',
+      sections: [
+        { h: 'بوابة وظائف stc الرسمية', p: ['تجمع بوابة التوظيف الرسمية كل شواغر المجموعة وشركاتها التابعة: وظائف لأصحاب الخبرة وبرامج للخريجين الجدد وفرص تدريب. البوابة هي المرجع الوحيد الموثوق لمعرفة المتاح حاليًا.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح بوابة وظائف stc من المصادر أدناه.', 'تصفح الأقسام: وظائف عامة أو برامج الخريجين والتدريب.', 'اقرأ متطلبات كل وظيفة أو برنامج بتمعن.', 'أنشئ ملفك وأكمل بياناتك وأرفق سيرتك.', 'تابع التحديثات عبر حسابك وبريدك.'] },
+        { h: 'برامج الخريجين والتدريب', p: ['إلى جانب الوظائف العادية تعلن المجموعة برامج مخصصة لحديثي التخرج وبرامج تدريب تعاوني للطلاب في مواعيد محددة خلال السنة. لكل برنامج شروط قبول ونافذة تقديم تُنشر على البوابة.'] },
+        { h: 'تنبيه مهم', p: ['stc لا توظف عبر روابط خارج بوابتها ولا تطلب رسومًا. أي جهة تعدك بوظيفة في stc مقابل مبلغ فهي ليست رسمية.'] },
+      ],
+    },
+    en: {
+      title: 'stc jobs: applying through the Saudi telecom group official careers portal',
+      desc: 'A guide to stc jobs: the official careers portal, graduate and training programs, and application steps. From the official source only.',
+      intro: 'The stc group is the largest telecom operator in Saudi Arabia, and stc jobs are among the most searched by graduates and technology professionals. Applications go through the group official careers portal; this guide shows the way.',
+      sections: [
+        { h: 'The official stc careers portal', p: ['The official careers portal gathers all group and subsidiary vacancies: experienced-hire roles, new-graduate programs and training opportunities. It is the only trusted reference for what is currently open.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the stc careers portal from the sources below.', 'Browse the sections: general jobs or graduate and training programs.', 'Read the requirements of each role or program carefully.', 'Create your profile, complete your details and attach your CV.', 'Follow updates through your account and email.'] },
+        { h: 'Graduate and training programs', p: ['Besides regular roles, the group announces programs for fresh graduates and cooperative training for students at set times during the year. Each program has its conditions and application window on the portal.'] },
+        { h: 'Important warning', p: ['stc does not hire through links outside its portal and charges no fees. Anyone promising you an stc job for a payment is not official.'] },
+      ],
+    },
+  },
+  {
+    slug: 'saudi-banks-jobs',
+    cat: 'other',
+    country: 'saudi',
+    sources: [ALRAJHI, SNB, ALINMA],
+    ar: {
+      title: 'وظائف بنوك في السعودية: بوابات التوظيف الرسمية للراجحي والأهلي والإنماء',
+      desc: 'دليل وظائف البنوك السعودية: بوابات توظيف مصرف الراجحي والبنك الأهلي السعودي ومصرف الإنماء، وكيفية التقديم الصحيحة، من المصادر الرسمية.',
+      intro: 'القطاع المصرفي السعودي من أكبر القطاعات توظيفًا، وعبارات مثل «وظائف بنوك» و«وظائف بنك الراجحي» و«وظائف البنك الأهلي» و«وظائف بنك الانماء» من الأكثر بحثًا. هذا الدليل يجمع بوابات التوظيف الرسمية لأكبر البنوك في صفحة واحدة.',
+      sections: [
+        { h: 'مصرف الراجحي', p: ['لمصرف الراجحي بوابة توظيف رسمية بالعربية تُنشر عليها وظائف الفروع والإدارات المختلفة وبرامج الخريجين. التقديم إلكتروني بالكامل عبر البوابة، والرابط في المصادر أدناه.'] },
+        { h: 'البنك الأهلي السعودي (SNB)', p: ['ينشر البنك الأهلي السعودي شواغره على صفحة التوظيف في موقعه الرسمي، وتشمل وظائف مصرفية وتقنية وإدارية إضافة إلى برامج مخصصة للخريجين. تُحدَّث الصفحة كلما توفرت فرص جديدة.'] },
+        { h: 'مصرف الإنماء', p: ['لمصرف الإنماء بوابة توظيف مستقلة تعرض الوظائف الشاغرة وتتيح التقديم المباشر بعد إنشاء حساب. راجع وصف كل وظيفة وشروطها قبل التقديم.'] },
+        { h: 'نصائح عامة لوظائف البنوك', p: ['جهّز سيرة ذاتية واضحة تبرز مؤهلك وأي خبرة مصرفية أو خدمة عملاء، وراقب برامج الخريجين لأنها بوابة شائعة لدخول القطاع. كل البنوك توظف مجانًا عبر بواباتها الرسمية فقط، فاحذر أي جهة تطلب رسومًا باسم بنك.'] },
+      ],
+    },
+    en: {
+      title: 'Bank jobs in Saudi Arabia: official careers portals of Al Rajhi, SNB and Alinma',
+      desc: 'A guide to Saudi bank jobs: the official hiring portals of Al Rajhi Bank, Saudi National Bank and Alinma Bank, and how to apply correctly. From official sources.',
+      intro: 'The Saudi banking sector is one of the biggest employers, and searches like bank jobs, Al Rajhi Bank jobs and Alinma Bank jobs are among the most common. This guide gathers the official hiring portals of the biggest banks in one page.',
+      sections: [
+        { h: 'Al Rajhi Bank', p: ['Al Rajhi Bank runs an official Arabic careers portal listing branch and head-office roles and graduate programs. Applications are fully electronic through the portal; the link is in the sources below.'] },
+        { h: 'Saudi National Bank (SNB)', p: ['Saudi National Bank publishes its vacancies on the careers page of its official site, covering banking, technology and administrative roles plus graduate programs. The page is updated as new roles open.'] },
+        { h: 'Alinma Bank', p: ['Alinma Bank runs its own careers portal showing open vacancies with direct application after creating an account. Read each role description and conditions before applying.'] },
+        { h: 'General tips for bank jobs', p: ['Prepare a clear CV highlighting your education and any banking or customer-service experience, and watch graduate programs since they are a common entry route. All banks hire for free through their official portals only; beware of anyone charging fees in a bank name.'] },
+      ],
+    },
+  },
+  {
+    slug: 'kfshrc-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [KFSHRC],
+    ar: {
+      title: 'وظائف مستشفى الملك فيصل التخصصي: بوابة التوظيف الرسمية وطريقة التقديم',
+      desc: 'دليل وظائف مستشفى الملك فيصل التخصصي ومركز الأبحاث: بوابة التوظيف الرسمية، أنواع الوظائف الطبية والإدارية، وخطوات التقديم.',
+      intro: 'مستشفى الملك فيصل التخصصي ومركز الأبحاث من أبرز المؤسسات الصحية في السعودية، و«وظائف مستشفى الملك فيصل التخصصي» و«وظائف التخصصي» من أكثر عبارات البحث في المجال الصحي. التقديم عبر البوابة الرسمية للمستشفى فقط.',
+      sections: [
+        { h: 'بوابة التوظيف الرسمية', p: ['تُنشر كل وظائف المستشفى على صفحة التوظيف في موقعه الرسمي: وظائف طبية وتمريضية وفنية وإدارية في فروعه بالرياض وجدة والمدينة. البوابة تعرض المتاح حاليًا وتتيح التقديم المباشر.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح صفحة التوظيف الرسمية من المصادر أدناه.', 'ابحث بالتخصص أو المدينة.', 'اقرأ متطلبات الوظيفة: المؤهل والترخيص المهني والخبرة.', 'أنشئ حسابًا وأكمل طلبك وأرفق المستندات.', 'تابع حالة طلبك عبر البوابة.'] },
+        { h: 'ملاحظة للممارسين الصحيين', p: ['الوظائف الطبية والتمريضية تشترط عادة تسجيلًا وترخيصًا من الهيئة السعودية للتخصصات الصحية. تأكد من سريان ترخيصك قبل التقديم، فهو شرط أساسي في أغلب الإعلانات الصحية.'] },
+        { h: 'تنبيه مهم', p: ['المستشفى لا يطلب رسومًا مقابل التقديم. أي إعلان يطلب مبلغًا باسم المستشفى غير رسمي، والقناة الوحيدة هي موقعه الرسمي.'] },
+      ],
+    },
+    en: {
+      title: 'King Faisal Specialist Hospital jobs: the official careers portal and how to apply',
+      desc: 'A guide to King Faisal Specialist Hospital and Research Centre jobs: the official careers portal, types of medical and administrative roles, and application steps.',
+      intro: 'King Faisal Specialist Hospital and Research Centre is one of the leading health institutions in Saudi Arabia, and its jobs are among the most searched in the health field. Applications go through the hospital official portal only.',
+      sections: [
+        { h: 'The official careers portal', p: ['All hospital vacancies are published on the careers page of its official site: medical, nursing, technical and administrative roles in its Riyadh, Jeddah and Madinah branches. The portal shows current openings and allows direct application.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the official careers page from the sources below.', 'Search by specialty or city.', 'Read the requirements: education, professional license and experience.', 'Create an account, complete your application and attach documents.', 'Track your application status in the portal.'] },
+        { h: 'Note for health practitioners', p: ['Medical and nursing roles usually require registration and licensing from the Saudi Commission for Health Specialties. Make sure your license is valid before applying; it is a core condition in most health ads.'] },
+        { h: 'Important warning', p: ['The hospital charges no application fees. Any ad asking for money in the hospital name is unofficial; the only channel is its official site.'] },
+      ],
+    },
+  },
+  {
+    slug: 'moi-jobs',
+    cat: 'other',
+    country: 'saudi',
+    sources: [MOI_CAREERS, ABSHER, MOI],
+    ar: {
+      title: 'وظائف وزارة الداخلية: قوى الأمن والأمن العام والأحوال المدنية وطريقة التقديم',
+      desc: 'دليل وظائف وزارة الداخلية السعودية: بوابة التوظيف، وظائف قوى الأمن والأمن العام والأحوال المدنية، والتقديم عبر أبشر، من المصادر الرسمية.',
+      intro: 'تُعلن وزارة الداخلية السعودية وظائفها المدنية والعسكرية عبر قنوات رسمية محددة: صفحة التوظيف على موقع الوزارة ومنصة أبشر للقبول والتسجيل. من يبحث عن «وزارة الداخلية توظيف» أو «وظائف قوى الامن» أو «وظائف الامن العام» أو «وظائف الاحوال المدنية» يجد طريقه هنا.',
+      sections: [
+        { h: 'قنوات التوظيف الرسمية', p: ['للوزارة صفحة توظيف على موقعها الرسمي تُنشر عليها الإعلانات المدنية، بينما تُعلن الوظائف العسكرية والأمنية عبر منصة أبشر في قسم القبول والتسجيل عند فتح باب التقديم لكل جهة.'] },
+        { h: 'وظائف قوى الأمن والأمن العام', p: ['إعلانات قوى الأمن والأمن العام تُنشر في مواعيد محددة عبر أبشر، وتشمل شروطًا مثل الجنسية السعودية والمؤهل المطلوب واللياقة الطبية والعمر. تختلف الشروط من إعلان لآخر ومن رتبة لأخرى، فاقرأ نص الإعلان كاملًا قبل التقديم.'] },
+        { h: 'وظائف الأحوال المدنية', p: ['تُعلن وظائف الأحوال المدنية عبر القنوات الرسمية نفسها بحسب الاحتياج. بعض الإعلانات مخصصة للرجال وأخرى للنساء، ويوضح كل إعلان شروطه ومواعيده بدقة.'] },
+        { h: 'تنبيه مهم', p: ['التقديم على وظائف وزارة الداخلية مجاني بالكامل وعبر القناتين الرسميتين فقط: موقع الوزارة ومنصة أبشر. أي رابط أو رقم يطلب رسومًا أو يعد بالقبول مقابل مبلغ فهو احتيال.'] },
+      ],
+    },
+    en: {
+      title: 'Ministry of Interior jobs: security forces, public security and civil affairs, and how to apply',
+      desc: 'A guide to Saudi Ministry of Interior jobs: the careers portal, security forces, public security and civil affairs vacancies, and applying through Absher. From official sources.',
+      intro: 'The Saudi Ministry of Interior announces its civilian and military jobs through set official channels: the careers page on the ministry site and the Absher platform for admission and registration. People searching for interior ministry jobs, security forces jobs or civil affairs jobs will find the route here.',
+      sections: [
+        { h: 'Official hiring channels', p: ['The ministry has a careers page on its official site for civilian announcements, while military and security vacancies are announced on Absher in the admission and registration section when each body opens applications.'] },
+        { h: 'Security forces and public security jobs', p: ['Security forces and public security ads appear at set times on Absher, with conditions such as Saudi nationality, the required qualification, medical fitness and age. Conditions differ between ads and ranks, so read the full text before applying.'] },
+        { h: 'Civil affairs jobs', p: ['Civil affairs vacancies are announced through the same official channels as needed. Some ads are for men and others for women, and each states its conditions and dates precisely.'] },
+        { h: 'Important warning', p: ['Applying for ministry jobs is completely free and only through the two official channels: the ministry site and Absher. Any link or number asking for fees or promising admission for money is a scam.'] },
+      ],
+    },
+  },
+  {
+    slug: 'mod-jobs',
+    cat: 'other',
+    country: 'saudi',
+    sources: [MOD, GOV_RECRUIT, ABSHER],
+    ar: {
+      title: 'وظائف وزارة الدفاع: التجنيد الموحد والوظائف العسكرية وطريقة التقديم',
+      desc: 'دليل وظائف وزارة الدفاع السعودية: بوابة التجنيد الموحد، الوظائف العسكرية للرجال والنساء، وخطوات التقديم، من المصادر الرسمية.',
+      intro: 'تُعلن وزارة الدفاع السعودية عن الوظائف العسكرية عبر بوابة التجنيد الموحد على المنصة الوطنية، وعبارات مثل «وزارة الدفاع توظيف» و«وظائف عسكرية» و«وظائف عسكرية للنساء» من الأكثر بحثًا. هذا الدليل يشرح القناة الرسمية والخطوات.',
+      sections: [
+        { h: 'بوابة التجنيد الموحد', p: ['التقديم على الوظائف العسكرية في وزارة الدفاع يتم عبر خدمة التجنيد الموحد على المنصة الوطنية للخدمات الحكومية، وتُفتح فترات القبول في مواعيد تُعلن مسبقًا على القنوات الرسمية للوزارة.'] },
+        { h: 'الوظائف العسكرية للرجال والنساء', p: ['تشمل إعلانات الوزارة رتبًا مختلفة بحسب المؤهل، وبعض فترات القبول تكون مخصصة للنساء وأخرى للرجال أو لكليهما. يوضح كل إعلان الرتب المتاحة والمؤهل المطلوب والعمر والشروط الطبية والبدنية.'] },
+        { h: 'خطوات التقديم', p: ['عند فتح باب القبول:'], ul: ['ادخل خدمة التجنيد الموحد من المصادر أدناه بحساب النفاذ الوطني.', 'اقرأ الإعلان كاملًا وتأكد من انطباق الشروط.', 'عبّئ بياناتك بدقة وأرفق المستندات المطلوبة.', 'احتفظ برقم الطلب لمتابعة نتائج القبول المبدئي.'] },
+        { h: 'تنبيه مهم', p: ['التجنيد عبر القنوات الرسمية مجاني، ولا توجد جهة وسيطة معتمدة. احذر الحسابات التي تدّعي «تثبيت القبول» أو تطلب رسومًا باسم الوزارة.'] },
+      ],
+    },
+    en: {
+      title: 'Ministry of Defense jobs: unified recruitment, military roles and how to apply',
+      desc: 'A guide to Saudi Ministry of Defense jobs: the unified recruitment portal, military roles for men and women, and application steps. From official sources.',
+      intro: 'The Saudi Ministry of Defense announces military jobs through the unified recruitment portal on the national platform, and searches like defense ministry hiring and military jobs are among the most common. This guide explains the official channel and steps.',
+      sections: [
+        { h: 'The unified recruitment portal', p: ['Applications for ministry military jobs go through the unified recruitment service on the national government services platform. Admission windows open at dates announced in advance on the ministry official channels.'] },
+        { h: 'Military roles for men and women', p: ['Announcements cover different ranks by qualification; some windows are for women, others for men or both. Each ad states the available ranks, required education, age, and medical and physical conditions.'] },
+        { h: 'How to apply', p: ['When admission opens:'], ul: ['Enter the unified recruitment service from the sources below with national single sign-on.', 'Read the full ad and confirm you meet the conditions.', 'Fill your data accurately and attach required documents.', 'Keep your application number to follow preliminary results.'] },
+        { h: 'Important warning', p: ['Recruitment through official channels is free and there is no approved intermediary. Beware of accounts claiming to confirm admission or charging fees in the ministry name.'] },
+      ],
+    },
+  },
+  {
+    slug: 'saudia-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [SAUDIA],
+    ar: {
+      title: 'وظائف الخطوط السعودية: بوابة التوظيف الرسمية وبرامج الطيران والضيافة',
+      desc: 'دليل وظائف الخطوط الجوية السعودية: بوابة التوظيف الرسمية، وظائف الضيافة الجوية وبرامج الطيارين والخريجين، وخطوات التقديم.',
+      intro: 'الخطوط الجوية السعودية الناقل الوطني للمملكة، و«وظائف الخطوط السعودية» من أكثر عبارات البحث في قطاع الطيران. التقديم عبر بوابة التوظيف الرسمية للشركة، وهذا الدليل يشرح الخطوات وأنواع الفرص.',
+      sections: [
+        { h: 'بوابة التوظيف الرسمية', p: ['تُنشر كل شواغر الشركة على بوابة التوظيف الرسمية: وظائف أرضية وإدارية وتقنية، إضافة إلى وظائف الضيافة الجوية وبرامج الطيارين والخريجين بحسب ما يُعلن. البوابة متاحة بالعربية وتُحدَّث باستمرار.'] },
+        { h: 'الضيافة الجوية وبرامج الطيارين', p: ['وظائف المضيفات والمضيفين الجويين وبرامج تدريب الطيارين تُفتح في فترات محددة بشروط خاصة مثل العمر والطول واللغة واللياقة، ويذكر كل إعلان شروطه بالتفصيل. الإقبال عليها كبير، فجهّز مستنداتك مبكرًا وراقب البوابة.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح بوابة وظائف الخطوط السعودية من المصادر أدناه.', 'استعرض الشواغر أو صفحات البرامج الخاصة.', 'اقرأ الشروط كاملة قبل التقديم.', 'أنشئ حسابًا وأكمل الطلب وأرفق المستندات.', 'تابع بريدك لأي دعوة للاختبار أو المقابلة.'] },
+        { h: 'تنبيه مهم', p: ['الشركة لا تطلب رسومًا في أي مرحلة من مراحل التوظيف. أي جهة تعدك بوظيفة في الخطوط السعودية مقابل مبلغ فهي غير رسمية.'] },
+      ],
+    },
+    en: {
+      title: 'Saudia Airlines jobs: the official careers portal and flight and cabin crew programs',
+      desc: 'A guide to Saudia Airlines jobs: the official careers portal, cabin crew roles and pilot and graduate programs, and application steps.',
+      intro: 'Saudia is the Kingdom flag carrier, and Saudia jobs are among the most searched in aviation. Applications go through the company official careers portal; this guide explains the steps and opportunity types.',
+      sections: [
+        { h: 'The official careers portal', p: ['All company vacancies are published on the official careers portal: ground, administrative and technical roles, plus cabin crew vacancies and pilot and graduate programs as announced. The portal is available in Arabic and updated regularly.'] },
+        { h: 'Cabin crew and pilot programs', p: ['Cabin crew roles and pilot training programs open in set windows with special conditions such as age, height, language and fitness, detailed in each ad. Demand is high, so prepare documents early and watch the portal.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the Saudia careers portal from the sources below.', 'Browse vacancies or the dedicated program pages.', 'Read the full conditions before applying.', 'Create an account, complete the application and attach documents.', 'Watch your email for test or interview invitations.'] },
+        { h: 'Important warning', p: ['The company charges no fees at any hiring stage. Anyone promising you a Saudia job for a payment is not official.'] },
+      ],
+    },
+  },
+  {
+    slug: 'jarir-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [JARIR],
+    ar: {
+      title: 'وظائف مكتبة جرير: صفحة الفرص الوظيفية الرسمية وطريقة التقديم',
+      desc: 'دليل وظائف جرير: صفحة الفرص الوظيفية الرسمية لمكتبة جرير، أنواع الوظائف المتاحة، وخطوات التقديم، من المصدر الرسمي فقط.',
+      intro: 'مكتبة جرير من أكبر شركات التجزئة في السعودية، و«وظائف جرير» و«وظائف مكتبة جرير» من عبارات البحث الشائعة. لدى الشركة صفحة رسمية للفرص الوظيفية على موقعها، وهذا الدليل يشرح كيف تصل إليها وتقدم.',
+      sections: [
+        { h: 'صفحة الفرص الوظيفية', p: ['تخصص جرير صفحة للفرص الوظيفية على موقعها الرسمي تُنقل منها إلى بوابة التقديم الإلكترونية. تُنشر الوظائف بحسب احتياج المعارض والإدارات في مختلف المدن.'] },
+        { h: 'أنواع الوظائف', p: ['تشمل وظائف جرير عادة وظائف مبيعات وخدمة عملاء في المعارض ووظائف إدارية وتقنية في المكاتب. بعض الوظائف تناسب حديثي التخرج، ويوضح كل إعلان المؤهل والخبرة المطلوبة ومدينة العمل.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني:'], ul: ['افتح صفحة الفرص الوظيفية من المصادر أدناه.', 'انتقل إلى بوابة التقديم واستعرض الشواغر.', 'اختر الوظيفة المناسبة واقرأ شروطها.', 'عبّئ بياناتك وأرفق سيرتك الذاتية.', 'تابع بريدك لأي تواصل من الشركة.'] },
+        { h: 'تنبيه مهم', p: ['التقديم على وظائف جرير مجاني عبر موقع الشركة فقط. احذر الإعلانات التي تنتحل اسم الشركة على القنوات غير الرسمية أو تطلب رسومًا.'] },
+      ],
+    },
+    en: {
+      title: 'Jarir Bookstore jobs: the official job opportunities page and how to apply',
+      desc: 'A guide to Jarir jobs: the official job opportunities page of Jarir Bookstore, the types of roles available, and application steps. From the official source only.',
+      intro: 'Jarir Bookstore is one of the largest retailers in Saudi Arabia, and Jarir jobs are a common search. The company has an official job opportunities page on its site; this guide explains how to reach it and apply.',
+      sections: [
+        { h: 'The job opportunities page', p: ['Jarir dedicates a job opportunities page on its official site that leads to its electronic application portal. Vacancies are posted according to showroom and department needs across cities.'] },
+        { h: 'Types of roles', p: ['Jarir roles usually include sales and customer service in showrooms and administrative and technology roles in offices. Some suit fresh graduates; each ad states the required education, experience and work city.'] },
+        { h: 'How to apply', p: ['Applications are electronic:'], ul: ['Open the job opportunities page from the sources below.', 'Go to the application portal and browse openings.', 'Pick a suitable role and read its conditions.', 'Fill your details and attach your CV.', 'Watch your email for any contact from the company.'] },
+        { h: 'Important warning', p: ['Applying for Jarir jobs is free and only through the company site. Beware of ads impersonating the company on unofficial channels or asking for fees.'] },
+      ],
+    },
+  },
+  {
+    slug: 'sec-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [SEC, SEC_JOBS],
+    ar: {
+      title: 'وظائف شركة الكهرباء: بوابة التوظيف الرسمية للشركة السعودية للكهرباء',
+      desc: 'دليل وظائف الشركة السعودية للكهرباء: بوابة الوظائف الرسمية، برامج الخريجين والتدريب الصناعي، وخطوات التقديم، من المصادر الرسمية.',
+      intro: 'الشركة السعودية للكهرباء من أكبر شركات المرافق في المنطقة، و«وظائف شركة الكهرباء» من عبارات البحث الدائمة. للشركة صفحة توظيف رسمية وبوابة وظائف مستقلة، وهذا الدليل يشرح الطريق الصحيح.',
+      sections: [
+        { h: 'بوابة الوظائف الرسمية', p: ['تنشر الشركة شواغرها على صفحة التوظيف في موقعها الرسمي وعلى بوابة الوظائف المرتبطة بها: وظائف هندسية وفنية وإدارية في مختلف مناطق المملكة، وتتوفر البوابة بواجهة عربية.'] },
+        { h: 'برامج الخريجين والتدريب', p: ['تعلن الشركة برامج مخصصة للخريجين الجدد وبرامج تدريب صناعي للطلاب في مواعيد محددة. لكل برنامج شروط قبول ونافذة تقديم تُنشر على البوابة، وهي بوابة شائعة لدخول الشركة.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح بوابة وظائف الشركة من المصادر أدناه.', 'ابحث بالتخصص أو المنطقة.', 'اقرأ الوصف والشروط كاملة.', 'أنشئ حسابًا وأرفق سيرتك والمستندات.', 'تابع حالة طلبك عبر البوابة.'] },
+        { h: 'تنبيه مهم', p: ['التوظيف في الشركة مجاني وعبر بوابتها الرسمية فقط. لا تتعامل مع أي جهة تطلب رسومًا باسم الشركة.'] },
+      ],
+    },
+    en: {
+      title: 'Saudi Electricity Company jobs: the official careers portal',
+      desc: 'A guide to Saudi Electricity Company jobs: the official jobs portal, graduate and industrial training programs, and application steps. From official sources.',
+      intro: 'Saudi Electricity Company is one of the largest utilities in the region, and electricity company jobs are a constant search. The company has an official careers page and a dedicated jobs portal; this guide shows the right path.',
+      sections: [
+        { h: 'The official jobs portal', p: ['The company posts its vacancies on the careers page of its official site and the linked jobs portal: engineering, technical and administrative roles across the Kingdom, with an Arabic interface available.'] },
+        { h: 'Graduate and training programs', p: ['The company announces programs for fresh graduates and industrial training for students at set times. Each program has its conditions and application window on the portal, and these are a common entry route.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the company jobs portal from the sources below.', 'Search by specialty or region.', 'Read the full description and conditions.', 'Create an account and attach your CV and documents.', 'Track your application status in the portal.'] },
+        { h: 'Important warning', p: ['Hiring at the company is free and only through its official portal. Do not deal with anyone charging fees in the company name.'] },
+      ],
+    },
+  },
+  {
+    slug: 'noon-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [NOON],
+    ar: {
+      title: 'وظائف نون: بوابة التوظيف الرسمية لشركة noon وطريقة التقديم',
+      desc: 'دليل وظائف نون: بوابة joinnoon الرسمية، أنواع الوظائف في التقنية والعمليات والمستودعات، وخطوات التقديم، من المصدر الرسمي.',
+      intro: 'نون من أكبر منصات التجارة الإلكترونية في المنطقة، و«وظائف نون» من عبارات البحث الشائعة في السعودية والإمارات. للشركة بوابة توظيف رسمية باسم joinnoon، وهذا الدليل يشرح كيف تقدم من خلالها.',
+      sections: [
+        { h: 'بوابة joinnoon الرسمية', p: ['تنشر نون شواغرها على بوابتها الرسمية joinnoon: وظائف تقنية وتجارية وتسويقية إضافة إلى وظائف العمليات والمستودعات والتوصيل في دول عملها. البوابة تعرض المتاح حاليًا وتتيح التقديم المباشر.'] },
+        { h: 'خطوات التقديم', p: ['التقديم إلكتروني عبر البوابة:'], ul: ['افتح بوابة joinnoon من المصادر أدناه.', 'صفِّ الوظائف حسب الدولة أو القسم.', 'اقرأ الوصف والمتطلبات بتمعن.', 'أكمل نموذج التقديم وأرفق سيرتك.', 'تابع بريدك لأي تحديث من فريق التوظيف.'] },
+        { h: 'نصائح', p: ['وظائف الشركات التقنية تُقيّم سيرتك بسرعة، فاجعلها مختصرة ومرتبة بالإنجليزية وأبرز فيها إنجازات قابلة للقياس. لوظائف المستودعات والتوصيل اقرأ شروط العمل الميداني وساعات الدوام في نص الإعلان.'] },
+        { h: 'تنبيه مهم', p: ['نون لا تطلب رسومًا مقابل التوظيف. أي إعلان يطلب مبلغًا أو بيانات بنكية باسم الشركة فهو احتيال، والقناة الوحيدة هي البوابة الرسمية.'] },
+      ],
+    },
+    en: {
+      title: 'noon jobs: the official joinnoon careers portal and how to apply',
+      desc: 'A guide to noon jobs: the official joinnoon portal, types of roles in technology, operations and warehouses, and application steps. From the official source.',
+      intro: 'noon is one of the largest e-commerce platforms in the region, and noon jobs are a common search in Saudi Arabia and the UAE. The company runs an official careers portal called joinnoon; this guide explains how to apply through it.',
+      sections: [
+        { h: 'The official joinnoon portal', p: ['noon publishes its vacancies on its official joinnoon portal: technology, commercial and marketing roles plus operations, warehouse and delivery jobs across its countries. The portal shows current openings with direct application.'] },
+        { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the joinnoon portal from the sources below.', 'Filter jobs by country or department.', 'Read the description and requirements carefully.', 'Complete the application form and attach your CV.', 'Watch your email for updates from the hiring team.'] },
+        { h: 'Tips', p: ['Tech companies scan CVs quickly, so keep yours short, well-ordered, in English, with measurable achievements. For warehouse and delivery roles, read the field-work conditions and shift hours in the ad text.'] },
+        { h: 'Important warning', p: ['noon charges no hiring fees. Any ad asking for money or banking data in the company name is a scam; the only channel is the official portal.'] },
       ],
     },
   },
