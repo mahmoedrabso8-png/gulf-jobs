@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-28T23:57:16.490Z",
+  "runAt": "2026-11-29T01:26:36.846Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -272,9 +272,9 @@
       "source": "workable:abis",
       "ok": true,
       "fetched": 99,
-      "kept": 36,
+      "kept": 27,
       "error": "",
-      "old": 63
+      "old": 72
     },
     {
       "source": "smartrecruiters:GhobashGroup",
@@ -960,8 +960,9 @@
       "source": "ashby:alan",
       "ok": true,
       "fetched": 140,
-      "kept": 3,
-      "error": ""
+      "kept": 2,
+      "error": "",
+      "old": 1
     },
     {
       "source": "ashby:alcazar-energy",
@@ -1190,9 +1191,9 @@
       "source": "smartrecruiters:HayatAlMadina",
       "ok": true,
       "fetched": 5,
-      "kept": 1,
+      "kept": 0,
       "error": "",
-      "old": 4
+      "old": 5
     },
     {
       "source": "smartrecruiters:archirodongroup",
@@ -1331,11 +1332,11 @@
       "old": 3
     }
   ],
-  "jobs": 1356,
+  "jobs": 1345,
   "byCountry": {
-    "الإمارات": 762,
+    "الإمارات": 760,
     "الكويت": 26,
-    "السعودية": 474,
+    "السعودية": 465,
     "عُمان": 17,
     "قطر": 30,
     "البحرين": 47
