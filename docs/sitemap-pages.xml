@@ -58,6 +58,8 @@
   <url><loc>https://jobs.maelumatii.com/category/tech</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/tech-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/design</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/remote/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/remote/index-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/accor</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/jasarapmc</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/aecom</loc><lastmod>2026-11-29</lastmod></url>
@@ -219,33 +221,45 @@
   <url><loc>https://jobs.maelumatii.com/hub/bahrain-engineering</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-hr</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-hospitality</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/how-to-write-a-cv</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/how-to-write-a-cv</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/using-ai-to-write-your-cv</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/using-ai-to-write-your-cv</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/cover-letter-guide</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/cover-letter-guide</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/interview-preparation</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/interview-preparation</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/salary-negotiation</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/salary-negotiation</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/uae-job-offer-contract-work-permit</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/uae-job-offer-contract-work-permit</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/uae-end-of-service-gratuity</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/uae-end-of-service-gratuity</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/saudi-end-of-service-and-transfer</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/saudi-end-of-service-and-transfer</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/qatar-end-of-service-gratuity</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/qatar-end-of-service-gratuity</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/bahrain-end-of-service-gratuity-expats</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/bahrain-end-of-service-gratuity-expats</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/oman-end-of-service-gratuity-labour-law-2023</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/oman-end-of-service-gratuity-labour-law-2023</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/articles/</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/articles/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/how-to-write-a-cv</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/how-to-write-a-cv</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/using-ai-to-write-your-cv</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/using-ai-to-write-your-cv</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/cover-letter-guide</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/cover-letter-guide</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/interview-preparation</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/interview-preparation</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/salary-negotiation</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/salary-negotiation</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/uae-job-offer-contract-work-permit</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/uae-job-offer-contract-work-permit</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/uae-end-of-service-gratuity</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/uae-end-of-service-gratuity</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/saudi-end-of-service-and-transfer</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/saudi-end-of-service-and-transfer</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/qatar-end-of-service-gratuity</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/qatar-end-of-service-gratuity</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/bahrain-end-of-service-gratuity-expats</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/bahrain-end-of-service-gratuity-expats</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/oman-end-of-service-gratuity-labour-law-2023</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/oman-end-of-service-gratuity-labour-law-2023</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/absher-jobs</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/absher-jobs</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/saudi-government-jobs</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/saudi-government-jobs</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/almarai-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/almarai-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/panda-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/panda-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/ngha-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/ngha-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/moenergy-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/moenergy-careers</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/articles/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/articles/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/cv</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/guides/job-ad-terms</loc><lastmod>2026-11-28</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/en/guides/job-ad-terms</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/guides/job-ad-terms</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/en/guides/job-ad-terms</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/about</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/contact</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/scholarships/turkiye-burslari</loc><lastmod>2026-11-28</lastmod></url>

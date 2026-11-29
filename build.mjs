@@ -96,7 +96,7 @@ const initials = (s = '') => {
 
 const HDR_COUNTRIES = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const nav = (rel, lang = 'ar') => lang === 'en' ? `
-<header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}index.html#jobs">Jobs (Arabic site)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
+<header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}index.html#jobs">Jobs (Arabic site)</a><a href="${rel}remote/index.html">Remote jobs (Arabic)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="${rel}index.html" aria-label="${site.brand.nameAr} — الصفحة الرئيسية">
@@ -116,6 +116,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
       <button class="btn" type="submit" id="searchBtn">بحث</button>
     </form>
     <nav class="nav" id="nav">
+      <a href="${rel}remote/index.html">وظائف عن بعد</a>
       <a href="${rel}scholarships/index.html">منح دراسية</a>
       <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
       <a href="${rel}articles/index.html">المقالات</a>
@@ -141,6 +142,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
       <div>
         <h3>روابط</h3>
         <a href="${rel}index.html#jobs">كل الوظائف</a>
+        <a href="${rel}remote/index.html">وظائف عن بعد</a>
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
         <a href="${rel}scholarships/index.html">منح دراسية</a>
         <a href="${rel}hiring/this-week.html">الأكثر توظيفًا</a>
@@ -352,8 +354,8 @@ fs.mkdirSync(path.join(OUT, 'jobs'), { recursive: true });
 fs.writeFileSync(
   path.join(OUT, 'index.html'),
   page({
-    title: `${site.brand.nameAr} — ${site.brand.tagline}`,
-    desc: `وظائف الخليج محدَّثة: الإمارات والسعودية والكويت وقطر والبحرين وعُمان. ابحث عن وظيفتك وقدّم على الإعلان الأصلي.`,
+    title: `وظائف الخليج اليوم: توظيف محدّث يوميًا من مواقع الشركات | ${site.brand.nameAr}`,
+    desc: `وظائف الخليج محدَّثة يوميًا: الإمارات والسعودية والكويت وقطر والبحرين وعُمان، ووظائف عن بعد. ابحث عن وظيفتك وقدّم على الإعلان الأصلي.`,
     body: indexBody,
     canonical: site.baseUrl + '/',
     jsonld: [
@@ -804,6 +806,32 @@ for (const cid of presentCats) {
   });
 }
 
+// ---------- صفحة وظائف عن بعد ----------
+{
+  const list = jobs.filter((j) => j.remote || j.type === 'عن بعد');
+  if (list.length) {
+    fs.mkdirSync(path.join(OUT, 'remote'), { recursive: true });
+    const url = `${site.baseUrl}/remote/index.html`;
+    landingUrls.push(url);
+    const csRemote = list.filter((j) => /customer|عميل|عملاء|دعم فني/i.test(j.title));
+    const remoteExtra = `<div class="panel"><h2>وظائف خدمة عملاء عن بعد</h2>${csRemote.length ? `<div class="jobs-grid">${csRemote.slice(0, 6).map((j) => card(j, '../')).join('\n')}</div>` : '<p>لا توجد حاليًا إعلانات خدمة عملاء عن بعد في قاعدتنا، والإعلانات تتغير يوميًا فتابع هذه الصفحة.</p>'}</div>
+<div class="panel"><h2>وظائف عن بعد للنساء والرجال</h2><p>العمل عن بعد لا يشترط الحضور إلى مقر الشركة، لذلك يناسب من يبحث عن عمل من المنزل نساءً ورجالًا. شروط القبول من مؤهل وخبرة ولغة تختلف من إعلان لآخر، فراجع نص الإعلان الأصلي على موقع الشركة قبل التقديم.</p></div>
+<div class="panel"><h2>بوابة العمل عن بعد الرسمية في السعودية</h2><p>إضافة إلى إعلانات الشركات هنا، توفر منصة <a href="https://www.taqat.sa/" target="_blank" rel="noopener nofollow">طاقات</a> التابعة لصندوق تنمية الموارد البشرية (هدف) قناة رسمية للوظائف داخل السعودية ومنها برامج العمل عن بعد. اقرأ أيضًا في قسم المقالات: <a href="../articles/saudi-government-jobs.html">دليل الوظائف الحكومية السعودية</a>.</p></div>`;
+    landingPage({
+      file: 'remote/index.html',
+      h1: 'وظائف عن بعد',
+      title: `وظائف عن بعد اليوم: ${list.length} وظيفة عمل عن بعد من المنزل | ${site.brand.nameAr}`,
+      desc: `${list.length} وظيفة عن بعد (عمل عن بعد من المنزل) في الخليج من صفحات التوظيف الرسمية للشركات، مع رابط التقديم الأصلي. تحديث يومي.`,
+      list,
+      intro: `وظائف عن بعد محدثة يوميًا: ${list.length} إعلان عمل عن بعد ووظائف أون لاين من المنزل، مجمعة من مواقع التوظيف الرسمية للشركات. زر التقديم ينقلك إلى إعلان الشركة نفسه.`,
+      extraHtml: remoteExtra,
+      extraLinks: `${countryLinks}<br>${catLinks}`,
+      crumbName: 'وظائف عن بعد',
+      crumbUrl: url,
+    });
+  }
+}
+
 // فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
 fs.writeFileSync(
   path.join(OUT, 'jobs-index.json'),
@@ -1142,7 +1170,7 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
 <div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p></div>
 <div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-${AD}<div class="panel"><h2>تصفح حسب</h2><p>${countryLinks}<br>${catLinks}</p></div></div></main>`;
+${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="remote/index.html">وظائف عن بعد من المنزل</a><br>${countryLinks}<br>${catLinks}</p></div></div></main>`;
   fs.writeFileSync(path.join(OUT, 'hiring/this-week.html'), page({ title: `أكثر الشركات توظيفًا في الخليج هذا الأسبوع | ${site.brand.nameAr}`, desc: `ترتيب أكثر ${ranked.length} شركة نشرت وظائف في الخليج خلال آخر 7 أيام، من ${wk.length} وظيفة جديدة على صفحات التوظيف الرسمية.`, body, rel: '../', canonical: url, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: 'أكثر الشركات توظيفًا', item: url }] } }));
   landingUrls.push(url);
 }

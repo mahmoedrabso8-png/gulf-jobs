@@ -1,5 +1,5 @@
 // مقالات التوظيف: نص عربي وإنجليزي مع مصادر رسمية. التاريخ = تاريخ آخر مراجعة للمصادر.
-const REVIEWED = '2026-11-28';
+const REVIEWED = '2026-11-29';
 const NCS_CV = { name: 'National Careers Service (UK): How to write a CV', url: 'https://nationalcareers.service.gov.uk/careers-advice/cv-sections' };
 const NCS_STAR = { name: 'National Careers Service (UK): The STAR method', url: 'https://nationalcareers.service.gov.uk/careers-advice/interview-advice/the-star-method/' };
 const COS_CL = { name: 'CareerOneStop (US Department of Labor): Cover letters', url: 'https://www.careeronestop.org/JobSearch/Resumes/cover-letters.aspx' };
@@ -13,6 +13,22 @@ const KSA_TRANSFER = { name: 'Saudi Ministry of Human Resources and Social Devel
 const QA_LAW = { name: 'Al Meezan (Qatar Legal Portal): Law No. 14 of 2004, Labour Law, Chapter Four (Articles 54 and 56)', url: 'https://www.almeezan.qa/LawArticles.aspx?LawTreeSectionID=12642&language=en&lawId=3961' };
 const BH_SIO = { name: 'Social Insurance Organization (Bahrain): End of Service Gratuity for non-Bahrainis', url: 'https://www.sio.gov.bh/en/end-of-service-gratuity-for-non-bahrainis' };
 const OM_LAW = { name: 'Royal Decree 53/2023 Issuing the Labour Law (decree.om), Articles 40 and 61', url: 'https://decree.om/2023/rd20230053/' };
+const ABSHER = { name: 'Absher platform (Saudi Ministry of Interior): official portal', url: 'https://absher.sa/portal/landing.html' };
+const MOI = { name: 'Saudi Ministry of Interior (official site)', url: 'https://www.moi.gov.sa/' };
+const MASAR = { name: 'Masar: National Unified Employment Platform (Jadara), Saudi Arabia', url: 'https://eservices.masar.sa/Jadara/index.html' };
+const HRSD_PLATFORMS = { name: 'Saudi Ministry of Human Resources and Social Development: ministry platforms', url: 'https://www.hrsd.gov.sa/ministry-platforms' };
+const TAQAT = { name: 'Taqat platform (Human Resources Development Fund - HADAF)', url: 'https://www.taqat.sa/' };
+const MOE_EMP = { name: 'Saudi Ministry of Education: employment strategy', url: 'https://moe.gov.sa/ar/ministry/national-transformation/employmentstrategy' };
+const MOH_WORK = { name: 'Saudi Ministry of Health: Work with us', url: 'https://www.moh.gov.sa/ministry/about/pages/work-for-us.aspx' };
+const MOJ_REC = { name: 'Saudi Ministry of Justice: recruitment page', url: 'https://www.moj.gov.sa/ar/Ministry/recruitment/Pages/default.aspx' };
+const BOG_JOBS = { name: 'Board of Grievances (Saudi Arabia): jobs page', url: 'https://www.bog.gov.sa/Pages/jobs.aspx' };
+const ZATCA_CAREERS = { name: 'ZATCA (Saudi tax and customs authority): careers portal', url: 'https://careers.zatca.gov.sa/' };
+const ALMARAI = { name: 'Almarai: Careers (official site)', url: 'https://www.almarai.com/en/careers' };
+const ALMARAI_SF = { name: 'Almarai job listings portal (SuccessFactors)', url: 'https://career012.successfactors.eu/career?company=AlMaraiP' };
+const PANDA = { name: 'Panda Retail Company: official careers site', url: 'https://careers.panda.com.sa/ar/' };
+const NGHA = { name: 'National Guard Health Affairs (Saudi Arabia): official careers portal', url: 'https://careers.ngha.med.sa/ar/' };
+const SANG = { name: 'Saudi Arabian National Guard Ministry (official site)', url: 'https://www.sang.gov.sa/' };
+const MOENERGY = { name: 'Saudi Ministry of Energy: official careers portal', url: 'https://careers.moenergy.gov.sa/ar/' };
 
 export const REVIEW_DATE = REVIEWED;
 export const articles = [
@@ -332,6 +348,172 @@ export const articles = [
         { h: 'A savings programme at the employer', p: ['If the employer has a savings programme for workers and its rules say what the employer pays in it is in lieu of the gratuity, and it equals or exceeds the gratuity, that amount is paid instead; otherwise the gratuity is due. If the worker also contributes to the programme, he is entitled to both his programme dues and the gratuity.'] },
         { h: 'Dismissal without notice and without gratuity', p: ['Article 40 lists cases where an employer may dismiss without notice and without gratuity, including assuming a false identity or forgery to get the job, absence without an acceptable excuse for more than 7 consecutive or 10 intermittent days in a year (after a written warning, as the text sets out), and divulging establishment secrets. Read the full article.'] },
         { h: 'End-of-service certificate', p: ['Under Article 62, the employer must give the worker on request and free of charge an end-of-service certificate stating the start date, the leaving date, the type of work, the wage and other gratuities or benefits.'] },
+      ],
+    },
+  },
+  {
+    slug: 'absher-jobs',
+    cat: 'other',
+    country: 'saudi',
+    sources: [ABSHER, MOI],
+    ar: {
+      title: 'أبشر توظيف: كيف تجد الوظائف وتقدم عليها عبر منصة أبشر',
+      desc: 'دليل أبشر توظيف: ما هي المنصة، خطوات التقديم على الوظائف العسكرية والأمنية، والاستعلام عن نتائج القبول، من المصدر الرسمي.',
+      intro: 'أبشر هي المنصة الإلكترونية الرسمية لوزارة الداخلية السعودية، ويُقصد بـ«أبشر توظيف» بوابة الوظائف والقبول داخلها التي تُنشر عليها إعلانات القطاعات العسكرية والأمنية. هذا الدليل يشرح طريقة التقديم والاستعلام من المصدر الرسمي.',
+      sections: [
+        { h: 'ما هي منصة أبشر للتوظيف؟', p: ['أبشر منصة وزارة الداخلية للخدمات الإلكترونية للمواطنين والمقيمين، وداخلها قسم للوظائف والقبول تُعلن عليه الجهات العسكرية والأمنية وظائفها، مثل وظائف وزارة الداخلية وقطاعاتها. الوصول إلى هذا القسم يحتاج حساب أبشر مفعّلًا.', 'من يبحث عن «أبشر توظيف» أو «ابشر للوظائف» يقصد هذه البوابة تحديدًا: بوابة واحدة تجمع إعلانات القبول والتسجيل للوظائف العسكرية والأمنية في السعودية.'] },
+        { h: 'خطوات التقديم على وظائف أبشر', p: ['التقديم يتم إلكترونيًا بالكامل عند فتح باب القبول لأي جهة:'], ul: ['فعّل حسابك في أبشر وأكمل بياناتك الشخصية.', 'ادخل إلى منصة أبشر ثم قسم الوظائف أو القبول والتسجيل.', 'اختر الجهة والوظيفة واقرأ الشروط كاملة: المؤهل والعمر واللياقة والجنسية.', 'عبّئ طلب التوظيف بدقة، فأي خطأ في البيانات قد يستبعد الطلب.', 'احتفظ برقم الطلب لمتابعة حالته لاحقًا.'] },
+        { h: 'الاستعلام عن نتائج القبول', p: ['بعد إغلاق التقديم تُعلن كل جهة نتائج القبول المبدئي داخل حسابك في أبشر، وتُرسل إشعارات للمقبولين مبدئيًا لاستكمال المراحل التالية مثل المقابلة والفحص الطبي بحسب الجهة. الحالة تُحدَّث داخل حسابك أولًا بأول، فراجعها دوريًا ولا تعتمد على روابط منسوبة لغير الجهة الرسمية.'] },
+        { h: 'وظائف وزارة الداخلية والقطاعات العسكرية', p: ['وظائف وزارة الداخلية وقطاعاتها مثل الأمن العام والدفاع المدني والجوازات تُعلن عبر أبشر في مواعيد محددة تُنشر قبل فتح التقديم. الشروط تختلف من جهة لأخرى ومن رتبة لأخرى، فاقرأ إعلان كل جهة بتمعّن قبل التقديم.'] },
+        { h: 'تنبيه مهم', p: ['التقديم على الوظائف الحكومية السعودية عبر القنوات الرسمية مجاني ولا يتطلب أي رسوم. أي جهة أو رقم أو رابط يطلب مبلغًا مقابل التوظيف أو «تثبيت القبول» ليس قناة رسمية مهما بدا مقنعًا. اعتمد فقط على منصة أبشر وموقع وزارة الداخلية.', 'ولوظائف القطاع الخاص في السعودية ودول الخليج تصفّح وظائف موقعنا المحدثة يوميًا؛ كل إعلان عندنا ينقلك إلى صفحة التقديم الرسمية للشركة.'] },
+      ],
+    },
+    en: {
+      title: 'Absher jobs: how to find and apply for government jobs through Absher',
+      desc: 'A guide to Absher jobs: what the platform is, how to apply for military and security sector vacancies, and how to check admission results. Based on official sources.',
+      intro: 'Absher is the official e-services platform of the Saudi Ministry of Interior. The term Absher jobs refers to the jobs and admission section inside it, where military and security sector vacancies are announced. This guide explains applying and checking results from official sources.',
+      sections: [
+        { h: 'What is the Absher jobs portal?', p: ['Absher is the Ministry of Interior platform for citizens and residents. Its jobs and admission section carries vacancies announced by military and security bodies, including Ministry of Interior sectors. You need an activated Absher account to use it.'] },
+        { h: 'How to apply', p: ['Applications are fully electronic once a body opens admission:'], ul: ['Activate your Absher account and complete your profile.', 'Open Absher and go to the jobs or admission section.', 'Choose the body and role and read the full requirements: education, age, fitness, nationality.', 'Fill the application carefully; wrong data can disqualify it.', 'Keep your application number to track its status.'] },
+        { h: 'Checking admission results', p: ['After applications close, each body publishes preliminary results inside your Absher account and notifies shortlisted candidates for the next stages such as interviews or medical checks, depending on the body. Check your account regularly and ignore unofficial links.'] },
+        { h: 'Ministry of Interior and military sector jobs', p: ['Ministry of Interior sector jobs such as Public Security, Civil Defense and Passports are announced on Absher at set times. Requirements differ by body and rank, so read each announcement carefully before applying.'] },
+        { h: 'Important warning', p: ['Applying for Saudi government jobs through official channels is free. Anyone asking for money for hiring or for confirming admission is not an official channel. Rely only on Absher and the Ministry of Interior website.'] },
+      ],
+    },
+  },
+  {
+    slug: 'saudi-government-jobs',
+    cat: 'other',
+    country: 'saudi',
+    sources: [MASAR, HRSD_PLATFORMS, TAQAT, MOE_EMP, MOH_WORK, MOJ_REC, BOG_JOBS, ZATCA_CAREERS],
+    ar: {
+      title: 'وظائف حكومية في السعودية: بوابات التوظيف الرسمية وطريقة التقديم',
+      desc: 'دليل الوظائف الحكومية السعودية: منصة مسار (جدارة)، طاقات، وبوابات توظيف الوزارات والهيئات الرسمية في مكان واحد.',
+      intro: 'الوظائف الحكومية في السعودية لا تُنشر في مكان واحد: الوظائف المدنية تمر بمنصة مسار (جدارة)، والعسكرية عبر أبشر، ولكل وزارة وهيئة بوابتها. هذا الدليل يجمع القنوات الرسمية المعتمدة في صفحة واحدة.',
+      sections: [
+        { h: 'المنصة الوطنية الموحدة للتوظيف (جدارة عبر مسار)', p: ['معظم الوظائف الحكومية المدنية تُعلن عبر المنصة الوطنية الموحدة للتوظيف المعروفة بجدارة على منصة مسار. تنشئ حسابًا وتبني ملفك الوظيفي من مؤهل وخبرة ودورات، ثم تقدم على الإعلانات المناسبة، وتتم المفاضلة بحسب معايير كل إعلان.', 'كثير ممن يبحث عن «وظائف حكومية» أو «بوابة الوظائف الحكومية» يقصد هذه المنصة تحديدًا، فهي البوابة الرئيسية للتوظيف الحكومي المدني في السعودية.'] },
+        { h: 'طاقات: وظائف القطاع الخاص وبرامج الدعم', p: ['منصة طاقات التابعة لصندوق تنمية الموارد البشرية (هدف) تجمع وظائف القطاع الخاص وبرامج التدريب والدعم، ومنها برامج العمل عن بعد. حساب طاقات مفيد حتى لو كان هدفك وظيفة حكومية، لأن كثيرًا من الفرص والبرامج يُعلن عنه هناك.'] },
+        { h: 'بوابات توظيف الوزارات والهيئات', p: ['بعض الجهات تستقبل التقديم عبر بواباتها الخاصة إضافة إلى مسار. أهمها، وروابطها في قائمة المصادر أسفل الصفحة:'], ul: ['وزارة التعليم: صفحة استراتيجية التوظيف وإعلانات الوظائف التعليمية.', 'وزارة الصحة: صفحة «اعمل معنا» وإعلانات الوزارة.', 'وزارة العدل: صفحة التوظيف في موقع الوزارة.', 'ديوان المظالم: صفحة الوظائف في بوابة الديوان.', 'هيئة الزكاة والضريبة والجمارك: بوابة التوظيف الخاصة بالهيئة.'] },
+        { h: 'الوظائف العسكرية والأمنية', p: ['وظائف القطاعات العسكرية والأمنية مثل وزارة الدفاع ووزارة الداخلية والحرس الوطني تُعلن عبر بوابات القبول الخاصة بها، وأغلبها يمر بمنصة أبشر. اقرأ دليلنا المفصل عن أبشر توظيف في قسم المقالات.'] },
+        { h: 'كيف تجهز نفسك', p: [], ul: ['جهّز سيرة ذاتية محدثة ووثائقك بصيغة PDF واضحة.', 'فعّل حساباتك في مسار وأبشر قبل مواعيد الإعلانات.', 'اقرأ شروط كل إعلان كاملة؛ التقديم على وظيفة لا تنطبق عليك شروطها يضيع وقتك.', 'التوظيف الحكومي مجاني؛ تجاهل أي جهة تطلب مالًا مقابل التقديم أو القبول.'] },
+      ],
+    },
+    en: {
+      title: 'Government jobs in Saudi Arabia: official portals and how to apply',
+      desc: 'A guide to Saudi government jobs: the Masar platform (Jadara), Taqat, and the official recruitment portals of ministries and authorities in one place.',
+      intro: 'Saudi government jobs are not published in one place: civil jobs go through the Masar platform (Jadara), military ones through Absher, and each ministry and authority has its own portal. This guide collects the official channels in one page.',
+      sections: [
+        { h: 'The National Unified Employment Platform (Jadara on Masar)', p: ['Most civil government jobs are announced on the National Unified Employment Platform, known as Jadara, on Masar. You create an account, build your profile with education, experience and courses, then apply to matching announcements; nomination follows the criteria of each announcement.'] },
+        { h: 'Taqat: private sector jobs and support programs', p: ['Taqat, run by the Human Resources Development Fund (HADAF), lists private sector jobs and training and support programs, including remote work programs. A Taqat account is useful even if your goal is a government job.'] },
+        { h: 'Ministry and authority portals', p: ['Some bodies accept applications through their own portals in addition to Masar. The main ones, linked in the sources list below:'], ul: ['Ministry of Education: employment strategy page and teaching job announcements.', 'Ministry of Health: the Work with us page and ministry announcements.', 'Ministry of Justice: the recruitment page on the ministry site.', 'Board of Grievances: the jobs page on its portal.', 'ZATCA: the authority careers portal.'] },
+        { h: 'Military and security jobs', p: ['Military and security sector jobs such as the ministries of Defense and Interior and the National Guard are announced on their own admission portals, mostly through Absher. Read our detailed Absher jobs guide in the guides section.'] },
+        { h: 'How to prepare', p: [], ul: ['Prepare an updated CV and clear PDF copies of your documents.', 'Activate your Masar and Absher accounts before announcement dates.', 'Read each announcement fully; applying where you do not meet the conditions wastes your time.', 'Government hiring is free; ignore anyone asking for money to apply or be accepted.'] },
+      ],
+    },
+  },
+  {
+    slug: 'almarai-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [ALMARAI, ALMARAI_SF],
+    ar: {
+      title: 'توظيف المراعي: طريقة التقديم على وظائف شركة المراعي من القناة الرسمية',
+      desc: 'كيف تقدم على وظائف المراعي: موقع التوظيف الرسمي وبوابة الوظائف، وظائف الثانوية، وتنبيه من رسائل التوظيف المزيفة.',
+      intro: 'شركة المراعي تستقبل طلبات التوظيف عبر موقعها الرسمي فقط. هذا الدليل يشرح القناة المعتمدة وخطوات التقديم، ويجيب عن الأسئلة الشائعة مثل وظائف الثانوية ورقم التوظيف.',
+      sections: [
+        { h: 'القناة الرسمية للتقديم', p: ['تنشر المراعي وظائفها على صفحة الوظائف في موقعها الرسمي، وعلى بوابة الوظائف التابعة لها حيث تُعرض الإعلانات المتاحة حاليًا مع شروط كل وظيفة. التقديم يكون بإنشاء حساب في البوابة ورفع السيرة الذاتية واختيار الوظيفة المناسبة.'] },
+        { h: 'وظائف المراعي لحملة الثانوية', p: ['كثيرون يبحثون عن «وظائف شركة المراعي للثانوي». المؤهل المطلوب يختلف من وظيفة لأخرى: بعض الوظائف التشغيلية تقبل الثانوية العامة، وبعضها يشترط دبلومًا أو بكالوريوس. الطريقة الوحيدة الصحيحة لمعرفة ذلك هي قراءة خانة المتطلبات في كل إعلان على البوابة الرسمية.'] },
+        { h: 'هل يوجد رقم هاتف لتوظيف المراعي؟', p: ['البحث عن «رقم شركة المراعي للتوظيف» شائع، لكن التوظيف يتم عبر الموقع الرسمي لا عبر الهاتف. أي رقم أو حساب يطلب رسومًا أو عمولة مقابل وظيفة ليس قناة رسمية؛ الشركات الكبرى لا تطلب أموالًا من المتقدمين.'] },
+        { h: 'نصائح للتقديم', p: [], ul: ['اكتب بياناتك كما في الوثائق الرسمية تمامًا.', 'حدّث سيرتك قبل التقديم وخصصها لنوع الوظيفة.', 'قدّم على أكثر من إعلان يناسب مؤهلاتك بدل انتظار إعلان واحد.', 'تابع حالة طلبك من حسابك في البوابة.'] },
+      ],
+    },
+    en: {
+      title: 'Almarai careers: how to apply for Almarai jobs through the official channel',
+      desc: 'How to apply for Almarai jobs: the official careers site and job portal, secondary certificate jobs, and a warning about fake hiring messages.',
+      intro: 'Almarai accepts job applications through its official website only. This guide explains the official channel and application steps, and answers common questions about secondary-certificate jobs and hiring phone numbers.',
+      sections: [
+        { h: 'The official application channel', p: ['Almarai publishes its vacancies on the careers page of its official website and on its job portal, where current openings appear with the requirements of each role. You apply by creating an account on the portal, uploading your CV and choosing a suitable role.'] },
+        { h: 'Almarai jobs for secondary certificate holders', p: ['Many people search for Almarai jobs with a secondary certificate. The required qualification differs from one role to another: some operational roles accept a secondary certificate, others require a diploma or a bachelor degree. The only correct way to know is to read the requirements field in each announcement on the official portal.'] },
+        { h: 'Is there a hiring phone number?', p: ['Searching for an Almarai hiring phone number is common, but hiring happens through the official website, not by phone. Any number or account asking for fees or commission in exchange for a job is not an official channel; large companies do not ask applicants for money.'] },
+        { h: 'Application tips', p: [], ul: ['Write your data exactly as in your official documents.', 'Update your CV before applying and tailor it to the role type.', 'Apply to more than one suitable announcement instead of waiting for one.', 'Track your application status from your portal account.'] },
+      ],
+    },
+  },
+  {
+    slug: 'panda-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [PANDA],
+    ar: {
+      title: 'مرجان وظائف: التقديم على وظائف بنده من موقع التوظيف الرسمي',
+      desc: 'وظائف مرجان وبنده: قناة التقديم الرسمية لشركة بنده للتجزئة، وخطوات التقديم على وظائف الفروع والمستودعات والإدارة.',
+      intro: 'بنده ومنها هايبر بنده ومرجان من أكبر شركات التجزئة في السعودية، وتوظيفها يتم عبر موقعها الرسمي للوظائف. هذا الدليل يشرح القناة وطريقة التقديم.',
+      sections: [
+        { h: 'بنده ومرجان: جهة واحدة', p: ['البحث عن «مرجان وظائف» أو «وظائف بنده» يقود إلى نفس الجهة: شركة بنده للتجزئة. تُنشر إعلانات الوظائف على موقع التوظيف الرسمي للشركة، ويشمل وظائف المتاجر والمستودعات والمكاتب الإدارية بحسب ما يُعلن.'] },
+        { h: 'طريقة التقديم', p: [], ul: ['ادخل موقع التوظيف الرسمي لشركة بنده للتجزئة.', 'تصفح الوظائف المتاحة وابحث بالمدينة أو المسمى.', 'اقرأ شروط الإعلان ثم أنشئ حسابًا وقدّم طلبك مع سيرتك.', 'تابع حالة طلبك من حسابك في الموقع نفسه.'] },
+        { h: 'تنبيه', p: ['التقديم مجاني وعبر الموقع الرسمي فقط. الرسائل والأرقام التي تطلب رسوم «تسجيل» أو «تأمين» مقابل وظيفة في بنده ليست من الشركة.'] },
+      ],
+    },
+    en: {
+      title: 'Panda and Marjan jobs: applying through the official Panda Retail careers site',
+      desc: 'Panda and Marjan jobs: the official application channel of Panda Retail Company, and the steps to apply for store, warehouse and office roles.',
+      intro: 'Panda, including Hyper Panda and Marjan, is one of the largest retailers in Saudi Arabia, and its hiring happens through its official careers site. This guide explains the channel and how to apply.',
+      sections: [
+        { h: 'Panda and Marjan are one company', p: ['Searching for Marjan jobs or Panda jobs leads to the same employer: Panda Retail Company. Vacancies are published on the company careers site, covering stores, warehouses and head office roles as announced.'] },
+        { h: 'How to apply', p: [], ul: ['Open the official Panda Retail careers site.', 'Browse the available jobs and search by city or title.', 'Read the announcement requirements, then create an account and apply with your CV.', 'Track your application status from your account on the same site.'] },
+        { h: 'Warning', p: ['Applying is free and only through the official site. Messages and numbers asking for registration or insurance fees in exchange for a Panda job are not from the company.'] },
+      ],
+    },
+  },
+  {
+    slug: 'ngha-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [NGHA, SANG, ABSHER],
+    ar: {
+      title: 'الحرس الوطني التوظيف: وظائف الشؤون الصحية والقبول العسكري من المصدر الرسمي',
+      desc: 'توظيف الحرس الوطني: بوابة وظائف الشؤون الصحية بوزارة الحرس الوطني، والقبول العسكري في وزارة الحرس الوطني، وخطوات التقديم.',
+      intro: '«الحرس الوطني التوظيف» مساران مختلفان: وظائف مدنية وصحية في الشؤون الصحية بوزارة الحرس الوطني، وقبول عسكري في وزارة الحرس الوطني. لكل مسار بوابته الرسمية، وهذا الدليل يوضحها.',
+      sections: [
+        { h: 'وظائف الشؤون الصحية بالحرس الوطني', p: ['الشؤون الصحية بوزارة الحرس الوطني، أي مستشفيات ومرافق الحرس الوطني الصحية، تنشر وظائفها الطبية والإدارية والفنية على بوابة التوظيف الرسمية الخاصة بها. التقديم إلكتروني: إنشاء حساب وبناء السيرة الذاتية ثم التقديم على الإعلان المناسب.'] },
+        { h: 'القبول العسكري في وزارة الحرس الوطني', p: ['الوظائف العسكرية في وزارة الحرس الوطني تُعلن عبر صفحات القبول والتسجيل في الموقع الرسمي للوزارة في مواعيد محددة. شروط القبول العسكري من عمر ومؤهل ولياقة تُنشر مع كل إعلان، وكثير من هذه الإعلانات يستقبل التقديم عبر منصة أبشر.'] },
+        { h: 'خطوات عامة', p: [], ul: ['حدد المسار المناسب لك: صحي أو مدني أم عسكري.', 'أنشئ حسابك في البوابة الرسمية للمسار.', 'اقرأ شروط الإعلان كاملة قبل التقديم.', 'لا تتعامل مع أي جهة تطلب رسومًا؛ التقديم الرسمي مجاني.'] },
+      ],
+    },
+    en: {
+      title: 'National Guard jobs in Saudi Arabia: Health Affairs careers and military admission from official sources',
+      desc: 'Saudi National Guard hiring: the National Guard Health Affairs careers portal, military admission at the National Guard Ministry, and how to apply.',
+      intro: 'National Guard hiring has two different tracks: civil and medical jobs at National Guard Health Affairs, and military admission at the National Guard Ministry. Each track has its own official portal, explained here.',
+      sections: [
+        { h: 'National Guard Health Affairs jobs', p: ['National Guard Health Affairs, the hospitals and medical facilities of the National Guard, publishes its medical, administrative and technical vacancies on its own official careers portal. Applying is electronic: create an account, build your CV, then apply to a suitable announcement.'] },
+        { h: 'Military admission at the National Guard Ministry', p: ['Military jobs at the National Guard Ministry are announced on the admission and registration pages of the ministry official site at set times. Admission conditions such as age, education and fitness are published with each announcement, and many of these announcements accept applications through Absher.'] },
+        { h: 'General steps', p: [], ul: ['Decide which track fits you: medical or civil, or military.', 'Create your account on the official portal of that track.', 'Read the announcement conditions fully before applying.', 'Do not deal with anyone asking for fees; official application is free.'] },
+      ],
+    },
+  },
+  {
+    slug: 'moenergy-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [MOENERGY],
+    ar: {
+      title: 'وزارة الطاقة توظيف: وظائف وزارة الطاقة السعودية وطريقة التقديم الرسمية',
+      desc: 'وظائف وزارة الطاقة السعودية: بوابة التوظيف الرسمية للوزارة، طريقة التسجيل والتقديم على الإعلانات المتاحة.',
+      intro: 'وزارة الطاقة السعودية تستقبل طلبات التوظيف عبر بوابتها الرسمية للوظائف. هذا الدليل يشرح طريقة التسجيل والتقديم من المصدر الرسمي.',
+      sections: [
+        { h: 'بوابة التوظيف الرسمية', p: ['لدى وزارة الطاقة بوابة وظائف رسمية تُنشر عليها الإعلانات المتاحة مع شروط كل وظيفة. التقديم يكون بالتسجيل كباحث عن عمل في البوابة، ثم التقديم على الوظيفة المناسبة لمؤهلك وخبرتك.'] },
+        { h: 'خطوات التقديم', p: [], ul: ['ادخل بوابة وظائف وزارة الطاقة الرسمية.', 'سجّل كباحث عن عمل وأكمل ملفك وسيرتك.', 'تصفح الوظائف المتاحة واقرأ متطلبات كل منها.', 'قدّم على الوظيفة وتابع حالة طلبك من حسابك.'] },
+        { h: 'تنبيه', p: ['قناة التوظيف المعتمدة الوحيدة هي البوابة الرسمية. لا توجد رسوم للتقديم، وأي جهة تطلب مالًا مقابل وظيفة في الوزارة ليست قناة رسمية.'] },
+      ],
+    },
+    en: {
+      title: 'Ministry of Energy jobs in Saudi Arabia: the official careers portal and how to apply',
+      desc: 'Saudi Ministry of Energy jobs: the ministry official careers portal, and how to register and apply for available announcements.',
+      intro: 'The Saudi Ministry of Energy accepts job applications through its official careers portal. This guide explains registration and application from the official source.',
+      sections: [
+        { h: 'The official careers portal', p: ['The Ministry of Energy has an official careers portal where available announcements are published with the requirements of each role. You apply by registering as a job seeker on the portal, then applying to the role that matches your education and experience.'] },
+        { h: 'Application steps', p: [], ul: ['Open the official Ministry of Energy careers portal.', 'Register as a job seeker and complete your profile and CV.', 'Browse the available jobs and read the requirements of each.', 'Apply for the role and track your application status from your account.'] },
+        { h: 'Warning', p: ['The only approved hiring channel is the official portal. There are no application fees, and anyone asking for money in exchange for a ministry job is not an official channel.'] },
       ],
     },
   },
