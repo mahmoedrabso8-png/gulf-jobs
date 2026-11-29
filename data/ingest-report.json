@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-29T09:01:51.626Z",
+  "runAt": "2026-11-29T09:28:44.845Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -263,8 +263,8 @@
     {
       "source": "workable:jasarapmc",
       "ok": true,
-      "fetched": 145,
-      "kept": 37,
+      "fetched": 146,
+      "kept": 38,
       "error": "",
       "old": 108
     },
@@ -555,8 +555,8 @@
     {
       "source": "ashby:qlub",
       "ok": true,
-      "fetched": 27,
-      "kept": 10,
+      "fetched": 28,
+      "kept": 11,
       "error": ""
     },
     {
@@ -1332,11 +1332,11 @@
       "old": 3
     }
   ],
-  "jobs": 1349,
+  "jobs": 1351,
   "byCountry": {
-    "الإمارات": 757,
+    "الإمارات": 756,
     "الكويت": 26,
-    "السعودية": 463,
+    "السعودية": 466,
     "عُمان": 17,
     "قطر": 36,
     "البحرين": 50
