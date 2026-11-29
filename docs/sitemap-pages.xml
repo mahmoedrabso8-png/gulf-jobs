@@ -37,6 +37,8 @@
   <url><loc>https://jobs.maelumatii.com/category/engineering-p5</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/engineering-p6</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/engineering-p7</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/finance</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/finance-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/marketing</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/tech</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/tech-p2</loc><lastmod>2026-11-29</lastmod></url>
@@ -49,8 +51,6 @@
   <url><loc>https://jobs.maelumatii.com/category/other-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/other-p3</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/other-p4</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/finance</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/finance-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/design</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/admin</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/hr</loc><lastmod>2026-11-29</lastmod></url>
@@ -163,6 +163,8 @@
   <url><loc>https://jobs.maelumatii.com/city/dubai-p5</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/dubai-p6</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/dubai-p7</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/jeddah</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/jeddah-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/abu-dhabi</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/abu-dhabi-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/abu-dhabi-p3</loc><lastmod>2026-11-29</lastmod></url>
@@ -173,8 +175,6 @@
   <url><loc>https://jobs.maelumatii.com/city/khobar</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/jubail</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/askar</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/jeddah</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/jeddah-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/muscat</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/dhahran</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/kuwait-city</loc><lastmod>2026-11-29</lastmod></url>
@@ -188,13 +188,13 @@
   <url><loc>https://jobs.maelumatii.com/hub/saudi-engineering-p2</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-engineering-p3</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-hospitality</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/saudi-finance</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-marketing</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-tech</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-sales</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-logistics</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-other</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-other-p2</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/saudi-finance</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-design</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-engineering</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-engineering-p2</loc><lastmod>2026-11-29</lastmod></url>
