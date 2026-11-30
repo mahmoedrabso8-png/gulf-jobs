@@ -1231,7 +1231,7 @@ for (const [k, sl] of COMBO) {
     crumbName: `${catName(cat)} في ${c}`, crumbUrl: url,
   });
 }
-const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/post.html', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
+const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
 { // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)

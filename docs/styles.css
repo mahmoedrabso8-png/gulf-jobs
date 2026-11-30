@@ -511,3 +511,8 @@ table.terms th { background: #f3f7f6; font-weight: 800; }
 .link-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .link-list a, .hub-links a { color: var(--brand, #0f766e); font-size: .9rem; }
 .orig-ad > summary { cursor: pointer; font-weight: 600; margin-bottom: 10px; }
+.panel p a:not(.btn),.panel li a:not(.btn),.hub-links a,.article-meta a{text-decoration:underline;text-underline-offset:3px}
+.jobs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.sec-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.articles-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+html,body{overflow-x:hidden}
