@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-11-30T01:32:30.506Z",
+  "runAt": "2026-11-30T03:15:01.487Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -478,7 +478,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2598,
+      "fetched": 2597,
       "kept": 13,
       "error": "",
       "dup": 2
@@ -748,7 +748,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 771,
+      "fetched": 770,
       "kept": 0,
       "error": ""
     },
@@ -1021,7 +1021,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 143,
+      "fetched": 144,
       "kept": 3,
       "error": ""
     },
@@ -1334,9 +1334,9 @@
   ],
   "jobs": 1345,
   "byCountry": {
-    "الإمارات": 751,
+    "الإمارات": 752,
     "الكويت": 25,
-    "السعودية": 464,
+    "السعودية": 463,
     "عُمان": 16,
     "قطر": 38,
     "البحرين": 51
