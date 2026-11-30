@@ -72,7 +72,7 @@
     var init = (j.c || 'و').trim().split(/\s+/).slice(0, 2).map(function (p) { return p[0]; }).join('');
     var days = j.p ? Math.floor((Date.now() - new Date(j.p + 'T00:00:00Z').getTime()) / 86400000) : 99;
     return '<article class="job-card"><div class="job-card__head"><div class="avatar" style="--h:' + hue(j.c || '') + '" aria-hidden="true">' + esc(init) + '</div><div class="job-card__title">' +
-      '<h3><a dir="auto" href="jobs/' + esc(j.i) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '</div>' + (days <= 2 ? '<span class="badge-new">جديد</span>' : '') + '</div>' +
+      '<h3><a dir="auto" href="jobs/' + encodeURIComponent(String(j.i).replace(/[^A-Za-z0-9_.-]/g, '')) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '</div>' + (days < 1 ? '<span class="badge-new">جديد</span>' : '') + '</div>' +
       '<p class="job-card__meta">' + esc(j.c) + '<span class="dot"></span>' + esc((j.l || '').replace(/,\s*[a-z]{2}$/i, '').replace(/,\s*(Saudi Arabia|United Arab Emirates|UAE|Qatar|Kuwait|Bahrain|Oman)$/i, '')) + '</p>' +
       '<div class="job-card__tags"><span class="tag tag--brand">' + esc(CATS[j.g] || '') + '</span><span class="tag' + (j.y === 'عن بعد' ? ' tag--remote' : '') + '">' + esc(j.y) + '</span><span class="tag">' + esc(j.k) + '</span></div>' +
       '<div class="job-card__foot"><span class="posted">' + esc(ago(j.p)) + '</span><span class="cta-link">عرض الوظيفة ←</span></div></article>';

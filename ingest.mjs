@@ -362,5 +362,12 @@ jobs.sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.title.lo
 report.jobs = jobs.length;
 
 fs.writeFileSync(path.join(DATA, 'jobs.json'), JSON.stringify(jobs, null, 2));
+{
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(path.join(DATA, 'ingest-report.json'), 'utf8')); } catch {}
+  const prevBad = new Set((prev?.sources || []).filter((s) => !s.ok || s.fetched === 0).map((s) => s.source));
+  report.alerts = report.sources.filter((s) => (s.fetched === 0 || s.error) && prevBad.has(s.source)).map((s) => ({ source: s.source, fetched: s.fetched, error: s.error || '', note: 'zero results or error in two consecutive runs' }));
+  for (const a of report.alerts) console.log(`::warning title=Source returned nothing::${a.source} ${a.note}`);
+}
 fs.writeFileSync(path.join(DATA, 'ingest-report.json'), JSON.stringify(report, null, 2));
 console.log(JSON.stringify(report, null, 2));
