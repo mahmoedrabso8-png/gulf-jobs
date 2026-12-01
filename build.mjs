@@ -144,6 +144,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <h3>روابط</h3>
         <a href="${rel}index.html#jobs">كل الوظائف</a>
         <a href="${rel}remote/index.html">وظائف عن بعد</a>
+        <a href="${rel}fresh-graduates/index.html">وظائف حديثي التخرج</a>
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
         <a href="${rel}scholarships/index.html">منح دراسية</a>
         <a href="${rel}hiring/this-week.html">الأكثر توظيفًا</a>
@@ -345,7 +346,7 @@ const indexBody = `
       <div class="jobs-grid" id="grid">
         ${homeJobs.map((j) => card(j)).join('\n')}
       </div>
-      <div class="more-wrap"><a class="btn btn--ghost" id="moreBtn" href="jobs/index.html">عرض كل الوظائف (${jobs.length})</a></div>
+      <div class="more-wrap" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn btn--ghost" id="moreBtn" href="jobs/index.html">عرض كل الوظائف (${jobs.length})</a><a class="btn btn--ghost" href="fresh-graduates/index.html">وظائف حديثي التخرج</a></div>
       <div class="empty" id="empty" hidden>لا توجد وظائف مطابقة للبحث. جرّب كلمة أخرى أو أزل الفلاتر.</div>
     </div>
   </section>
@@ -897,6 +898,57 @@ for (const cid of presentCats) {
   }
 }
 
+// ---------- وظائف حديثي التخرج وبدون خبرة ----------
+{
+  const GRAD_RE = /\b(intern|internship|graduate|fresh|junior|entry[\s-]?level|trainee|apprentice)\b|متدرب|حديث(?:ي|و)? التخرج|بدون خبرة|مبتدئ/i;
+  const gradAll = jobs.filter((j) => GRAD_RE.test(`${j.title || ''} ${j.titleAr || ''}`));
+  if (gradAll.length) {
+    fs.mkdirSync(path.join(OUT, 'fresh-graduates'), { recursive: true });
+    const gradSpecs = [
+      {
+        file: 'fresh-graduates/index.html',
+        h1: 'وظائف حديثي التخرج وبدون خبرة في الخليج',
+        title: `وظائف حديثي التخرج والتدريب في الخليج: ${gradAll.length} فرصة | ${site.brand.nameAr}`,
+        desc: `${gradAll.length} فرصة لحديثي التخرج والمتدربين والمبتدئين في السعودية والإمارات ودول الخليج من صفحات التوظيف الرسمية للشركات.`,
+        list: gradAll,
+        intro: `فرص العمل والتدريب المناسبة لحديثي التخرج والمبتدئين في دول الخليج (${gradAll.length} إعلانًا)، مجمّعة من صفحات التوظيف الرسمية للشركات.`,
+        crumbName: 'وظائف حديثي التخرج',
+      },
+      {
+        file: 'fresh-graduates/saudi.html',
+        cc: 'السعودية',
+        h1: 'وظائف حديثي التخرج في السعودية',
+        title: `وظائف حديثي التخرج في السعودية اليوم | ${site.brand.nameAr}`,
+        desc: `فرص حديثي التخرج والتدريب التعاوني والمبتدئين في السعودية من صفحات التوظيف الرسمية للشركات.`,
+        list: gradAll.filter((j) => j.country === 'السعودية'),
+        intro: 'فرص حديثي التخرج والتدريب والمبتدئين المعلنة حاليًا في السعودية من صفحات التوظيف الرسمية للشركات.',
+        crumbName: 'حديثي التخرج في السعودية',
+      },
+      {
+        file: 'fresh-graduates/uae.html',
+        cc: 'الإمارات',
+        h1: 'وظائف حديثي التخرج في الإمارات',
+        title: `وظائف حديثي التخرج في الإمارات اليوم | ${site.brand.nameAr}`,
+        desc: `فرص حديثي التخرج والتدريب والمبتدئين في دبي وأبوظبي والإمارات من صفحات التوظيف الرسمية للشركات.`,
+        list: gradAll.filter((j) => j.country === 'الإمارات'),
+        intro: 'فرص حديثي التخرج والتدريب والمبتدئين المعلنة حاليًا في الإمارات من صفحات التوظيف الرسمية للشركات.',
+        crumbName: 'حديثي التخرج في الإمارات',
+      },
+    ];
+    const gradNav = '<a href="../fresh-graduates/index.html">كل وظائف حديثي التخرج</a> · <a href="../fresh-graduates/saudi.html">حديثي التخرج في السعودية</a> · <a href="../fresh-graduates/uae.html">حديثي التخرج في الإمارات</a>';
+    for (const sp of gradSpecs) {
+      if (!sp.list.length) continue;
+      const url = `${site.baseUrl}/${sp.file}`;
+      landingUrls.push(url);
+      landingPage({
+        ...sp,
+        extraLinks: `${gradNav}<br>${countryLinks}<br>${catLinks}`,
+        crumbUrl: url,
+      });
+    }
+  }
+}
+
 // فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
 fs.writeFileSync(
   path.join(OUT, 'jobs-index.json'),
@@ -1269,7 +1321,7 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
 <div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p></div>
 <div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="remote/index.html">وظائف عن بعد من المنزل</a><br>${countryLinks}<br>${catLinks}</p></div></div></main>`;
+${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div></main>`;
   fs.writeFileSync(path.join(OUT, 'hiring/this-week.html'), page({ title: `أكثر الشركات توظيفًا في الخليج هذا الأسبوع | ${site.brand.nameAr}`, desc: `ترتيب أكثر ${ranked.length} شركة نشرت وظائف في الخليج خلال آخر 7 أيام، من ${wk.length} وظيفة جديدة على صفحات التوظيف الرسمية.`, body, rel: '../', canonical: url, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: 'أكثر الشركات توظيفًا', item: url }] } }));
   landingUrls.push(url);
 }
