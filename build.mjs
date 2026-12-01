@@ -186,10 +186,14 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="${ogType}" />
 <meta property="og:locale" content="${lang === 'ar' ? 'ar_AR' : 'en_US'}" />
-<meta name="twitter:card" content="summary" />
+<meta name="twitter:card" content="summary_large_image" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:site_name" content="${site.brand.nameAr}" />
+<meta property="og:image" content="${site.baseUrl}/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:image" content="${site.baseUrl}/og-image.png" />
 ${canonical ? `<link rel="canonical" href="${canonical}" />\n<meta property="og:url" content="${canonical}" />` : ''}
 ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`).join('\n')}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
@@ -1125,6 +1129,7 @@ fs.writeFileSync(
     title: `الصفحة غير موجودة | ${site.brand.nameAr}`,
     desc: 'الصفحة غير موجودة.',
     body: `<main><div class="container" style="padding:80px 20px;text-align:center"><h1>الصفحة غير موجودة</h1><p style="color:var(--muted)">ربما تغيّر الرابط أو أُغلقت الوظيفة.</p><a class="btn" href="/index.html">العودة للرئيسية</a></div></main>`,
+    noindex: true,
   })
 );
 
@@ -1136,6 +1141,7 @@ fs.copyFileSync(path.join(ROOT, 'src', 'styles.css'), path.join(OUT, 'styles.css
 fs.copyFileSync(path.join(ROOT, 'src', 'app.js'), path.join(OUT, 'app.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'cv.js'), path.join(OUT, 'cv.js'));
 fs.copyFileSync(path.join(ROOT, 'src', 'favicon.ico'), path.join(OUT, 'favicon.ico'));
+fs.copyFileSync(path.join(ROOT, 'src', 'og-image.png'), path.join(OUT, 'og-image.png'));
 fs.copyFileSync(path.join(ROOT, 'src', '_headers'), path.join(OUT, '_headers'));
 fs.writeFileSync(
   path.join(OUT, 'favicon.svg'),
