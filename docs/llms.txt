@@ -1,0 +1,19 @@
+# وظائف معلوماتي | Gulf Jobs (jobs.maelumatii.com)
+> محرك وظائف خليجي يجمع 1360 وظيفة حية ومحققة من أنظمة التوظيف الرسمية للشركات (Greenhouse, Lever, Workable, Ashby وغيرها) بدون وسطاء أو سمسرة، محدثة يوميًا.
+
+## صفحات الدول والتخصصات الرئيسية
+- الرئيسية (كل وظائف الخليج): https://jobs.maelumatii.com/
+- وظائف السعودية: https://jobs.maelumatii.com/saudi
+- وظائف الإمارات: https://jobs.maelumatii.com/uae
+- وظائف قطر: https://jobs.maelumatii.com/qatar
+- وظائف الكويت: https://jobs.maelumatii.com/kuwait
+- وظائف البحرين: https://jobs.maelumatii.com/bahrain
+- وظائف عُمان: https://jobs.maelumatii.com/oman
+- وظائف حديثي التخرج: https://jobs.maelumatii.com/fresh-graduates/
+- وظائف عن بعد: https://jobs.maelumatii.com/remote/
+- أكثر الشركات توظيفًا هذا الأسبوع: https://jobs.maelumatii.com/hiring/this-week
+
+## التغذية البرمجية والشفافية
+- خلاصة RSS: https://jobs.maelumatii.com/feed.xml
+- بيانات JSON: https://jobs.maelumatii.com/jobs.json
+- خريطة الموقع: https://jobs.maelumatii.com/sitemap.xml

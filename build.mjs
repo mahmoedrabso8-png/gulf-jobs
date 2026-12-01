@@ -1276,6 +1276,29 @@ fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
   `User-Agent: *\nAllow: /\n\nSitemap: ${site.baseUrl}/sitemap.xml\n`
 );
+fs.writeFileSync(
+  path.join(OUT, 'llms.txt'),
+  `# وظائف معلوماتي | Gulf Jobs (jobs.maelumatii.com)
+> محرك وظائف خليجي يجمع ${jobs.length} وظيفة حية ومحققة من أنظمة التوظيف الرسمية للشركات (Greenhouse, Lever, Workable, Ashby وغيرها) بدون وسطاء أو سمسرة، محدثة يوميًا.
+
+## صفحات الدول والتخصصات الرئيسية
+- الرئيسية (كل وظائف الخليج): ${site.baseUrl}/
+- وظائف السعودية: ${site.baseUrl}/saudi
+- وظائف الإمارات: ${site.baseUrl}/uae
+- وظائف قطر: ${site.baseUrl}/qatar
+- وظائف الكويت: ${site.baseUrl}/kuwait
+- وظائف البحرين: ${site.baseUrl}/bahrain
+- وظائف عُمان: ${site.baseUrl}/oman
+- وظائف حديثي التخرج: ${site.baseUrl}/fresh-graduates/
+- وظائف عن بعد: ${site.baseUrl}/remote/
+- أكثر الشركات توظيفًا هذا الأسبوع: ${site.baseUrl}/hiring/this-week
+
+## التغذية البرمجية والشفافية
+- خلاصة RSS: ${site.baseUrl}/feed.xml
+- بيانات JSON: ${site.baseUrl}/jobs.json
+- خريطة الموقع: ${site.baseUrl}/sitemap.xml
+`
+);
 const urlset = (items) => `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${items.map(([u, m]) => `  <url><loc>${u}</loc>${m ? `<lastmod>${m}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
 
 fs.mkdirSync(path.join(OUT, 'company'), { recursive: true });
@@ -1317,11 +1340,40 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const top1 = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0]?.[0];
   const ranked = [...rows.values()].filter((r) => r.wk > 0).sort((a, b) => b.wk - a.wk || b.all - a.all).slice(0, 25);
   const url = `${site.baseUrl}/hiring/this-week.html`;
+  const chartData = JSON.stringify(ranked.slice(0, 8).map((r) => ({ c: r.c, wk: r.wk, all: r.all, loc: top1(r.ctry) || '' })));
   const tr = ranked.map((r, i) => `<tr><td>${i + 1}</td><td>${COMP_SLUG.has(r.c) ? `<a href="../company/${COMP_SLUG.get(r.c)}.html">${esc(r.c)}</a>` : esc(r.c)}</td><td>${r.wk}</td><td>${r.all}</td><td>${esc(top1(r.ctry) || '')}${top1(r.cities) ? '، ' + esc(top1(r.cities)) : ''}</td><td><a href="../category/${top1(r.cats)}.html">${esc(catName(top1(r.cats)))}</a></td></tr>`).join('');
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
-<div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p></div>
+<div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
 <div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div></main>`;
+${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div>
+<script>
+document.getElementById('dlInfog').addEventListener('click',function(){
+  var data=${chartData};
+  if(!data.length)return;
+  var c=document.createElement('canvas');c.width=1080;c.height=720;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,1080,720);g.addColorStop(0,'#062620');g.addColorStop(1,'#0c3b31');
+  x.fillStyle=g;x.fillRect(0,0,1080,720);
+  x.strokeStyle='rgba(255,255,255,0.16)';x.lineWidth=3;x.strokeRect(24,24,1032,672);
+  x.fillStyle='#ffffff';x.font='bold 34px system-ui,sans-serif';x.textAlign='center';
+  x.fillText('أكثر الشركات توظيفًا في الخليج هذا الأسبوع',540,86);
+  x.fillStyle='#94d8c7';x.font='20px system-ui,sans-serif';
+  x.fillText('وظائف موثقة من صفحات الشركات الرسمية | تحديث ${TODAY}',540,124);
+  var mx=Math.max.apply(null,data.map(function(d){return d.wk;}))||1;
+  data.forEach(function(d,i){
+    var y=168+i*60,bw=Math.max(60,Math.round((d.wk/mx)*470));
+    x.fillStyle='#ffffff';x.font='bold 21px system-ui,sans-serif';x.textAlign='left';
+    x.fillText((i+1)+'. '+d.c,62,y+28);
+    x.fillStyle='rgba(255,255,255,0.12)';x.fillRect(390,y+4,480,32);
+    x.fillStyle='#10b981';x.fillRect(390,y+4,bw,32);
+    x.fillStyle='#ffffff';x.font='bold 19px system-ui,sans-serif';x.textAlign='left';
+    x.fillText(d.wk+' هذا الأسبوع ('+d.all+' مفتوحة)',884,y+27);
+  });
+  x.fillStyle='#94d8c7';x.font='bold 22px system-ui,sans-serif';x.textAlign='center';
+  x.fillText('jobs.maelumatii.com',540,672);
+  var a=document.createElement('a');a.download='top-hiring-gulf-jobs.png';a.href=c.toDataURL('image/png');a.click();
+});
+</script></main>`;
   fs.writeFileSync(path.join(OUT, 'hiring/this-week.html'), page({ title: `أكثر الشركات توظيفًا في الخليج هذا الأسبوع | ${site.brand.nameAr}`, desc: `ترتيب أكثر ${ranked.length} شركة نشرت وظائف في الخليج خلال آخر 7 أيام، من ${wk.length} وظيفة جديدة على صفحات التوظيف الرسمية.`, body, rel: '../', canonical: url, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: 'أكثر الشركات توظيفًا', item: url }] } }));
   landingUrls.push(url);
 }
