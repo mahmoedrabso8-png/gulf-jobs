@@ -1,13 +1,13 @@
 {
-  "date": "2026-11-30",
-  "generated_at": "2026-11-30T10:39:38.427Z",
+  "date": "2026-12-01",
+  "generated_at": "2026-12-01T00:09:24.901Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 70,
+  "total_new": 98,
   "counts_by_country": {
-    "قطر": 12,
-    "السعودية": 31,
-    "الإمارات": 27
+    "قطر": 9,
+    "السعودية": 52,
+    "الإمارات": 37
   },
   "arabic_count": 8,
   "arabic_new_count": 1,
@@ -235,20 +235,20 @@
     },
     {
       "fresh": true,
-      "title": "مستشار",
-      "title_ar": "مستشار",
-      "title_en": "Associate Consultant - Urban Advisory",
-      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164228779.html",
+      "title": "مساعد مدير مطعم",
+      "title_ar": "مساعد مدير مطعم",
+      "title_en": "Assistant Restaurant Manager",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164271949.html",
       "country_slug": "uae",
-      "company": "AECOM2",
+      "company": "AccorHotel",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
       "city": "Dubai, ae",
       "lang": "en",
       "posted": "2026-11-30",
-      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164228779.html",
-      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164228779"
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164271949.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000164271949"
     },
     {
       "fresh": true,
@@ -286,20 +286,20 @@
     },
     {
       "fresh": true,
-      "title": "متسوق شخصي",
-      "title_ar": "متسوق شخصي",
-      "title_en": "Associate Personal Shopper - instashop",
-      "link": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000164238459.html",
+      "title": "مستشار",
+      "title_ar": "مستشار",
+      "title_en": "Associate Consultant - Urban Advisory",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164228779.html",
       "country_slug": "uae",
-      "company": "DeliveryHero",
+      "company": "AECOM2",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
       "city": "Dubai, ae",
       "lang": "en",
       "posted": "2026-11-30",
-      "url": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000164238459.html",
-      "original_url": "https://jobs.smartrecruiters.com/DeliveryHero/744000164238459"
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164228779.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164228779"
     },
     {
       "fresh": true,
@@ -320,37 +320,37 @@
     },
     {
       "fresh": true,
-      "title": "مسؤول تطوير الأعمال",
-      "title_ar": "مسؤول تطوير الأعمال",
-      "title_en": "Business Development Executive",
-      "link": "https://jobs.maelumatii.com/jobs/ashby-qlub-1b54dc0e-5329-49c5-9248-7df72374b37d.html",
+      "title": "BIM",
+      "title_ar": "BIM",
+      "title_en": "BIM/GIS Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164291001.html",
       "country_slug": "saudi",
-      "company": "Qlub",
+      "company": "AECOM2",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Riyadh, KSA",
+      "city": "Riyadh, sa",
       "lang": "en",
       "posted": "2026-11-30",
-      "url": "https://jobs.maelumatii.com/jobs/ashby-qlub-1b54dc0e-5329-49c5-9248-7df72374b37d.html",
-      "original_url": "https://jobs.ashbyhq.com/qlub/1b54dc0e-5329-49c5-9248-7df72374b37d/application"
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000164291001.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000164291001"
     },
     {
       "fresh": true,
-      "title": "مساعد شيف",
-      "title_ar": "مساعد شيف",
-      "title_en": "Commis 1",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164226219.html",
+      "title": "متسوق شخصي",
+      "title_ar": "متسوق شخصي",
+      "title_en": "Associate Personal Shopper - instashop",
+      "link": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000164238459.html",
       "country_slug": "uae",
-      "company": "AccorHotel",
+      "company": "DeliveryHero",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
       "city": "Dubai, ae",
       "lang": "en",
       "posted": "2026-11-30",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164226219.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000164226219"
+      "url": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000164238459.html",
+      "original_url": "https://jobs.smartrecruiters.com/DeliveryHero/744000164238459"
     }
   ]
 }
