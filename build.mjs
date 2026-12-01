@@ -1,8 +1,9 @@
 // build.mjs — يبني صفحات الموقع الثابتة إلى docs/
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = path.dirname(new URL(import.meta.url).pathname);
+const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
 const OUT = path.join(ROOT, 'docs');
 
@@ -126,7 +127,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="${rel}terms.html">Terms</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://tools.maelumatii.com/">Tools</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="${rel}terms.html">Terms</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://qahwa.maelumatii.com/">Coffee guide</a> · <a href="https://tools.maelumatii.com/">Tools</a> · <a href="https://www.mawaqitak.tech/">Mawaqitak</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -163,7 +164,9 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <h3>مواقعنا (معلوماتي)</h3>
         <a href="https://www.maelumatii.com/">أسعار الذهب اليوم</a>
         <a href="https://mobiles.maelumatii.com/">أسعار الموبايلات</a>
-        <a href="https://tools.maelumatii.com/">أدوات: مواقيت الصلاة والعملات</a>
+        <a href="https://qahwa.maelumatii.com/">دليل القهوة الخليجي</a>
+        <a href="https://tools.maelumatii.com/">أدوات الخليج</a>
+        <a href="https://www.mawaqitak.tech/">مواقيتك</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -1325,6 +1328,7 @@ fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `  <sitemap><loc>${site.baseUrl}/${m}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`
 );
+fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n');
 
 console.log(`built ${jobs.length} jobs -> ${OUT}`);
 

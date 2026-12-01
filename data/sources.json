@@ -36,11 +36,6 @@
  },
  {
   "type": "workable",
-  "org": "nbk",
-  "name": "NBK"
- },
- {
-  "type": "workable",
   "org": "agility",
   "name": "Agility"
  },
@@ -92,38 +87,14 @@
  },
  {
   "type": "workable",
-  "org": "umg-careers",
-  "name": "United Motors Group",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
   "org": "bayutdubizzle",
   "name": "Bayut | dubizzle",
   "arabicOnly": true
  },
  {
   "type": "workable",
-  "org": "syarah",
-  "name": "Syarah",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "emirates-investment-authority",
-  "name": "Emirates Investment Authority",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
   "org": "kaffu-salla",
   "name": "Kaffu Salla",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "experts-plus",
-  "name": "Experts Plus Recruitment Services",
   "arabicOnly": true
  },
  {
@@ -152,38 +123,8 @@
  },
  {
   "type": "workable",
-  "org": "hayat-universal-school-hubs",
-  "name": "Hayat Universal School (HUBS)",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "adia",
-  "name": "Abu Dhabi Investment Authority",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
   "org": "stsmiddleeast",
   "name": "Specialized Technical Services – STS",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "waad-education",
-  "name": "Waad Education",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "alomar-holding-company",
-  "name": "Alomar Holding Company",
-  "arabicOnly": true
- },
- {
-  "type": "workable",
-  "org": "alkaffary-group",
-  "name": "Alkaffary Group",
   "arabicOnly": true
  },
  {
