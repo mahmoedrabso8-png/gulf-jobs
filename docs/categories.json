@@ -72,6 +72,12 @@
   "jobs": 26
  },
  {
+  "slug": "beauty",
+  "label": "تجميل وعناية",
+  "url": "https://jobs.maelumatii.com/category/beauty.html",
+  "jobs": 0
+ },
+ {
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",

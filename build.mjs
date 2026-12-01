@@ -126,7 +126,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://tools.maelumatii.com/">Tools</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="${rel}terms.html">Terms</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://tools.maelumatii.com/">Tools</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -137,7 +137,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
           </span>
           <span>${site.brand.nameAr}<small>${site.brand.tagline}</small></span>
         </a>
-        <p style="margin-top:14px">نجمع إعلانات الوظائف من صفحات التوظيف الرسمية للشركات في دول الخليج، ونحوّل الزائر إلى الإعلان الأصلي للتقديم.</p>
+        <p style="margin-top:14px">نجمع إعلانات الوظائف من صفحات التوظيف للشركات وجهات التوظيف في دول الخليج، ونحوّل الزائر إلى الإعلان الأصلي للتقديم.</p>
       </div>
       <div>
         <h3>روابط</h3>
@@ -156,6 +156,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <a href="${rel}about.html">عن الموقع وكيف نجمع الوظائف</a>
         <a href="${rel}contact.html">تواصل معنا</a>
         <a href="${rel}privacy.html">سياسة الخصوصية</a>
+        <a href="${rel}terms.html">الشروط وإخلاء المسؤولية</a>
         <p>التقديم يتم على موقع الشركة الأصلي.</p>
       </div>
       <div>
@@ -167,7 +168,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
     </div>
     <div class="footer-bottom">
       <span>© ${new Date().getFullYear()} ${site.brand.nameAr} — ${site.brand.nameEn}</span>
-      <span>الوظائف محدَّثة من مصادر الشركات المعلنة.</span>
+      <span>الوظائف محدَّثة من مصادر الشركات وجهات التوظيف المعلنة.</span>
     </div>
   </div>
 </footer>`;
@@ -217,10 +218,38 @@ ${footer(rel, lang)}
 const hueOf = (s) => { let h = 0; for (const ch of String(s || '')) h = (h * 31 + ch.charCodeAt(0)) % 360; return h; };
 const cityClean = (c) => String(c || '').replace(/,\s*[a-z]{2}$/i, '').replace(/,\s*(Saudi Arabia|United Arab Emirates|UAE|Qatar|Kuwait|Bahrain|Oman)$/i, '').trim();
 const GENERIC = /^تفاصيل الوظيفة على/;
+// جهات توظيف (وكالات) معروفة تنشر عبر أنظمة التوظيف: توضّم بوسم وليست "صفحة الشركة الرسمية"
+const AGENCY_SOURCES = new Set(['eram talent', 'searchplus hr', 'hudsonmanpower', 'hudson manpower', 'nova by korn ferry', 'korn ferry', 'tajhr', 'taj hr', 'maharah human resources company', 'maharah', 'goodman masson muscat', 'goodman masson', 'echeloncareers', 'echelon careers', 'azmtalent', 'azm talent', 'whitecollarshrm', 'whitecollars hr']);
+const isAgencyName = (n) => AGENCY_SOURCES.has(String(n || '').toLowerCase().trim());
+const isAgency = (j) => isAgencyName(j.source) || isAgencyName(j.company);
+
+// شروط الجنسية أو اللغة أو الجنس الظاهرة في الإعلان تُبرز كوسوم ولا تسقط في الترجمة
+const COND_RULES = [
+  [/saudi (nationals?|citizens?)( only)?|saudis only|for saudis|saudi only|سعودي(ين)? فقط/i, 'للسعوديين'],
+  [/uae nationals?( only)?|emiratis? (only|national)|for emiratis|إماراتي(ين)? فقط/i, 'لمواطني الإمارات'],
+  [/qatari nationals?|for qataris|قطري(ين)? فقط/i, 'للقطريين'],
+  [/kuwaiti nationals?|for kuwaitis|كويتي(ين)? فقط/i, 'للكويتيين'],
+  [/bahraini nationals?|for bahrainis|بحريني(ين)? فقط/i, 'للبحرينيين'],
+  [/omani nationals?|for omanis|عماني(ين)? فقط/i, 'للعُمانيين'],
+  [/gcc nationals?|خليجي(ين)? فقط/i, 'لمواطني الخليج'],
+  [/emiratisation|saudization|برنامج التوطين/i, 'ضمن التوطين'],
+  [/arabic (speaker|speaking|language)|fluent (in )?arabic|native arabic|arabic (is )?required|speak arabic|يجيد(ون)? العربية|إجادة العربية/i, 'تُشترط العربية'],
+  [/female (only|candidates?|applicants?)|for females?|ladies only|للسيدات فقط/i, 'للسيدات'],
+  [/male (only|candidates?)|for males?|للرجال فقط/i, 'للرجال'],
+];
+function condTags(j) {
+  const text = [j.title, j.summary || '', ...(j.paragraphs || []).slice(0, 6).map((p) => p.slice(0, 300))].join('\n');
+  const out = [];
+  for (const [re, tag] of COND_RULES) if (re.test(text) && !out.includes(tag)) out.push(tag);
+  return out;
+}
+
 function card(j, rel = '') {
   const hue = hueOf(j.company);
-  const fresh = j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) < 86400000;
+  const fresh = j.posted && (Date.now() - new Date(j.posted + 'T00:00:00Z').getTime()) < 2 * 86400000;
   const showSum = j.summary && !GENERIC.test(j.summary);
+  const ctags = condTags(j);
+  const agency = isAgency(j);
   return `<article class="job-card" data-country="${esc(j.country)}" data-cat="${j.category}" data-type="${esc(j.type)}" data-lang="${j.lang || 'en'}" data-text="${esc(((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + j.summary + ' ' + catName(j.category)).toLowerCase())}">
     <div class="job-card__head">
       <div class="avatar" style="--h:${hue}" aria-hidden="true">${esc(initials(j.company))}</div>
@@ -235,6 +264,8 @@ function card(j, rel = '') {
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
       <span class="tag">${esc(j.country)}</span>
+      ${agency ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}
+      ${ctags.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('\n      ')}
     </div>
     <div class="job-card__foot">
       <span class="posted">${esc(daysAgo(j.posted))}</span>
@@ -245,6 +276,7 @@ function card(j, rel = '') {
 
 // ---------- الرئيسية ----------
 const HOME_N = 36;
+const homeJobs = [...jobs].sort((a, b) => (b.posted || '').localeCompare(a.posted || '')).slice(0, HOME_N);
 const countryOrder = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const byCountry = {};
 for (const j of jobs) byCountry[j.country] = (byCountry[j.country] || 0) + 1;
@@ -308,9 +340,9 @@ const indexBody = `
         <span class="toolbar__count" id="count">${jobs.length} وظيفة</span>
       </div>
       <div class="jobs-grid" id="grid">
-        ${jobs.slice(0, HOME_N).map((j) => card(j)).join('\n')}
+        ${homeJobs.map((j) => card(j)).join('\n')}
       </div>
-      <div class="more-wrap"><a class="btn btn--ghost" id="moreBtn" href="country/uae.html">عرض كل الوظائف (${jobs.length})</a></div>
+      <div class="more-wrap"><a class="btn btn--ghost" id="moreBtn" href="jobs/index.html">عرض كل الوظائف (${jobs.length})</a></div>
       <div class="empty" id="empty" hidden>لا توجد وظائف مطابقة للبحث. جرّب كلمة أخرى أو أزل الفلاتر.</div>
     </div>
   </section>
@@ -359,14 +391,14 @@ fs.mkdirSync(path.join(OUT, 'jobs'), { recursive: true });
 fs.writeFileSync(
   path.join(OUT, 'index.html'),
   page({
-    title: `وظائف الخليج اليوم: توظيف محدّث يوميًا من مواقع الشركات | ${site.brand.nameAr}`,
+    title: `وظائف الخليج اليوم: توظيف محدّث يوميًا من مواقع الشركات وجهات التوظيف | ${site.brand.nameAr}`,
     desc: `وظائف الخليج محدَّثة يوميًا: الإمارات والسعودية والكويت وقطر والبحرين وعُمان، ووظائف عن بعد. ابحث عن وظيفتك وقدّم على الإعلان الأصلي.`,
     body: indexBody,
     canonical: site.baseUrl + '/',
     jsonld: [
       { '@context': 'https://schema.org', '@type': 'WebSite', name: site.brand.nameAr, alternateName: site.brand.nameEn, url: site.baseUrl + '/', inLanguage: 'ar' },
       { '@context': 'https://schema.org', '@type': 'Organization', name: site.brand.nameAr, url: site.baseUrl + '/', logo: site.baseUrl + '/favicon.svg' },
-      { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: jobs.slice(0, HOME_N).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.titleAr || j.title })) },
+      { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: homeJobs.map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.titleAr || j.title })) },
     ],
   })
 );
@@ -438,6 +470,7 @@ function eligibility(j) {
   return out;
 }
 
+
 // ---- دليل الوظيفة: محتوى منظم مبني على بيانات الإعلان فقط ----
 function sectionLines(j, startRe, stopRe) {
   const ps = (j.paragraphs || []).map((x) => x.replace(/^[•\-*\s]+/, '').trim()).filter(Boolean);
@@ -477,7 +510,7 @@ function roleGuide(j) {
   const steps = [
     'افتح الإعلان الأصلي عبر زر التقديم واقرأه كاملًا، فهو المرجع الوحيد للشروط.',
     sm['أدوات ومهارات مذكورة'] ? `عدّل سيرتك الذاتية لتبرز ما ينطبق عليك فعلًا من: ${sm['أدوات ومهارات مذكورة']}.` : 'عدّل سيرتك الذاتية لتطابق كلمات الإعلان التي تنطبق عليك فعلًا.',
-    `قدّم عبر صفحة ${j.company} الرسمية. لا تدفع أي رسوم لأحد مقابل التقديم.`,
+    `${isAgency(j) ? 'هذا الإعلان عبر وكالة توظيف تنوب عن صاحب العمل، والتقديم يتم على صفحتها' : `قدّم عبر صفحة ${j.company} الرسمية`}. لا تدفع أي رسوم لأحد مقابل التقديم.`,
   ];
   return `<div class="panel role-guide"><h2>عن الوظيفة ولمن تناسب</h2>
     <p><b>${esc(j.titleAr || j.title)}</b> لدى ${esc(j.company)}، في ${esc(where)}، ${esc(j.type)}${j.remote ? '، ويذكر الإعلان العمل عن بعد' : ''}. الوظيفة ضمن مجال «${esc(catName(j.category))}».</p>
@@ -569,6 +602,7 @@ for (const j of jobs) {
         <span>${esc(j.type)}</span>
         ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
+      ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
     </div>
   </section>
 
@@ -590,7 +624,7 @@ for (const j of jobs) {
         <div class="panel">
           <h2>تنبيه من الاحتيال</h2>
           <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه، وأبلغنا عنه من صفحة <a href="../contact.html">تواصل معنا</a>.</p>
-          <p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>
+          ${isAgency(j) ? '<p>هذا الإعلان منشور عبر وكالة توظيف تنوب عن صاحب العمل، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى إعلان الوكالة حيث تكمل الطلب.</p>' : '<p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>'}
         </div>
         <div class="panel guides-box"><h2>أدلة تفيدك قبل التقديم</h2><ul class="guide-links">
           <li><a href="../articles/how-to-write-a-cv.html">كيف تكتب سيرة ذاتية واضحة</a></li>
@@ -792,9 +826,9 @@ for (const c of countryOrder) {
     file: `country/${CSLUG[c]}.html`, cc: c,
     h1: `وظائف ${c}`,
     title: `وظائف ${c} اليوم: ${list.length} وظيفة محدّثة | ${site.brand.nameAr}`,
-    desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية للشركات مع رابط التقديم الأصلي.`,
+    desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} جهة، منقولة من صفحات التوظيف للشركات وجهات التوظيف مع رابط التقديم الأصلي.`,
     list,
-    intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف للشركات وجهات التوظيف. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.startsWith(c + '|')).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(k.split('|')[1]))} في ${esc(c)}</a>`).join(' · ')}<br>${[...CITY_SLUG].filter(([ct]) => jobs.find((j) => j.city === ct)?.country === c).map(([ct, sl]) => `<a href="../city/${sl}.html">وظائف ${esc(ct)}</a>`).join(' · ')}`,
     crumbName: `وظائف ${c}`,
     crumbUrl: url,
@@ -810,9 +844,26 @@ for (const cid of presentCats) {
     title: `وظائف ${catName(cid)} في دول الخليج: ${list.length} وظيفة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة في مجال ${catName(cid)} في الإمارات والسعودية وقطر والبحرين والكويت وعُمان، مع رابط التقديم الأصلي لكل إعلان.`,
     list,
-    intro: `وظائف مجال ${catName(cid)} المنشورة حاليًا في دول الخليج على صفحات التوظيف الرسمية للشركات.`,
+    intro: `وظائف مجال ${catName(cid)} المنشورة حاليًا في دول الخليج على صفحات التوظيف للشركات وجهات التوظيف.`,
     extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.endsWith('|' + cid)).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(cid))} في ${esc(k.split('|')[0])}</a>`).join(' · ')}`,
     crumbName: `وظائف ${catName(cid)}`,
+    crumbUrl: url,
+  });
+}
+
+// ---------- كل الوظائف ----------
+{
+  const url = `${site.baseUrl}/jobs/index.html`;
+  landingUrls.push(url);
+  landingPage({
+    file: 'jobs/index.html',
+    h1: 'كل الوظائف في الخليج',
+    title: `كل الوظائف: ${jobs.length} وظيفة محدّثة في دول الخليج | ${site.brand.nameAr}`,
+    desc: `تصفح ${jobs.length} إعلان وظيفة في الإمارات والسعودية وقطر والبحرين والكويت وعُمان مرتبة بالأحدث، مع رابط التقديم الأصلي لكل إعلان.`,
+    list: jobs,
+    intro: 'كل إعلانات الوظائف المتاحة حاليًا في دول الخليج مرتبة من الأحدث، مجمعة من صفحات التوظيف للشركات وجهات التوظيف. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.',
+    extraLinks: `${countryLinks}<br>${catLinks}`,
+    crumbName: 'كل الوظائف',
     crumbUrl: url,
   });
 }
@@ -832,9 +883,9 @@ for (const cid of presentCats) {
       file: 'remote/index.html',
       h1: 'وظائف عن بعد',
       title: `وظائف عن بعد اليوم: ${list.length} وظيفة عمل عن بعد من المنزل | ${site.brand.nameAr}`,
-      desc: `${list.length} وظيفة عن بعد (عمل عن بعد من المنزل) في الخليج من صفحات التوظيف الرسمية للشركات، مع رابط التقديم الأصلي. تحديث يومي.`,
+      desc: `${list.length} وظيفة عن بعد (عمل عن بعد من المنزل) في الخليج من صفحات التوظيف للشركات وجهات التوظيف، مع رابط التقديم الأصلي. تحديث يومي.`,
       list,
-      intro: `وظائف عن بعد محدثة يوميًا: ${list.length} إعلان عمل عن بعد ووظائف أون لاين من المنزل، مجمعة من مواقع التوظيف الرسمية للشركات. زر التقديم ينقلك إلى إعلان الشركة نفسه.`,
+      intro: `وظائف عن بعد محدثة يوميًا: ${list.length} إعلان عمل عن بعد ووظائف أون لاين من المنزل، مجمعة من مواقع التوظيف للشركات وجهات التوظيف. زر التقديم ينقلك إلى الإعلان الأصلي.`,
       extraHtml: remoteExtra,
       extraLinks: `${countryLinks}<br>${catLinks}`,
       crumbName: 'وظائف عن بعد',
@@ -993,7 +1044,7 @@ for (const l of ['ar', 'en']) {
 <div class="container"><div class="panel prose" style="margin-top:20px">
 <h2>من نحن</h2><p>${esc(site.brand.nameAr)} موقع عربي يجمع إعلانات التوظيف في الإمارات والسعودية وقطر والبحرين والكويت وعُمان في مكان واحد، ويرسلك إلى الإعلان الأصلي لدى الشركة للتقديم. نحن لسنا شركة توظيف ولا نستقبل طلبات التقديم ولا نأخذ أي مقابل من الباحثين عن عمل.</p>
 <h2>كيف نجمع الإعلانات</h2><ul>
-<li>نقرأ صفحات التوظيف العامة لشركات محددة (${nCo} شركة حاليًا) عبر الواجهات العامة التي توفرها أنظمة التوظيف نفسها مثل Greenhouse وLever وAshby وWorkable وSmartRecruiters وRecruitee.</li>
+<li>نقرأ صفحات التوظيف العامة لشركات وجهات توظيف محددة (${nCo} جهة حاليًا) عبر الواجهات العامة التي توفرها أنظمة التوظيف نفسها مثل Greenhouse وLever وAshby وWorkable وSmartRecruiters وRecruitee. بعض الجهات وكالات توظيف تنوب عن أصحاب العمل، ونوضح ذلك بوسم «عبر وكالة توظيف» على الإعلان.</li>
 <li>لا ننسخ إعلانات من مواقع وسطاء أو لوحات وظائف أخرى، ولا نختلق إعلانات. كل وظيفة لها رابط تقديم أصلي على موقع صاحب العمل.</li>
 <li>نحدد الدولة من الموقع المكتوب في الإعلان. ونستبعد الإعلانات التي يشير عنوانها إلى منطقة خارج الخليج أو يصف وصفها منشأة في دولة خليجية أخرى.</li>
 <li>التحديث تلقائي كل ساعة. نستبعد الإعلانات التي مر على نشرها أكثر من 90 يومًا، وتختفي الوظيفة من الموقع عندما تسحبها الشركة من صفحتها.</li>
@@ -1004,7 +1055,7 @@ for (const l of ['ar', 'en']) {
 <h2>تصحيح أو إزالة إعلان</h2><p>تختفي الوظيفة تلقائيًا من الموقع عند سحبها من صفحة التوظيف الأصلية للشركة خلال ساعات. وإن وجدت خطأ في إعلان أو تريد إزالة إعلان يخص شركتك فراسلنا من صفحة <a href="contact.html">تواصل معنا</a>.</p>
 <h2>الإعلانات والخصوصية</h2><p>يعرض الموقع إعلانات Google AdSense. التفاصيل في <a href="privacy.html">سياسة الخصوصية</a>.</p>
 </div></div></main>`;
-  fs.writeFileSync(path.join(OUT, 'about.html'), page({ title: `عن الموقع وكيف نجمع الوظائف | ${site.brand.nameAr}`, desc: 'كيف يجمع الموقع إعلانات الوظائف من صفحات التوظيف الرسمية للشركات في الخليج، وكيف نحدد الدولة ونستبعد الإعلانات القديمة، وتنبيه من الاحتيال.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `عن ${site.brand.nameAr}`, url, inLanguage: 'ar' }] }));
+  fs.writeFileSync(path.join(OUT, 'about.html'), page({ title: `عن الموقع وكيف نجمع الوظائف | ${site.brand.nameAr}`, desc: 'كيف يجمع الموقع إعلانات الوظائف من صفحات التوظيف للشركات وجهات التوظيف في الخليج، وكيف نحدد الدولة ونستبعد الإعلانات القديمة، وتنبيه من الاحتيال.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'AboutPage', name: `عن ${site.brand.nameAr}`, url, inLanguage: 'ar' }] }));
   extraSitemapPages.push([url, TODAY]);
 }
 
@@ -1122,6 +1173,23 @@ fs.writeFileSync(
   page({ title: `سياسة الخصوصية | ${site.brand.nameAr}`, desc: 'سياسة الخصوصية وملفات تعريف الارتباط.', body: privacyBody, canonical: site.baseUrl + '/privacy.html' })
 );
 
+// ---------- الشروط وإخلاء المسؤولية ----------
+{
+  const url = `${site.baseUrl}/terms.html`;
+  const body = `<main>
+<section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / الشروط وإخلاء المسؤولية</div><h1>الشروط وإخلاء المسؤولية</h1></div></section>
+<div class="container"><div class="panel prose" style="margin-top:20px">
+<h2>طبيعة الخدمة</h2><p>${esc(site.brand.nameAr)} دليل يجمع روابط إعلانات الوظائف من صفحات التوظيف العامة للشركات وجهات التوظيف، ومنها وكالات توظيف تنشر إعلاناتها عبر أنظمة التوظيف نفسها، وينقلك إلى الإعلان الأصلي للتقديم. نحن لسنا صاحب عمل ولا وكالة توظيف ولا طرفًا في أي عقد عمل، ولا نستقبل سيرًا ذاتية ولا طلبات توظيف.</p>
+<h2>دقة الإعلانات</h2><p>نعرض بيانات الإعلان كما تنشرها الجهة الأصلية: المسمى والمدينة ونوع الدوام والوصف وتاريخ النشر. قد تتغير تفاصيل الإعلان أو يُغلق في أي وقت دون علمنا، والمرجع النهائي هو صفحة الإعلان الأصلي لدى صاحب العمل أو جهة التوظيف. لا نضمن استمرار أي إعلان ولا نتعهد بنتيجة أي تقديم.</p>
+<h2>إخلاء المسؤولية</h2><p>الرواتب والبدلات والشروط الواردة في الإعلانات مسؤولية الجهة المعلنة وحدها. محتوى المقالات والأدلة للاسترشاد العام ولا يعد استشارة قانونية أو مهنية، ومصادره مذكورة في أسفل كل مقال مع تاريخ المراجعة.</p>
+<h2>تحذير من الاحتيال</h2><p>لا تدفع أي مبلغ مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة»، ولا ترسل بيانات جواز السفر أو الحساب البنكي قبل التحقق من الجهة. الجهة الجادة لا تطلب رسومًا من المتقدم.</p>
+<h2>الإبلاغ عن إعلان مريب</h2><p>إذا وجدت إعلانًا يطلب رسومًا أو يبدو احتياليًا أو ينتحل اسم شركة، فراسلنا من صفحة <a href="contact.html">تواصل معنا</a> مع رابط الإعلان، وسنراجعه ونحذفه عند التحقق. وللشركات طلب تصحيح أو إزالة إعلاناتها من الصفحة نفسها.</p>
+<h2>حقوق المحتوى</h2><p>نصوص الإعلانات ملك لأصحابها وتُعرض بغرض الإحالة إلى الإعلان الأصلي. المقالات والأدلة من إعداد فريق الموقع ومبنية على مصادر مذكورة فيها.</p>
+</div></div></main>`;
+  fs.writeFileSync(path.join(OUT, 'terms.html'), page({ title: `الشروط وإخلاء المسؤولية | ${site.brand.nameAr}`, desc: 'شروط استخدام الموقع وإخلاء المسؤولية: دقة إعلانات الوظائف ومصادرها، وتحذير من الاحتيال وطريقة الإبلاغ عن إعلان مريب.', body, canonical: url, jsonld: [{ '@context': 'https://schema.org', '@type': 'WebPage', name: 'الشروط وإخلاء المسؤولية', url, inLanguage: 'ar' }] }));
+  extraSitemapPages.push([url, TODAY]);
+}
+
 // ---------- 404 ----------
 fs.writeFileSync(
   path.join(OUT, '404.html'),
@@ -1176,9 +1244,9 @@ for (const [c, sl] of COMP_SLUG) {
     file: `company/${sl}.html`, noindex: thinCo, extraHtml: (thinCo ? '' : hubSnapshot(list, { co: true })) + relPanel,
     h1: `وظائف ${c}`,
     title: `وظائف ${c}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
-    desc: `${list.length} وظيفة لدى ${c} في ${cities}، منقولة من صفحة التوظيف الرسمية للشركة مع رابط التقديم الأصلي.`,
+    desc: `${list.length} وظيفة لدى ${c} في ${cities}، ${isAgencyName(c) ? 'منقولة من صفحة وكالة التوظيف' : 'منقولة من صفحة التوظيف الرسمية للشركة'} مع رابط التقديم الأصلي.`,
     list,
-    intro: `الوظائف المعلنة حاليًا لدى ${c} في ${cities}، كما وردت في صفحة التوظيف الرسمية للشركة. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    intro: `الوظائف المعلنة حاليًا لدى ${c} في ${cities}، كما وردت في ${isAgencyName(c) ? 'صفحة وكالة التوظيف' : 'صفحة التوظيف الرسمية للشركة'}. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: `${countryLinks}<br>${catLinks}`,
     crumbName: `وظائف ${c}`,
     crumbUrl: url,

@@ -175,6 +175,8 @@ img { max-width: 100%; }
 .tag { font-size: .75rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: #f1f5f7; color: var(--ink-soft); }
 .tag--brand { background: var(--brand-soft); color: var(--brand-dark); }
 .tag--remote { background: #eef2ff; color: #3b4cc0; }
+.tag--cond { background: #fff4e0; color: #8a5a00; }
+.tag--agency { background: #f3e8ff; color: #6b21a8; }
 .job-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
 .salary { font-size: .85rem; font-weight: 700; color: var(--brand-dark); }
 .posted { font-size: .78rem; color: var(--muted); }

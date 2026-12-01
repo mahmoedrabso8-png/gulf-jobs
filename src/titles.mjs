@@ -1,4 +1,4 @@
-import { ROLES, DOM, LEVEL, DROP } from '../data/titles.mjs';
+import { ROLES, DOM, LEVEL, DROP, PHRASES } from '../data/titles.mjs';
 const hasAr = (s) => /[\u0600-\u06FF]/.test(s);
 export function titleAr(title) {
   if (!title) return { ar: '', ok: false, unk: [] };
@@ -7,6 +7,7 @@ export function titleAr(title) {
     return { ar: ar.trim(), ok: true, unk: [] };
   }
   const seg = title.replace(/\(.*?\)/g, ' ').split(/\s[-–|:]\s|,|\/|\bfor\b|\bat\b|@/i)[0].toLowerCase().replace(/[-_]/g, ' ').replace(/\./g, '').replace(/[^a-z0-9&\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (PHRASES[seg]) return { ar: PHRASES[seg], ok: true, unk: [] };
   let toks = seg.split(' ').filter(Boolean);
   const levels = [];
   const unk = [];
