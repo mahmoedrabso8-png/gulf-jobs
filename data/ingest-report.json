@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-01T16:05:41.219Z",
+  "runAt": "2026-12-02T06:32:18.345Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -27,7 +27,7 @@
     {
       "source": "ashby:rain",
       "ok": true,
-      "fetched": 46,
+      "fetched": 47,
       "kept": 0,
       "error": ""
     },
@@ -210,10 +210,10 @@
       "source": "smartrecruiters:GhobashGroup",
       "ok": true,
       "fetched": 158,
-      "kept": 72,
+      "kept": 71,
       "error": "",
       "dup": 11,
-      "old": 65
+      "old": 66
     },
     {
       "source": "smartrecruiters:vams",
@@ -251,10 +251,10 @@
     {
       "source": "workable:tajhr",
       "ok": true,
-      "fetched": 57,
-      "kept": 26,
+      "fetched": 58,
+      "kept": 25,
       "error": "",
-      "old": 25
+      "old": 26
     },
     {
       "source": "lever:aldar",
@@ -267,8 +267,8 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 83,
-      "kept": 39,
+      "fetched": 79,
+      "kept": 36,
       "error": "",
       "old": 5
     },
@@ -301,14 +301,14 @@
       "source": "workable:ahsproperties",
       "ok": true,
       "fetched": 35,
-      "kept": 18,
+      "kept": 17,
       "error": "",
-      "old": 10
+      "old": 11
     },
     {
       "source": "workable:robusta",
       "ok": true,
-      "fetched": 88,
+      "fetched": 89,
       "kept": 19,
       "error": "",
       "old": 9
@@ -346,7 +346,7 @@
     {
       "source": "ashby:uipath",
       "ok": true,
-      "fetched": 108,
+      "fetched": 107,
       "kept": 2,
       "error": "",
       "old": 1
@@ -355,9 +355,9 @@
       "source": "recruitee:azmtalent",
       "ok": true,
       "fetched": 23,
-      "kept": 6,
+      "kept": 5,
       "error": "",
-      "old": 15
+      "old": 16
     },
     {
       "source": "recruitee:amsaccelerateit",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2597,
+      "fetched": 2621,
       "kept": 13,
       "error": ""
     },
@@ -423,14 +423,14 @@
     {
       "source": "lever:stanleygroup",
       "ok": true,
-      "fetched": 89,
+      "fetched": 91,
       "kept": 0,
       "error": ""
     },
     {
       "source": "workable:intellecthq",
       "ok": true,
-      "fetched": 399,
+      "fetched": 397,
       "kept": 1,
       "error": "",
       "old": 11
@@ -445,7 +445,7 @@
     {
       "source": "ashby:lilt-production",
       "ok": true,
-      "fetched": 454,
+      "fetched": 455,
       "kept": 1,
       "error": "",
       "old": 12
@@ -476,7 +476,7 @@
     {
       "source": "lever:soum",
       "ok": true,
-      "fetched": 26,
+      "fetched": 27,
       "kept": 5,
       "error": "",
       "old": 7
@@ -506,10 +506,11 @@
     },
     {
       "source": "lever:pingwind",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 85,
       "kept": 0,
-      "error": "This operation was aborted"
+      "error": "",
+      "old": 9
     },
     {
       "source": "lever:zeeco",
@@ -531,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 12,
+      "kept": 15,
       "error": ""
     },
     {
@@ -568,7 +569,7 @@
     {
       "source": "recruitee:fundamentalhospitality",
       "ok": true,
-      "fetched": 28,
+      "fetched": 27,
       "kept": 7,
       "error": ""
     },
@@ -576,7 +577,7 @@
       "source": "smartrecruiters:EgisGroup",
       "ok": true,
       "fetched": 200,
-      "kept": 23,
+      "kept": 19,
       "error": ""
     },
     {
@@ -605,7 +606,7 @@
     {
       "source": "ashby:cognition",
       "ok": true,
-      "fetched": 119,
+      "fetched": 118,
       "kept": 5,
       "error": "",
       "old": 2
@@ -622,7 +623,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 52,
+      "kept": 16,
       "error": ""
     },
     {
@@ -636,14 +637,14 @@
     {
       "source": "lever:rws",
       "ok": true,
-      "fetched": 139,
+      "fetched": 137,
       "kept": 6,
       "error": ""
     },
     {
       "source": "ashby:brainco",
       "ok": true,
-      "fetched": 47,
+      "fetched": 44,
       "kept": 2,
       "error": "",
       "old": 5
@@ -659,7 +660,7 @@
     {
       "source": "recruitee:infoprolearning",
       "ok": true,
-      "fetched": 47,
+      "fetched": 46,
       "kept": 4,
       "error": "",
       "old": 2
@@ -674,14 +675,14 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 766,
+      "fetched": 764,
       "kept": 0,
       "error": ""
     },
     {
       "source": "ashby:Cohere",
       "ok": true,
-      "fetched": 121,
+      "fetched": 119,
       "kept": 2,
       "error": "",
       "old": 5
@@ -689,14 +690,14 @@
     {
       "source": "ashby:checkout.com",
       "ok": true,
-      "fetched": 164,
+      "fetched": 165,
       "kept": 5,
       "error": ""
     },
     {
       "source": "ashby:mistral.ai",
       "ok": true,
-      "fetched": 278,
+      "fetched": 274,
       "kept": 4,
       "error": "",
       "old": 1
@@ -766,7 +767,7 @@
     {
       "source": "ashby:ElevenLabs",
       "ok": true,
-      "fetched": 108,
+      "fetched": 107,
       "kept": 3,
       "error": "",
       "old": 2
@@ -781,7 +782,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 689,
+      "fetched": 688,
       "kept": 4,
       "error": ""
     },
@@ -827,15 +828,15 @@
       "source": "smartrecruiters:sapitbusinesssysteme",
       "ok": true,
       "fetched": 200,
-      "kept": 8,
+      "kept": 7,
       "error": ""
     },
     {
       "source": "lever:ajax",
-      "ok": false,
-      "fetched": 0,
-      "kept": 0,
-      "error": "This operation was aborted"
+      "ok": true,
+      "fetched": 180,
+      "kept": 2,
+      "error": ""
     },
     {
       "source": "lever:flowlife",
@@ -877,14 +878,14 @@
     {
       "source": "greenhouse:sentinellabs",
       "ok": true,
-      "fetched": 250,
+      "fetched": 247,
       "kept": 1,
       "error": ""
     },
     {
       "source": "ashby:alan",
       "ok": true,
-      "fetched": 142,
+      "fetched": 143,
       "kept": 2,
       "error": "",
       "old": 1
@@ -915,7 +916,7 @@
     {
       "source": "ashby:kong",
       "ok": true,
-      "fetched": 118,
+      "fetched": 117,
       "kept": 2,
       "error": "",
       "junk": 1
@@ -946,7 +947,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 140,
+      "fetched": 142,
       "kept": 3,
       "error": ""
     },
@@ -977,28 +978,28 @@
     {
       "source": "lever:lalamove",
       "ok": true,
-      "fetched": 146,
+      "fetched": 140,
       "kept": 0,
       "error": ""
     },
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 418,
+      "fetched": 422,
       "kept": 3,
       "error": ""
     },
     {
       "source": "greenhouse:vaticlabs",
       "ok": true,
-      "fetched": 6,
-      "kept": 2,
+      "fetched": 4,
+      "kept": 1,
       "error": ""
     },
     {
       "source": "ashby:Rogo",
       "ok": true,
-      "fetched": 103,
+      "fetched": 105,
       "kept": 1,
       "error": "",
       "old": 1
@@ -1006,7 +1007,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 511,
+      "fetched": 509,
       "kept": 2,
       "error": ""
     },
@@ -1028,7 +1029,7 @@
     {
       "source": "ashby:whoop",
       "ok": true,
-      "fetched": 103,
+      "fetched": 105,
       "kept": 1,
       "error": "",
       "old": 1
@@ -1068,7 +1069,7 @@
       "source": "smartrecruiters:SGS",
       "ok": true,
       "fetched": 200,
-      "kept": 8,
+      "kept": 7,
       "error": ""
     },
     {
@@ -1122,10 +1123,10 @@
       "source": "smartrecruiters:archirodongroup",
       "ok": true,
       "fetched": 162,
-      "kept": 43,
+      "kept": 42,
       "error": "",
       "dup": 3,
-      "old": 68
+      "old": 69
     },
     {
       "source": "smartrecruiters:novabykornferry",
@@ -1147,8 +1148,8 @@
     {
       "source": "smartrecruiters:BTranz",
       "ok": true,
-      "fetched": 6,
-      "kept": 2,
+      "fetched": 7,
+      "kept": 3,
       "error": ""
     },
     {
@@ -1176,9 +1177,9 @@
       "source": "smartrecruiters:sellanycarcom",
       "ok": true,
       "fetched": 3,
-      "kept": 2,
+      "kept": 1,
       "error": "",
-      "old": 1
+      "old": 2
     },
     {
       "source": "workable:careers-sixflags-and-aquarabia",
@@ -1191,10 +1192,10 @@
     {
       "source": "workable:eramtalent-1",
       "ok": true,
-      "fetched": 1390,
+      "fetched": 1392,
       "kept": 123,
       "error": "",
-      "old": 876,
+      "old": 882,
       "dup": 2,
       "junk": 2
     },
@@ -1227,8 +1228,8 @@
     {
       "source": "workable:radiant-hospitality",
       "ok": true,
-      "fetched": 5,
-      "kept": 4,
+      "fetched": 7,
+      "kept": 6,
       "error": "",
       "old": 1
     },
@@ -1255,16 +1256,22 @@
       "old": 3
     }
   ],
-  "jobs": 1344,
+  "jobs": 1300,
   "byCountry": {
-    "الإمارات": 730,
+    "الإمارات": 718,
     "الكويت": 25,
-    "السعودية": 493,
+    "السعودية": 456,
     "عُمان": 17,
-    "قطر": 32,
+    "قطر": 37,
     "البحرين": 47
   },
   "alerts": [
+    {
+      "source": "workable:almajed-4-oud",
+      "fetched": 0,
+      "error": "404 Not Found",
+      "note": "zero results or error in two consecutive runs"
+    },
     {
       "source": "workable:aofgroup-1",
       "fetched": 0,
