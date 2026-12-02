@@ -848,5 +848,35 @@
     "type": "himalayas",
     "org": "worldwide",
     "name": "Himalayas Remote"
+  },
+  {
+    "type": "workable",
+    "org": "gathern",
+    "name": "Gathern"
+  },
+  {
+    "type": "workable",
+    "org": "syarah",
+    "name": "Syarah"
+  },
+  {
+    "type": "greenhouse",
+    "org": "binance",
+    "name": "Binance"
+  },
+  {
+    "type": "greenhouse",
+    "org": "okx",
+    "name": "OKX"
+  },
+  {
+    "type": "greenhouse",
+    "org": "datadog",
+    "name": "Datadog"
+  },
+  {
+    "type": "ashby",
+    "org": "openai",
+    "name": "OpenAI"
   }
 ]

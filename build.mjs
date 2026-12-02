@@ -152,6 +152,9 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
         <a href="${rel}articles/index.html">مقالات التوظيف</a>
         <a href="${rel}cv.html">منشئ السيرة الذاتية</a>
+        <a href="${rel}ats-check.html">فاحص توافق السيرة مع ATS</a>
+        <a href="${rel}saved.html">الوظائف المحفوظة</a>
+        <a href="${rel}feed.xml">خلاصة الوظائف (RSS)</a>
         <a href="${rel}post.html">انشر وظيفة</a>
       </div>
       <div>
@@ -367,6 +370,7 @@ const indexBody = `
       <div class="section-head"><div><h2>مقالات ومنشئ السيرة الذاتية</h2><p>إرشادات مبنية على مصادر رسمية، وأداة مجانية لإنشاء سيرتك.</p></div><a class="btn btn--ghost" href="articles/index.html">كل المقالات</a></div>
       <div class="articles-grid">
         <a class="article-card" href="cv.html"><h3>منشئ السيرة الذاتية المجاني</h3><p>املأ النموذج وحمّل سيرتك PDF بدون حساب.</p></a>
+        <a class="article-card" href="ats-check.html"><h3>فاحص توافق السيرة الذاتية مع ATS</h3><p>قارن سيرتك بإعلان الوظيفة واكتشف الكلمات المفتاحية الناقصة فورًا.</p></a>
         <a class="article-card" href="articles/how-to-write-a-cv.html"><h3>كيف تكتب سيرة ذاتية واضحة</h3><p>الأقسام والتنسيق والتخصيص للوظيفة.</p></a>
         <a class="article-card" href="articles/interview-preparation.html"><h3>التحضير للمقابلة الوظيفية</h3><p>الأسئلة والأمثلة وما تفعله يوم المقابلة.</p></a>
         <a class="article-card" href="articles/uae-end-of-service-gratuity.html"><h3>مكافأة نهاية الخدمة في الإمارات</h3><p>الشروط وطريقة الحساب من المصدر الرسمي.</p></a>
@@ -623,7 +627,7 @@ for (const j of jobs) {
         ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
-      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button></div>
+      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button><a class="save-job-btn" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company + '\n' + jobUrl.replace(/\.html$/, ''))}" target="_blank" rel="noopener">💬 شارك واتساب</a><a class="save-job-btn" style="text-decoration:none" href="https://t.me/share/url?url=${encodeURIComponent(jobUrl.replace(/\.html$/, ''))}&text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company)}" target="_blank" rel="noopener">✈ شارك تيليجرام</a></div>
     </div>
   </section>
 
@@ -653,6 +657,7 @@ for (const j of jobs) {
           <li><a href="../articles/interview-preparation.html">التحضير للمقابلة الوظيفية</a></li>
           <li><a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف بالإنجليزية بالعربية</a></li>
           <li><a href="../cv.html">أنشئ سيرتك الذاتية مجانًا</a></li>
+          <li><a href="../ats-check.html">افحص توافق سيرتك مع أنظمة ATS لهذا الإعلان</a></li>
           <li><a href="https://tools.maelumatii.com/calc/${j.country === 'الإمارات' ? 'end-of-service-uae/' : j.country === 'الكويت' ? 'end-of-service-kuwait/' : 'end-of-service/'}">حاسبة مكافأة نهاية الخدمة${j.country && j.country !== 'عن بعد' ? ' في ' + esc(j.country) : ''}</a></li>
           <li><a href="https://tools.maelumatii.com/calc/annual-leave/">حاسبة رصيد الإجازة السنوية ومستحقاتها</a></li>
           ${j.country === 'السعودية' ? '<li><a href="https://tools.maelumatii.com/calc/gosi-saudi/">حاسبة التأمينات الاجتماعية السعودية (GOSI)</a></li>' : ''}
@@ -1055,6 +1060,104 @@ const cvBody = `<main><section class="job-hero"><div class="container"><div clas
 </div></main>`;
 fs.writeFileSync(path.join(OUT, 'cv.html'), page({ title: `منشئ السيرة الذاتية المجاني بدون حساب | ${site.brand.nameAr}`, desc: 'أنشئ سيرة ذاتية عربية أو إنجليزية نظيفة من نموذج بسيط، وحمّلها PDF أو HTML. بدون تسجيل، وبياناتك تبقى في متصفحك.', body: cvBody, canonical: site.baseUrl + '/cv.html', jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'منشئ السيرة الذاتية', url: site.baseUrl + '/cv.html', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }).replace('</body>', `<script src="cv.js" defer></script>\n</body>`));
 articleSitemap.push([site.baseUrl + '/cv.html', TODAY]);
+
+// ---------- فاحص توافق السيرة الذاتية مع أنظمة ATS (يعمل محليًا في المتصفح بدون رفع بيانات) ----------
+const atsBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / فاحص توافق السيرة الذاتية مع ATS</div><h1>فاحص توافق السيرة الذاتية مع أنظمة الفرز (ATS)</h1><p>الصق نص سيرتك الذاتية ونص إعلان الوظيفة المستهدفة لقياس نسبة التطابق واكتشاف الكلمات المفتاحية والمهارات الناقصة فورًا — كل التحليل يتم داخل متصفحك دون إرسال بياناتك لأي خادم.</p></div></section>
+<div class="container" style="padding:26px 0 40px">
+<div class="panel">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+<div><label style="display:block;font-weight:700;margin-bottom:6px">1. نص سيرتك الذاتية (CV / Resume)</label><textarea id="atsCv" rows="10" style="width:100%;padding:12px;border:1px solid var(--line,#dbe3ea);border-radius:12px;font:inherit;background:var(--surface,#fff);color:var(--ink,#0f172a)" placeholder="الصق نص سيرتك الذاتية هنا بالعربية أو الإنجليزية..."></textarea></div>
+<div><label style="display:block;font-weight:700;margin-bottom:6px">2. نص إعلان الوظيفة المستهدفة (Job Description)</label><textarea id="atsJd" rows="10" style="width:100%;padding:12px;border:1px solid var(--line,#dbe3ea);border-radius:12px;font:inherit;background:var(--surface,#fff);color:var(--ink,#0f172a)" placeholder="الصق وصف الوظيفة والمتطلبات والمهارات المطلوبة هنا..."></textarea></div>
+</div>
+<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="atsRun">فحص التوافق الآن</button><button type="button" class="btn btn--ghost" id="atsSample">تجربة مثال جاهز</button><button type="button" class="btn btn--ghost" id="atsClear">مسح الحقول</button></div>
+</div>
+<div id="atsResult" class="panel" style="display:none;margin-top:18px" aria-live="polite">
+<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+<div><h2 style="margin:0">نتيجة التوافق مع الإعلان</h2><p id="atsVerdict" style="margin:6px 0 0;color:var(--muted)"></p></div>
+<div id="atsScore" style="font-size:2.4rem;font-weight:900;color:var(--primary,#0f766e)">0%</div>
+</div>
+<div style="height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin:14px 0 20px"><div id="atsBar" style="height:100%;width:0%;background:#0f766e;transition:width .3s"></div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<div><h3>✅ كلمات ومهارات مطابقة (<span id="atsHitN">0</span>)</h3><div id="atsHits" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div>
+<div><h3>⚠️ كلمات مفتاحية ناقصة في سيرتك (<span id="atsMissN">0</span>)</h3><div id="atsMiss" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div>
+</div>
+<div style="margin-top:20px;border-top:1px solid var(--line,#dbe3ea);padding-top:14px"><h3>📋 فحص الجاهزية التقنية لأنظمة ATS</h3><ul id="atsChecks" style="margin:8px 0 0;padding-inline-start:20px;line-height:1.9"></ul></div>
+</div>
+<div class="panel prose" style="margin-top:18px"><h2>نصائح لتجاوز أنظمة ATS في شركات الخليج</h2><ul><li>استخدم تنسيق عمود واحد نظيف بدون جداول معقدة أو صور للنصوص — يمكنك بناء نسخة متوافقة مباشرة عبر <a href="cv.html">منشئ السيرة الذاتية المجاني</a>.</li><li>أضف الكلمات المفتاحية التقنية والأدوات المذكورة في الإعلان بصدق داخل قسمي «الخبرات» و«المهارات».</li><li>اذكر إنجازاتك بالأرقام والنسب (مثل: زيادة المبيعات 25% أو إدارة فريق من 8 أشخاص).</li><li>احفظ ملفك بصيغة PDF نصية (يمكن تحديد النص فيها) أو DOCX.</li></ul></div>
+</div>
+<script>(function(){
+var STOP=new Set(['the','and','for','with','that','this','from','your','you','are','our','will','have','has','can','not','all','who','more','about','into','such','their','they','them','its','been','being','also','other','than','over','under','work','working','role','team','job','position','company','experience','years','year','strong','ability','skills','required','preferred','including','across','within','using','based','new','high','well','must','should','may','would','could','what','how','why','when','where','which','both','each','every','most','some','any','many','much','very','good','great','best','make','build','support','help','ensure','manage','develop','provide','drive','deliver','looking','seeking','join','apply','candidate','successful','ideal','responsibilities','requirements','qualifications','benefits','salary','location','full','time','part','remote','hybrid','في','من','على','إلى','الى','عن','مع','أن','ان','إن','التي','الذي','الذين','هذا','هذه','ذلك','تلك','كما','أو','او','ولا','لم','لن','قد','كان','تكون','يكون','لدى','لديه','لديها','خلال','ضمن','حول','بين','عبر','أكثر','اكثر','جميع','كل','بعض','غير','بعد','قبل','حيث','وهو','وهي','وذلك','بشكل','العمل','وظيفة','شركة','خبرة','مهارات','المطلوبة','الشروط','التقديم','المهام','المسؤوليات','المؤهلات','المرشح','فريق','دور','بيئة','القدرة','العملية']);
+function tok(s){
+  var clean=String(s||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي');
+  var m=clean.match(/[a-z0-9][a-z0-9+#.-]{1,28}|[\\u0621-\\u064a]{3,28}/g)||[];
+  var freq={};
+  m.forEach(function(w){
+    w=w.replace(/^[.-]+|[.-]+$/g,'');
+    if(w.length<2||/^\\d+$/.test(w)||STOP.has(w))return;
+    freq[w]=(freq[w]||0)+1;
+  });
+  return freq;
+}
+function pill(txt,ok){
+  return '<span style="display:inline-block;padding:4px 10px;border-radius:999px;font-size:.86rem;font-weight:700;background:'+(ok?'rgba(16,185,129,.14);color:#047857;border:1px solid rgba(16,185,129,.35)':'rgba(239,68,68,.12);color:#b91c1c;border:1px solid rgba(239,68,68,.3)')+'">'+txt.replace(/</g,'&lt;')+'</span>';
+}
+function run(){
+  var cv=document.getElementById('atsCv').value.trim(), jd=document.getElementById('atsJd').value.trim();
+  if(!cv||!jd){alert('الرجاء لصق نص السيرة الذاتية ونص إعلان الوظيفة أولًا.');return;}
+  var fCv=tok(cv), fJd=tok(jd);
+  var jdKeys=Object.keys(fJd).sort(function(a,b){return fJd[b]-fJd[a];}).slice(0,40);
+  var hits=[], miss=[];
+  jdKeys.forEach(function(k){ if(fCv[k]) hits.push(k); else miss.push(k); });
+  var pct=jdKeys.length?Math.round((hits.length/jdKeys.length)*100):0;
+  document.getElementById('atsResult').style.display='block';
+  document.getElementById('atsScore').textContent=pct+'%';
+  document.getElementById('atsBar').style.width=pct+'%';
+  document.getElementById('atsBar').style.background=pct>=70?'#059669':pct>=45?'#d97706':'#dc2626';
+  document.getElementById('atsVerdict').textContent=pct>=70?'تطابق ممتاز! سيرتك تغطي أغلب متطلبات الإعلان.':pct>=45?'تطابق متوسط — أضف الكلمات الناقصة المناسبة لخبرتك الفعلية لرفع فرص القبول.':'تطابق منخفض — يُنصح بتخصيص سيرتك الذاتية لتعكس المصطلحات والمهارات المذكورة في الإعلان.';
+  document.getElementById('atsHitN').textContent=hits.length;
+  document.getElementById('atsMissN').textContent=miss.length;
+  document.getElementById('atsHits').innerHTML=hits.map(function(k){return pill(k,true);}).join('')||'—';
+  document.getElementById('atsMiss').innerHTML=miss.slice(0,25).map(function(k){return pill(k,false);}).join('')||'لا توجد كلمات ناقصة بارزة!';
+  var words=cv.split(/\\s+/).filter(Boolean).length;
+  var checks=[
+    [/[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}/i.test(cv),'وجود بريد إلكتروني احترافي في السيرة الذاتية'],
+    [/(\\+?\\d[\\d\\s()-]{7,})/.test(cv),'وجود رقم هاتف للتواصل'],
+    [/linkedin\\.com|github\\.com|portfolio/i.test(cv),'وجود رابط LinkedIn أو معرض أعمال (موصى به في الخليج)'],
+    [/\\d+%|\\$\\d+|\\d+\\s*(sar|aed|usd|ريال|درهم|عميل|مشروع|سنة|years)/i.test(cv),'وجود أرقام وإنجازات مقاسة (تزيد فرص اجتياز الفرز)'],
+    [words>=180&&words<=1200,'طول نص السيرة مناسب ('+words+' كلمة — المثالي 250 إلى 900 كلمة)']
+  ];
+  document.getElementById('atsChecks').innerHTML=checks.map(function(c){return '<li>'+(c[0]?'✅ ':'⚠️ ')+c[1]+'</li>';}).join('');
+}
+document.getElementById('atsRun').onclick=run;
+document.getElementById('atsSample').onclick=function(){
+  document.getElementById('atsCv').value='Ahmed Al-Harbi | ahmed@example.com | +966 50 123 4567 | linkedin.com/in/ahmed\\nSenior Data Analyst with 5 years experience in Riyadh. Skills: SQL, Python, Power BI, Excel, Tableau, KPI Dashboards, ETL. Increased reporting speed by 40% across retail operations.';
+  document.getElementById('atsJd').value='We are hiring a Senior Data Analyst in Riyadh, Saudi Arabia. Required skills: SQL, Python, Power BI, Looker, dbt, Snowflake, stakeholder management, KPI reporting, and Arabic/English communication.';
+  run();
+};
+document.getElementById('atsClear').onclick=function(){
+  document.getElementById('atsCv').value=''; document.getElementById('atsJd').value='';
+  document.getElementById('atsResult').style.display='none';
+};
+})();</script></main>`;
+fs.writeFileSync(path.join(OUT, 'ats-check.html'), page({ title: `فاحص توافق السيرة الذاتية مع أنظمة ATS مجانًا | ${site.brand.nameAr}`, desc: 'قارن سيرتك الذاتية بإعلان الوظيفة واكتشف نسبة التطابق والكلمات المفتاحية الناقصة لتجاوز أنظمة ATS في شركات الخليج مجانًا وبدون تسجيل.', body: atsBody, canonical: site.baseUrl + '/ats-check.html', jsonld: { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'فاحص توافق السيرة الذاتية مع ATS', url: site.baseUrl + '/ats-check.html', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', inLanguage: 'ar', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } } }));
+articleSitemap.push([site.baseUrl + '/ats-check.html', TODAY]);
+
+// ---------- صفحة الوظائف المحفوظة (محليًا على جهاز المستخدم) ----------
+const savedBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / الوظائف المحفوظة</div><h1>الوظائف المحفوظة</h1><p>الوظائف التي حفظتها للعودة إليها لاحقًا (مخزّنة على متصفحك فقط دون حساب).</p></div></section>
+<div class="container" style="padding:26px 0 40px">
+<div id="savedJobsSec"><div id="savedJobsList" class="jobs-grid"></div></div>
+<div id="savedEmpty" class="panel" style="display:none;text-align:center;padding:34px"><h2>لا توجد وظائف محفوظة بعد</h2><p>اضغط زر «☆ حفظ» في أي إعلان وظيفة لتظهر هنا فورًا وتعود إليها متى شئت.</p><p style="margin-top:14px"><a class="btn" href="index.html#jobs">تصفح أحدث وظائف الخليج ←</a></p></div>
+</div>
+<script>(function(){
+  function checkEmpty(){
+    var empty=document.getElementById('savedEmpty'), list=[];
+    try{list=JSON.parse(localStorage.getItem('gj-saved-v1')||'[]')||[];}catch(e){}
+    if(empty) empty.style.display=list.length?'none':'block';
+  }
+  document.addEventListener('click',function(e){if(e.target&&e.target.closest&&e.target.closest('.save-job-btn'))setTimeout(checkEmpty,50);});
+  checkEmpty();
+})();</script></main>`;
+fs.writeFileSync(path.join(OUT, 'saved.html'), page({ title: `الوظائف المحفوظة | ${site.brand.nameAr}`, desc: 'قائمة الوظائف التي حفظتها على جهازك للعودة إليها والتقديم لاحقًا.', body: savedBody, canonical: site.baseUrl + '/saved.html', noindex: true }));
 extraSitemapPages.push(...articleSitemap);
 import { buildSections } from './sections.mjs';
 
@@ -1471,6 +1574,17 @@ fs.writeFileSync(
   path.join(OUT, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${maps.map((m) => `  <sitemap><loc>${site.baseUrl}/${m}</loc><lastmod>${TODAY}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`
 );
+{
+  const xEsc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const latest50 = [...jobs].sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || ''))).slice(0, 50);
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n<channel>\n<title>${xEsc(site.brand.nameAr)} — أحدث وظائف الخليج اليوم</title>\n<link>${site.baseUrl}/</link>\n<atom:link href="${site.baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>\n<description>أحدث الوظائف الشاغرة في السعودية والإمارات والكويت وقطر والبحرين وعُمان والعمل عن بعد، منقولة من صفحات التوظيف الرسمية.</description>\n<language>ar</language>\n<lastBuildDate>${new Date().toUTCString()}</lastBuildDate>\n${latest50.map((j) => {
+    const lnk = `${site.baseUrl}/jobs/${j.id}`;
+    const ttl = `${j.titleAr || j.title} — ${j.company} (${j.city || j.country})`;
+    const pd = j.posted ? new Date(j.posted + 'T09:00:00Z').toUTCString() : new Date().toUTCString();
+    return `<item><title>${xEsc(ttl)}</title><link>${lnk}</link><guid isPermaLink="true">${lnk}</guid><pubDate>${pd}</pubDate><description>${xEsc(j.summary || '')}</description></item>`;
+  }).join('\n')}\n</channel>\n</rss>\n`;
+  fs.writeFileSync(path.join(OUT, 'feed.xml'), rss);
+}
 fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n');
 
 console.log(`built ${jobs.length} jobs -> ${OUT}`);
