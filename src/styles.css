@@ -438,22 +438,28 @@ h1, h2, h3 { letter-spacing: -.2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 .country-card .flag { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--navy); color: #fff; font-size: .8rem; font-weight: 800; letter-spacing: .5px; font-family: system-ui, sans-serif; }
-.job-hero .job-orig, .job-card__orig { direction: rtl; unicode-bidi: plaintext; text-align: start; }
+.job-hero .job-orig, .job-card__orig { direction: rtl; text-align: right; color: var(--muted); font-size: .96rem; margin: 4px 0 8px; }
+.job-hero .job-orig { color: rgba(255,255,255,.82); }
 .apply-box { margin-top: 28px; padding: 20px; border-radius: 16px; background: var(--brand-soft); border: 1px solid #b9e0d4; text-align: center; }
 .apply-box .apply-btn { height: 54px; font-size: 1.1rem; border-radius: 14px; max-width: 420px; margin-inline: auto; display: flex; align-items: center; justify-content: center; }
 .apply-note { margin: 10px 0 0; font-size: .82rem; color: var(--ink-soft); }
 @media (max-width: 720px) { .apply-box { margin-inline: -4px; padding: 16px; } .apply-box .apply-btn { max-width: none; } }
 
 /* بحث في الرأس */
-.header-inner { gap: 16px; }
-.header-search { flex: 1 1 360px; max-width: 560px; display: flex; align-items: center; gap: 6px; background: #f1f5f8; border: 1px solid var(--line); border-radius: 14px; padding: 4px 6px 4px 4px; margin-inline: auto; transition: border-color .15s, box-shadow .15s, background .15s; }
-.header-search:focus-within { background: #fff; border-color: #8fd3bf; box-shadow: 0 0 0 4px rgba(11,138,111,.12); }
-.header-search svg { flex: 0 0 auto; margin-inline-start: 10px; color: var(--muted); }
-.header-search input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; outline: 0; font: inherit; font-size: .95rem; padding: 8px 6px; color: var(--ink); }
-.header-search select { flex: 0 0 auto; max-width: 118px; border: 0; border-inline-start: 1px solid var(--line); background: transparent; outline: 0; font: inherit; font-size: .88rem; font-weight: 700; color: var(--ink-soft); padding: 6px 8px; cursor: pointer; }
-.header-search .btn { height: 38px; padding: 0 18px; border-radius: 10px; box-shadow: none; font-size: .92rem; }
-.nav { gap: 18px; margin-inline-start: 0; }
-@media (max-width: 900px) {
+.header-inner { gap: 12px; }
+.logo { flex: none; white-space: nowrap; }
+.logo small { white-space: nowrap; }
+.header-search { flex: 1 1 210px; max-width: 340px; min-width: 170px; display: flex; align-items: center; gap: 4px; background: #f1f5f8; border: 1px solid var(--line); border-radius: 12px; padding: 3px 5px; margin-inline: auto; transition: border-color .15s, box-shadow .15s, background .15s; }
+.header-search:focus-within { background: #fff; border-color: #8fd3bf; box-shadow: 0 0 0 3px rgba(11,138,111,.12); }
+.header-search svg { flex: 0 0 auto; margin-inline-start: 6px; color: var(--muted); }
+.header-search input { flex: 1 1 auto; min-width: 0; border: 0; background: transparent; outline: 0; font: inherit; font-size: .88rem; padding: 6px 4px; color: var(--ink); }
+.header-search select { flex: 0 0 auto; max-width: 98px; border: 0; border-inline-start: 1px solid var(--line); background: transparent; outline: 0; font: inherit; font-size: .82rem; font-weight: 700; color: var(--ink-soft); padding: 5px 6px; cursor: pointer; }
+.header-search .btn { height: 34px; padding: 0 12px; border-radius: 9px; box-shadow: none; font-size: .84rem; }
+.nav { gap: 10px; margin-inline-start: 0; flex: none; flex-wrap: nowrap; }
+.nav a { white-space: nowrap; font-size: .86rem; padding: 6px 4px; }
+.theme-toggle { flex: none; width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; display: inline-grid; place-items: center; font-size: .95rem; }
+.theme-toggle:hover { border-color: var(--brand); }
+@media (max-width: 1120px) {
   .header-inner { height: auto; flex-wrap: wrap; padding-block: 10px; row-gap: 10px; }
   .header-search { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
   .nav-toggle { margin-inline-start: auto; }
@@ -517,7 +523,14 @@ table.terms th { background: #f3f7f6; font-weight: 800; }
 .jobs-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .sec-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .articles-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
-html,body{overflow-x:hidden}
-.save-job-btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:4px 11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
+html,body{overflow-x:clip;max-width:100%}
+.site-header,.container,main,.job-layout>*,.panel,.job-card,.sec-card{min-width:0;max-width:100%}
+.save-job-btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:7px 14px;font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:.15s}
 .save-job-btn:hover{border-color:var(--brand);color:var(--brand)}
 .save-job-btn.is-saved{background:#e6f6f2;border-color:var(--brand);color:var(--brand)}
+:root[data-theme="dark"]{--ink:#f1f5f9;--ink-soft:#cbd5e1;--muted:#94a3b8;--bg:#0b1320;--card:#121e2e;--line:rgba(255,255,255,.12);--brand:#14b8a6;--brand-dark:#0d9488;--brand-soft:rgba(20,184,166,.16)}
+:root[data-theme="dark"] .site-header{background:rgba(11,19,32,.92)}
+:root[data-theme="dark"] .header-search{background:#18263a}
+:root[data-theme="dark"] .country-card,:root[data-theme="dark"] .chip,:root[data-theme="dark"] .toolbar select,:root[data-theme="dark"] .sec-card,:root[data-theme="dark"] .save-job-btn,:root[data-theme="dark"] .panel{background:var(--card);color:var(--ink);border-color:var(--line)}
+:root[data-theme="dark"] .summary-ar,:root[data-theme="dark"] .market-box,:root[data-theme="dark"] .elig-box{background:#162538;border-color:var(--line)}
+:root[data-theme="dark"] .hero{background:linear-gradient(180deg,#0f1c2e 0%,var(--bg) 100%)}

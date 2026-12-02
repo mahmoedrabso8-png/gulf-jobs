@@ -31,6 +31,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="../styles.css" />
+<script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -46,7 +47,7 @@
     <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">☰</button>
     <form class="header-search" id="searchForm" data-home="../index.html" onsubmit="return false" role="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="q" placeholder="ابحث عن وظيفة أو شركة" aria-label="بحث" />
+      <input type="search" id="q" placeholder="ابحث عن وظيفة..." aria-label="بحث" />
       <select id="countryFilter" aria-label="الدولة">
         <option value="">كل الخليج</option>
         <option value="الإمارات">الإمارات</option><option value="السعودية">السعودية</option><option value="الكويت">الكويت</option><option value="قطر">قطر</option><option value="البحرين">البحرين</option><option value="عُمان">عُمان</option>
@@ -54,13 +55,14 @@
       <button class="btn" type="submit" id="searchBtn">بحث</button>
     </form>
     <nav class="nav" id="nav">
-      <a href="../remote/">وظائف عن بعد</a>
+      <a href="../remote/">عن بعد</a>
       <a href="../scholarships/">منح دراسية</a>
-      <a href="../visas/">تأشيرات وهجرة</a>
+      <a href="../visas/">تأشيرات</a>
       <a href="../articles/">المقالات</a>
-      <a href="../cv">أنشئ سيرتك</a>
+      <a href="../cv">السيرة الذاتية</a>
       <a href="../post">انشر وظيفة</a>
     </nav>
+    <button type="button" class="theme-toggle" id="gjThemeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
   </div>
 </header>
 
@@ -78,7 +80,7 @@
         <span>·</span><span>1 ديسمبر 2026</span>
       </div>
       
-      <div style="margin-top:12px"><button type="button" class="save-job-btn" data-save-job="sr-accorhotel-744000164537259" data-save-title="أخصائي سبا" data-save-co="Accor">☆ حفظ الوظيفة</button></div>
+      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="https://jobs.smartrecruiters.com/AccorHotel/744000164537259" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="sr-accorhotel-744000164537259" data-save-title="أخصائي سبا" data-save-co="Accor">☆ حفظ الوظيفة</button></div>
     </div>
   </section>
 
@@ -230,6 +232,7 @@
             <div><dt>الراتب</dt><dd>حسب الإعلان</dd></div>
             <div><dt>تاريخ النشر</dt><dd>1 ديسمبر 2026</dd></div>
           </dl>
+          <a class="btn btn--block" style="margin-top:14px" href="https://jobs.smartrecruiters.com/AccorHotel/744000164537259" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a>
         </div>
       </aside>
     </div>
@@ -285,6 +288,6 @@
   </div>
 </footer>
 <script src="../app.js" defer></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
+<script>(function(){var b=document.getElementById('gjThemeBtn');if(b){function dk(){return document.documentElement.getAttribute('data-theme')==='dark'}function p(){b.textContent=dk()?'☀️':'🌙';b.setAttribute('aria-pressed',String(dk()))}p();b.addEventListener('click',function(){var n=dk()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('gj-theme',n)}catch(e){}p()})}})();if('serviceWorker'in navigator)navigator.serviceWorker.register('../sw.js').catch(function(){});</script>
 </body>
 </html>

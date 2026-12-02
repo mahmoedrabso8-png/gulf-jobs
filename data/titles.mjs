@@ -18,8 +18,8 @@ export const ROLES = {
 };
 export const DOM = {
   project: 'مشاريع', projects: 'مشاريع', 'business development': 'تطوير الأعمال', account: 'حسابات', accounts: 'حسابات', sales: 'مبيعات', mechanical: 'ميكانيكي',
-  electrical: 'كهربائي', civil: 'مدني', software: 'برمجيات', data: 'بيانات', ai: 'ذكاء اصطناعي', 'machine learning': 'تعلم الآلة', 'full stack': 'متكامل', backend: 'خلفي',
-  frontend: 'واجهات أمامية', 'front end': 'واجهات أمامية', compliance: 'الامتثال', procurement: 'المشتريات', product: 'منتج', planning: 'تخطيط', design: 'تصميم',
+  electrical: 'كهربائي', civil: 'مدني', software: 'برمجيات', data: 'بيانات', ai: 'ذكاء اصطناعي', 'machine learning': 'تعلم الآلة', 'full stack': 'برمجيات متكامل', backend: 'برمجيات خلفية (Backend)',
+  frontend: 'واجهات أمامية (Frontend)', 'front end': 'واجهات أمامية (Frontend)', 'back end': 'برمجيات خلفية (Backend)', 'talent pool': 'بنك المواهب', 'emiratisation talent pool': 'بنك مواهب التوطين', 'digital communications': 'الاتصال الرقمي', 'digital communication': 'الاتصال الرقمي', 'commercial account': 'حسابات تجارية', 'crane training': 'تدريب مشغّلي الرافعات', 'crane trainer': 'مدرب مشغّلي رافعات', compliance: 'الامتثال', procurement: 'المشتريات', product: 'منتج', planning: 'تخطيط', design: 'تصميم',
   operations: 'العمليات', operation: 'العمليات', marketing: 'التسويق', financial: 'مالي', finance: 'المالية', hr: 'الموارد البشرية', 'human resources': 'الموارد البشرية',
   it: 'تقنية المعلومات', security: 'الأمن', quality: 'الجودة', 'quality control': 'مراقبة الجودة', qc: 'مراقبة الجودة', qa: 'ضمان الجودة', 'quality assurance': 'ضمان الجودة',
   hse: 'الصحة والسلامة والبيئة', safety: 'السلامة', 'health and safety': 'الصحة والسلامة', technical: 'فني', commercial: 'تجاري', construction: 'إنشاءات', site: 'موقع',
@@ -57,8 +57,8 @@ export const DOM = {
   'visual': 'بصري', 'video': 'فيديو', 'creative': 'إبداعي', 'art': 'فني', 'media': 'إعلام', 'social': 'اجتماعي', 'luxury': 'فاخر', 'fashion': 'أزياء', 'beauty': 'تجميل',
   'sports': 'رياضي', 'fitness': 'لياقة', 'education': 'تعليم', 'academic': 'أكاديمي', 'school': 'مدرسة', 'primary': 'ابتدائي', 'secondary': 'ثانوي', 'math': 'رياضيات',
   'english': 'اللغة الإنجليزية', 'arabic': 'اللغة العربية', 'french': 'اللغة الفرنسية', 'science_': 'علوم', 'physics': 'فيزياء', 'chemistry': 'كيمياء', 'biology': 'أحياء',
-  'pool': 'مسابح', 'swimming': 'سباحة', 'lifeguard': 'منقذ', 'chauffeur': 'سائق خاص', 'delivery driver': 'توصيل', 'motors': 'محركات', 'auto': 'سيارات', 'parts': 'قطع غيار',
-  'stack': '', 'full': 'متكامل', 'end': '', 'back': 'خلفي', 'front': 'أمامي', 'cdp': 'CDP', 'dot': '', 'plm': 'PLM', 'smp': 'SMP', 'rtg': 'RTG', 'eoi': '', 'octopus': '',
+  'pool': 'مواهب', 'swimming pool': 'مسابح', 'swimming': 'سباحة', 'lifeguard': 'منقذ سباحة', 'chauffeur': 'سائق خاص', 'delivery driver': 'توصيل', 'motors': 'محركات', 'auto': 'سيارات', 'parts': 'قطع غيار',
+  'stack': '', 'full': 'متكامل', 'end': '', 'back': 'برمجيات خلفية', 'front': 'واجهات أمامية', 'cdp': 'CDP', 'dot': '', 'plm': 'PLM', 'smp': 'SMP', 'rtg': 'RTG', 'eoi': '', 'octopus': '',
 };
 // كلمات تُحذف أو تُترجم كمستوى وظيفي
 export const LEVEL = { vice: '', deputy: '', chief: '', graduate: '', trainee: 'متدرب', founding: '', skilled: '', pre: '', first: '', master: '', cadet: 'متدرب', student: '', senior: 'أول', sr: 'أول', junior: 'مبتدئ', jr: 'مبتدئ', principal: 'رئيسي', staff: '', mid: '', 'mid-level': '', ii: '', iii: '', i: '', iv: '' };
@@ -93,6 +93,12 @@ export const PHRASES = {
   'account manager': 'مدير حسابات',
   'key account manager': 'مدير حسابات كبار العملاء',
   'account executive': 'مسؤول حسابات',
+  'commercial account executive': 'مسؤول حسابات تجارية',
+  'backend engineer': 'مهندس برمجيات خلفية (Backend)',
+  'senior backend engineer': 'مهندس برمجيات خلفية أول (Backend)',
+  'backend developer': 'مطوّر برمجيات خلفية (Backend)',
+  'emiratisation talent pool': 'بنك مواهب التوطين (الإمارات)',
+  'talent pool': 'بنك المواهب',
   'sales executive': 'مسؤول مبيعات',
   'sales manager': 'مدير مبيعات',
   'sales associate': 'موظف مبيعات',

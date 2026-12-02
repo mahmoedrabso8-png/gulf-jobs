@@ -32,6 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="../../styles.css" />
+<script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
 </head>
 <body>
@@ -157,6 +158,6 @@
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© 2026 Furas</span><span><a href="../../en/articles/">Career guides</a> · <a href="../../cv">CV builder</a> · <a href="../../about">About</a> · <a href="../../contact">Contact</a> · <a href="../../privacy">Privacy</a> · <a href="../../terms">Terms</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://qahwa.maelumatii.com/">Coffee guide</a> · <a href="https://tools.maelumatii.com/">Tools</a> · <a href="https://www.mawaqitak.tech/">Mawaqitak</a></span></div></div></footer>
 <script src="../../app.js" defer></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
+<script>(function(){var b=document.getElementById('gjThemeBtn');if(b){function dk(){return document.documentElement.getAttribute('data-theme')==='dark'}function p(){b.textContent=dk()?'☀️':'🌙';b.setAttribute('aria-pressed',String(dk()))}p();b.addEventListener('click',function(){var n=dk()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('gj-theme',n)}catch(e){}p()})}})();if('serviceWorker'in navigator)navigator.serviceWorker.register('../../sw.js').catch(function(){});</script>
 </body>
 </html>

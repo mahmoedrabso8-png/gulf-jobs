@@ -109,7 +109,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
     <button class="nav-toggle" id="navToggle" aria-label="القائمة" aria-expanded="false">☰</button>
     <form class="header-search" id="searchForm" data-home="${rel}index.html" onsubmit="return false" role="search">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input type="search" id="q" placeholder="ابحث عن وظيفة أو شركة" aria-label="بحث" />
+      <input type="search" id="q" placeholder="ابحث عن وظيفة..." aria-label="بحث" />
       <select id="countryFilter" aria-label="الدولة">
         <option value="">كل الخليج</option>
         ${HDR_COUNTRIES.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join('')}
@@ -117,13 +117,14 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
       <button class="btn" type="submit" id="searchBtn">بحث</button>
     </form>
     <nav class="nav" id="nav">
-      <a href="${rel}remote/index.html">وظائف عن بعد</a>
+      <a href="${rel}remote/index.html">عن بعد</a>
       <a href="${rel}scholarships/index.html">منح دراسية</a>
-      <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
+      <a href="${rel}visas/index.html">تأشيرات</a>
       <a href="${rel}articles/index.html">المقالات</a>
-      <a href="${rel}cv.html">أنشئ سيرتك</a>
+      <a href="${rel}cv.html">السيرة الذاتية</a>
       <a href="${rel}post.html">انشر وظيفة</a>
     </nav>
+    <button type="button" class="theme-toggle" id="gjThemeBtn" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
   </div>
 </header>`;
 
@@ -209,6 +210,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" /></noscript>
 <link rel="stylesheet" href="${rel}styles.css" />
+<script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 ${ADS_HEAD}
 </head>
 <body>
@@ -216,7 +218,7 @@ ${nav(rel, lang)}
 ${body}
 ${footer(rel, lang)}
 <script src="${rel}app.js" defer></script>
-<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('${rel}sw.js').catch(function(){});</script>
+<script>(function(){var b=document.getElementById('gjThemeBtn');if(b){function dk(){return document.documentElement.getAttribute('data-theme')==='dark'}function p(){b.textContent=dk()?'☀️':'🌙';b.setAttribute('aria-pressed',String(dk()))}p();b.addEventListener('click',function(){var n=dk()?'light':'dark';document.documentElement.setAttribute('data-theme',n);try{localStorage.setItem('gj-theme',n)}catch(e){}p()})}})();if('serviceWorker'in navigator)navigator.serviceWorker.register('${rel}sw.js').catch(function(){});</script>
 </body>
 </html>`;
 }
@@ -308,7 +310,7 @@ const indexBody = `
       <div class="hero__stats">
         <div class="stat"><b>${jobs.length}</b><span>وظيفة معروضة</span></div>
         <div class="stat"><b>${new Set(jobs.map((j) => j.company)).size}</b><span>شركة</span></div>
-        <div class="stat"><b>${countryOrder.filter((c) => byCountry[c]).length}</b><span>دولة خليجية</span></div>
+        <div class="stat"><b>${countryOrder.filter((c) => byCountry[c]).length}</b><span>دول خليجية</span></div>
       </div>
       ${site.demoMode ? `<div class="notice"><b>تنبيه:</b> ${esc(site.demoNote)}</div>` : ''}
     </div>
@@ -621,7 +623,7 @@ for (const j of jobs) {
         ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
-      <div style="margin-top:12px"><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button></div>
+      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button></div>
     </div>
   </section>
 
@@ -684,6 +686,7 @@ for (const j of jobs) {
             <div><dt>الراتب</dt><dd>${esc(j.salary || 'حسب الإعلان')}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
           </dl>
+          <a class="btn btn--block" style="margin-top:14px" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a>
         </div>
       </aside>
     </div>
