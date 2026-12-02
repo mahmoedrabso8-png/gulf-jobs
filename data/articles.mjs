@@ -46,6 +46,9 @@ const ALRAJHI = { name: 'Al Rajhi Bank: official careers portal', url: 'https://
 const SNB = { name: 'Saudi National Bank (AlAhli): careers page (official site)', url: 'https://www.alahli.com/ar/pages/about-us/careers' };
 const ALINMA = { name: 'Alinma Bank: official careers portal', url: 'https://career.alinma.com/jobs' };
 const SFDA = { name: 'Saudi Food and Drug Authority: careers portal', url: 'https://careers.sfda.gov.sa/' };
+const QIWA = { name: 'Qiwa platform (Saudi Ministry of Human Resources and Social Development)', url: 'https://www.qiwa.sa/en' };
+const UAE_GOLDEN = { name: 'UAE Government portal: Golden Visa', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa' };
+const UAE_GREEN = { name: 'UAE Government portal: Green Visa', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/green-visa' };
 
 export const REVIEW_DATE = REVIEWED;
 export const articles = [
@@ -895,6 +898,116 @@ export const articles = [
         { h: 'How to apply', p: ['Applications are electronic through the portal:'], ul: ['Open the joinnoon portal from the sources below.', 'Filter jobs by country or department.', 'Read the description and requirements carefully.', 'Complete the application form and attach your CV.', 'Watch your email for updates from the hiring team.'] },
         { h: 'Tips', p: ['Tech companies scan CVs quickly, so keep yours short, well-ordered, in English, with measurable achievements. For warehouse and delivery roles, read the field-work conditions and shift hours in the ad text.'] },
         { h: 'Important warning', p: ['noon charges no hiring fees. Any ad asking for money or banking data in the company name is a scam; the only channel is the official portal.'] },
+      ],
+    },
+  },
+  {
+    slug: 'saudi-qiwa-contract-transfer-guide',
+    cat: 'admin',
+    country: 'saudi',
+    sources: [QIWA, KSA_TRANSFER, KSA_EOS],
+    ar: {
+      title: 'دليل منصة قوى في السعودية 2026: توثيق العقود ونقل الكفالة والخدمات',
+      desc: 'شرح شامل لمنصة قوى السعودية: كيف توثق عقد عملك الإلكتروني، شروط نقل الخدمات (الكفالة) بموافقة أو بدون موافقة صاحب العمل، وفترة الإشعار النظامية من المصادر الرسمية.',
+      intro: 'منصة «قوى» هي البوابة الرقمية الرسمية لوزارة الموارد البشرية والتنمية الاجتماعية لإدارة عقود العمل ونقل الخدمات في القطاع الخاص السعودي. فهم آليتها يحفظ حقوقك الوظيفية والمالية بالكامل.',
+      sections: [
+        { h: 'أولاً: توثيق عقد العمل الإلكتروني عبر قوى', p: ['يُلزم النظام أصحاب العمل في القطاع الخاص برفع وتوثيق عقود الموظفين السعوديين والمقيمين إلكترونيًا عبر منصة قوى. لا يصبح العقد ساريًا إلا بعد مراجعته والموافقة عليه من حساب الموظف في قوى أفراد.'], ul: ['راجع مسمى الوظيفة، والراتب الأساسي، وبدل السكن والنقل، ومدة العقد وفترة التجربة قبل الضغط على «موافقة».', 'يمكنك طلب تعديل أي بند غير مطابق للعرض الوظيفي قبل التوثيق.', 'احتفظ بنسخة PDF من العقد الموثّق؛ فهي المرجع المعتمد أمام المحاكم العمالية وعند حساب مكافأة نهاية الخدمة.'] },
+        { h: 'ثانيًا: شروط نقل الخدمات (نقل الكفالة) عبر قوى', p: ['أعادت مبادرة تحسين العلاقة التعاقدية تنظيم انتقال الموظف الوافد بين المنشآت عبر قوى وفق ضوابط واضحة:'], ul: ['الانتقال بعد إتمام السنة الأولى: يحق للعامل نقل خدماته لمنشأة جديدة بعد إشعار صاحب العمل الحالي إلكترونيًا وفق فترة الإشعار المنصوص عليها في العقد الموثّق.', 'حالات النقل الفوري دون موافقة صاحب العمل الحالي: عند عدم وجود عقد عمل موثّق، أو تأخر صرف الراتب لثلاثة أشهر متتالية، أو انتهاء رخصة العمل أو الإقامة، أو وقوع المنشأة في النطاق الأحمر، أو وجود بلاغ تغيّب كيدي ثابت.'] },
+        { h: 'ثالثًا: خطوات قبول طلب نقل الخدمة في قوى أفراد', p: ['عندما يرسل صاحب العمل الجديد عرضًا وظيفيًا وطلب نقل خدمة، اتبع الخطوات التالية:'], ul: ['سجّل الدخول إلى حسابك الشخصي في «قوى أفراد».', 'افتح قسم «الخدمات» ثم «النقل الوظيفي».', 'راجع العرض الوظيفي الجديد وتفاصيل الراتب ومدة فترة الإشعار بدقة.', 'اضغط «موافقة» لبدء سريان فترة الإشعار تلقائيًا حتى انتقال الكفالة للمنشأة الجديدة.'] },
+        { h: 'رابعًا: حقوقك المالية عند الانتقال', p: ['انتقالك النظامي لا يُسقط حقوقك في رصيد الإجازات المتبقي أو مكافأة نهاية الخدمة وفق المادتين 84 و85 من نظام العمل السعودي. تأكد من تصفية مستحقاتك وتوثيق المخالصة، واستخدم حاسبة مكافأة نهاية الخدمة السعودية على موقع تجاه للتحقق من المبلغ المستحق.'] },
+      ],
+    },
+    en: {
+      title: 'Saudi Qiwa Platform Guide 2026: Contract Attestation & Sponsorship Transfer',
+      desc: 'Official overview of Saudi Arabia Qiwa platform: electronic work contract authentication, expatriate job mobility (transfer) rules, notice periods, and end-of-service rights.',
+      intro: 'Qiwa is the official digital platform of Saudi Arabia’s Ministry of Human Resources and Social Development (HRSD) for managing private-sector contracts and job transfers. Knowing how it works protects your career and financial rights.',
+      sections: [
+        { h: '1. Electronic work contract authentication', p: ['Private-sector employers must upload and authenticate contracts for both Saudi and expatriate employees on Qiwa. Always review your job title, basic salary, allowances, probation period, and notice period in Qiwa Individuals before approving.'] },
+        { h: '2. Expatriate service transfer (job mobility) rules', p: ['Under Saudi Arabia’s Labor Reform Initiative, expatriate workers can transfer to a new employer through Qiwa:'], ul: ['Standard transfer: eligible after completing the first year of a documented contract by serving the agreed electronic notice period.', 'Immediate transfer without current employer approval: applies when no documented contract exists, salaries are unpaid for 3 consecutive months, iqama/work permit has expired, or the employer falls into the Red Nitaqat zone.'] },
+        { h: '3. Accepting a transfer request on Qiwa', p: ['When your new employer submits a job offer and transfer request, sign in to Qiwa Individuals, open Job Mobility, verify the new contract terms, and approve to initiate the notice period automatically.'] },
+        { h: '4. Protecting your end-of-service award', p: ['Transferring legally preserves your accrued annual leave and End of Service Benefit under Articles 84 and 85 of the Saudi Labor Law. Calculate your expected payout before signing any final settlement.'] },
+      ],
+    },
+  },
+  {
+    slug: 'uae-golden-green-visa-professionals',
+    cat: 'admin',
+    country: 'uae',
+    sources: [UAE_GOLDEN, UAE_GREEN, UAE_PERMITS],
+    ar: {
+      title: 'الإقامة الذهبية والإقامة الخضراء في الإمارات 2026: الشروط والرواتب للموظفين والعمل الحر',
+      desc: 'مقارنة رسمية بين الإقامة الذهبية (10 سنوات) والإقامة الخضراء (5 سنوات) في الإمارات للموظفين المهرة وأصحاب العمل الحر: حد الراتب، المؤهل، والمزايا من بوابة حكومة الإمارات.',
+      intro: 'توفر دولة الإمارات مسارات إقامة طويلة الأمد بدون كفيل للمتخصصين والمهارات العليا والعمل الحر. هذا الدليل يوضح الفروقات العملية وشروط الأهلية بين الإقامة الذهبية والإقامة الخضراء وفق البوابة الرسمية لحكومة الإمارات.',
+      sections: [
+        { h: 'أولاً: الإقامة الذهبية للمتخصصين وأصحاب المهارات (10 سنوات)', p: ['تُمنح الإقامة الذهبية لمدة 10 سنوات قابلة للتجديد دون الحاجة لكفيل أو ضامن داخل الدولة. وتشمل فئة «المتخصصين» مجالات الطب، الهندسة، تقنية المعلومات، العلوم، الإدارة التنفيذية، والتعليم وفق شروط محددة:'], ul: ['وجود عقد عمل ساري المفعول في دولة الإمارات.', 'أن تكون المهنة مصنّفة ضمن المستوى المهني الأول أو الثاني حسب تصنيف وزارة الموارد البشرية والتوطين.', 'الحد الأدنى للمؤهل العلمي شهادة بكالوريوس أو ما يعادلها.', 'ألا يقل الراتب الشهري عن 30,000 درهم إماراتي (وفق الضوابط المعلنة من الجهات الاتحادية والمحلية).'] },
+        { h: 'ثانيًا: الإقامة الخضراء للعمالة الماهرة والعمل الحر (5 سنوات)', p: ['تُعد الإقامة الخضراء خيارًا مرنًا لمدة 5 سنوات قابلة للتجديد دون كفيل من جهة العمل، وتنقسم إلى مسارين رئيسيين:'], ul: ['مسار العامل الماهر: عقد عمل سارٍ، مستوى مهني أول أو ثانٍ أو ثالث، شهادة بكالوريوس على الأقل، وراتب شهري لا يقل عن 15,000 درهم إماراتي.', 'مسار العمل الحر (Freelance): تصريح عمل حر من وزارة الموارد البشرية، شهادة بكالوريوس أو دبلوم تخصصي، وإثبات دخل سنوي من العمل الحر لا يقل عن 360,000 درهم خلال العامين السابقين (أو إثبات الملاءة المالية طوال فترة الإقامة).'] },
+        { h: 'ثالثًا: أبرز مزايا الإقامتين مقارنة بإقامة العمل التقليدية', p: ['كلا النظامين يمنحان استقرارًا كبيرًا للموظف وعائلته:'], ul: ['فترة سماح مرنة تصل إلى 6 أشهر بعد انتهاء الإقامة أو إلغائها لتجديد الوضع أو مغادرة الدولة.', 'إمكانية استقدام أفراد الأسرة (الزوجة والأبناء الذكور حتى 25 عامًا والبنات غير المتزوجات دون قيود عمرية).', 'عدم إلغاء الإقامة الذهبية بالبقاء خارج دولة الإمارات لأكثر من 6 أشهر.'] },
+        { h: 'رابعًا: كيف تتحقق من أهليتك وتقدم رسميًا؟', p: ['يتم التقديم حصريًا عبر القنوات الحكومية الرسمية: الهيئة الاتحادية للهوية والجنسية (ICP) أو الإدارة العامة للإقامة وشؤون الأجانب بدبي (GDRFA). تجنّب أي وسيط غير مرخص يعدك بإقامة دون استيفاء الشروط النظامية.'] },
+      ],
+    },
+    en: {
+      title: 'UAE Golden Visa vs Green Visa 2026: Salary & Eligibility for Skilled Professionals',
+      desc: 'Official comparison of UAE 10-year Golden Visa and 5-year Green Visa for skilled employees and freelancers: salary thresholds, degree rules, and family sponsorship.',
+      intro: 'The UAE offers long-term, self-sponsored residency options for skilled professionals and freelancers. Here is a clear breakdown of the Golden Visa and Green Visa based on official UAE Government guidelines.',
+      sections: [
+        { h: '1. UAE 10-Year Golden Visa for Skilled Professionals', p: ['Granted for 10 years (renewable) without an employer sponsor. Eligible specialists in medicine, engineering, IT, science, and executive roles generally need:'], ul: ['A valid UAE employment contract.', 'An occupation classified in MoHRE Skill Level 1 or 2.', 'A minimum Bachelor’s degree or equivalent.', 'A monthly salary of at least AED 30,000 (subject to federal/emirate verification rules).'] },
+        { h: '2. UAE 5-Year Green Visa (Skilled Employees & Freelancers)', p: ['A 5-year self-sponsored residency with two main tracks:'], ul: ['Skilled employee track: valid employment contract, MoHRE Skill Level 1, 2, or 3, Bachelor’s degree or equivalent, and minimum monthly salary of AED 15,000.', 'Freelancer / self-employment track: MoHRE freelance permit, Bachelor’s degree or specialized diploma, and proof of annual self-employment income of at least AED 360,000 for the previous two years (or proof of financial solvency).'] },
+        { h: '3. Key advantages over standard work visas', p: ['Both visas provide up to 6 months grace period upon expiry or cancellation, easier family sponsorship (sons up to age 25, unmarried daughters of any age), and — for Golden Visa holders — no 6-month outside-UAE stay restriction.'] },
+        { h: '4. Official application channels', p: ['Apply only through official UAE portals: ICP (Federal Authority for Identity, Citizenship, Customs & Port Security) or GDRFA Dubai. Never pay unauthorized agents promising exemptions from published requirements.'] },
+      ],
+    },
+  },
+  {
+    slug: 'ats-cv-keywords-gulf-jobs',
+    cat: 'admin',
+    sources: [NCS_CV, NCS_STAR],
+    ar: {
+      title: 'دليل تجاوز أنظمة فرز السير الذاتية (ATS) في شركات الخليج الكبرى 2026',
+      desc: 'كيف تجعل سيرتك الذاتية تجتاز أنظمة ATS في أرامكو ونيوم وطيران الإمارات وكريم ونون: قواعد التنسيق، استخراج الكلمات المفتاحية، وأداة الفحص المجانية.',
+      intro: 'تعتمد معظم الشركات الكبرى والبنوك وشركات التقنية في السعودية والإمارات وقطر على أنظمة تتبع المتقدمين (ATS) لفرز مئات السير الذاتية آليًا قبل أن يراها مسؤول التوظيف. تنسيق بسيط خاطئ قد يُقصي مرشحًا مؤهلًا تمامًا.',
+      sections: [
+        { h: 'أولاً: كيف يقرأ نظام ATS سيرتك الذاتية؟', p: ['يحوّل نظام ATS ملف السيرة إلى نص خام ثم يبحث عن المسميات الوظيفية والمهارات التقنية والشهادات وسنوات الخبرة المطلوبة في الإعلان. كلما زادت نسبة تطابق الكلمات المفتاحية في سيرتك مع متطلبات الإعلان، ارتفع ترتيبك في قائمة المرشحين.'] },
+        { h: 'ثانيًا: 6 أخطاء تنسيق ترفض سيرتك آليًا', ul: ['استخدام قوالب ذات عمودين أو جداول معقدة أو رسوم بيانية لنسب المهارات (مثل أشرطة النجوم والنسب).', 'حفظ السيرة كصورة مسحوبة بالسكانر بدل ملف PDF نصي أو DOCX.', 'وضع رقم الهاتف والبريد الإلكتروني داخل الترويسة العلوية (Header) أو التذييل (Footer) التي قد يتجاهلها النظام.', 'استخدام عناوين أقسام مبتكرة غير قياسية بدل العناوين الواضحة: Summary، Experience، Education، Skills.', 'إرسال نفس السيرة العامة لكل وظيفة دون تعديل الكلمات المفتاحية.', 'حشو الكلمات المفتاحية بشكل غير حقيقي؛ فالمسؤول البشري يراجع السيرة بعد الفرز الآلي.'] },
+        { h: 'ثالثًا: كيف تستخرج الكلمات المفتاحية الصحيحة من الإعلان؟', p: ['اقرأ قسم «Requirements» و«Qualifications» في الإعلان وحدّد 3 أنواع من المصطلحات: المسمى الوظيفي الدقيق، الأدوات والتقنيات (مثل SAP أو SQL أو IFRS أو PMP)، والمهارات العملية (مثل Budgeting أو Stakeholder Management). أدرج ما تتقنه منها فعليًا داخل نقاط إنجازاتك باستخدام أسلوب STAR بالأرقام.'] },
+        { h: 'رابعًا: افحص سيرتك مجانًا قبل التقديم', p: ['قبل إرسال أي طلب وظيفي، الصق نص سيرتك الذاتية ونص إعلان الوظيفة في أداة «فاحص توافق السيرة الذاتية مع ATS» المجانية على موقعنا لمعرفة نسبة التطابق والكلمات الناقصة فورًا، أو أنشئ نسخة نظيفة بعمود واحد عبر منشئ السيرة الذاتية المجاني.'] },
+      ],
+    },
+    en: {
+      title: 'How to Pass ATS Screening in Major Gulf Companies (2026 Resume Guide)',
+      desc: 'Practical guide to beating Applicant Tracking Systems (ATS) used by Saudi, UAE, and Qatari employers: clean single-column layout, keyword matching, and free ATS check.',
+      intro: 'Major Gulf enterprises, banks, and tech companies use Applicant Tracking Systems (ATS) to filter hundreds of resumes per role before a recruiter ever reads them. Poor formatting or missing keywords can filter out qualified candidates automatically.',
+      sections: [
+        { h: '1. How ATS software evaluates your resume', p: ['An ATS parses your PDF or DOCX into plain text, extracts job titles, skills, certifications, and dates, and ranks candidates by relevance to the job description.'] },
+        { h: '2. Formatting mistakes that break ATS parsing', ul: ['Multi-column layouts, text boxes, skill-bar graphics, or heavy tables.', 'Image-only PDFs where text cannot be highlighted or copied.', 'Placing phone/email inside Word headers or footers.', 'Using vague section titles instead of standard Experience, Education, Skills, and Certifications headings.'] },
+        { h: '3. Matching keywords honestly with measurable results', p: ['Mirror the exact role title and hard skills mentioned in the job ad (e.g., IFRS, Python, Power BI, PMP, SAP) whenever you genuinely have that experience, and back each bullet with numbers using the STAR method.'] },
+        { h: '4. Test your CV before submitting', p: ['Use our free ATS Resume Compatibility Checker to compare your resume text directly against any job ad and spot missing keywords in seconds.'] },
+      ],
+    },
+  },
+  {
+    slug: 'remote-jobs-gulf-arab-professionals',
+    cat: 'tech',
+    sources: [NCS_CV, COS_NEG],
+    ar: {
+      title: 'دليل الوظائف عن بُعد (Remote) بدخل مرتفع في الخليج والعالم العربي 2026',
+      desc: 'أكثر التخصصات المطلوبة للعمل عن بُعد من المنزل للشركات الخليجية والعالمية، كيف تثبت جاهزيتك للعمل عن بعد في السيرة الذاتية، وكيف تقارن عروض الرواتب.',
+      intro: 'لم يعد العمل عن بُعد مقتصرًا على البرمجة؛ إذ توسعت شركات التقنية والتجارة الإلكترونية والخدمات المالية في الخليج وأوروبا وأمريكا في توظيف كفاءات عربية عن بُعد برواتب تنافسية ومواعيد مرنة.',
+      sections: [
+        { h: 'أولاً: أكثر مجالات العمل عن بُعد طلبًا في 2026', ul: ['هندسة البرمجيات وتطوير الويب والتطبيقات (Frontend / Backend / DevOps / QA).', 'تحليل البيانات والذكاء الاصطناعي وذكاء الأعمال (SQL / Python / Power BI).', 'التسويق الرقمي وتحسين محركات البحث (SEO) وإدارة الحملات الإعلانية والمحتوى.', 'تصميم واجهات وتجربة المستخدم (UI/UX) وإدارة المنتجات الرقمية (Product Management).', 'دعم العملاء ثنائي اللغة (عربي/إنجليزي) والمبيعات التقنية والمحاسبة السحابية.'] },
+        { h: 'ثانيًا: ما الذي تبحث عنه الشركات في موظف العمل عن بُعد؟', p: ['المهارة التقنية وحدها لا تكفي للعمل عن بُعد؛ تركز فرق التوظيف على الاستقلالية والانضباط والتواصل الكتابي الواضح:'], ul: ['إتقان أدوات العمل التعاوني (Slack، Notion، Jira، GitHub، Zoom).', 'القدرة على توثيق العمل كتابيًا بوضوح باللغة الإنجليزية (والعربية في الأسواق الإقليمية).', 'وجود معرض أعمال حي (Portfolio أو GitHub أو دراسات حالة موثقة بالأرقام) يثبت إنتاجيتك دون إشراف مباشر.'] },
+        { h: 'ثالثًا: التمييز بين «عن بُعد عالميًا» و«عن بُعد داخل دولة محددة»', p: ['انتبه في نص الإعلان لعبارة «Remote — Worldwide / EMEA» مقابل «Remote — US/UK only» أو «Remote inside KSA/UAE»؛ لأن بعض الشركات تشترط الإقامة الضريبية في منطقة زمنية أو دولة معينة. يمكنك تصفح قسم الوظائف عن بُعد المحدّث يوميًا على موقعنا والذي يجمع الفرص المفتوحة للمنطقة والعالم.'] },
+        { h: 'رابعًا: تقييم عرض العمل عن بُعد ومقارنة الراتب', p: ['عند استلام عرض عمل عن بُعد (بدوام كامل أو عقد مقاول مستقل)، قارن الراتب السنوي والشهري بدقة، وتأكد من طريقة التحويل البنكي، والإجازات المدفوعة، والتأمين الطبي، ورسوم التحويل بين العملات.'] },
+      ],
+    },
+    en: {
+      title: 'High-Paying Remote Jobs Guide for Gulf & Arab Professionals (2026)',
+      desc: 'Top remote career tracks open to MENA and GCC talent, how to stand out in remote applications, and how to evaluate international vs regional remote offers.',
+      intro: 'Remote hiring across the Gulf, EMEA, and global tech companies has matured far beyond software engineering. Here is how Arab and GCC-based professionals can win high-paying remote roles.',
+      sections: [
+        { h: '1. Most in-demand remote tracks in 2026', ul: ['Software Engineering, QA, Cloud & DevOps.', 'Data Analytics, BI & AI Engineering.', 'Performance Marketing, SEO, Growth & Content Strategy.', 'UI/UX Design & Digital Product Management.', 'Bilingual Customer Success, Technical Sales & Cloud Accounting.'] },
+        { h: '2. What remote hiring managers look for', p: ['Beyond technical proficiency, remote teams prioritize strong written communication, async collaboration (Slack, Notion, Linear, Jira), self-management, and a visible portfolio or measurable track record.'] },
+        { h: '3. Checking timezone and location eligibility', p: ['Always verify whether a listing specifies Worldwide, EMEA/GMT+2–+4 overlap, or country-specific residency (e.g., Remote in UAE/KSA). Browse our daily updated Remote Jobs hub for verified global and regional openings.'] },
+        { h: '4. Evaluating remote compensation packages', p: ['Compare full-time EOR contracts versus independent contractor agreements, factoring in annual leave, health coverage, currency conversion fees, and local residency requirements.'] },
       ],
     },
   },
