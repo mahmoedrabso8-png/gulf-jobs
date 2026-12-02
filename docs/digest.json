@@ -1,14 +1,14 @@
 {
   "date": "2026-12-02",
-  "generated_at": "2026-12-02T12:48:37.921Z",
+  "generated_at": "2026-12-02T13:56:55.985Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 145,
+  "total_new": 148,
   "counts_by_country": {
-    "عن بعد": 19,
-    "الإمارات": 80,
+    "عن بعد": 22,
+    "الإمارات": 79,
     "السعودية": 30,
-    "قطر": 13,
+    "قطر": 14,
     "البحرين": 2,
     "عُمان": 1
   },
@@ -253,18 +253,18 @@
     },
     {
       "fresh": true,
-      "title": "مدير إبداعي الاستراتيجية",
-      "title_ar": "مدير إبداعي الاستراتيجية",
-      "title_en": "Director of Creative Strategy",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-154189.html",
-      "company": "Superside",
+      "title": "Mechanical Design Engineer — Aerospace CNC Parts",
+      "title_ar": "",
+      "title_en": "Mechanical Design Engineer — Aerospace CNC Parts",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-mechanical-design-engineer-aerospace-cnc-parts.html",
+      "company": "micro1",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Anywhere",
+      "city": "Worldwide",
       "lang": "en",
-      "posted": "2026-12-01",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-154189.html",
-      "original_url": "https://jobicy.com/jobs/154189-director-of-creative-strategy"
+      "posted": "2026-12-02",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-mechanical-design-engineer-aerospace-cnc-parts.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/mechanical-design-engineer-aerospace-cnc-parts?utm_source=api"
     },
     {
       "fresh": true,
@@ -336,18 +336,18 @@
     },
     {
       "fresh": true,
-      "title": "Early Childhood Teacher",
+      "title": "Mechanical Design Engineer — Semiconductor & Vacuum Hardware",
       "title_ar": "",
-      "title_en": "Early Childhood Teacher",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-165127.html",
-      "company": "Think Academy US",
+      "title_en": "Mechanical Design Engineer — Semiconductor & Vacuum Hardware",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-mechanical-design-engineer-semiconductor-vacuum-hardware.html",
+      "company": "micro1",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Anywhere",
+      "city": "Worldwide",
       "lang": "en",
-      "posted": "2026-12-01",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-165127.html",
-      "original_url": "https://jobicy.com/jobs/165127-early-childhood-teacher-4"
+      "posted": "2026-12-02",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-mechanical-design-engineer-semiconductor-vacuum-hardware.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/mechanical-design-engineer-semiconductor-vacuum-hardware?utm_source=api"
     }
   ]
 }
