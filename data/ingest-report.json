@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-02T07:42:38.058Z",
+  "runAt": "2026-12-02T08:09:43.386Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -916,7 +916,7 @@
     {
       "source": "ashby:kong",
       "ok": true,
-      "fetched": 117,
+      "fetched": 116,
       "kept": 2,
       "error": "",
       "junk": 1
@@ -1192,8 +1192,8 @@
     {
       "source": "workable:eramtalent-1",
       "ok": true,
-      "fetched": 1392,
-      "kept": 123,
+      "fetched": 1396,
+      "kept": 124,
       "error": "",
       "old": 882,
       "dup": 2,
@@ -1202,10 +1202,10 @@
     {
       "source": "workable:nass",
       "ok": true,
-      "fetched": 45,
-      "kept": 37,
+      "fetched": 47,
+      "kept": 38,
       "error": "",
-      "old": 7,
+      "old": 8,
       "dup": 1
     },
     {
@@ -1254,16 +1254,45 @@
       "kept": 3,
       "error": "",
       "old": 3
+    },
+    {
+      "source": "remotive:worldwide",
+      "ok": true,
+      "fetched": 16,
+      "kept": 6,
+      "error": ""
+    },
+    {
+      "source": "jobicy:anywhere",
+      "ok": true,
+      "fetched": 17,
+      "kept": 17,
+      "error": ""
+    },
+    {
+      "source": "jobicy:emea",
+      "ok": true,
+      "fetched": 50,
+      "kept": 1,
+      "error": "",
+      "junk": 2
+    },
+    {
+      "source": "himalayas:worldwide",
+      "ok": true,
+      "fetched": 20,
+      "kept": 4,
+      "error": ""
     }
   ],
-  "jobs": 1296,
+  "jobs": 1326,
   "byCountry": {
-    "الإمارات": 713,
+    "الإمارات": 717,
     "الكويت": 25,
-    "السعودية": 456,
+    "السعودية": 457,
     "عُمان": 17,
     "قطر": 38,
-    "البحرين": 47
+    "البحرين": 48
   },
   "alerts": [
     {
