@@ -75,7 +75,7 @@
       '<h3><a dir="auto" href="jobs/' + encodeURIComponent(String(j.i).replace(/[^A-Za-z0-9_.-]/g, '')) + '.html">' + esc(j.ta || j.t) + '</a></h3>' + (j.ta ? '<p class="job-card__orig" dir="auto">' + esc(j.t) + '</p>' : '') + '</div>' + (days < 1 ? '<span class="badge-new">جديد</span>' : '') + '</div>' +
       '<p class="job-card__meta">' + esc(j.c) + '<span class="dot"></span>' + esc((j.l || '').replace(/,\s*[a-z]{2}$/i, '').replace(/,\s*(Saudi Arabia|United Arab Emirates|UAE|Qatar|Kuwait|Bahrain|Oman)$/i, '')) + '</p>' +
       '<div class="job-card__tags"><span class="tag tag--brand">' + esc(CATS[j.g] || '') + '</span><span class="tag' + (j.y === 'عن بعد' ? ' tag--remote' : '') + '">' + esc(j.y) + '</span><span class="tag">' + esc(j.k) + '</span></div>' +
-      '<div class="job-card__foot"><span class="posted">' + esc(ago(j.p)) + '</span><span class="cta-link">عرض الوظيفة ←</span></div></article>';
+      '<div class="job-card__foot"><span class="posted">' + esc(ago(j.p)) + '</span><span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="' + esc(j.i) + '" data-save-title="' + esc(j.ta || j.t) + '" data-save-co="' + esc(j.c) + '">☆ حفظ</button><span class="cta-link">عرض ←</span></span></div></article>';
   }
 
   function render(append) {
@@ -207,3 +207,45 @@ document.querySelectorAll('.mail-js').forEach(function (el) {
   el.textContent = '';
   el.appendChild(a);
 });
+
+// حفظ الوظائف محلياً (Saved Jobs)
+(function () {
+  var KEY = 'gj-saved-v1';
+  function loadSaved() { try { return JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { return []; } }
+  function writeSaved(arr) { try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 60))); } catch (e) {} }
+  function syncSavedUI() {
+    var list = loadSaved(), map = {};
+    list.forEach(function (x) { map[x.id] = 1; });
+    document.querySelectorAll('.save-job-btn[data-save-job]').forEach(function (b) {
+      var on = !!map[b.getAttribute('data-save-job')];
+      b.classList.toggle('is-saved', on);
+      b.textContent = on ? '★ محفوظة' : (b.textContent.indexOf('الوظيفة') >= 0 ? '☆ حفظ الوظيفة' : '☆ حفظ');
+    });
+    var sec = document.getElementById('savedJobsSec'), box = document.getElementById('savedJobsList');
+    if (sec && box) {
+      sec.hidden = !list.length;
+      if (list.length) {
+        box.innerHTML = list.map(function (x) {
+          var div = document.createElement('div');
+          var t = document.createElement('span'); t.textContent = x.t || x.id;
+          var co = document.createElement('span'); co.textContent = x.co || '';
+          return '<article class="job-card"><div class="job-card__title"><h3><a href="jobs/' + encodeURIComponent(x.id) + '.html">' + t.innerHTML + '</a></h3></div><p class="job-card__meta">' + co.innerHTML + '</p><div class="job-card__foot"><button type="button" class="save-job-btn is-saved" data-save-job="' + encodeURIComponent(x.id) + '" data-save-title="' + t.innerHTML + '" data-save-co="' + co.innerHTML + '">★ إزالة</button><a class="cta-link" href="jobs/' + encodeURIComponent(x.id) + '.html">عرض ←</a></div></article>';
+        }).join('');
+      }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.save-job-btn[data-save-job]');
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    var id = b.getAttribute('data-save-job');
+    var list = loadSaved();
+    var idx = -1;
+    list.forEach(function (x, i) { if (x.id === id) idx = i; });
+    if (idx >= 0) list.splice(idx, 1);
+    else list.unshift({ id: id, t: b.getAttribute('data-save-title') || id, co: b.getAttribute('data-save-co') || '' });
+    writeSaved(list);
+    syncSavedUI();
+  });
+  syncSavedUI();
+})();

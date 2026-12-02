@@ -518,3 +518,6 @@ table.terms th { background: #f3f7f6; font-weight: 800; }
 .sec-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
 .articles-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
 html,body{overflow-x:hidden}
+.save-job-btn{border:1px solid var(--line);background:#fff;color:var(--ink-soft);border-radius:999px;padding:4px 11px;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;transition:.15s}
+.save-job-btn:hover{border-color:var(--brand);color:var(--brand)}
+.save-job-btn.is-saved{background:#e6f6f2;border-color:var(--brand);color:var(--brand)}

@@ -187,6 +187,7 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />${noindex ? '\n<meta name="robots" content="noindex, follow" />' : ''}
 <meta name="theme-color" content="#0e7c66" />
+<link rel="manifest" href="${rel}manifest.json" />
 <link rel="icon" href="${rel}favicon.ico" sizes="any" />
 <link rel="icon" href="${rel}favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="${ogType}" />
@@ -215,6 +216,7 @@ ${nav(rel, lang)}
 ${body}
 ${footer(rel, lang)}
 <script src="${rel}app.js" defer></script>
+<script>if('serviceWorker'in navigator)navigator.serviceWorker.register('${rel}sw.js').catch(function(){});</script>
 </body>
 </html>`;
 }
@@ -273,7 +275,7 @@ function card(j, rel = '') {
     </div>
     <div class="job-card__foot">
       <span class="posted">${esc(daysAgo(j.posted))}</span>
-      <span class="cta-link">عرض الوظيفة ←</span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>`;
 }
@@ -317,6 +319,13 @@ const indexBody = `
       <div class="section-head"><div><h2>وظائف حسب الدولة</h2><p>اختر الدولة لعرض الوظائف المتاحة فيها.</p></div></div>
       <div class="countries">${countryCards}</div>
       <p class="coverage-note">${esc(site.coverageNote)}</p>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="savedJobsSec" hidden>
+    <div class="container">
+      <div class="section-head"><div><h2>⭐ وظائفي المحفوظة</h2><p>محفوظة في متصفحك للرجوع والتقديم لاحقًا.</p></div></div>
+      <div id="savedJobsList" class="jobs-grid"></div>
     </div>
   </section>
 
@@ -579,7 +588,12 @@ for (const j of jobs) {
     directApply: false,
   };
   if (j.pay) posting.baseSalary = { '@type': 'MonetaryAmount', currency: j.pay.cur, value: j.pay.min === j.pay.max ? { '@type': 'QuantitativeValue', value: j.pay.min, unitText: j.pay.unit } : { '@type': 'QuantitativeValue', minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } };
-  if (j.remote) posting.jobLocationType = 'TELECOMMUTE';
+  if (j.remote) {
+    posting.jobLocationType = 'TELECOMMUTE';
+    posting.applicantLocationRequirements = j.countryCode
+      ? { '@type': 'Country', name: j.countryCode }
+      : ['SA', 'AE', 'QA', 'KW', 'BH', 'OM'].map((name) => ({ '@type': 'Country', name }));
+  }
   const crumbs = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -607,6 +621,7 @@ for (const j of jobs) {
         ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
+      <div style="margin-top:12px"><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button></div>
     </div>
   </section>
 
@@ -630,12 +645,15 @@ for (const j of jobs) {
           <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه، وأبلغنا عنه من صفحة <a href="../contact.html">تواصل معنا</a>.</p>
           ${isAgency(j) ? '<p>هذا الإعلان منشور عبر وكالة توظيف تنوب عن صاحب العمل، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى إعلان الوكالة حيث تكمل الطلب.</p>' : '<p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>'}
         </div>
-        <div class="panel guides-box"><h2>أدلة تفيدك قبل التقديم</h2><ul class="guide-links">
+        <div class="panel guides-box"><h2>أدلة وحاسبات تفيدك قبل التقديم</h2><ul class="guide-links">
           <li><a href="../articles/how-to-write-a-cv.html">كيف تكتب سيرة ذاتية واضحة</a></li>
           <li><a href="../articles/cover-letter-guide.html">دليل خطاب التقديم</a></li>
           <li><a href="../articles/interview-preparation.html">التحضير للمقابلة الوظيفية</a></li>
           <li><a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف بالإنجليزية بالعربية</a></li>
           <li><a href="../cv.html">أنشئ سيرتك الذاتية مجانًا</a></li>
+          <li><a href="https://tools.maelumatii.com/calc/${j.country === 'الإمارات' ? 'end-of-service-uae/' : j.country === 'الكويت' ? 'end-of-service-kuwait/' : 'end-of-service/'}">حاسبة مكافأة نهاية الخدمة${j.country && j.country !== 'عن بعد' ? ' في ' + esc(j.country) : ''}</a></li>
+          <li><a href="https://tools.maelumatii.com/calc/annual-leave/">حاسبة رصيد الإجازة السنوية ومستحقاتها</a></li>
+          ${j.country === 'السعودية' ? '<li><a href="https://tools.maelumatii.com/calc/gosi-saudi/">حاسبة التأمينات الاجتماعية السعودية (GOSI)</a></li>' : ''}
           ${cslug ? `<li><a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a></li>` : ''}
           <li><a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a></li>
         </ul></div>
@@ -832,6 +850,7 @@ for (const c of countryOrder) {
     title: `وظائف ${c} اليوم: ${list.length} وظيفة محدّثة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} جهة، منقولة من صفحات التوظيف للشركات وجهات التوظيف مع رابط التقديم الأصلي.`,
     list,
+    extraHtml: `<div class="panel"><h2>حاسبات الموظفين في ${esc(c)}</h2><p class="hub-links"><a href="https://tools.maelumatii.com/calc/${c === 'الإمارات' ? 'end-of-service-uae/' : c === 'الكويت' ? 'end-of-service-kuwait/' : 'end-of-service/'}">حاسبة نهاية الخدمة</a> · <a href="https://tools.maelumatii.com/calc/annual-leave/">حاسبة الإجازة السنوية</a>${c === 'السعودية' ? ' · <a href="https://tools.maelumatii.com/calc/gosi-saudi/">التأمينات السعودية GOSI</a>' : ''} · <a href="https://tools.maelumatii.com/calc/salary-convert/">تحويل الراتب الشهري/السنوي</a></p></div>`,
     intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف للشركات وجهات التوظيف. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.startsWith(c + '|')).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(k.split('|')[1]))} في ${esc(c)}</a>`).join(' · ')}<br>${[...CITY_SLUG].filter(([ct]) => jobs.find((j) => j.city === ct)?.country === c).map(([ct, sl]) => `<a href="../city/${sl}.html">وظائف ${esc(ct)}</a>`).join(' · ')}`,
     crumbName: `وظائف ${c}`,
@@ -1271,6 +1290,23 @@ fs.writeFileSync(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0e7c66"/><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="17" width="26" height="20" rx="3"/><path d="M19 17v-3a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/><path d="M11 26h26"/></g></svg>`
 );
 fs.writeFileSync(path.join(OUT, 'ads.txt'), 'google.com, pub-1982414703735990, DIRECT, f08c47fec0942fa0\n');
+fs.writeFileSync(path.join(OUT, 'e4a9f2c8b1d047e6a3c58f12d9e7b401.txt'), 'e4a9f2c8b1d047e6a3c58f12d9e7b401\n');
+fs.writeFileSync(path.join(OUT, 'manifest.json'), JSON.stringify({
+  name: site.brand.nameAr,
+  short_name: 'وظائف الخليج',
+  description: site.brand.tagline,
+  start_url: '/',
+  display: 'standalone',
+  dir: 'rtl',
+  lang: 'ar',
+  background_color: '#f7fafb',
+  theme_color: '#0e7c66',
+  icons: [
+    { src: '/og-image.png', sizes: '1200x630', type: 'image/png' },
+    { src: '/favicon.ico', sizes: 'any', type: 'image/x-icon' }
+  ]
+}, null, 2));
+fs.writeFileSync(path.join(OUT, 'sw.js'), `const C='gj-v1';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).then(r=>{if(r.ok){const cl=r.clone();caches.open(C).then(c=>c.put(e.request,cl));}return r;}).catch(()=>caches.match(e.request)));});`);
 fs.writeFileSync(path.join(OUT, 'google6238420309e24f36.html'), 'google-site-verification: google6238420309e24f36.html');
 fs.writeFileSync(
   path.join(OUT, 'robots.txt'),
