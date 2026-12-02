@@ -613,7 +613,7 @@ for (const j of jobs) {
   <section class="job-hero">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${cslug ? `<a href="../country/${cslug}.html">وظائف ${esc(j.country)}</a> / ` : ''}<a href="../category/${j.category}.html">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
-      <h1 dir="auto">${esc(j.titleAr || j.title)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig" dir="auto">${esc(j.title)}</p>` : ''}
+      <h1 dir="auto">${esc(j.titleAr || j.title)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig"><bdi>${esc(j.title)}</bdi></p>` : ''}
       <div class="job-hero__meta">
         <span>${esc(j.company)}</span>
         <span>·</span>

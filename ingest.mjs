@@ -289,7 +289,70 @@ const adapters = {
     }
     return out;
   },
+
+  async remotive() {
+    const d = await getJson('https://remotive.com/api/remote-jobs?limit=100');
+    return (d.jobs || []).map((j) => ({
+      externalId: `rem:${j.id}`,
+      title: unescapeHtml(j.title || ''),
+      company: unescapeHtml(j.company_name || ''),
+      location: j.candidate_required_location || 'Worldwide',
+      department: j.category || '',
+      type: 'عن بعد',
+      remote: true,
+      posted: (j.publication_date || '').slice(0, 10),
+      applyUrl: j.url,
+      paragraphs: toParagraphs(j.description || ''),
+      salary: j.salary || '',
+      allowGlobalRemote: true,
+    }));
+  },
+
+  async jobicy(src) {
+    const geo = encodeURIComponent(src.org || 'anywhere');
+    const d = await getJson(`https://jobicy.com/api/v2/remote-jobs?count=50&geo=${geo}`);
+    return (d.jobs || []).map((j) => ({
+      externalId: `jcy:${j.id}`,
+      title: unescapeHtml(j.jobTitle || ''),
+      company: unescapeHtml(j.companyName || ''),
+      location: j.jobGeo || 'Anywhere',
+      department: Array.isArray(j.jobIndustry) ? j.jobIndustry.join(', ') : (j.jobIndustry || ''),
+      type: 'عن بعد',
+      remote: true,
+      posted: (j.pubDate || '').slice(0, 10),
+      applyUrl: j.url,
+      paragraphs: toParagraphs(j.jobDescription || j.jobExcerpt || ''),
+      salary: '',
+      allowGlobalRemote: true,
+    }));
+  },
+
+  async himalayas() {
+    const d = await getJson('https://himalayas.app/jobs/api?limit=80');
+    return (d.jobs || []).map((j) => {
+      const locs = Array.isArray(j.locationRestrictions) ? j.locationRestrictions : [];
+      const locStr = locs.length ? locs.join(', ') : 'Worldwide';
+      const postedIso = typeof j.pubDate === 'number' ? new Date(j.pubDate * 1000).toISOString().slice(0, 10) : String(j.pubDate || '').slice(0, 10);
+      return {
+        externalId: `him:${j.guid || j.companySlug + '-' + j.title}`,
+        title: unescapeHtml(j.title || ''),
+        company: unescapeHtml(j.companyName || ''),
+        location: locStr,
+        department: (j.categories || [])[0] || '',
+        type: 'عن بعد',
+        remote: true,
+        posted: postedIso,
+        applyUrl: j.applicationLink || j.guid,
+        paragraphs: toParagraphs(j.description || j.excerpt || ''),
+        salary: j.minSalary && j.currency ? `${j.minSalary}${j.maxSalary ? '-' + j.maxSalary : ''} ${j.currency}` : '',
+        allowGlobalRemote: true,
+      };
+    });
+  },
 };
+
+const GLOBAL_REMOTE_OK = /\b(worldwide|anywhere|global|mena|middle east|emea|international)\b/i;
+const GLOBAL_REMOTE_BLOCK = /\b(usa|us only|united states|canada|uk only|europe only|eu only|latam|latin america|argentina|brazil|germany|france|spain|poland|australia|india only)\b/i;
 
 // ---------- التشغيل ----------
 const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountry: {} };
@@ -309,10 +372,11 @@ for (const src of sources) {
       if (!j.applyUrl || !j.title) continue;
       const country = matchCountry(j.location || '');
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
-      if (!country) continue;
+      const globalOk = !!(j.allowGlobalRemote && remote && GLOBAL_REMOTE_OK.test(j.location || '') && !GLOBAL_REMOTE_BLOCK.test(j.location || ''));
+      if (!country && !globalOk) continue;
       if (j.posted && ageDays(j.posted) > MAX_AGE_DAYS) { line.old = (line.old || 0) + 1; continue; }
       if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; continue; }
-      if (descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
+      if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
       const key = j.applyUrl.split('?')[0];
       if (seen.has(key)) continue;
       seen.add(key);
