@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-02T12:16:14.676Z",
+  "runAt": "2026-12-02T12:45:16.210Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -369,8 +369,8 @@
     {
       "source": "workable:masterworksco",
       "ok": true,
-      "fetched": 22,
-      "kept": 16,
+      "fetched": 23,
+      "kept": 17,
       "error": "",
       "old": 4
     },
@@ -690,7 +690,7 @@
     {
       "source": "ashby:checkout.com",
       "ok": true,
-      "fetched": 165,
+      "fetched": 166,
       "kept": 5,
       "error": ""
     },
@@ -856,8 +856,8 @@
     {
       "source": "lever:trendyol",
       "ok": true,
-      "fetched": 35,
-      "kept": 7,
+      "fetched": 36,
+      "kept": 8,
       "error": ""
     },
     {
@@ -871,7 +871,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 423,
+      "fetched": 424,
       "kept": 1,
       "error": ""
     },
@@ -1322,17 +1322,17 @@
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 865,
+      "fetched": 866,
       "kept": 2,
       "error": "",
       "junk": 1
     }
   ],
-  "jobs": 1392,
+  "jobs": 1394,
   "byCountry": {
     "الإمارات": 765,
     "الكويت": 25,
-    "السعودية": 471,
+    "السعودية": 473,
     "عُمان": 17,
     "قطر": 41,
     "البحرين": 49
