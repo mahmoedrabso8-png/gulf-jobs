@@ -274,7 +274,7 @@ function card(j, rel = '') {
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
-      <span class="tag">${esc(j.country)}</span>
+      ${j.country && j.country !== j.type ? `<span class="tag">${esc(j.country)}</span>` : ''}
       ${agency ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}
       ${ctags.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('\n      ')}
     </div>

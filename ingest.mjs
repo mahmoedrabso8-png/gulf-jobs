@@ -351,6 +351,11 @@ const adapters = {
   },
 };
 
+function isNonTargetLang(text) {
+  const m = text.match(/[\u00e3\u00f5\u00e7]|\b(voc\u00ea|nossa|nosso|equipe|experi\u00eancia|atua\u00e7\u00e3o|vagas?|requisitos|benef\u00edcios|est\u00e1|tamb\u00e9m|s\u00eanior|pleno|desenvolvedor|engenheiro|trabajo|equipo|sa\u00fade|j\u00fanior|buscamos|procuramos|estamos)\b/gi);
+  return (m || []).length >= 2;
+}
+
 const GLOBAL_REMOTE_OK = /\b(worldwide|anywhere|global|mena|middle east|emea|international)\b/i;
 const GLOBAL_REMOTE_BLOCK = /\b(usa|us only|united states|canada|uk only|europe only|eu only|latam|latin america|argentina|brazil|germany|france|spain|poland|australia|india only)\b/i;
 
@@ -370,6 +375,8 @@ for (const src of sources) {
     line.fetched = raw.length;
     for (const j of raw) {
       if (!j.applyUrl || !j.title) continue;
+      const langSample = (j.title + ' ' + (j.paragraphs || []).slice(0, 3).join(' ')).slice(0, 4000);
+      if (!/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; continue; }
       const country = matchCountry(j.location || '');
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
       const globalOk = !!(j.allowGlobalRemote && remote && GLOBAL_REMOTE_OK.test(j.location || '') && !GLOBAL_REMOTE_BLOCK.test(j.location || ''));
