@@ -411,9 +411,10 @@ for (const src of sources) {
     line.fetched = raw.length;
     for (const j of raw) {
       if (!j.applyUrl || !j.title) continue;
-      const langSample = (j.title + ' ' + (j.summary || '') + ' ' + (j.paragraphs || []).slice(0, 3).join(' ')).slice(0, 4000);
-      if (!/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; continue; }
       const country = matchCountry(j.location || '');
+      const langSample = (j.title + ' ' + (j.summary || '') + ' ' + (j.paragraphs || []).slice(0, 3).join(' ')).slice(0, 4000);
+      // فلتر اللغة للإعلانات بلا دولة خليجية فقط: إعلان داخل الخليج يبقى ولو كان بلغة أخرى
+      if (!country && !/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; continue; }
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
       const globalOk = !!(j.allowGlobalRemote && remote && GLOBAL_REMOTE_OK.test(j.location || '') && !GLOBAL_REMOTE_BLOCK.test(j.location || ''));
       if (!country && !globalOk) continue;
@@ -436,7 +437,7 @@ for (const src of sources) {
           paragraphs = ['companyDescription', 'jobDescription', 'qualifications', 'additionalInformation'].flatMap((k) => (secs[k]?.text ? [secs[k].title || '', ...toParagraphs(secs[k].text)] : [])).filter(Boolean);
           if (descCountryMismatch(country, paragraphs.join(' '))) continue;
           const lateSample = paragraphs.join(' ').slice(0, 4000);
-          if (!/[\u0600-\u06FF]/.test(lateSample) && isNonTargetLang(lateSample, 3)) continue;
+          if (!country && !/[\u0600-\u06FF]/.test(lateSample) && isNonTargetLang(lateSample, 3)) continue;
           if (!country) {
             const lateText = `${j.title} ${paragraphs.join(' ')}`.slice(0, 8000);
             if (isUsOnly(lateText) || NON_GULF_LOC.test(lateText)) continue;
