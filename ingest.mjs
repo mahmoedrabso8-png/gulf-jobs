@@ -108,12 +108,28 @@ const MAX_AGE_DAYS = 90;
 const ageDays = (d) => (d ? (Date.now() - new Date(d).getTime()) / 864e5 : 0);
 // عنوان يشير لمنطقة خارج الخليج بدون ذكر أي بلد خليجي = إعلان لا يخص الخليج
 const OTHER_REGION = /(north america|\busa\b|\bu\.s\.|united states|\bcanada\b|\beurope\b|\bemea\b(?!.*(uae|saudi))|\bapac\b|latam|\bindia\b|\bpakistan\b|\buk\b|united kingdom)/i;
+// إعلان عن بعد يطلب حق العمل أو أوراق التوظيف أو ساعات العمل الأمريكية = سوق أمريكي لا يخص الخليج
+const US_ONLY_BODY = [
+  /\b(must be|only|currently|you are)\s+(a\s+)?(us|u\.s\.)[- ]based\b/i,
+  /\b(us|u\.s\.)[- ]based (candidates|applicants|residents|only)\b/i,
+  /\bauthori[sz]ed to work in the (us|u\.s\.|united states)\b/i,
+  /\bwork authori[sz]ation in the (us|u\.s\.|united states)\b/i,
+  /\b(must|required to) (live|reside) in the (us|u\.s\.|united states)\b/i,
+  /\bcurrently reside in\b/i,
+  /\b(reside|residing|located|based|live|living)\b[^.]{0,100}\b(AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY)\b/,
+  /\b(w-?2|1099)\b/i,
+  /\b(us citizenship|green card|e-verify|state licensure|p&c license|property and casualty)\b/i,
+  /\b(us only|united states only|remote \(us\)|remote, us|remote - us)\b/i,
+  /\b(us (eastern|central|pacific|mountain) (hours|time)|est hours|pst hours|us time zones?)\b/i,
+];
+const isUsOnly = (t) => US_ONLY_BODY.some((re) => re.test(t));
+// إعلان عن بعد يحدد موقعه في دولة خارج الخليج
+const NON_GULF_LOC = /\b(location|located|based|remote)[^.\n]{0,24}?\b(brazil|brasil|mexico|m\u00e9xico|argentina|colombia|chile|peru|guatemala|venezuela|ecuador|bolivia|uruguay|paraguay|spain|espa\u00f1a|portugal|italy|italia|france|germany|poland|romania|ukraine|russia|netherlands|belgium|switzerland|austria|sweden|norway|denmark|finland|ireland|greece|israel|philippines|vietnam|indonesia|malaysia|thailand|singapore|south africa|nigeria|kenya|pakistan|bangladesh|sri lanka|india|japan|korea|china|australia|new zealand|canada|united states|usa)\b/i;
+
 // إعلان يذكر سوقًا خارج الخليج في عنوانه أو موقعه = لا يخص الخليج
-// إعلان عن بعد يطلب حق العمل أو أوراق التوظيف الأمريكية = سوق أمريكي لا يخص الخليج
-const US_ONLY_BODY = /\b(us[- ]based|u\.s\. based|authori[sz]ed to work in the (us|u\.s\.|united states)|work authori[sz]ation in the (us|u\.s\.|united states)|must (live|reside) in the (us|u\.s\.|united states)|w-?2\b|1099\b|us citizenship|green card|social security number|state licensure|licensed in (the )?(us|u\.s\.|united states))\b/i;
 // علامة سوق أمريكي بحروف كبيرة فقط (US / USA) لتجنّب الخلط مع ضمير us
 const NON_GULF_MARKET_UC = /(^|[\s(,\-/])(US|USA|U\.S\.)([\s),\-/]|$)/;
-const NON_GULF_MARKET = /\b(brazil|brasil|mexico|m\u00e9xico|argentina|colombia|chile|peru|spain|espa\u00f1a|portugal|italy|italia|france|germany|poland|romania|philippines|vietnam|indonesia|malaysia|thailand|south africa|nigeria|kenya|pakistan|bangladesh|sri lanka|india|japan|korea|china|australia|new zealand)\b/i;
+const NON_GULF_MARKET = /\b(brazil|brasil|mexico|m\u00e9xico|argentina|colombia|chile|peru|spain|espa\u00f1a|portugal|italy|italia|france|germany|poland|romania|philippines|vietnam|indonesia|malaysia|thailand|south africa|nigeria|kenya|pakistan|bangladesh|sri lanka|india|japan|korea|china|australia|new zealand|netherlands|belgium|switzerland|austria|sweden|norway|denmark|finland|ireland|greece|israel|ukraine|russia|czech|hungary|turkey|guatemala|venezuela|ecuador|bolivia|uruguay|paraguay|dominican republic)\b/i;
 const GULF_WORD = /(uae|emirates|dubai|abu dhabi|saudi|ksa|riyadh|jeddah|qatar|doha|kuwait|bahrain|oman|muscat|gcc|mena|middle east)/i;
 // الموقع المعلن دولة، لكن نص الإعلان يصف منشأة في دولة خليجية أخرى
 function descCountryMismatch(country, text) {
@@ -368,6 +384,8 @@ const NON_TARGET_LANG = [
   /\b(nous recherchons|exp\u00e9rience|entreprise|salaire|poste|cdi|comp\u00e9tences)\b/gi,
   // Italian
   /\b(cerchiamo|azienda|esperienza|offerta|requisiti|competenze|stipendio)\b/gi,
+  // Vietnamese
+  /[\u0103\u00e2\u0111\u00ea\u00f4\u01a1\u01b0]/gi,
 ];
 
 function isNonTargetLang(text, min = 2) {
@@ -403,7 +421,9 @@ for (const src of sources) {
       if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; continue; }
       const regionText = `${j.title} ${j.location || ''}`;
       if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; continue; }
-      if (!country && US_ONLY_BODY.test(`${j.title} ${(j.paragraphs || []).slice(0, 4).join(' ')}`)) { line.junk = (line.junk || 0) + 1; continue; }
+      const remoteText = `${j.title} ${j.summary || ''} ${(j.paragraphs || []).join(' ')}`.slice(0, 8000);
+      if (!country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
+      if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
       if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
       const key = j.applyUrl.split('?')[0];
       if (seen.has(key)) continue;
@@ -417,6 +437,10 @@ for (const src of sources) {
           if (descCountryMismatch(country, paragraphs.join(' '))) continue;
           const lateSample = paragraphs.join(' ').slice(0, 4000);
           if (!/[\u0600-\u06FF]/.test(lateSample) && isNonTargetLang(lateSample, 3)) continue;
+          if (!country) {
+            const lateText = `${j.title} ${paragraphs.join(' ')}`.slice(0, 8000);
+            if (isUsOnly(lateText) || NON_GULF_LOC.test(lateText)) continue;
+          }
         } catch {}
       }
       const cat = (() => { let c = matchCategory(j.title); if (c === 'other') c = matchCategory(j.department || ''); if (c === 'other') c = matchCategoryDesc(paragraphs.join(' ')); return c; })();
