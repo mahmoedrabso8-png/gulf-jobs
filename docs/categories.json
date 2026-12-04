@@ -3,31 +3,31 @@
   "slug": "tech",
   "label": "تقنية المعلومات",
   "url": "https://jobs.maelumatii.com/category/tech.html",
-  "jobs": 110
+  "jobs": 106
  },
  {
   "slug": "engineering",
   "label": "هندسة",
   "url": "https://jobs.maelumatii.com/category/engineering.html",
-  "jobs": 360
+  "jobs": 359
  },
  {
   "slug": "sales",
   "label": "مبيعات",
   "url": "https://jobs.maelumatii.com/category/sales.html",
-  "jobs": 133
+  "jobs": 134
  },
  {
   "slug": "marketing",
   "label": "تسويق",
   "url": "https://jobs.maelumatii.com/category/marketing.html",
-  "jobs": 64
+  "jobs": 63
  },
  {
   "slug": "finance",
   "label": "محاسبة ومالية",
   "url": "https://jobs.maelumatii.com/category/finance.html",
-  "jobs": 110
+  "jobs": 109
  },
  {
   "slug": "design",
@@ -45,7 +45,7 @@
   "slug": "logistics",
   "label": "لوجستيات وسلاسل إمداد",
   "url": "https://jobs.maelumatii.com/category/logistics.html",
-  "jobs": 96
+  "jobs": 94
  },
  {
   "slug": "education",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 192
+  "jobs": 189
  }
 ]

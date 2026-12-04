@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-04T01:32:49.769Z",
+  "runAt": "2026-12-04T02:36:38.129Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -346,7 +346,7 @@
     {
       "source": "ashby:uipath",
       "ok": true,
-      "fetched": 109,
+      "fetched": 108,
       "kept": 2,
       "error": "",
       "old": 1
@@ -423,7 +423,7 @@
     {
       "source": "lever:stanleygroup",
       "ok": true,
-      "fetched": 89,
+      "fetched": 88,
       "kept": 0,
       "error": ""
     },
@@ -579,7 +579,7 @@
       "fetched": 200,
       "kept": 12,
       "error": "",
-      "junk": 2
+      "junk": 3
     },
     {
       "source": "lever:capital",
@@ -607,7 +607,7 @@
     {
       "source": "ashby:cognition",
       "ok": true,
-      "fetched": 124,
+      "fetched": 123,
       "kept": 5,
       "error": "",
       "old": 1
@@ -785,7 +785,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 696,
+      "fetched": 697,
       "kept": 3,
       "error": ""
     },
@@ -840,7 +840,7 @@
       "fetched": 182,
       "kept": 2,
       "error": "",
-      "junk": 4
+      "junk": 9
     },
     {
       "source": "lever:flowlife",
@@ -893,6 +893,7 @@
       "fetched": 145,
       "kept": 2,
       "error": "",
+      "junk": 1,
       "old": 1
     },
     {
@@ -952,7 +953,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 173,
+      "fetched": 175,
       "kept": 3,
       "error": ""
     },
@@ -986,7 +987,7 @@
       "fetched": 138,
       "kept": 0,
       "error": "",
-      "junk": 16
+      "junk": 18
     },
     {
       "source": "greenhouse:purestorage",
@@ -1013,7 +1014,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 515,
+      "fetched": 513,
       "kept": 2,
       "error": ""
     },
@@ -1054,7 +1055,7 @@
       "fetched": 23,
       "kept": 2,
       "error": "",
-      "junk": 2
+      "junk": 4
     },
     {
       "source": "recruitee:flyingbisons",
@@ -1171,7 +1172,7 @@
       "source": "smartrecruiters:GermanInternationalSchoolDubai",
       "ok": true,
       "fetched": 4,
-      "kept": 4,
+      "kept": 2,
       "error": ""
     },
     {
@@ -1288,9 +1289,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 11,
+      "kept": 2,
       "error": "",
-      "junk": 5
+      "junk": 6
     },
     {
       "source": "workable:gathern",
@@ -1316,7 +1317,7 @@
     {
       "source": "greenhouse:okx",
       "ok": true,
-      "fetched": 402,
+      "fetched": 401,
       "kept": 2,
       "error": ""
     },
@@ -1330,15 +1331,15 @@
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 884,
+      "fetched": 885,
       "kept": 2,
       "error": "",
       "junk": 1
     }
   ],
-  "jobs": 1376,
+  "jobs": 1365,
   "byCountry": {
-    "الإمارات": 763,
+    "الإمارات": 761,
     "الكويت": 25,
     "السعودية": 462,
     "عُمان": 16,

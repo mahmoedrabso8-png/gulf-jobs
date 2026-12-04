@@ -1,11 +1,11 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T01:35:20.455Z",
+  "generated_at": "2026-12-04T02:39:44.433Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 51,
+  "total_new": 42,
   "counts_by_country": {
-    "عن بعد": 11,
+    "عن بعد": 2,
     "السعودية": 10,
     "قطر": 7,
     "الإمارات": 22,
@@ -152,18 +152,18 @@
     },
     {
       "fresh": true,
-      "title": "[Job -  32879] Squad Leader (Agile Delivery) , Brazil",
-      "title_ar": "",
-      "title_en": "[Job -  32879] Squad Leader (Agile Delivery) , Brazil",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-ci-t-jobs-job-32879-squad-leader-agile-delivery-brazil.html",
-      "company": "CI&T",
+      "title": "رئيس عملاء نجاح",
+      "title_ar": "رئيس عملاء نجاح",
+      "title_en": "Head of Client Success",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-pairs-jobs-head-of-client-success.html",
+      "company": "Pairs",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Worldwide",
       "lang": "en",
-      "posted": "2026-12-03",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-ci-t-jobs-job-32879-squad-leader-agile-delivery-brazil.html",
-      "original_url": "https://himalayas.app/companies/ci-t/jobs/job-32879-squad-leader-agile-delivery-brazil?utm_source=api"
+      "posted": "2026-12-04",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-pairs-jobs-head-of-client-success.html",
+      "original_url": "https://himalayas.app/companies/pairs/jobs/head-of-client-success?utm_source=api"
     },
     {
       "fresh": true,
@@ -235,18 +235,18 @@
     },
     {
       "fresh": true,
-      "title": "محاسب حسابات دائنة",
-      "title_ar": "محاسب حسابات دائنة",
-      "title_en": "Accounts Payable Accountant – Junior Level",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-entrepreneur-cooperative-jobs-accounts-payable-accountant-junior-level.html",
-      "company": "Entrepreneur Cooperative",
+      "title": "Licensed Insurance Sales Agent | 100% Remote",
+      "title_ar": "",
+      "title_en": "Licensed Insurance Sales Agent | 100% Remote",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-jerry-jobs-licensed-insurance-sales-agent-100-remote-3913560373.html",
+      "company": "Jerry",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Worldwide",
       "lang": "en",
-      "posted": "2026-12-03",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-entrepreneur-cooperative-jobs-accounts-payable-accountant-junior-level.html",
-      "original_url": "https://himalayas.app/companies/entrepreneur-cooperative/jobs/accounts-payable-accountant-junior-level?utm_source=api"
+      "posted": "2026-12-04",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-jerry-jobs-licensed-insurance-sales-agent-100-remote-3913560373.html",
+      "original_url": "https://himalayas.app/companies/jerry/jobs/licensed-insurance-sales-agent-100-remote-3913560373?utm_source=api"
     },
     {
       "fresh": true,
@@ -301,21 +301,6 @@
     },
     {
       "fresh": true,
-      "title": "Arquitecto Soluciones Cloud",
-      "title_ar": "",
-      "title_en": "Arquitecto Soluciones Cloud",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-inetum-jobs-arquitecto-soluciones-cloud.html",
-      "company": "Inetum",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-03",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-inetum-jobs-arquitecto-soluciones-cloud.html",
-      "original_url": "https://himalayas.app/companies/inetum/jobs/arquitecto-soluciones-cloud?utm_source=api"
-    },
-    {
-      "fresh": true,
       "title": "Guest Relation Supervisor",
       "title_ar": "",
       "title_en": "Guest Relation Supervisor",
@@ -347,6 +332,23 @@
       "posted": "2026-12-03",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164997782.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000164997782"
+    },
+    {
+      "fresh": true,
+      "title": "مفتش مدني",
+      "title_ar": "مفتش مدني",
+      "title_en": "Civil Inspector",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000165132219.html",
+      "country_slug": "uae",
+      "company": "AECOM2",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Dubai, ae",
+      "lang": "en",
+      "posted": "2026-12-03",
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000165132219.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000165132219"
     }
   ]
 }
