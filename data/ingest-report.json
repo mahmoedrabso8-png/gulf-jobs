@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-04T02:36:38.129Z",
+  "runAt": "2026-12-04T02:43:13.720Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2598,
+      "fetched": 2599,
       "kept": 13,
       "error": ""
     },
@@ -780,6 +780,7 @@
       "fetched": 199,
       "kept": 4,
       "error": "",
+      "junk": 1,
       "old": 1
     },
     {
@@ -876,7 +877,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 431,
+      "fetched": 429,
       "kept": 1,
       "error": ""
     },
@@ -987,7 +988,7 @@
       "fetched": 138,
       "kept": 0,
       "error": "",
-      "junk": 18
+      "junk": 21
     },
     {
       "source": "greenhouse:purestorage",
@@ -1079,7 +1080,7 @@
       "fetched": 200,
       "kept": 3,
       "error": "",
-      "junk": 1
+      "junk": 3
     },
     {
       "source": "smartrecruiters:boschqa",
@@ -1275,8 +1276,9 @@
       "source": "jobicy:anywhere",
       "ok": true,
       "fetched": 11,
-      "kept": 11,
-      "error": ""
+      "kept": 10,
+      "error": "",
+      "junk": 1
     },
     {
       "source": "jobicy:emea",
@@ -1289,9 +1291,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 2,
+      "kept": 0,
       "error": "",
-      "junk": 6
+      "junk": 8
     },
     {
       "source": "workable:gathern",
@@ -1337,11 +1339,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1365,
+  "jobs": 1362,
   "byCountry": {
-    "الإمارات": 761,
+    "الإمارات": 762,
     "الكويت": 25,
-    "السعودية": 462,
+    "السعودية": 461,
     "عُمان": 16,
     "قطر": 33,
     "البحرين": 50

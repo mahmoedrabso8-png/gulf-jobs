@@ -1,11 +1,10 @@
 {
   "date": "2026-12-04",
-  "generated_at": "2026-12-04T02:39:44.433Z",
+  "generated_at": "2026-12-04T02:45:54.684Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 42,
+  "total_new": 40,
   "counts_by_country": {
-    "عن بعد": 2,
     "السعودية": 10,
     "قطر": 7,
     "الإمارات": 22,
@@ -152,21 +151,6 @@
     },
     {
       "fresh": true,
-      "title": "رئيس عملاء نجاح",
-      "title_ar": "رئيس عملاء نجاح",
-      "title_en": "Head of Client Success",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-pairs-jobs-head-of-client-success.html",
-      "company": "Pairs",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-04",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-pairs-jobs-head-of-client-success.html",
-      "original_url": "https://himalayas.app/companies/pairs/jobs/head-of-client-success?utm_source=api"
-    },
-    {
-      "fresh": true,
       "title": "خبير حسابات",
       "title_ar": "خبير حسابات",
       "title_en": "Account Executive Expert",
@@ -232,21 +216,6 @@
       "posted": "2026-12-03",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000164975099.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000164975099"
-    },
-    {
-      "fresh": true,
-      "title": "Licensed Insurance Sales Agent | 100% Remote",
-      "title_ar": "",
-      "title_en": "Licensed Insurance Sales Agent | 100% Remote",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-jerry-jobs-licensed-insurance-sales-agent-100-remote-3913560373.html",
-      "company": "Jerry",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-04",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-jerry-jobs-licensed-insurance-sales-agent-100-remote-3913560373.html",
-      "original_url": "https://himalayas.app/companies/jerry/jobs/licensed-insurance-sales-agent-100-remote-3913560373?utm_source=api"
     },
     {
       "fresh": true,
@@ -349,6 +318,40 @@
       "posted": "2026-12-03",
       "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000165132219.html",
       "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000165132219"
+    },
+    {
+      "fresh": true,
+      "title": "رئيس وساطة",
+      "title_ar": "رئيس وساطة",
+      "title_en": "Head of Brokerage - KSA",
+      "link": "https://jobs.maelumatii.com/jobs/ashby-thndr-2dad5af0-9b64-4490-a76b-7ed1b5e163bd.html",
+      "country_slug": "saudi",
+      "company": "Thndr",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh Office",
+      "lang": "en",
+      "posted": "2026-12-03",
+      "url": "https://jobs.maelumatii.com/jobs/ashby-thndr-2dad5af0-9b64-4490-a76b-7ed1b5e163bd.html",
+      "original_url": "https://jobs.ashbyhq.com/thndr/2dad5af0-9b64-4490-a76b-7ed1b5e163bd/application"
+    },
+    {
+      "fresh": true,
+      "title": "موظف مكتب أمامي",
+      "title_ar": "موظف مكتب أمامي",
+      "title_en": "Front Desk Agent",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165011149.html",
+      "country_slug": "qatar",
+      "company": "AccorHotel",
+      "country": "qatar",
+      "country_ar": "قطر",
+      "countryCode": "QA",
+      "city": "Doha, qa",
+      "lang": "en",
+      "posted": "2026-12-03",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165011149.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165011149"
     }
   ]
 }
