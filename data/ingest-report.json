@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-04T02:43:13.720Z",
+  "runAt": "2026-12-04T02:47:35.481Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1173,7 +1173,7 @@
       "source": "smartrecruiters:GermanInternationalSchoolDubai",
       "ok": true,
       "fetched": 4,
-      "kept": 2,
+      "kept": 4,
       "error": ""
     },
     {
@@ -1339,9 +1339,9 @@
       "junk": 1
     }
   ],
-  "jobs": 1362,
+  "jobs": 1364,
   "byCountry": {
-    "الإمارات": 762,
+    "الإمارات": 764,
     "الكويت": 25,
     "السعودية": 461,
     "عُمان": 16,
