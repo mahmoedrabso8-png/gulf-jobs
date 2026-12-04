@@ -555,6 +555,8 @@ for (const j of jobs) {
   const len = (j.paragraphs || []).join(' ').length;
   const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
   j.facts = facts; j.arN = j.lang === 'ar' ? 99 : arLines(j).n; j.lowValue = j.thin || (j.lang === 'ar' ? len < 600 || facts < 2 : len < 1500 || facts < 4 || j.arN < 3);
+  // توسيع محسوب (Dec 4): إعلان إنجليزي طويل (3000+ حرف) بثلاث حقائق على الأقل، في دولة خليجية، ومنشور خلال 21 يومًا
+  if (j.lowValue && !j.thin && j.lang !== 'ar' && len >= 3000 && facts >= 3 && j.country && j.country !== 'عن بعد' && j.posted && (Date.parse(TODAY) - Date.parse(j.posted)) <= 21 * 86400000) j.lowValue = false;
 }
 
 // ---------- صفحات الوظائف ----------
