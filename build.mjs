@@ -287,7 +287,17 @@ function card(j, rel = '') {
 
 // ---------- الرئيسية ----------
 const HOME_N = 36;
-const homeJobs = [...jobs].sort((a, b) => (b.posted || '').localeCompare(a.posted || '')).slice(0, HOME_N);
+const byNewest = (a, b) => (b.posted || '').localeCompare(a.posted || '');
+// تنويع أصحاب العمل: بطاقة واحدة لكل جهة في أول N بطاقة، وباقي إعلانات الجهة نفسها بعدها
+function diversify(list, firstN) {
+  const head = [], tail = [], seen = new Set();
+  for (const j of list) {
+    const k = String(j.company || j.source || j.id).toLowerCase().replace(/\s+/g, ' ').trim();
+    if (head.length < firstN && !seen.has(k)) { seen.add(k); head.push(j); } else tail.push(j);
+  }
+  return head.concat(tail);
+}
+const homeJobs = diversify([...jobs].sort(byNewest), HOME_N).slice(0, HOME_N);
 const countryOrder = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const byCountry = {};
 for (const j of jobs) byCountry[j.country] = (byCountry[j.country] || 0) + 1;
@@ -891,7 +901,7 @@ for (const cid of presentCats) {
     h1: 'كل الوظائف في الخليج',
     title: `كل الوظائف: ${jobs.length} وظيفة محدّثة في دول الخليج | ${site.brand.nameAr}`,
     desc: `تصفح ${jobs.length} إعلان وظيفة في الإمارات والسعودية وقطر والبحرين والكويت وعُمان مرتبة بالأحدث، مع رابط التقديم الأصلي لكل إعلان.`,
-    list: jobs,
+    list: diversify([...jobs].sort(byNewest), HOME_N),
     intro: 'كل إعلانات الوظائف المتاحة حاليًا في دول الخليج مرتبة من الأحدث، مجمعة من صفحات التوظيف للشركات وجهات التوظيف. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.',
     extraLinks: `${countryLinks}<br>${catLinks}`,
     crumbName: 'كل الوظائف',
