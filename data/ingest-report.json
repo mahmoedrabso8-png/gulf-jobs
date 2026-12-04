@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-04T17:39:13.045Z",
+  "runAt": "2026-12-04T17:58:38.874Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2592,
+      "fetched": 2591,
       "kept": 13,
       "error": ""
     },
@@ -532,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 14,
+      "kept": 12,
       "error": ""
     },
     {
@@ -577,7 +577,7 @@
       "source": "smartrecruiters:EgisGroup",
       "ok": true,
       "fetched": 200,
-      "kept": 13,
+      "kept": 12,
       "error": "",
       "junk": 3
     },
@@ -677,7 +677,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 749,
+      "fetched": 750,
       "kept": 0,
       "error": ""
     },
@@ -699,7 +699,7 @@
     {
       "source": "ashby:mistral.ai",
       "ok": true,
-      "fetched": 286,
+      "fetched": 287,
       "kept": 5,
       "error": "",
       "old": 1
@@ -1326,7 +1326,7 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 389,
+      "fetched": 390,
       "kept": 5,
       "error": ""
     },
@@ -1339,13 +1339,13 @@
       "junk": 1
     }
   ],
-  "jobs": 1405,
+  "jobs": 1402,
   "byCountry": {
     "الإمارات": 799,
     "الكويت": 27,
-    "السعودية": 451,
+    "السعودية": 450,
     "عُمان": 14,
-    "قطر": 30,
+    "قطر": 28,
     "البحرين": 49
   },
   "alerts": [
