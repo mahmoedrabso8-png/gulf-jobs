@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-05T09:05:03.461Z",
+  "runAt": "2026-12-05T17:59:30.299Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -416,7 +416,7 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 22,
+      "kept": 21,
       "error": "",
       "dup": 1
     },
@@ -532,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 11,
+      "kept": 13,
       "error": ""
     },
     {
@@ -591,10 +591,10 @@
     {
       "source": "lever:econstruct",
       "ok": true,
-      "fetched": 12,
+      "fetched": 11,
       "kept": 3,
       "error": "",
-      "old": 4
+      "old": 3
     },
     {
       "source": "lever:global-cxm",
@@ -786,7 +786,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 702,
+      "fetched": 703,
       "kept": 3,
       "error": ""
     },
@@ -884,7 +884,7 @@
     {
       "source": "greenhouse:sentinellabs",
       "ok": true,
-      "fetched": 227,
+      "fetched": 228,
       "kept": 1,
       "error": ""
     },
@@ -993,7 +993,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 438,
+      "fetched": 436,
       "kept": 3,
       "error": ""
     },
@@ -1267,8 +1267,8 @@
     {
       "source": "remotive:worldwide",
       "ok": true,
-      "fetched": 16,
-      "kept": 6,
+      "fetched": 15,
+      "kept": 5,
       "error": ""
     },
     {
@@ -1283,9 +1283,9 @@
       "source": "jobicy:emea",
       "ok": true,
       "fetched": 50,
-      "kept": 20,
+      "kept": 13,
       "error": "",
-      "junk": 6
+      "junk": 7
     },
     {
       "source": "himalayas:worldwide",
@@ -1293,7 +1293,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 1
     },
     {
       "source": "workable:gathern",
@@ -1339,13 +1339,13 @@
       "junk": 1
     }
   ],
-  "jobs": 1392,
+  "jobs": 1385,
   "byCountry": {
-    "الإمارات": 791,
+    "الإمارات": 790,
     "الكويت": 28,
-    "السعودية": 444,
+    "السعودية": 445,
     "عُمان": 14,
-    "قطر": 27,
+    "قطر": 29,
     "البحرين": 48
   },
   "alerts": [
