@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-05T08:32:26.543Z",
+  "runAt": "2026-12-05T08:42:00.611Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1275,9 +1275,9 @@
       "source": "jobicy:anywhere",
       "ok": true,
       "fetched": 48,
-      "kept": 31,
+      "kept": 14,
       "error": "",
-      "junk": 17
+      "junk": 34
     },
     {
       "source": "jobicy:emea",
@@ -1285,7 +1285,7 @@
       "fetched": 50,
       "kept": 20,
       "error": "",
-      "junk": 3
+      "junk": 6
     },
     {
       "source": "himalayas:worldwide",
@@ -1339,7 +1339,7 @@
       "junk": 1
     }
   ],
-  "jobs": 1409,
+  "jobs": 1392,
   "byCountry": {
     "الإمارات": 791,
     "الكويت": 28,
