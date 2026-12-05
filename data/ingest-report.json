@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-05T08:42:00.611Z",
+  "runAt": "2026-12-05T09:05:03.461Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1015,7 +1015,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 517,
+      "fetched": 519,
       "kept": 2,
       "error": ""
     },
@@ -1293,7 +1293,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 1
+      "junk": 4
     },
     {
       "source": "workable:gathern",
