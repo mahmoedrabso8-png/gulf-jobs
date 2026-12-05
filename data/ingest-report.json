@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-05T00:58:34.858Z",
+  "runAt": "2026-12-05T08:32:26.543Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -242,8 +242,8 @@
     {
       "source": "recruitee:hudsonmanpower",
       "ok": true,
-      "fetched": 193,
-      "kept": 57,
+      "fetched": 194,
+      "kept": 58,
       "error": "",
       "junk": 1,
       "old": 6
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2604,
+      "fetched": 2603,
       "kept": 13,
       "error": ""
     },
@@ -445,7 +445,7 @@
     {
       "source": "ashby:lilt-production",
       "ok": true,
-      "fetched": 461,
+      "fetched": 463,
       "kept": 1,
       "error": "",
       "old": 12
@@ -786,7 +786,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 700,
+      "fetched": 702,
       "kept": 3,
       "error": ""
     },
@@ -877,7 +877,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 433,
+      "fetched": 432,
       "kept": 1,
       "error": ""
     },
@@ -954,7 +954,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 174,
+      "fetched": 172,
       "kept": 3,
       "error": ""
     },
@@ -993,7 +993,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 439,
+      "fetched": 438,
       "kept": 3,
       "error": ""
     },
@@ -1158,8 +1158,8 @@
     {
       "source": "smartrecruiters:BTranz",
       "ok": true,
-      "fetched": 7,
-      "kept": 3,
+      "fetched": 6,
+      "kept": 2,
       "error": ""
     },
     {
@@ -1274,17 +1274,18 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 39,
-      "kept": 25,
+      "fetched": 48,
+      "kept": 31,
       "error": "",
-      "junk": 14
+      "junk": 17
     },
     {
       "source": "jobicy:emea",
       "ok": true,
       "fetched": 50,
-      "kept": 6,
-      "error": ""
+      "kept": 20,
+      "error": "",
+      "junk": 3
     },
     {
       "source": "himalayas:worldwide",
@@ -1292,7 +1293,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 2
+      "junk": 1
     },
     {
       "source": "workable:gathern",
@@ -1338,11 +1339,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1389,
+  "jobs": 1409,
   "byCountry": {
-    "الإمارات": 794,
-    "الكويت": 27,
-    "السعودية": 445,
+    "الإمارات": 791,
+    "الكويت": 28,
+    "السعودية": 444,
     "عُمان": 14,
     "قطر": 27,
     "البحرين": 48
