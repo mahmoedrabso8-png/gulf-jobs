@@ -339,7 +339,7 @@ const indexBody = `
 
   <section class="section section--tight" id="savedJobsSec" hidden>
     <div class="container">
-      <div class="section-head"><div><h2>⭐ وظائفي المحفوظة</h2><p>محفوظة في متصفحك للرجوع والتقديم لاحقًا.</p></div></div>
+      <p class="saved-link"><a href="saved.html">⭐ وظائفي المحفوظة</a> <span class="muted-note">محفوظة في متصفحك للرجوع والتقديم لاحقًا.</span></p>
       <div id="savedJobsList" class="jobs-grid"></div>
     </div>
   </section>

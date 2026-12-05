@@ -422,6 +422,8 @@ for (const src of sources) {
       if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; continue; }
       const regionText = `${j.title} ${j.location || ''}`;
       if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; continue; }
+      // قاعدة الخليج فقط: إعلانات تدريب الذكاء الاصطناعي/مراجعة لغات عن بعد (Welo وأمثالها) خارج الخليج تُستبعد ما لم تكن للعربية
+      if (!country && (/\b(AI Trainers? Network|Review Lead|language (specialist|trainer|annotator|expert)|linguist|annotator|rater)\b/i.test(j.title) || /^welo\b/i.test(j.company || '')) && !/arab|عرب|gulf|khaleej|\b(uae|ksa|saudi|dubai|qatar|kuwait|oman|bahrain)\b/i.test(`${j.title} ${j.location || ''}`)) { line.junk = (line.junk || 0) + 1; continue; }
       const remoteText = `${j.title} ${j.summary || ''} ${(j.paragraphs || []).join(' ')}`.slice(0, 8000);
       if (!country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
       if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
