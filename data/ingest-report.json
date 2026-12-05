@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-04T22:48:09.658Z",
+  "runAt": "2026-12-05T00:58:34.858Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2605,
+      "fetched": 2604,
       "kept": 13,
       "error": ""
     },
@@ -786,7 +786,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 702,
+      "fetched": 700,
       "kept": 3,
       "error": ""
     },
@@ -954,7 +954,7 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 177,
+      "fetched": 174,
       "kept": 3,
       "error": ""
     },
@@ -993,7 +993,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 438,
+      "fetched": 439,
       "kept": 3,
       "error": ""
     },
@@ -1203,19 +1203,18 @@
       "source": "workable:eramtalent-1",
       "ok": true,
       "fetched": 1396,
-      "kept": 122,
+      "kept": 118,
       "error": "",
-      "old": 887,
-      "dup": 2,
-      "junk": 2
+      "old": 897,
+      "dup": 2
     },
     {
       "source": "workable:nass",
       "ok": true,
       "fetched": 47,
-      "kept": 38,
+      "kept": 37,
       "error": "",
-      "old": 8,
+      "old": 9,
       "dup": 1
     },
     {
@@ -1291,8 +1290,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 1,
-      "error": ""
+      "kept": 0,
+      "error": "",
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1325,27 +1325,27 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 391,
+      "fetched": 392,
       "kept": 5,
       "error": ""
     },
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 882,
+      "fetched": 884,
       "kept": 2,
       "error": "",
       "junk": 1
     }
   ],
-  "jobs": 1395,
+  "jobs": 1389,
   "byCountry": {
     "الإمارات": 794,
     "الكويت": 27,
-    "السعودية": 449,
+    "السعودية": 445,
     "عُمان": 14,
     "قطر": 27,
-    "البحرين": 49
+    "البحرين": 48
   },
   "alerts": [
     {
