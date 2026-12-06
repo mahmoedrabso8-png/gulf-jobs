@@ -1,11 +1,11 @@
 {
-  "date": "2026-12-05",
-  "generated_at": "2026-12-05T18:02:11.285Z",
+  "date": "2026-12-06",
+  "generated_at": "2026-12-06T00:09:12.436Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 19,
+  "total_new": 16,
   "counts_by_country": {
-    "عن بعد": 15,
+    "عن بعد": 12,
     "الإمارات": 1,
     "قطر": 2,
     "الكويت": 1
@@ -217,18 +217,18 @@
     },
     {
       "fresh": true,
-      "title": "موظف حسابات مدينة",
-      "title_ar": "موظف حسابات مدينة",
-      "title_en": "Accounts Receivable Clerk",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-148113.html",
+      "title": "Open Source Enterprise Sales / Alliances",
+      "title_ar": "",
+      "title_en": "Open Source Enterprise Sales / Alliances",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-154506.html",
       "company": "Canonical",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "EMEA",
+      "city": "Anywhere",
       "lang": "en",
       "posted": "2026-12-05",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-148113.html",
-      "original_url": "https://jobicy.com/jobs/148113-accounts-receivable-clerk"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-154506.html",
+      "original_url": "https://jobicy.com/jobs/154506-open-source-enterprise-sales-alliances"
     },
     {
       "fresh": true,
@@ -246,21 +246,6 @@
       "posted": "2026-12-05",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165386469.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165386469"
-    },
-    {
-      "fresh": true,
-      "title": "Open Source Enterprise Sales / Alliances",
-      "title_ar": "",
-      "title_en": "Open Source Enterprise Sales / Alliances",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-154506.html",
-      "company": "Canonical",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-05",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-154506.html",
-      "original_url": "https://jobicy.com/jobs/154506-open-source-enterprise-sales-alliances"
     },
     {
       "fresh": true,
@@ -291,6 +276,21 @@
       "posted": "2026-12-05",
       "url": "https://jobs.maelumatii.com/jobs/jcy-158940.html",
       "original_url": "https://jobicy.com/jobs/158940-product-manager-ai"
+    },
+    {
+      "fresh": true,
+      "title": "مدير منتج",
+      "title_ar": "مدير منتج",
+      "title_en": "Product Manager - Cloud",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-158942.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "EMEA",
+      "lang": "en",
+      "posted": "2026-12-05",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-158942.html",
+      "original_url": "https://jobicy.com/jobs/158942-product-manager-cloud"
     }
   ]
 }
