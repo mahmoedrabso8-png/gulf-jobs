@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-06",
-  "generated_at": "2026-12-06T17:13:04.465Z",
+  "date": "2026-12-07",
+  "generated_at": "2026-12-06T23:25:27.986Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 38,
+  "total_new": 34,
   "counts_by_country": {
     "السعودية": 17,
     "الإمارات": 5,
-    "عن بعد": 5,
-    "قطر": 6,
+    "عن بعد": 3,
+    "قطر": 4,
     "عُمان": 1,
     "البحرين": 4
   },
@@ -287,18 +287,18 @@
     },
     {
       "fresh": true,
-      "title": "Freelance English into Danish Translator - Legal and/or Technical",
-      "title_ar": "",
-      "title_en": "Freelance English into Danish Translator - Legal and/or Technical",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-transperfect-jobs-freelance-english-into-danish-translator-legal-and-or-technical.html",
-      "company": "TransPerfect",
+      "title": "مهندس منصات",
+      "title_ar": "مهندس منصات",
+      "title_en": "Platform Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-167667.html",
+      "company": "Polygon Labs",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Worldwide",
+      "city": "EMEA",
       "lang": "en",
       "posted": "2026-12-06",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-transperfect-jobs-freelance-english-into-danish-translator-legal-and-or-technical.html",
-      "original_url": "https://himalayas.app/companies/transperfect/jobs/freelance-english-into-danish-translator-legal-and-or-technical?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-167667.html",
+      "original_url": "https://jobicy.com/jobs/167667-platform-engineer-5"
     },
     {
       "fresh": true,

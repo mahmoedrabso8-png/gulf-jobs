@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-06T17:09:54.469Z",
+  "runAt": "2026-12-06T23:23:06.642Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -267,8 +267,8 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 75,
-      "kept": 35,
+      "fetched": 71,
+      "kept": 34,
       "error": "",
       "old": 5
     },
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2603,
+      "fetched": 2601,
       "kept": 13,
       "error": ""
     },
@@ -532,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 20,
+      "kept": 19,
       "error": ""
     },
     {
@@ -624,7 +624,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 31,
+      "kept": 26,
       "error": "",
       "dup": 2
     },
@@ -786,7 +786,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 702,
+      "fetched": 701,
       "kept": 3,
       "error": ""
     },
@@ -1023,7 +1023,7 @@
     {
       "source": "ashby:immersivelabs",
       "ok": true,
-      "fetched": 7,
+      "fetched": 6,
       "kept": 0,
       "error": "",
       "old": 2
@@ -1291,8 +1291,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 2,
-      "error": ""
+      "kept": 0,
+      "error": "",
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1338,9 +1339,9 @@
       "junk": 1
     }
   ],
-  "jobs": 1392,
+  "jobs": 1383,
   "byCountry": {
-    "الإمارات": 787,
+    "الإمارات": 780,
     "الكويت": 28,
     "السعودية": 454,
     "عُمان": 15,
