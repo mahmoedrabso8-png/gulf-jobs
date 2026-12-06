@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-06T00:05:40.350Z",
+  "runAt": "2026-12-06T07:33:31.982Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -193,8 +193,8 @@
     {
       "source": "workable:jasarapmc",
       "ok": true,
-      "fetched": 147,
-      "kept": 39,
+      "fetched": 148,
+      "kept": 40,
       "error": "",
       "old": 108
     },
@@ -385,7 +385,7 @@
     {
       "source": "workable:smarttechsa",
       "ok": true,
-      "fetched": 31,
+      "fetched": 32,
       "kept": 3,
       "error": "",
       "old": 13
@@ -532,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 13,
+      "kept": 14,
       "error": ""
     },
     {
@@ -722,8 +722,8 @@
     {
       "source": "recruitee:riderlevettbucknall",
       "ok": true,
-      "fetched": 5,
-      "kept": 0,
+      "fetched": 6,
+      "kept": 1,
       "error": "",
       "old": 5
     },
@@ -986,7 +986,7 @@
     {
       "source": "lever:lalamove",
       "ok": true,
-      "fetched": 138,
+      "fetched": 137,
       "kept": 0,
       "error": "",
       "junk": 18
@@ -1180,7 +1180,7 @@
     {
       "source": "smartrecruiters:ikea-alhomaizilimited",
       "ok": true,
-      "fetched": 16,
+      "fetched": 15,
       "kept": 0,
       "error": ""
     },
@@ -1204,7 +1204,7 @@
       "source": "workable:eramtalent-1",
       "ok": true,
       "fetched": 1396,
-      "kept": 118,
+      "kept": 119,
       "error": "",
       "old": 897,
       "dup": 2
@@ -1275,18 +1275,18 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 48,
-      "kept": 14,
+      "fetched": 50,
+      "kept": 15,
       "error": "",
-      "junk": 34
+      "junk": 35
     },
     {
       "source": "jobicy:emea",
       "ok": true,
       "fetched": 50,
-      "kept": 10,
+      "kept": 11,
       "error": "",
-      "junk": 7
+      "junk": 1
     },
     {
       "source": "himalayas:worldwide",
@@ -1294,7 +1294,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1340,13 +1340,13 @@
       "junk": 1
     }
   ],
-  "jobs": 1373,
+  "jobs": 1379,
   "byCountry": {
-    "الإمارات": 790,
-    "الكويت": 27,
-    "السعودية": 438,
+    "الإمارات": 794,
+    "الكويت": 28,
+    "السعودية": 441,
     "عُمان": 14,
-    "قطر": 28,
+    "قطر": 29,
     "البحرين": 48
   },
   "alerts": [
