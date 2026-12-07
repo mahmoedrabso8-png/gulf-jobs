@@ -20,8 +20,12 @@ const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
     j.summary = t ? (t.length > 220 ? t.slice(0, 220).replace(/[\s,;:.،-]+$/, '') + '…' : t) : 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.';
   }
 }
-import { titleAr } from './src/titles.mjs';
-for (const j of jobs) { const r = titleAr(j.title); j.titleAr = r.ok ? r.ar : ''; }
+// Titles are shown exactly as the employer published them. No machine translation: a mangled
+// title is the first thing a reader sees, and it costs more trust than an English title would.
+// An Arabic rendering appears only when it is written by hand in data/ar-titles.json, keyed by
+// the exact original title.
+const AR_TITLES = fs.existsSync(path.join(DATA, 'ar-titles.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-titles.json'), 'utf8')) : {};
+for (const j of jobs) { j.titleAr = AR_TITLES[j.title] || ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
 const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
 const cleanCompany = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO_FIX[c]; c = c.replace(/\s+\d+$/, ''); if (/^[A-Za-z]+$/.test(c) && /[a-z][A-Z]/.test(c) && !/^[A-Z]+[a-z]*[A-Z]+$/.test(c)) c = c.replace(/([a-z])([A-Z])/g, '$1 $2'); return c; };

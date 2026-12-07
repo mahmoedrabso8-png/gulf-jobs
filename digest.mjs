@@ -1,6 +1,5 @@
 // digest.mjs — يبني docs/digest.json: وظائف آخر 24 ساعة (أول ظهور) جاهزة للنشر
 import fs from 'fs';
-import { titleAr } from './src/titles.mjs';
 const BASE = JSON.parse(fs.readFileSync('data/site.json', 'utf8')).baseUrl;
 const jobs = JSON.parse(fs.readFileSync('data/jobs.json', 'utf8'));
 const seenPath = 'data/seen.json';
@@ -46,7 +45,7 @@ const out = {
   counts_by_country: counts,
   arabic_count: arPick.length,
   arabic_new_count: arFresh.length,
-  items: picked.map((j) => ({ fresh: freshIds.has(j.id), title: (titleAr(j.title).ok ? titleAr(j.title).ar : j.title), title_ar: titleAr(j.title).ok ? titleAr(j.title).ar : '', title_en: j.lang === 'ar' ? '' : j.title, link: `${BASE}/jobs/${j.id}.html`, country_slug: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], company: j.company, country: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], country_ar: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
+  items: picked.map((j) => ({ fresh: freshIds.has(j.id), title: j.title, title_ar: '', title_en: j.lang === 'ar' ? '' : j.title, link: `${BASE}/jobs/${j.id}.html`, country_slug: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], company: j.company, country: ({AE:'uae',SA:'saudi',QA:'qatar',BH:'bahrain',KW:'kuwait',OM:'oman'})[j.countryCode], country_ar: j.country, countryCode: j.countryCode, city: j.city, lang: j.lang, posted: j.posted, url: `${BASE}/jobs/${j.id}.html`, original_url: j.applyUrl })),
 };
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/digest.json', JSON.stringify(out, null, 2));
