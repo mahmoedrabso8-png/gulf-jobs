@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-07T07:47:06.529Z",
+  "runAt": "2026-12-07T08:11:59.148Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -416,7 +416,7 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 21,
+      "kept": 20,
       "error": "",
       "dup": 1
     },
@@ -476,10 +476,10 @@
     {
       "source": "lever:soum",
       "ok": true,
-      "fetched": 30,
+      "fetched": 31,
       "kept": 7,
       "error": "",
-      "old": 7
+      "old": 8
     },
     {
       "source": "ashby:qlub",
@@ -541,7 +541,7 @@
       "fetched": 200,
       "kept": 16,
       "error": "",
-      "old": 1
+      "old": 2
     },
     {
       "source": "workable:careers-imdad",
@@ -740,7 +740,7 @@
     {
       "source": "smartrecruiters:ignitechangeconsultancy-fzco",
       "ok": true,
-      "fetched": 18,
+      "fetched": 19,
       "kept": 5,
       "error": ""
     },
@@ -1295,7 +1295,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1341,11 +1341,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1335,
+  "jobs": 1334,
   "byCountry": {
     "الإمارات": 736,
     "الكويت": 28,
-    "السعودية": 444,
+    "السعودية": 443,
     "عُمان": 15,
     "قطر": 34,
     "البحرين": 50
@@ -1359,6 +1359,12 @@
     },
     {
       "source": "workable:aofgroup-1",
+      "fetched": 0,
+      "error": "",
+      "note": "zero results or error in two consecutive runs"
+    },
+    {
+      "source": "workable:talentspoc-llc",
       "fetched": 0,
       "error": "",
       "note": "zero results or error in two consecutive runs"
