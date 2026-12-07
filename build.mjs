@@ -1529,6 +1529,9 @@ document.getElementById('dlInfog').addEventListener('click',function(){
 });
 </script></main>`;
   fs.writeFileSync(path.join(OUT, 'hiring/this-week.html'), page({ title: `أكثر الشركات توظيفًا في الخليج هذا الأسبوع | ${site.brand.nameAr}`, desc: `ترتيب أكثر ${ranked.length} شركة نشرت وظائف في الخليج خلال آخر 7 أيام، من ${wk.length} وظيفة جديدة على صفحات التوظيف الرسمية.`, body, rel: '../', canonical: url, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: 'أكثر الشركات توظيفًا', item: url }] } }));
+  // The hiring page is a landing page like the city hubs: list it in the sitemap under its
+  // clean URL (the .html form 308-redirects here) so Google discovers it without a quota request.
+  extraSitemapPages.push([`${site.baseUrl}/hiring/this-week`, TODAY]);
   landingUrls.push(url);
 }
 
