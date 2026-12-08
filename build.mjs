@@ -1035,6 +1035,7 @@ fs.writeFileSync(
 
 // ---------- المقالات ومنشئ السيرة ----------
 const { articles, REVIEW_DATE } = await import('./data/articles.mjs');
+const { ARTICLE_ENRICHMENT } = await import('./data/articles-enrichment.mjs');
 fs.mkdirSync(path.join(OUT, 'articles'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'en', 'articles'), { recursive: true });
 const artUrl = (a, l) => `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/${a.slug}.html`;
@@ -1043,10 +1044,20 @@ const sourcesHtml = (a, l) => `<h2>${l === 'ar' ? 'المصادر' : 'Sources'}<
 for (const a of articles) {
   for (const l of ['ar', 'en']) {
     const t = a[l];
+    const enr = ARTICLE_ENRICHMENT[a.slug]?.[l] || {};
+    const allSections = [...(t.sections || []), ...(enr.extraSections || [])];
+    const faq = [...(t.faq || []), ...(enr.faq || [])];
     const rel = l === 'ar' ? '../' : '../../';
     const cslug = a.country;
     const latest = jobs.filter((j) => (cslug ? CSLUG[j.country] === cslug : true) && (cslug || j.category === a.cat)).slice(0, 4);
-    const otherArts = articles.filter((x) => x.slug !== a.slug).slice(0, 4);
+    const sameTopic = articles.filter((x) => x.slug !== a.slug && ((a.cat && x.cat === a.cat) || (a.country && x.country === a.country)));
+    const otherArts = [...sameTopic, ...articles.filter((x) => x.slug !== a.slug && !sameTopic.includes(x))].slice(0, 5);
+    const tocHtml = allSections.length >= 4
+      ? `<nav class="article-toc" aria-label="${l === 'ar' ? 'محتويات المقال' : 'Table of contents'}"><strong>${l === 'ar' ? 'محتويات الدليل' : 'In this guide'}</strong><ol>${allSections.map((sec, idx) => `<li><a href="#sec-${idx + 1}">${esc(sec.h)}</a></li>`).join('')}${faq.length ? `<li><a href="#faq">${l === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</a></li>` : ''}</ol></nav>`
+      : '';
+    const faqHtml = faq.length
+      ? `<div class="panel prose" id="faq"><h2>${l === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2><div class="faq-list">${faq.map(([q, ans], idx) => `<details${idx === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div></div>`
+      : '';
     const body = `
 <main>
   <section class="job-hero"><div class="container">
@@ -1056,11 +1067,13 @@ for (const a of articles) {
   </div></section>
   <div class="container"><div class="panel prose">
     <p><b>${esc(t.intro)}</b></p>
-    ${t.sections.map((sec) => `<h2>${esc(sec.h)}</h2>${(sec.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${sec.ul && sec.ul.length ? `<ul>${sec.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
+    ${tocHtml}
+    ${allSections.map((sec, idx) => `<h2 id="sec-${idx + 1}">${esc(sec.h)}</h2>${(sec.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${sec.ul && sec.ul.length ? `<ul>${sec.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
     ${['salary-negotiation', 'uae-end-of-service-gratuity', 'saudi-end-of-service-and-transfer', 'qatar-end-of-service-gratuity', 'bahrain-end-of-service-gratuity-expats', 'oman-end-of-service-gratuity-labour-law-2023'].includes(a.slug) ? (l === 'ar' ? `<p>إذا كنت ستحوّل جزءًا من راتبك أو مكافأتك إلى بلدك، فقارن الطرق والرسوم في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس من الخليج</a> على معلوماتي.</p>` : `<p>If you plan to send part of your pay home, compare the options on the <a href="https://www.maelumatii.com/tahweel-folous/">money transfer page</a> (Arabic) on Maelumatii.</p>`) : ''}
     ${sourcesHtml(a, l)}
-    <p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'أنشئ سيرتك الذاتية الآن' : 'Build your CV now'}</a></p>
+    <p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'أنشئ سيرتك الذاتية الآن' : 'Build your CV now'}</a> <a class="btn btn--ghost" href="${rel}ats-checker.html">${l === 'ar' ? 'افحص سيرتك مع ATS' : 'Check CV vs ATS'}</a></p>
   </div>
+  ${faqHtml}
   ${AD}
   ${latest.length ? `<div class="panel"><h2>${l === 'ar' ? (cslug ? 'وظائف حديثة في هذه الدولة' : 'وظائف حديثة في هذا المجال') : 'Recent jobs on the Arabic site'}</h2><div class="jobs-grid">${latest.map((j) => card(j, rel)).join('')}</div>
     <p>${cslug ? `<a href="${rel}country/${cslug}.html">${l === 'ar' ? 'كل وظائف ' + esc(Object.keys(CSLUG).find((k) => CSLUG[k] === cslug)) : 'All jobs in ' + CEN[cslug]}</a>` : `<a href="${rel}category/${a.cat}.html">${l === 'ar' ? 'كل وظائف ' + esc(catName(a.cat)) : 'All jobs in this field'}</a>`}</p></div>` : ''}
@@ -1072,6 +1085,17 @@ for (const a of articles) {
       { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.desc, inLanguage: l, datePublished: REVIEW_DATE, dateModified: REVIEW_DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.brand.nameAr }, publisher: { '@type': 'Organization', name: site.brand.nameAr } },
       { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: l === 'ar' ? 'الرئيسية' : 'Home', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: l === 'ar' ? 'المقالات' : 'Career guides', item: `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/index.html` }, { '@type': 'ListItem', position: 3, name: t.title, item: url }] },
     ];
+    if (faq.length) {
+      ld.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map(([q, ans]) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: ans },
+        })),
+      });
+    }
     fs.writeFileSync(path.join(OUT, l === 'en' ? 'en' : '', 'articles', `${a.slug}.html`), page({ title: `${t.title} | ${l === 'ar' ? site.brand.nameAr : site.brand.nameEn}`, desc: t.desc, body, rel, canonical: url, jsonld: ld, lang: l, ogType: 'article', alternates: [{ hreflang: 'ar', href: artUrl(a, 'ar') }, { hreflang: 'en', href: artUrl(a, 'en') }, { hreflang: 'x-default', href: artUrl(a, 'ar') }] }));
     articleSitemap.push([url, REVIEW_DATE]);
   }
