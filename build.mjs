@@ -532,10 +532,23 @@ const keyReqs = (j) => sectionLines(j, REQ_RE, /benefit|what we offer|about us|w
 const AR_TR = fs.existsSync(path.join(DATA, 'ar-translations.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-translations.json'), 'utf8')) : {};
 // ترجمة سطر إعلان إنجليزي: نستخدم الترجمة المخزنة فقط إذا كان النص الإنجليزي مطابقًا تمامًا
 const trLine = (en) => AR_TR[en] || '';
+const AR_FB = fs.existsSync(path.join(DATA, 'ar-fallback.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-fallback.json'), 'utf8')) : {};
+const fbLine = (en) => AR_FB[en] || '';
+// مقتطفات مترجمة: بعض الإعلانات لا تفصل المهام والمتطلبات في عناوين نتعرف عليها، فلا يجد المستخرج
+// شيئًا. لهذه الصفحات نترجم أول ثلاث فقرات جوهرية من الإعلان. الترجمات تُحفظ في
+// data/ar-fallback.json منفصلة عن data/ar-translations.json حتى يبقى واضحًا أي ملخص مبني على أسطر
+// أقسام وأي ملخص مبني على مقتطفات، فنصلح المقتطفات وحدها إن قرأت بشكل سيئ.
+const FB_SKIP = /:\s*$|\?\s*$|^\s*(join us|we.re|we are|about us|here.s what|the company is|our team)/i;
+function fbLines(j) {
+  return (j.paragraphs || []).map((x) => String(x).replace(/^[•\-*\s]+/, '').trim())
+    .filter((t) => t.length >= 60 && t.length <= 240 && t !== j.title && !FB_SKIP.test(t))
+    .slice(0, 3);
+}
 function arLines(j) {
   const d = keyDuties(j).map(trLine).filter(Boolean);
   const r = keyReqs(j).map(trLine).filter(Boolean);
-  return { d, r, n: d.length + r.length };
+  const fb = d.length + r.length === 0 ? fbLines(j).map(fbLine).filter(Boolean) : [];
+  return { d, r, fb, n: d.length + r.length };
 }
 function roleGuide(j) {
   const sm = Object.fromEntries(arSummary(j));
@@ -557,6 +570,7 @@ function roleGuide(j) {
     <p><b>${esc(j.titleAr || j.title)}</b> لدى ${esc(j.company)}، في ${esc(where)}، ${esc(j.type)}${j.remote ? '، ويذكر الإعلان العمل عن بعد' : ''}. الوظيفة ضمن مجال «${esc(catName(j.category))}».</p>
     ${duties.length ? `<h3>أبرز المهام${tl ? ' (ترجمة عربية لأسطر الإعلان)' : ' كما ذكرها الإعلان'}</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${tl && tl.r.length ? `<h3>أبرز المتطلبات (ترجمة عربية لأسطر الإعلان)</h3><ul>${tl.r.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
+    ${tl && tl.fb && tl.fb.length ? `<h3>مقتطفات مترجمة من نص الإعلان</h3><ul>${tl.fb.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul><p class="muted-note">الإعلان لا يفصل المهام والمتطلبات في عناوين، فهذه مقتطفات من وصفه ترجمناها كما هي. النص الأصلي أدناه.</p>` : ''}
     ${who.length ? `<h3>ما الذي يذكره الإعلان عن المتقدم</h3><ul>${who.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : '<p>لم يحدد الإعلان خبرة أو مؤهلًا بشكل واضح، راجع النص الأصلي.</p>'}
     <h3>خطوات التقديم</h3><ol>${steps.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
     <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
