@@ -1011,4 +1011,486 @@ export const articles = [
       ],
     },
   },
+  {
+    slug: 'human-resources-complete-guide',
+    cat: 'admin',
+    country: 'saudi',
+    sources: [
+      HRSD_PLATFORMS,
+      TAQAT,
+      QIWA,
+      { name: 'SHRM: Human Resources Body of Applied Skills and Knowledge', url: 'https://www.shrm.org/credentials/certification' },
+      { name: 'CIPD: Profession Map for HR and People Professionals', url: 'https://www.cipd.org/en/the-people-profession/the-profession-map/' },
+    ],
+    ar: {
+      title: 'الدليل الشامل لإدارة الموارد البشرية (HR): المفهوم، الأقسام، المهام، التخصص، الرواتب والنماذج',
+      desc: 'كل ما تحتاج معرفته عن إدارة الموارد البشرية (Human Resources): تعريفها، الفرق بينها وبين شؤون الموظفين، أقسام ومهام أخصائي ومدير HR، تخصص دبلوم وبكالوريوس الموارد البشرية، الرواتب، مؤشرات KPIs ومصطلحات HR بالإنجليزي.',
+      intro: 'تُعد «إدارة الموارد البشرية» (Human Resources — HR) العمود الفقري لأي شركة أو جهة حكومية حديثة في السعودية والخليج والعالم العربي، وتتصدر وظائفها قوائم الطلب بفضل سياسات التوطين والتحول الرقمي. يغطي هذا الدليل الشامل كل جوانب المجال من المفهوم والأقسام حتى التخصص والرواتب والنماذج العملية.',
+      sections: [
+        {
+          h: '1) ما هي إدارة الموارد البشرية (HR) وما الفرق بينها وبين شؤون الموظفين؟',
+          p: ['إدارة الموارد البشرية هي الإدارة المسؤولة عن استقطاب الكفاءات، وتطويرها، وتحفيزها، وقياس أدائها، ومواءمة خطط القوى العاملة مع الأهداف الاستراتيجية للمنشأة. أما «إدارة شؤون الموظفين» (Personnel / HR Operations) فهي جزء تشغيلي داخل الموارد البشرية يركز على الملفات اليومية: عقود العمل، الحضور والانصراف، الإجازات، مسير الرواتب، والتأمينات الاجتماعية.', 'وباختصار: شؤون الموظفين تدير الإجراءات النظامية والورقية والمنصات الحكومية (مثل قوى ومدد والتأمينات ومقيم)، بينما تشمل إدارة الموارد البشرية الاستراتيجية التخطيط، الاستقطاب، التدريب، التطوير التنظيمي (OD)، وبناء ثقافة العمل.'],
+        },
+        {
+          h: '2) أقسام إدارة الموارد البشرية الرئيسية ومهام كل قسم',
+          p: ['في الشركات المتوسطة والكبيرة تنقسم إدارة الموارد البشرية إلى 6 أقسام متكاملة:'],
+          ul: [
+            'قسم الاستقطاب والتوظيف (Talent Acquisition & Recruitment): تحليل الاحتياج الوظيفي، صياغة الإعلانات، فرز السير الذاتية، إجراء المقابلات، وإصدار العروض الوظيفية.',
+            'قسم عمليات الموارد البشرية وشؤون الموظفين (HR Operations): توثيق العقود في قوى، إدارة ملفات الموظفين، متابعة الحضور والانصراف، الإجازات، نقل الكفالة، وإنهاء الخدمة.',
+            'قسم الرواتب والتعويضات والمزايا (Compensation & Benefits — C&B): إعداد مسير الرواتب الشهري (Payroll)، هيكلة السلالم الوظيفية، البدلات، المكافآت، التأمين الطبي، والالتزام بحماية الأجور (مدد).',
+            'قسم التدريب والتطوير (Learning & Development — L&D): تحديد الفجوات المهارية، تصميم خطط التدريب، وبرامج تهيئة الموظفين الجدد (Onboarding).',
+            'قسم التطوير التنظيمي وإدارة الأداء (OD & Performance Management): تصميم الهياكل التنظيمية، كتابة الأوصاف الوظيفية (Job Descriptions)، ووضع مؤشرات قياس الأداء (KPIs) وتقييم الأداء السنوي.',
+            'قسم علاقات الموظفين والامتثال (Employee Relations): معالجة الشكاوى والتظلمات، تطبيق لائحة تنظيم العمل ونظام العمل السعودي أو الخليجي، وتعزيز الارتباط الوظيفي.',
+          ],
+        },
+        {
+          h: '3) المسميات الوظيفية والمهام اليومية (من منسق إلى مدير HR)',
+          p: ['يتدرج المسار الوظيفي في مجال الموارد البشرية عبر مسميات واضحة:'],
+          ul: [
+            'منسق / مساعد موارد بشرية (HR Coordinator): حفظ ملفات الموظفين، جدولة المقابلات، إعداد خطابات التعريف بالراتب، ومتابعة طلبات الإجازات.',
+            'أخصائي عمليات موارد بشرية (HR Operations Specialist): إدارة منصات قوى ومدد والتأمينات الاجتماعية (GOSI) وأبشر أعمال، وتحديث بيانات الموظفين والالتزام بنطاقات التوطين.',
+            'أخصائي توظيف (Recruitment Specialist): البحث عن المرشحين عبر لينكدإن وطاقات وبوابات التوظيف، وإدارة رحلة المرشح حتى المباشرة.',
+            'شريك أعمال موارد بشرية (HRBP — HR Business Partner): حلقة الوصل بين الإدارة العليا وإدارة الموارد البشرية لترجمة أهداف الأعمال إلى خطط قوى عاملة.',
+            'مدير الموارد البشرية (HR Manager / HR Director): وضع الاستراتيجية السنوية للموارد البشرية، إقرار الميزانيات والسياسات، قيادة فرق الـ HR، وضمان الامتثال القانوني.',
+          ],
+        },
+        {
+          h: '4) تخصص الموارد البشرية (دبلوم، بكالوريوس، ماجستير) ومستقبله',
+          p: ['يُدرَّس تخصص إدارة الموارد البشرية في الجامعات السعودية والخليجية (مثل جامعة الملك سعود وجامعة الملك عبدالعزيز والجامعة السعودية الإلكترونية) والمؤسسة العامة للتدريب التقني والمهني ضمن 3 مسارات:', 'الدبلوم (سنتان) يؤهل لوظائف منسق وأخصائي عمليات وشؤون موظفين؛ والبكالوريوس (4 سنوات) يفتح الباب لمسارات التوظيف والتعويضات والتطوير التنظيمي؛ والماجستير التنفيذي (MBA / MSc HR) يسرّع الوصول لمناصب مدير الموارد البشرية والمستشارين.'],
+          ul: [
+            'أبرز مواد التخصص: مبادئ إدارة الموارد البشرية، تخطيط القوى العاملة، نظام العمل والتأمينات، إدارة الأداء والتعويضات، السلوك التنظيمي، ونظم معلومات الموارد البشرية (HRIS).',
+            'مستقبل التخصص: مرتفع الطلب جدًا في السعودية والخليج بفضل قرارات توطين مهن الموارد البشرية وتوسع الشركات والمشاريع الكبرى.',
+          ],
+        },
+        {
+          h: '5) متوسط رواتب الموارد البشرية ومؤشرات الأداء (KPIs) والنماذج الأساسية',
+          p: ['تتفاوت رواتب الموارد البشرية حسب الخبرة وحجم المنشأة والمدينة، وتتراوح تقريبًا في السوق السعودي بين 5,500–8,000 ريال لمنسق/أخصائي مبتدئ، و9,000–16,000 ريال لأخصائي أول أو شريك أعمال (HRBP)، وتصل إلى 20,000–45,000+ ريال لمديري الموارد البشرية في الشركات الكبرى.'],
+          ul: [
+            'أهم مؤشرات قياس الأداء (HR KPIs): معدل دوران الموظفين (Turnover Rate)، متوسط زمن التوظيف (Time to Hire)، تكلفة التوظيف (Cost per Hire)، نسبة الالتزام بالتوطين، ومعدل الرضا والارتباط الوظيفي.',
+            'أهم النماذج التي يحتاجها كل موظف HR: نموذج طلب توظيف، نموذج الوصف الوظيفي، نموذج تقييم المقابلة، نموذج مباشرة عمل، نموذج تقييم الأداء، نموذج طلب إجازة، نموذج خطاب تعريف بالراتب، ونموذج مخالصة نهاية الخدمة.',
+          ],
+        },
+        {
+          h: '6) قاموس سريع لأهم مصطلحات الموارد البشرية بالإنجليزي',
+          ul: [
+            'Onboarding: تهيئة الموظف الجديد ودمجه في بيئة العمل.',
+            'Payroll: مسير الرواتب والاستقطاعات الشهرية.',
+            'Turnover Rate: معدل الدوران الوظيفي (نسبة من يغادرون الشركة سنويًا).',
+            'OD (Organizational Development): التطوير التنظيمي والهيكلة.',
+            'KPIs (Key Performance Indicators): مؤشرات قياس الأداء الرئيسية.',
+            'ATS (Applicant Tracking System): نظام تتبع وفرز السير الذاتية للمتقدمين.',
+            'EOSB (End of Service Benefit): مكافأة نهاية الخدمة.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Complete Human Resources (HR) Guide: Functions, Departments, Roles, Salaries & KPIs',
+      desc: 'A comprehensive guide to Human Resources (HR) in Saudi Arabia and the GCC: HR vs Personnel, core departments, job titles, degrees, salary ranges, essential templates, and English HR terminology.',
+      intro: 'Human Resources (HR) is one of the fastest-growing career fields in Saudi Arabia and the GCC, driven by localization policies and digital workplace transformation. This guide covers HR foundations, departments, job descriptions, education tracks, salaries, and KPIs.',
+      sections: [
+        {
+          h: '1. What is Human Resources (HR) vs Personnel Administration?',
+          p: ['Personnel administration (HR Operations) focuses on day-to-day compliance: contracts, attendance, leave, payroll, and government portals (Qiwa, Mudad, GOSI). Strategic Human Resources covers workforce planning, talent acquisition, learning and development, organizational development (OD), and employee engagement.'],
+        },
+        {
+          h: '2. Core HR Departments and Responsibilities',
+          ul: [
+            'Talent Acquisition & Recruitment: workforce planning, job ads, ATS screening, interviews, and offers.',
+            'HR Operations: contract authentication on Qiwa, employee files, attendance, transfers, and offboarding.',
+            'Compensation & Benefits (C&B): monthly payroll, salary grading, medical insurance, and WPS compliance.',
+            'Learning & Development (L&D): training needs analysis, onboarding, and leadership programs.',
+            'Organizational Development (OD): org charts, job descriptions, KPIs, and annual appraisals.',
+            'Employee Relations & Compliance: labor law adherence, grievances, and workplace policy enforcement.',
+          ],
+        },
+        {
+          h: '3. Career Ladder and Typical Salary Ranges (Saudi Market)',
+          p: ['Entry-level HR Coordinators and Operations Specialists typically start around SAR 5,500–8,000/month, Senior HR Specialists and HRBPs range from SAR 9,000–16,000/month, and HR Managers/Directors in large enterprises earn SAR 20,000–45,000+/month depending on sector and certifications.'],
+        },
+        {
+          h: '4. Essential HR KPIs and Templates',
+          ul: [
+            'Key KPIs: Employee Turnover Rate, Time to Hire, Cost per Hire, Saudization/Localization compliance, and Training ROI.',
+            'Core HR templates: Requisition form, Job Description, Interview scorecard, Offer letter, Joining report, Performance appraisal, Salary certificate, and Final settlement clearance.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'best-hr-software-systems-gulf',
+    cat: 'tech',
+    country: 'saudi',
+    sources: [
+      QIWA,
+      HRSD_PLATFORMS,
+      { name: 'Mudad: Saudi Payroll & Wage Protection Platform', url: 'https://mudad.com.sa/' },
+      { name: 'GOSI: General Organization for Social Insurance', url: 'https://www.gosi.gov.sa/' },
+    ],
+    ar: {
+      title: 'أفضل برامج وأنظمة إدارة الموارد البشرية السحابية في السعودية والخليج 2026 (جسر، SAP، أوراكل، مينا)',
+      desc: 'مقارنة شاملة لأفضل برنامج موارد بشرية وشؤون موظفين سحابي في السعودية والخليج: جسر (Jisr)، SAP SuccessFactors، Oracle Fusion HCM، مينا آيتك (MenaITech)، اكتفاء، وحلول مجانية وExcel مع الربط مع قوى ومدد والتأمينات.',
+      intro: 'اختيار «برنامج إدارة الموارد البشرية» (HRMS / HRIS) المناسب أصبح ضرورة لكل شركة في السعودية والإمارات والخليج لضبط مسير الرواتب، الحضور والانصراف، الخدمة الذاتية للموظفين، والامتثال التلقائي لمنصات قوى ومدد وحماية الأجور والتأمينات الاجتماعية.',
+      sections: [
+        {
+          h: '1) لماذا تحتاج المنشآت إلى نظام موارد بشرية سحابي (Cloud HRIS)؟',
+          p: ['إدارة شؤون الموظفين يدويًا عبر الجداول الورقية تُعرّض الشركات لأخطاء مكلفة في حساب العمل الإضافي، الغياب، التأمينات الاجتماعية، ومكافأة نهاية الخدمة. أنظمة الموارد البشرية السحابية الحديثة تجمع كل العمليات في منصة واحدة وتتيح تطبيق جوال للخدمة الذاتية للموظفين (Employee Self-Service) لرفع الإجازات وخطابات التعريف ومراجعة قسائم الرواتب فورًا.'],
+        },
+        {
+          h: '2) مقارنة أفضل أنظمة وبرامج الموارد البشرية في السعودية والخليج',
+          ul: [
+            'نظام جسر للموارد البشرية (Jisr HR): من أشهر الأنظمة السحابية المصممة خصيصًا للسوق السعودي؛ يتميز بتوافق كامل مع نظام العمل السعودي، والربط المباشر مع منصة «مدد» لحماية الأجور ومنصة «مقيم» والتأمينات الاجتماعية (GOSI)، مع تطبيق حضور وانصراف بالبصمة والموقع الجغرافي.',
+            'نظام SAP SuccessFactors: المعيار العالمي للشركات العملاقة والمجموعات متعددة الفروع في الخليج (مثل أرامكو وسابك والبنوك الكبرى)؛ يغطي التوظيف، إدارة الأداء، التخطيط الوظيفي، ومسير الرواتب المعقد بتكامل تام مع نظام SAP ERP.',
+            'نظام أوراكل للموارد البشرية (Oracle Fusion Cloud HCM): منتشر بقوة في الوزارات والهيئات الحكومية والشركات الكبرى؛ يوفر تحليلات قوى عاملة متقدمة وخدمة ذاتية شاملة للموظفين والمديرين.',
+            'نظام مينا آيتك (MenaITech / MenaHR): نظام عربي عريق واسع الانتشار في الأردن والسعودية والإمارات ومصر، يدعم قوانين العمل والضرائب في أكثر من دولة عربية مع وحدة متكاملة للرواتب والخدمة الذاتية (MenaME).',
+            'برامج أخرى بارزة في المنطقة: ZenHR (زين إتش آر)، Bayzat (بيزات في الإمارات والسعودية مع مزايا التأمين الطبي)، ونظام «اكتفاء» و«توطين/موارد» للشركات الصغيرة والمتوسطة.',
+          ],
+        },
+        {
+          h: '3) ماذا عن برامج الموارد البشرية المجانية وقوالب Excel؟',
+          p: ['إذا كانت منشأتك ناشئة وتضم أقل من 15 موظفًا، يمكنك البدء مؤقتًا بـ «قالب Excel للموارد البشرية والرواتب» أو خطط مجانية محدودة من أنظمة مفتوحة المصدر مثل OrangeHRM أو Odoo HR (تطبيق الموظفين الأساسي). لكن بمجرد تجاوز 20–30 موظفًا أو الحاجة للربط المباشر مع «مدد» و«التأمينات» وأجهزة البصمة، يصبح النظام السحابي المخصص أوفر وقتًا وأقل خطأً بكثير.'],
+        },
+        {
+          h: '4) 7 معايير أساسية قبل شراء أي نظام موارد بشرية وشؤون موظفين',
+          ul: [
+            'التوافق التام مع نظام العمل المحلي (السعودي/الإماراتي/المصري) وحساب نهاية الخدمة والإجازات والعمل الإضافي تلقائيًا.',
+            'الربط المباشر (API) مع منصة مدد لحماية الأجور (WPS) والتأمينات الاجتماعية (GOSI) ومنصة مقيم.',
+            'وجود تطبيق جوال عربي وإنجليزي سهل للخدمة الذاتية للموظفين (ESS) وسلاسل الموافقات.',
+            'تكامل مرن مع أجهزة البصمة أو تسجيل الحضور الجغرافي (GPS) للفرق الميدانية والعمل عن بعد.',
+            'أمن المعلومات واستضافة البيانات وفق ضوابط الأمن السيبراني وحماية البيانات الشخصية.',
+            'دعم فني محلي سريع باللغة العربية ووضوح تسعير الاشتراك (تكلفة الموظف شهريًا دون رسوم خفية).',
+            'إمكانية تصدير تقارير مسير الرواتب والقيود المحاسبية إلى برامج المحاسبة (مثل قيود، دفترة، SAP، Oracle).',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Best Cloud HR & Payroll Software Systems in Saudi Arabia & GCC (2026 Comparison)',
+      desc: 'Compare top HRMS platforms in Saudi Arabia and the GCC: Jisr HR, SAP SuccessFactors, Oracle Fusion HCM, MenaITech, ZenHR, Bayzat, and free/Excel options for SMEs.',
+      intro: 'Selecting the right cloud HR and payroll system (HRIS/HRMS) is critical for GCC companies to automate attendance, WPS payroll compliance, employee self-service, and end-of-service calculations.',
+      sections: [
+        {
+          h: '1. Top HR Software Platforms in Saudi Arabia & the GCC',
+          ul: [
+            'Jisr HR: Purpose-built for Saudi Arabia with native Saudi Labor Law compliance, Mudad (WPS), GOSI, and Muqeem integrations plus mobile GPS/biometric attendance.',
+            'SAP SuccessFactors: Enterprise leader across major GCC corporations and banks, offering end-to-end talent, performance, and ERP-integrated payroll.',
+            'Oracle Fusion Cloud HCM: Widely adopted by government entities and large enterprises for workforce analytics and self-service.',
+            'MenaITech (MenaHR / MenaME): Established MENA HR suite supporting multi-country Arab labor and tax laws.',
+            'ZenHR & Bayzat: Popular modern cloud HR & payroll options for SMEs across Saudi Arabia, the UAE, and Jordan.',
+          ],
+        },
+        {
+          h: '2. Free HR Software & Excel Templates for Small Teams',
+          p: ['Startups under 15 employees often begin with structured HR Excel sheets or community tiers of OrangeHRM / Odoo HR before upgrading to WPS-integrated cloud HR software as headcount grows.'],
+        },
+        {
+          h: '3. Key Buying Checklist for GCC Employers',
+          ul: ['Native local labor law & EOSB calculations.', 'Direct WPS / Mudad / GOSI integration.', 'Bilingual Arabic/English mobile Employee Self-Service (ESS).', 'Transparent per-employee-per-month pricing and local Arabic support.'],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'hr-certifications-shrm-cipd-courses',
+    cat: 'admin',
+    country: 'saudi',
+    sources: [
+      TAQAT,
+      { name: 'HADAF: Professional Certifications Support Program', url: 'https://www.hrdf.org.sa/' },
+      { name: 'SHRM Certification Portal', url: 'https://www.shrm.org/credentials/certification' },
+      { name: 'CIPD Qualifications (Levels 3, 5, 7)', url: 'https://www.cipd.org/en/learning/qualifications/' },
+      { name: 'Doroob National E-Training Platform', url: 'https://doroob.sa/' },
+    ],
+    ar: {
+      title: 'أفضل شهادات ودورات الموارد البشرية المعتمدة 2026: الفرق بين SHRM وCIPD ودورات هدف المجانية',
+      desc: 'دليل شامل لأقوى شهادات ودورات إدارة الموارد البشرية: مقارنة تفصيلية بين شهادة SHRM (الأمريكية) وCIPD (البريطانية)، دعم صندوق هدف لاسترداد الرسوم، دبلوم HR، وأفضل دورات الموارد البشرية المجانية.',
+      intro: 'تُعد الشهادات المهنية في الموارد البشرية أسرع وسيلة لمضاعفة فرص التوظيف وزيادة الراتب في السوق الخليجي. يوضح هذا الدليل الفرق الدقيق بين أقوى شهادتين عالميتين (SHRM وCIPD) وكيفية الاستفادة من دعم صندوق تنمية الموارد البشرية «هدف» ومنصة «دروب» المجانية.',
+      sections: [
+        {
+          h: '1) الفرق بين شهادة SHRM الأمريكية وشهادة CIPD البريطانية',
+          p: ['يتكرر سؤال «أيهما أفضل: SHRM أم CIPD؟» لدى كل باحث عن التميز في مجال الـ HR في السعودية والإمارات، وإليك المقارنة العملية الدقيقة:'],
+          ul: [
+            'الجهة المانحة: SHRM صادرة عن جمعية إدارة الموارد البشرية الأمريكية (الأقوى في الشركات الأمريكية والعالمية والقطاع الخاص السعودي)، بينما CIPD صادرة عن المعهد الملكي البريطاني (الأكثر طلبًا في الإمارات وقطر والشركات البريطانية والحكومية الخليجية).',
+            'طريقة الحصول عليها: SHRM تعتمد على اختبار إلكتروني شامل (SHRM-CP للممارسين وSHRM-SCP للقياديين) ولا تشترط دراسة دورة طويلة، بينما CIPD تعتمد على دراسة منهج وتقديم واجبات وأبحاث تطبيقية عبر 3 مستويات (Level 3 للمبتدئين، Level 5 للمتوسطين، Level 7 للمديرين).',
+            'المدة والتكلفة: يمكن اجتياز SHRM خلال 2–4 أشهر من المذاكرة المركزة، بينما تستغرق CIPD عادةً من 6 إلى 12 شهرًا وتكلفتها أعلى نسبيًا لكنها تمنح تأسيسًا تطبيقيًا عميقًا.',
+            'الخلاصة في الاختيار: إذا كنت تبحث عن شهادة سريعة الاختبار ومطلوبة بقوة في السعودية فابدأ بـ SHRM-CP (أو aPHRi للمبتدئين تمامًا)؛ وإذا كنت تستهدف الإمارات أو تفضل التعلم بالمشاريع العملية دون اختبار واحد حاسم فاختر CIPD Level 3 أو Level 5.',
+          ],
+        },
+        {
+          h: '2) دعم صندوق تنمية الموارد البشرية «هدف» للشهادات المهنية الاحترافية',
+          p: ['يدعم برنامج «الشهادات المهنية الاحترافية» من صندوق تنمية الموارد البشرية (هدف) المواطنين السعوديين بتعويض تكاليف الاختبار والتدريب (وفق الضوابط المعلنة في بوابة هدف) لعدد كبير من الشهادات المعتمدة عالميًا، ومن أبرزها شهادات الموارد البشرية (مثل SHRM-CP وSHRM-SCP وPHRi وSPHRi وCIPD المعتمدة). تأكد دائمًا من قائمة الشهادات المدعومة حاليًا عبر موقع هدف الرسمي قبل التسجيل.'],
+        },
+        {
+          h: '3) أفضل دورات الموارد البشرية المجانية والمعتمدة للمبتدئين',
+          ul: [
+            'منصة «دروب» (Doroob.sa) التابعة لصندوق هدف: تقدم دورات مجانية بشهادات معتمدة في أساسيات الموارد البشرية، نظام العمل السعودي، تخطيط القوى العاملة، ومنصة قوى.',
+            'شهادة aPHRi من معهد HRCI: ممتازة لحديثي التخرج والباحثين عن أول وظيفة HR بدون خبرة سابقة.',
+            'دبلوم الموارد البشرية (سنتان) من المؤسسة العامة للتدريب التقني والمهني أو الجامعات السعودية: مناسب لمن يحمل الثانوية العامة ويريد دخول المجال أكاديميًا.',
+            'شهادة محترف عمليات الموارد البشرية / مسير الرواتب ونظام العمل: دورات تطبيقية قصيرة تركز على قوى ومدد والتأمينات وExcel للموارد البشرية.',
+          ],
+        },
+        {
+          h: '4) خطة عملية لاجتياز اختبار الموارد البشرية وبناء سيرة قوية',
+          ul: [
+            'ابدأ بإتقان نظام العمل المحلي (السعودي أو الإماراتي) وExcel (دوال VLOOKUP وPivot Tables لحساب الرواتب والغياب).',
+            'أكمل 3–4 دورات مجانية موثقة على منصة «دروب» وأضفها فورًا لسيرتك الذاتية.',
+            'استهدف شهادة دولية واحدة مركزة (aPHRi أو SHRM-CP أو CIPD Level 3/5) بدل تشتيت وقتك في عشرات الشهادات غير المعتمدة.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Best HR Certifications & Courses in the Gulf (2026): SHRM vs CIPD & HADAF Support',
+      desc: 'SHRM vs CIPD comparison for Saudi Arabia and UAE HR professionals, HADAF reimbursement overview, entry-level aPHRi, and free Doroob HR courses.',
+      intro: 'Globally recognized HR certifications dramatically accelerate hiring and salary growth across Saudi Arabia and the UAE. Here is how SHRM and CIPD compare and how to choose the right credential.',
+      sections: [
+        {
+          h: '1. SHRM (US) vs CIPD (UK): Which Should You Choose?',
+          ul: [
+            'SHRM-CP / SHRM-SCP: Exam-based US credential highly valued by multinational corporations and Saudi private-sector employers; faster to complete (2–4 months of focused study).',
+            'CIPD Level 3 / 5 / 7: Assignment-based UK qualification widely preferred in the UAE, Qatar, and semi-government entities; takes 6–12 months with deep practical coursework.',
+            'Entry-level option: HRCI aPHRi is ideal for fresh graduates with zero HR experience.',
+          ],
+        },
+        {
+          h: '2. HADAF Professional Certification Reimbursement & Free Courses',
+          p: ['Saudi nationals can check HADAF’s Professional Certifications Support program for reimbursement eligibility on approved HR credentials, and complete free national HR courses on Doroob.sa covering Saudi Labor Law and HR fundamentals.'],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'remote-part-time-jobs-women-students-saudi',
+    cat: 'admin',
+    country: 'saudi',
+    sources: [
+      HRSD_PLATFORMS,
+      TAQAT,
+      { name: 'Teleworks: Saudi Official Remote Work Portal (HRSD)', url: 'https://teleworks.sa/' },
+      { name: 'MRN: Saudi Flexible Work Platform (HRSD)', url: 'https://mrn.sa/' },
+      { name: 'Bab Rizq Jameel Recruitment', url: 'https://www.babrizqjameel.com/' },
+    ],
+    ar: {
+      title: 'وظائف عن بعد للنساء والطلاب ودوام جزئي بدون خبرة 2026: بوابة العمل عن بعد الرسمية ومنصة مرن',
+      desc: 'دليل شامل للبحث عن وظائف عن بعد للنساء بشهادة الثانوية أو البكالوريوس، وظائف خدمة عملاء وإدخال بيانات من المنزل، وظائف دوام جزئي للطلاب (منصة مرن)، وحقيقة وظائف بدون تأمينات وكيف تحمي نفسك من الاحتيال.',
+      intro: 'يتزايد البحث يوميًا عن «وظائف عن بعد للنساء» و«وظائف خدمة عملاء عن بعد» و«وظائف دوام جزئي للطلاب» في السعودية والخليج. هذا الدليل يضع بين يديك القنوات الحكومية والرسمية الموثوقة (مثل بوابة العمل عن بعد ومنصة مرن وطاقات وباب رزق جميل) ويكشف لك حقيقة إعلانات «العمل من المنزل براتب خيالي».',
+      sections: [
+        {
+          h: '1) بوابة العمل عن بعد الرسمية (Teleworks.sa) لوزارة الموارد البشرية',
+          p: ['بوابة «العمل عن بعد» (teleworks.sa) هي المنصة الرسمية المعتمدة من وزارة الموارد البشرية والتنمية الاجتماعية لربط السعوديين والسعوديات بالمنشآت التي توفر وظائف نظامية عن بُعد بعقد موثّق وتأمينات اجتماعية كاملة وراتب شهري ثابت.'],
+          ul: [
+            'التسجيل مجاني بالكامل عبر النفاذ الوطني الموحد (أبشر).',
+            'تتنوع الوظائف بين: خدمة العملاء عن بعد، إدخال البيانات، التسويق الرقمي، المحاسبة، الموارد البشرية، التصميم، والبرمجة.',
+            'تشمل فرصًا مناسبة لحملة الثانوية العامة والدبلوم والبكالوريوس، مع أولوية كبيرة للنساء وذوي الإعاقة والباحثين عن عمل في المناطق البعيدة.',
+          ],
+        },
+        {
+          h: '2) وظائف دوام جزئي للطلاب (ثانوي وجامعة) عبر منصة «مرن» (MRN)',
+          p: ['لطلاب الجامعات والثانوي والراغبين بعمل مسائي أو 4 ساعات يوميًا دون الالتزام بدوام كامل، أطلقت وزارة الموارد البشرية منصة «العمل المرن» (mrn.sa) التي تتيح العمل بالساعة بعقود رسمية موثقة لدى الشركات الكبرى في التجزئة والمطاعم والمقاهي والفعاليات والمبيعات.'],
+          ul: [
+            'أبرز الوظائف المتاحة للطلاب بدوام جزئي: كاشير، باريستا، مصفف أرفف، خدمة عملاء، منظم فعاليات، ومندوب توصيل.',
+            'تُحتسب ساعات العمل المرن رسميًا في التأمينات الاجتماعية عند بلوغ النصاب الشهري دون التأثير على الدراسة.',
+          ],
+        },
+        {
+          h: '3) أبرز مجالات العمل عن بعد للنساء بدون خبرة أو بشهادة الثانوية',
+          ul: [
+            'وظائف خدمة العملاء والكول سنتر عن بعد (الرد على الهاتف والواتساب وتذاكر الدعم لشركات التجارة الإلكترونية والاتصالات).',
+            'وظائف إدخال البيانات وتنسيق المتاجر الإلكترونية (إضافة المنتجات وتحديث المخزون عبر سلة وزد وShopify).',
+            'وظائف التسويق الإلكتروني وإدارة حسابات التواصل الاجتماعي والرد على التعليقات.',
+            'وظائف الموارد البشرية والتوظيف عن بعد (فرز السير الذاتية وتنسيق المقابلات).',
+            'قنوات إضافية موثوقة: بوابة «باب رزق جميل»، «طاقات»، «سمارت لينك»، ومنصات العمل الحر المعتمدة (مثل بحر ومستقل).',
+          ],
+        },
+        {
+          h: '4) حقيقة «وظائف بدون تأمينات» والتحذير من إعلانات التوظيف الوهمية',
+          p: ['يبحث البعض عن «وظائف بدون تأمينات» أو «سعودة بدون دوام براتب 5000» أو «تغليف إكسسوارات وحلويات من المنزل». انتبه بشدة للنقاط التالية:'],
+          ul: [
+            'التوطين الوهمي (السعودة بدون عمل فعلي) مخالفة قانونية صريحة تعرّض المنشأة والعامل للمساءلة والعقوبات وحرمان دعم «هدف».',
+            'العمل النظامي في القطاع الخاص يتطلب تسجيلًا في التأمينات الاجتماعية وعقدًا موثقًا في قوى (أو عقد عمل مرن في منصة مرن) لحماية راتبك وحقك في نهاية الخدمة.',
+            'أي إعلان على واتساب أو تيليجرام يطلب رسوم تسجيل، أو تحويل مبلغ لشراء «مواد تغليف»، أو رقم حسابك البنكي وأبشر مقابل «وظيفة من المنزل براتب 7500» هو احتيال مؤكد 100%.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Remote & Part-Time Jobs for Women and Students in Saudi Arabia (2026 Official Guide)',
+      desc: 'How to find verified remote jobs for women, customer service and data entry from home, student part-time work via Teleworks.sa and MRN, and how to avoid fake job scams.',
+      intro: 'Demand for legitimate remote work for women, students, and entry-level candidates in Saudi Arabia has grown rapidly. This guide outlines official government-backed portals and protects you from fake work-from-home offers.',
+      sections: [
+        {
+          h: '1. Saudi Official Remote Work Portal (Teleworks.sa)',
+          p: ['Operated under HRSD, Teleworks.sa connects Saudi men and women with verified private-sector employers offering formal remote contracts, fixed monthly salaries, and full GOSI coverage across customer service, data entry, marketing, HR, accounting, and tech.'],
+        },
+        {
+          h: '2. Part-Time & Flexible Hourly Jobs for Students (MRN.sa)',
+          p: ['University and high-school students looking for evening shifts or 4-hour part-time roles can register on HRSD’s Flexible Work platform (mrn.sa) for documented hourly contracts in retail, cafes, events, and customer support.'],
+        },
+        {
+          h: '3. Avoiding Fake Work-From-Home Scams',
+          p: ['Never pay registration fees, buy packaging kits, or share Nafath/Absher credentials for promised high-salary home jobs. Legitimate employers never charge applicants, and fake Saudization without real work is illegal.'],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'saudi-hr-manpower-retail-companies-careers',
+    cat: 'other',
+    country: 'saudi',
+    sources: [
+      ZATCA_CAREERS,
+      { name: 'Tamkeen Human Resources: Official Site', url: 'https://www.tamkeenhr.com/' },
+      { name: 'Maharah Human Resources: Official Site', url: 'https://www.maharah.com/' },
+      { name: 'Johns Hopkins Aramco Healthcare (JHAH) Careers', url: 'https://www.jhah.com/en/careers/' },
+      { name: 'Alshaya Group Careers', url: 'https://careers.alshaya.com/' },
+      { name: 'Al-Othaim Markets Careers', url: 'https://careers.othaimmarkets.com/' },
+      { name: 'Nahdi Medical Company Careers', url: 'https://careers.nahdi.sa/' },
+      { name: 'Bupa Arabia Careers', url: 'https://careers.bupa.com.sa/' },
+      { name: 'Saudi Ground Services (SGS) Careers', url: 'https://careers.sgs.org.sa/' },
+    ],
+    ar: {
+      title: 'دليل التقديم في كبرى شركات الموارد البشرية والتجزئة والصحة والشحن بالسعودية 2026',
+      desc: 'روابط وطرق التقديم الرسمية في أبرز الشركات والهيئات المطلوبة: شركة تمكين ومهارة ومهن للموارد البشرية، مركز جونز هوبكنز أرامكو الطبي، الشايع، العثيم، النهدي، إكسترا، بوبا، هيئة الزكاة، الخدمات الأرضية SGS، وأرامكس وناقل.',
+      intro: 'يضم السوق السعودي مئات الشركات الكبرى التي توظف آلاف الموظفين سنويًا في التجزئة والرعاية الصحية واللوجستيات وحلول الموارد البشرية والهيئات الحكومية. يجمع هذا الدليل المرجعي قنوات التقديم الرسمية لأكثر 12 جهة وشركة بحثًا في السعودية لتصل إليها مباشرةً دون وسطاء.',
+      sections: [
+        {
+          h: '1) شركات حلول الموارد البشرية والتوظيف (تمكين، مهارة، مهن، إمداد، الدولية)',
+          p: ['تُعد شركات الموارد البشرية المرخصة في السعودية بوابة رئيسية للتوظيف التشغيلي والإداري والميداني بعقود رسمية:'],
+          ul: [
+            'شركة تمكين للموارد البشرية (Tamkeen HR): توفر وظائف في قطاعات التشغيل والخدمات والضيافة والرعاية الصحية والقطاعات الإدارية عبر موقعها الرسمي وتطبيقها.',
+            'شركة مهارة للموارد البشرية (Maharah) وشركة مهن (الجزيرة للخدمات المساندة) وإمداد والدولية للموارد البشرية: توظف كوادر سعودية ومقيمة للعمل لدى كبرى الشركات والجهات في المملكة.',
+            'تنبيه: قدّم عبر المواقع الرسمية لهذه الشركات فقط وتأكد من عدم دفع أي مبالغ مالية مقابل التوظيف.',
+          ],
+        },
+        {
+          h: '2) القطاع الصحي والتأمين (مركز جونز هوبكنز أرامكو الطبي وبوبا العربية)',
+          ul: [
+            'مركز جونز هوبكنز أرامكو الطبي (JHAH): من أعلى الجهات بحثًا في المنطقة الشرقية؛ ينشر شواغر التمريض والأطباء والصيادلة والفنيين والوظائف الإدارية وتقنية المعلومات على بوابة التوظيف الرسمية (jhah.com/careers).',
+            'بوبا العربية للتأمين التعاوني (Bupa Arabia): توظف في المبيعات وخدمة العملاء وتقنية المعلومات والتمريض والطب وإدارة المطالبات مع برامج قوية لحديثي التخرج.',
+          ],
+        },
+        {
+          h: '3) شركات التجزئة والصيدليات والأغذية (الشايع، العثيم، النهدي، إكسترا، نادك)',
+          ul: [
+            'مجموعة الشايع (Alshaya): تدير عشرات العلامات التجارية العالمية في الخليج وتوفر وظائف مبيعات وإدارة معارض وباريستا (ستاربكس وغيرها) بدوام كامل وجزئي.',
+            'أسواق عبدالله العثيم وإكسترا (eXtra): فرص واسعة للرجال والنساء بحملة الثانوية والدبلوم والبكالوريوس في المبيعات والكاشير وإدارة الفروع وسلاسل الإمداد.',
+            'شركة النهدي الطبية: توظف الصيادلة ومساعدي الصيادلة وخدمة العملاء والوظائف الإدارية واللوجستية في جميع مناطق المملكة.',
+            'شركة نادك (NADEC): شواغر هندسية وفنية ومبيعات وسائقي توزيع وإنتاج غذائي.',
+          ],
+        },
+        {
+          h: '4) الهيئات الحكومية والطيران والشحن (هيئة الزكاة، الغذاء والدواء، SGS، أرامكس وناقل)',
+          ul: [
+            'هيئة الزكاة والضريبة والجمارك (ZATCA) وهيئة الغذاء والدواء (SFDA): بوابات توظيف إلكترونية مباشرة وبرامج تطوير خريجين برواتب ومزايا تنافسية.',
+            'الشركة السعودية للخدمات الأرضية (SGS) والمطارات: وظائف خدمة ركاب وساحة وعمليات مطار للرجال والنساء.',
+            'شركات الشحن والتوصيل (أرامكس، ناقل، سمسا، هنقرستيشن): وظائف مناديب توصيل طرود وسائقين ومشرفي مستودعات وخدمة عملاء.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'How to Apply to Top Saudi HR, Retail, Healthcare & Logistics Employers (2026 Directory)',
+      desc: 'Official career channels for Tamkeen HR, Maharah, Johns Hopkins Aramco Healthcare (JHAH), Alshaya, Al-Othaim, Nahdi, eXtra, Bupa Arabia, ZATCA, SGS, and Aramex.',
+      intro: 'Beyond oil and banking, Saudi Arabia’s retail, healthcare, logistics, manpower, and regulatory sectors hire thousands of professionals every year. Use this verified directory to apply directly through official portals.',
+      sections: [
+        {
+          h: '1. Licensed HR & Manpower Companies (Tamkeen HR, Maharah, Mihan)',
+          p: ['Licensed Saudi manpower providers such as Tamkeen HR and Maharah recruit operational, healthcare, hospitality, and administrative talent for major public and private clients. Always apply directly via their official websites with zero fees.'],
+        },
+        {
+          h: '2. Healthcare & Insurance Leaders (JHAH & Bupa Arabia)',
+          p: ['Johns Hopkins Aramco Healthcare (JHAH) hires doctors, nurses, allied health, IT, and admin staff in the Eastern Province via jhah.com/careers, while Bupa Arabia recruits across healthcare, sales, claims, and digital roles.'],
+        },
+        {
+          h: '3. Retail, Logistics & Government Authorities',
+          ul: [
+            'Retail & Pharma: Alshaya Group, Al-Othaim Markets, Nahdi Medical, eXtra, and NADEC.',
+            'Authorities & Aviation: ZATCA (careers.zatca.gov.sa), SFDA, and Saudi Ground Services (SGS).',
+            'Delivery & Logistics: Aramex, Naqel Express, SMSA, and HungerStation.',
+          ],
+        },
+      ],
+    },
+  },
+  {
+    slug: 'top-job-sites-future-careers-2030-public-vs-private',
+    cat: 'admin',
+    country: 'saudi',
+    sources: [
+      MASAR,
+      TAQAT,
+      HRSD_PLATFORMS,
+      { name: 'Saudi Vision 2030 Official Portal', url: 'https://www.vision2030.gov.sa/' },
+      { name: 'LinkedIn Jobs', url: 'https://www.linkedin.com/jobs/' },
+    ],
+    ar: {
+      title: 'أفضل مواقع التوظيف والمهن المستقبلية 2030: مقارنة القطاع العام والخاص ووظائف المقيمين',
+      desc: 'دليل متكامل لأفضل مواقع البحث عن عمل في الخليج ومصر (لينكدإن، إنديد، تنقيب، بيت، جدارة، طاقات)، المهن المستقبلية الأكثر طلبًا حتى 2030، الفرق بين القطاع العام والخاص والحوكمة، وفرص المقيمين والوظائف الموسمية.',
+      intro: 'النجاح في الحصول على وظيفة لا يعتمد على السيرة الذاتية فقط، بل على اختيار «منصة التوظيف الصحيحة» وفهم «المهن الأكثر طلبًا» في السوق اليوم وغدًا. يجمع هذا الدليل أفضل مواقع التوظيف، خريطة مهن المستقبل 2030، والفرق بين العمل الحكومي والخاص.',
+      sections: [
+        {
+          h: '1) أفضل مواقع ومنصات التوظيف الموثوقة في السعودية والخليج ومصر',
+          ul: [
+            'منصة «جدارات» (المنصة الوطنية الموحدة للتوظيف — مسار سابقًا): البوابة الرسمية للوظائف الحكومية والقطاع الخاص في السعودية.',
+            'منصة «طاقات» (هدف) و«أبشر للتوظيف»: طاقات للتدريب ودعم التوظيف بالقطاع الخاص، وأبشر للتوظيف للقطاعات العسكرية والأمنية بوزارة الداخلية.',
+            'لينكدإن (LinkedIn): الأقوى للوظائف الإدارية والتقنية والهندسية والمالية والقيادية في السعودية والإمارات وقطر، ويفضل تحديث الملف بالإنجليزية مع كلمات مفتاحية دقيقة.',
+            'إنديد (Indeed) وبيت.كوم (Bayt) وتنقيب (Tanqeeb) ووظف (WUZZUF في مصر): محركات بحث واسعة تغطي وظائف الشركات المتوسطة والصغيرة، والمحاسبة، والمبيعات، والمهن الفنية.',
+            'مواقع التوظيف المباشرة للشركات (مثل قسم الوظائف المحدّث يوميًا لدينا): التقديم مباشرة على بوابة الشركة يضمن وصول سيرتك لقسم الموارد البشرية دون وسطاء.',
+          ],
+        },
+        {
+          h: '2) المهن المستقبلية 2030 والمهن الأكثر طلبًا حاليًا في الخليج',
+          p: ['مع مشاريع رؤية 2030 والتحول الرقمي في الخليج، تتصدر مجموعتان من المهن سوق العمل:'],
+          ul: [
+            'مهن المستقبل عالية النمو: الذكاء الاصطناعي وتحليل البيانات (Data Analyst)، الأمن السيبراني، الحوسبة السحابية، الطاقة المتجددة والاستدامة، التكنولوجيا المالية (FinTech)، وإدارة سلاسل الإمداد واللوجستيات.',
+            'المهن الأساسية ذات الطلب الدائم يوميًا: التمريض والطب والصيدلة، المحاسبة والمراجعة (IFRS / SOCPA)، الهندسة المدنية والميكانيكية والكهربائية والمعمارية والمساحة، القانون والشؤون القانونية، التسويق الرقمي وتصميم الجرافيك، الموارد البشرية، الحراسات الأمنية، السائقين واللوجستيات، ووظائف الحج والمطارات الموسمية.',
+          ],
+        },
+        {
+          h: '3) القطاع العام مقابل القطاع الخاص والحوكمة والشراكة (PPP)',
+          p: ['يتساءل كثير من الخريجين عن الفرق بين الوظيفة الحكومية (القطاع العام) والقطاع الخاص:'],
+          ul: [
+            'القطاع العام (الوظائف الحكومية والمدنية): يتميز بالاستقرار الوظيفي العالي، وساعات عمل منتظمة، وأنظمة تقاعد وحوكمة وإجراءات قياسية (ومعايير محاسبة دولية للقطاع العام IPSAS)، لكنه يخضع لمسابقات وظيفية ومفاضلات محددة.',
+            'القطاع الخاص والشركات شبه الحكومية: يوفر سقف رواتب أعلى، وترقيات أسرع مرتبطة بالأداء، وفرصًا أكبر في المشاريع الكبرى (نيوم، البحر الأحمر، القدية، البنوك، التقنية).',
+            'الشراكة بين القطاع العام والخاص (PPP): نموذج متنامٍ في الخليج يجمع بين استقرار المشاريع الحكومية وكفاءة تشغيل القطاع الخاص في البنية التحتية والصحة والطاقة والنقل.',
+          ],
+        },
+        {
+          h: '4) نصائح عملية لوظائف المقيمين والبحث عن «وظائف قريبة مني»',
+          ul: [
+            'للمقيمين في السعودية والخليج: ابحث عن الإعلانات التي تقبل «نقل كفالة» أو «متاح لجميع الجنسيات»، وتأكد من توثيق عقدك في منصة «قوى» ومراجعة شروط نقل الخدمات النظامية.',
+            'استخدم فلاتر المدينة (الرياض، جدة، الدمام، دبي، أبوظبي، الدوحة، الكويت، القاهرة) والعمل عن بُعد في موقعنا للوصول المباشر لأحدث الشواغر الحقيقية المنشورة هذا الأسبوع.',
+          ],
+        },
+      ],
+    },
+    en: {
+      title: 'Top Job Sites & Future Careers 2030 in the Gulf: Public vs Private Sector Guide',
+      desc: 'Best job portals in Saudi Arabia, UAE & Egypt (Jadarat, Taqat, LinkedIn, Indeed, Bayt, WUZZUF), top 2030 future careers, public vs private sector comparison, and expat hiring tips.',
+      intro: 'Finding the right job faster starts with using the right platforms and targeting high-demand roles. Here is a complete roadmap to Gulf job portals, 2030 future careers, and public vs private sector trade-offs.',
+      sections: [
+        {
+          h: '1. Best Trusted Job Portals in the GCC & Egypt',
+          ul: [
+            'Jadarat & Taqat: Saudi Arabia’s official national platforms for government and private-sector hiring.',
+            'LinkedIn: Top channel for corporate, tech, finance, engineering, and leadership roles across the GCC.',
+            'Indeed, Bayt, Tanqeeb & WUZZUF (Egypt): Broad coverage across SMEs, accounting, sales, and technical jobs.',
+            'Direct Company Career Portals: Applying directly eliminates middlemen and speeds up ATS screening.',
+          ],
+        },
+        {
+          h: '2. High-Demand & Future Careers Toward 2030',
+          ul: [
+            'Future-growth tracks: AI & Data Analytics, Cybersecurity, Cloud Engineering, Renewable Energy, FinTech, and Supply Chain.',
+            'Evergreen high-demand roles: Nursing & Healthcare, Accounting (IFRS/SOCPA), Civil/Electrical/Mechanical Engineering, Legal, HR, Hospitality, Aviation, and Logistics.',
+          ],
+        },
+        {
+          h: '3. Public Sector vs Private Sector & PPP Growth',
+          p: ['Public-sector roles offer strong stability and standardized governance, while private and semi-government mega-projects (NEOM, PIF companies, banks, tech) offer higher salary ceilings and performance-based progression.'],
+        },
+      ],
+    },
+  },
 ];
