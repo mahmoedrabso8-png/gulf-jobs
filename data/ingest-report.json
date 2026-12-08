@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T12:08:04.127Z",
+  "runAt": "2026-12-08T12:12:52.012Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -452,7 +452,7 @@
     {
       "source": "lever:aleph",
       "ok": true,
-      "fetched": 164,
+      "fetched": 163,
       "kept": 8,
       "error": ""
     },
@@ -489,11 +489,10 @@
     },
     {
       "source": "recruitee:lincolnksa",
-      "ok": true,
-      "fetched": 10,
+      "ok": false,
+      "fetched": 0,
       "kept": 0,
-      "error": "",
-      "old": 10
+      "error": "503 Service Unavailable"
     },
     {
       "source": "workable:advansys-esc-1",
