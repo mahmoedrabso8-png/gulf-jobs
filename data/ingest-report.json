@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T12:12:52.012Z",
+  "runAt": "2026-12-08T12:18:58.025Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -489,10 +489,11 @@
     },
     {
       "source": "recruitee:lincolnksa",
-      "ok": false,
-      "fetched": 0,
+      "ok": true,
+      "fetched": 10,
       "kept": 0,
-      "error": "503 Service Unavailable"
+      "error": "",
+      "old": 10
     },
     {
       "source": "workable:advansys-esc-1",
@@ -862,7 +863,7 @@
     {
       "source": "lever:trendyol",
       "ok": true,
-      "fetched": 34,
+      "fetched": 33,
       "kept": 6,
       "error": "",
       "junk": 3
@@ -1015,7 +1016,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 513,
+      "fetched": 514,
       "kept": 2,
       "error": ""
     },
