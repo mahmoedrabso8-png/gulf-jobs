@@ -465,7 +465,8 @@ const LEVELS = [[/\b(intern|internship|trainee)\b/i, 'تدريب'], [/\b(graduat
 const PAY_UNIT = { YEAR: 'سنويًا', MONTH: 'شهريًا', HOUR: 'بالساعة', WEEK: 'أسبوعيًا', DAY: 'يوميًا' };
 // مدة ظهور الإعلان: صاحب العمل لا يعلن موعد إغلاق، فنقول ذلك بصراحة بدل أن نقدّم نافذتنا كأنها موعده.
 function expiryNote(j) {
-  const declared = addDays(j.posted || TODAY, 60);
+  if (j.expires && /^\d{4}-\d{2}-\d{2}$/.test(j.expires)) return `صاحب العمل حدد موعد إغلاق التقديم: ${j.expires}.`;
+  const declared = j.reviewUntil || addDays(j.posted || TODAY, 60);
   return declared > TODAY
     ? 'صاحب العمل لم يحدد موعد إغلاق. نُبقي الإعلان ظاهرًا 60 يومًا من تاريخ النشر، ونمدّده ما دام لا يزال منشورًا عند صاحب العمل.'
     : 'صاحب العمل لم يحدد موعد إغلاق. نتحقق من الإعلان يوميًا على صفحة صاحب العمل، ويبقى ظاهرًا هنا ما دام منشورًا هناك.';
@@ -627,12 +628,6 @@ for (const j of jobs) {
     })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
-    // Real expiry: the ad's own 60-day window from the posting date, never recomputed from the build
-    // clock (it used to be max(posted+60, today+14), which pushed every ad's expiry forward on every
-    // build). An ad still listed by the source after that window is genuinely open, so it gets 30
-    // days from today's confirmation instead of being declared closed; that date only advances while
-    // the source still carries the ad, and it stops the moment the ad drops out of the feed.
-    validThrough: (addDays(j.posted || TODAY, 60) > TODAY ? addDays(j.posted || TODAY, 60) : addDays(TODAY, 30)) + 'T23:59:59+00:00',
     employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
     hiringOrganization: { '@type': 'Organization', name: j.company },
     jobLocation: {
@@ -642,6 +637,11 @@ for (const j of jobs) {
     url: jobUrl,
     directApply: false,
   };
+  // validThrough only when the source itself confirms an expiry (Greenhouse application_deadline,
+  // Recruitee close_at). Our own 60-day visibility window lives in data/jobs.json (reviewUntil) and
+  // never goes into the markup: it is not the employer's closing date. Google's JobPosting guidance
+  // is to omit validThrough when the expiry is unknown, which is the case for every ad we carry today.
+  if (j.expires && /^\d{4}-\d{2}-\d{2}$/.test(j.expires)) posting.validThrough = j.expires + 'T23:59:59+00:00';
   if (j.pay) posting.baseSalary = { '@type': 'MonetaryAmount', currency: j.pay.cur, value: j.pay.min === j.pay.max ? { '@type': 'QuantitativeValue', value: j.pay.min, unitText: j.pay.unit } : { '@type': 'QuantitativeValue', minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } };
   if (j.remote) {
     posting.jobLocationType = 'TELECOMMUTE';

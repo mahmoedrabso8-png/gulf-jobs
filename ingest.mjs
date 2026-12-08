@@ -106,6 +106,10 @@ function matchCategoryDesc(text = '') {
 // عمر الإعلان الأقصى بالأيام: الأقدم يُستبعد من القوائم والخريطة والصفحات
 const MAX_AGE_DAYS = 90;
 const ageDays = (d) => (d ? (Date.now() - new Date(d).getTime()) / 864e5 : 0);
+// نافذة الظهور الداخلية: بيانات لنا فقط، ولا تُنشر أبدًا كموعد إغلاق في الـ markup.
+const todayIso = new Date().toISOString().slice(0, 10);
+const addDaysIso = (iso, n) => { const d = new Date((iso || todayIso) + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+const reviewUntilOf = (posted) => { const w = addDaysIso(posted || todayIso, 60); return w > todayIso ? w : addDaysIso(todayIso, 30); };
 // عنوان يشير لمنطقة خارج الخليج بدون ذكر أي بلد خليجي = إعلان لا يخص الخليج
 const OTHER_REGION = /(north america|\busa\b|\bu\.s\.|united states|\bcanada\b|\beurope\b|\bemea\b(?!.*(uae|saudi))|\bapac\b|latam|\bindia\b|\bpakistan\b|\buk\b|united kingdom)/i;
 // إعلان عن بعد يطلب حق العمل أو أوراق التوظيف أو ساعات العمل الأمريكية = سوق أمريكي لا يخص الخليج
@@ -196,6 +200,7 @@ const adapters = {
       type: 'دوام كامل',
       remote: /remote/i.test(j.location?.name || ''),
       posted: (j.updated_at || '').slice(0, 10),
+      expires: String(j.application_deadline || '').slice(0, 10),
       applyUrl: j.absolute_url,
       paragraphs: toParagraphs(j.content),
       salary: '',
@@ -277,6 +282,7 @@ const adapters = {
       type: normType(j.employment_type, /remote/i.test(j.location || '')),
       remote: /remote/i.test(j.location || ''),
       posted: (j.created_at || '').slice(0, 10),
+      expires: String(j.close_at || '').slice(0, 10),
       applyUrl: j.careers_url || j.careers_apply_url,
       paragraphs: toParagraphs([j.description, ...(Array.isArray(j.requirements) ? j.requirements : [])].join('\n')),
       salary: '',
@@ -463,6 +469,8 @@ for (const src of sources) {
         addr: j.addr,
         pay: j.pay,
         posted: j.posted || '',
+        expires: j.expires || '',
+        reviewUntil: reviewUntilOf(j.posted),
         summary: pickSummary(paragraphs) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.',
         paragraphs: paragraphs.slice(0, 40),
         applyUrl: j.applyUrl,
