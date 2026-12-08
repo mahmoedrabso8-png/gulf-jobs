@@ -1,17 +1,17 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T12:46:44.295Z",
+  "generated_at": "2026-12-08T16:10:44.929Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 151,
+  "total_new": 158,
   "counts_by_country": {
-    "البحرين": 6,
-    "الإمارات": 108,
+    "البحرين": 4,
+    "الإمارات": 114,
     "عُمان": 3,
-    "السعودية": 15,
+    "السعودية": 22,
     "الكويت": 5,
-    "قطر": 5,
-    "عن بعد": 9
+    "قطر": 7,
+    "عن بعد": 3
   },
   "arabic_count": 8,
   "arabic_new_count": 0,
@@ -239,10 +239,10 @@
     },
     {
       "fresh": true,
-      "title": "General Accountant",
+      "title": "Commis I  (Butcher)",
       "title_ar": "",
-      "title_en": "General Accountant",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165922129.html",
+      "title_en": "Commis I  (Butcher)",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165987579.html",
       "country_slug": "qatar",
       "company": "AccorHotel",
       "country": "qatar",
@@ -251,8 +251,8 @@
       "city": "Doha, qa",
       "lang": "en",
       "posted": "2026-12-08",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165922129.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165922129"
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165987579.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165987579"
     },
     {
       "fresh": true,
@@ -322,20 +322,20 @@
     },
     {
       "fresh": true,
-      "title": "Civil Facilities Maintenance Engineer (Saudi Arabia)",
+      "title": "Beauty Account Management Senior Specialist",
       "title_ar": "",
-      "title_en": "Civil Facilities Maintenance Engineer (Saudi Arabia)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-80b0be4937.html",
+      "title_en": "Beauty Account Management Senior Specialist",
+      "link": "https://jobs.maelumatii.com/jobs/lever-trendyol-d82950dc-9ff4-4241-9169-013df92bcae3.html",
       "country_slug": "saudi",
-      "company": "Eram Talent",
+      "company": "Trendyol",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Thuwal, Saudi Arabia",
+      "city": "Riyadh",
       "lang": "en",
       "posted": "2026-12-08",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-80b0be4937.html",
-      "original_url": "https://apply.workable.com/j/80B0BE4937"
+      "url": "https://jobs.maelumatii.com/jobs/lever-trendyol-d82950dc-9ff4-4241-9169-013df92bcae3.html",
+      "original_url": "https://jobs.lever.co/trendyol/d82950dc-9ff4-4241-9169-013df92bcae3"
     },
     {
       "fresh": true,
