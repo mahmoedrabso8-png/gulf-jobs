@@ -554,13 +554,20 @@ function roleGuide(j) {
     <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
 }
 
-// ---- سياسة الفهرسة: لا نفهرس إلا الصفحات التي فيها محتوى كافٍ وحقائق مستخرجة ----
+// ---- سياسة الفهرسة: كل صفحة وظيفة مفهرسة ----
+// (8 Dec 2026, قرار أحمد) Every job page is a real posting from a real employer, so every page is
+// indexable and every job URL is listed in the sitemap. The board had been hiding 84% of its own
+// pages from Google: 1,158 of 1,383 carried noindex and only 202 URLs reached sitemap-jobs. The old
+// rule indexed a page only when a human had already translated 3+ ad lines into Arabic and 4+ facts
+// could be extracted, so it measured our own enrichment, not the ad: 1,000 of the 1,154 hidden pages
+// carried 1,500+ characters of the employer's text. Pages that are genuinely empty (a title and
+// nothing else) are counted and reported by the keeper, not hidden here.
 for (const j of jobs) {
-  const len = (j.paragraphs || []).join(' ').length;
+  const desc = (j.paragraphs || []).join(' ').replace(/\s+/g, ' ').trim();
   const facts = arSummary(j).filter(([k]) => k !== 'المستوى حسب العنوان').length + (eligibility(j).length ? 1 : 0);
-  j.facts = facts; j.arN = j.lang === 'ar' ? 99 : arLines(j).n; j.lowValue = j.thin || (j.lang === 'ar' ? len < 600 || facts < 2 : len < 1500 || facts < 4 || j.arN < 3);
-  // توسيع محسوب (Dec 4): إعلان إنجليزي طويل (3000+ حرف) بثلاث حقائق على الأقل، في دولة خليجية، ومنشور خلال 21 يومًا
-  if (j.lowValue && !j.thin && j.lang !== 'ar' && len >= 3000 && facts >= 3 && j.country && j.country !== 'عن بعد' && j.posted && (Date.parse(TODAY) - Date.parse(j.posted)) <= 21 * 86400000) j.lowValue = false;
+  j.facts = facts; j.arN = j.lang === 'ar' ? 99 : arLines(j).n;
+  j.descLen = desc.length;
+  j.lowValue = false;
 }
 
 // ---------- صفحات الوظائف ----------
@@ -599,7 +606,12 @@ for (const j of jobs) {
     })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
-    validThrough: [addDays(j.posted || TODAY, 60), addDays(TODAY, 14)].sort().pop() + 'T23:59:59+00:00',
+    // Real expiry: the ad's own 60-day window from the posting date, never recomputed from the build
+    // clock (it used to be max(posted+60, today+14), which pushed every ad's expiry forward on every
+    // build). An ad still listed by the source after that window is genuinely open, so it gets 30
+    // days from today's confirmation instead of being declared closed; that date only advances while
+    // the source still carries the ad, and it stops the moment the ad drops out of the feed.
+    validThrough: (addDays(j.posted || TODAY, 60) > TODAY ? addDays(j.posted || TODAY, 60) : addDays(TODAY, 30)) + 'T23:59:59+00:00',
     employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
     hiringOrganization: { '@type': 'Organization', name: j.company },
     jobLocation: {
@@ -1586,7 +1598,7 @@ const jobMaps = [];
 for (let i = 0; i * JOBS_PER_MAP < sitemapJobs.length; i++) {
   const name = `sitemap-jobs-${i + 1}.xml`;
   jobMaps.push(name);
-  fs.writeFileSync(path.join(OUT, name), urlset(sitemapJobs.slice(i * JOBS_PER_MAP, (i + 1) * JOBS_PER_MAP).map((j) => [`${site.baseUrl}/jobs/${j.id}.html`, j.posted || TODAY])));
+  fs.writeFileSync(path.join(OUT, name), urlset(sitemapJobs.slice(i * JOBS_PER_MAP, (i + 1) * JOBS_PER_MAP).map((j) => [`${site.baseUrl}/jobs/${j.id}`, j.posted || TODAY])));
 }
 const maps = ['sitemap-pages.xml', ...jobMaps];
 fs.writeFileSync(
