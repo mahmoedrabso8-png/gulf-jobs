@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T11:23:06.003Z",
+  "runAt": "2026-12-08T12:08:04.127Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -267,8 +267,8 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 77,
-      "kept": 35,
+      "fetched": 78,
+      "kept": 36,
       "error": "",
       "old": 5
     },
@@ -514,8 +514,8 @@
     {
       "source": "lever:zeeco",
       "ok": true,
-      "fetched": 108,
-      "kept": 0,
+      "fetched": 109,
+      "kept": 1,
       "error": "",
       "old": 8
     },
@@ -578,7 +578,7 @@
       "source": "smartrecruiters:EgisGroup",
       "ok": true,
       "fetched": 200,
-      "kept": 15,
+      "kept": 17,
       "error": "",
       "junk": 3
     },
@@ -625,7 +625,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 42,
+      "kept": 38,
       "error": "",
       "dup": 3
     },
@@ -747,8 +747,8 @@
     {
       "source": "workable:aubh",
       "ok": true,
-      "fetched": 6,
-      "kept": 4,
+      "fetched": 9,
+      "kept": 7,
       "error": "",
       "old": 2
     },
@@ -879,7 +879,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 432,
+      "fetched": 433,
       "kept": 1,
       "error": ""
     },
@@ -1016,7 +1016,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 514,
+      "fetched": 513,
       "kept": 2,
       "error": ""
     },
@@ -1204,7 +1204,7 @@
     {
       "source": "workable:eramtalent-1",
       "ok": true,
-      "fetched": 1400,
+      "fetched": 1398,
       "kept": 117,
       "error": "",
       "old": 907,
@@ -1222,10 +1222,10 @@
     {
       "source": "workable:searchplus-hr-4",
       "ok": true,
-      "fetched": 256,
-      "kept": 97,
+      "fetched": 253,
+      "kept": 96,
       "error": "",
-      "junk": 28,
+      "junk": 27,
       "old": 17
     },
     {
@@ -1285,7 +1285,7 @@
       "source": "jobicy:emea",
       "ok": true,
       "fetched": 50,
-      "kept": 11,
+      "kept": 10,
       "error": ""
     },
     {
@@ -1340,14 +1340,14 @@
       "junk": 1
     }
   ],
-  "jobs": 1395,
+  "jobs": 1396,
   "byCountry": {
-    "الإمارات": 788,
+    "الإمارات": 790,
     "الكويت": 33,
-    "السعودية": 449,
+    "السعودية": 447,
     "عُمان": 16,
-    "قطر": 31,
-    "البحرين": 48
+    "قطر": 30,
+    "البحرين": 51
   },
   "alerts": [
     {
