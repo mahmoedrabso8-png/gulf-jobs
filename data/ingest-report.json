@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T12:18:58.025Z",
+  "runAt": "2026-12-08T12:26:00.963Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -400,8 +400,8 @@
     {
       "source": "workable:driven-properties-1",
       "ok": true,
-      "fetched": 12,
-      "kept": 8,
+      "fetched": 13,
+      "kept": 9,
       "error": "",
       "old": 4
     },
@@ -625,7 +625,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 38,
+      "kept": 36,
       "error": "",
       "dup": 3
     },
@@ -1340,11 +1340,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1396,
+  "jobs": 1395,
   "byCountry": {
-    "الإمارات": 790,
+    "الإمارات": 791,
     "الكويت": 33,
-    "السعودية": 447,
+    "السعودية": 445,
     "عُمان": 16,
     "قطر": 30,
     "البحرين": 51
