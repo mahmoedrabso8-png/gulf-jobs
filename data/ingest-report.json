@@ -1,11 +1,11 @@
 {
-  "runAt": "2026-12-08T07:21:12.459Z",
+  "runAt": "2026-12-08T07:43:15.998Z",
   "sources": [
     {
       "source": "greenhouse:careem",
       "ok": true,
-      "fetched": 9,
-      "kept": 5,
+      "fetched": 8,
+      "kept": 4,
       "error": ""
     },
     {
@@ -276,9 +276,9 @@
       "source": "recruitee:palazzoversacedubai",
       "ok": true,
       "fetched": 44,
-      "kept": 33,
+      "kept": 35,
       "error": "",
-      "old": 11
+      "old": 9
     },
     {
       "source": "workable:sihamco",
@@ -316,8 +316,8 @@
     {
       "source": "ashby:analog",
       "ok": true,
-      "fetched": 27,
-      "kept": 25,
+      "fetched": 28,
+      "kept": 26,
       "error": ""
     },
     {
@@ -416,8 +416,9 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 20,
-      "error": ""
+      "kept": 19,
+      "error": "",
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -531,7 +532,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 23,
+      "kept": 26,
       "error": "",
       "junk": 2
     },
@@ -840,7 +841,7 @@
     {
       "source": "lever:ajax",
       "ok": true,
-      "fetched": 187,
+      "fetched": 188,
       "kept": 3,
       "error": "",
       "junk": 9
@@ -886,7 +887,7 @@
     {
       "source": "greenhouse:sentinellabs",
       "ok": true,
-      "fetched": 213,
+      "fetched": 212,
       "kept": 1,
       "error": ""
     },
@@ -1340,12 +1341,12 @@
       "junk": 1
     }
   ],
-  "jobs": 1385,
+  "jobs": 1389,
   "byCountry": {
     "الإمارات": 782,
-    "الكويت": 29,
-    "السعودية": 445,
-    "عُمان": 15,
+    "الكويت": 30,
+    "السعودية": 446,
+    "عُمان": 17,
     "قطر": 32,
     "البحرين": 49
   },
