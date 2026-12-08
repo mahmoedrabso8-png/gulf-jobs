@@ -465,6 +465,7 @@ const LEVELS = [[/\b(intern|internship|trainee)\b/i, 'تدريب'], [/\b(graduat
 const PAY_UNIT = { YEAR: 'سنويًا', MONTH: 'شهريًا', HOUR: 'بالساعة', WEEK: 'أسبوعيًا', DAY: 'يوميًا' };
 // مدة ظهور الإعلان: صاحب العمل لا يعلن موعد إغلاق، فنقول ذلك بصراحة بدل أن نقدّم نافذتنا كأنها موعده.
 function expiryNote(j) {
+  if (j.closed) return 'أغلقت الجهة المعلنة التقديم على هذه الوظيفة. الصفحة باقية للاطلاع، لكن التقديم مغلق.';
   if (j.expires && /^\d{4}-\d{2}-\d{2}$/.test(j.expires)) return `صاحب العمل حدد موعد إغلاق التقديم: ${j.expires}.`;
   const declared = j.reviewUntil || addDays(j.posted || TODAY, 60);
   return declared > TODAY
@@ -659,7 +660,7 @@ for (const j of jobs) {
     ],
   };
   const realDesc = paras.join(' ').length >= 200;
-  const jsonld = realDesc ? [posting, crumbs] : [crumbs];
+  const jsonld = (realDesc && !j.closed) ? [posting, crumbs] : [crumbs];
 
   const body = `
 <main>
@@ -739,7 +740,7 @@ for (const j of jobs) {
             <div><dt>التخصص</dt><dd>${esc(catName(j.category))}</dd></div>
             <div><dt>الراتب</dt><dd>${esc(j.salary || 'حسب الإعلان')}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
-            <div><dt>مدة ظهور الإعلان</dt><dd>${esc(expiryNote(j))}</dd></div>
+            <div><dt>${j.closed ? 'حالة الإعلان' : 'مدة ظهور الإعلان'}</dt><dd>${esc(expiryNote(j))}</dd></div>
           </dl>
           <a class="btn btn--block" style="margin-top:14px" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a>
         </div>
