@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T06:44:28.985Z",
+  "runAt": "2026-12-08T06:49:35.820Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1214,8 +1214,8 @@
     {
       "source": "workable:nass",
       "ok": true,
-      "fetched": 49,
-      "kept": 37,
+      "fetched": 47,
+      "kept": 35,
       "error": "",
       "old": 11,
       "dup": 1
@@ -1293,9 +1293,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 0,
+      "kept": 3,
       "error": "",
-      "junk": 8
+      "junk": 1
     },
     {
       "source": "workable:gathern",
@@ -1341,14 +1341,14 @@
       "junk": 1
     }
   ],
-  "jobs": 1373,
+  "jobs": 1374,
   "byCountry": {
-    "الإمارات": 772,
+    "الإمارات": 776,
     "الكويت": 28,
-    "السعودية": 444,
+    "السعودية": 443,
     "عُمان": 14,
     "قطر": 32,
-    "البحرين": 50
+    "البحرين": 48
   },
   "alerts": [
     {
