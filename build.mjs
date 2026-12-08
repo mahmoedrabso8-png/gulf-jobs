@@ -463,6 +463,14 @@ const SKILLS = ['Excel', 'SQL', 'Python', 'Java', 'JavaScript', 'TypeScript', 'R
 const skillRe = (k) => new RegExp('(^|[^A-Za-z0-9+#.])' + k.replace(/[.+]/g, '\\$&') + '(?![A-Za-z0-9+#])', k === 'Go' ? '' : 'i');
 const LEVELS = [[/\b(intern|internship|trainee)\b/i, 'تدريب'], [/\b(graduate|junior|entry)\b/i, 'مبتدئ / خريج جديد'], [/\b(head of|director|vp|vice president|chief)\b/i, 'إدارة عليا'], [/\b(manager|lead|principal|supervisor)\b/i, 'إشراف / إدارة'], [/\bsenior\b/i, 'خبرة متقدمة (Senior)']];
 const PAY_UNIT = { YEAR: 'سنويًا', MONTH: 'شهريًا', HOUR: 'بالساعة', WEEK: 'أسبوعيًا', DAY: 'يوميًا' };
+// مدة ظهور الإعلان: صاحب العمل لا يعلن موعد إغلاق، فنقول ذلك بصراحة بدل أن نقدّم نافذتنا كأنها موعده.
+function expiryNote(j) {
+  const declared = addDays(j.posted || TODAY, 60);
+  return declared > TODAY
+    ? 'صاحب العمل لم يحدد موعد إغلاق. نُبقي الإعلان ظاهرًا 60 يومًا من تاريخ النشر، ونمدّده ما دام لا يزال منشورًا عند صاحب العمل.'
+    : 'صاحب العمل لم يحدد موعد إغلاق. نتحقق من الإعلان يوميًا على صفحة صاحب العمل، ويبقى ظاهرًا هنا ما دام منشورًا هناك.';
+}
+
 function arSummary(j) {
   const text = (j.paragraphs || []).join('\n');
   const out = [];
@@ -569,7 +577,6 @@ for (const j of jobs) {
   j.descLen = desc.length;
   j.lowValue = false;
 }
-
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
@@ -718,6 +725,7 @@ for (const j of jobs) {
             <div><dt>التخصص</dt><dd>${esc(catName(j.category))}</dd></div>
             <div><dt>الراتب</dt><dd>${esc(j.salary || 'حسب الإعلان')}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
+            <div><dt>مدة ظهور الإعلان</dt><dd>${esc(expiryNote(j))}</dd></div>
           </dl>
           <a class="btn btn--block" style="margin-top:14px" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a>
         </div>
