@@ -1,16 +1,16 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T07:03:09.049Z",
+  "generated_at": "2026-12-08T07:06:37.173Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 144,
+  "total_new": 145,
   "counts_by_country": {
     "الإمارات": 96,
     "السعودية": 15,
     "عن بعد": 22,
+    "البحرين": 3,
     "عُمان": 1,
-    "قطر": 8,
-    "البحرين": 2
+    "قطر": 8
   },
   "arabic_count": 8,
   "arabic_new_count": 0,
@@ -202,6 +202,23 @@
     },
     {
       "fresh": true,
+      "title": "Sales Executive",
+      "title_ar": "",
+      "title_en": "Sales Executive",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165913739.html",
+      "country_slug": "bahrain",
+      "company": "AccorHotel",
+      "country": "bahrain",
+      "country_ar": "البحرين",
+      "countryCode": "BH",
+      "city": "Manama, bh",
+      "lang": "en",
+      "posted": "2026-12-08",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165913739.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165913739"
+    },
+    {
+      "fresh": true,
       "title": "Senior Account Manager – FinTech",
       "title_ar": "",
       "title_en": "Senior Account Manager – FinTech",
@@ -233,23 +250,6 @@
       "posted": "2026-12-07",
       "url": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000165687289.html",
       "original_url": "https://jobs.smartrecruiters.com/DeliveryHero/744000165687289"
-    },
-    {
-      "fresh": true,
-      "title": "Hotel Manager",
-      "title_ar": "",
-      "title_en": "Hotel Manager",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165772085.html",
-      "country_slug": "bahrain",
-      "company": "AccorHotel",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Manama, bh",
-      "lang": "en",
-      "posted": "2026-12-07",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165772085.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165772085"
     },
     {
       "fresh": true,
@@ -302,6 +302,23 @@
     },
     {
       "fresh": true,
+      "title": "Hotel Manager",
+      "title_ar": "",
+      "title_en": "Hotel Manager",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165772085.html",
+      "country_slug": "bahrain",
+      "company": "AccorHotel",
+      "country": "bahrain",
+      "country_ar": "البحرين",
+      "countryCode": "BH",
+      "city": "Manama, bh",
+      "lang": "en",
+      "posted": "2026-12-07",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165772085.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165772085"
+    },
+    {
+      "fresh": true,
       "title": "Housekeeping Supervisor",
       "title_ar": "",
       "title_en": "Housekeeping Supervisor",
@@ -316,23 +333,6 @@
       "posted": "2026-12-07",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165701609.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165701609"
-    },
-    {
-      "fresh": true,
-      "title": "Sales Manager",
-      "title_ar": "",
-      "title_en": "Sales Manager",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165744579.html",
-      "country_slug": "bahrain",
-      "company": "AccorHotel",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Manama, bh",
-      "lang": "en",
-      "posted": "2026-12-07",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000165744579.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000165744579"
     },
     {
       "fresh": true,
