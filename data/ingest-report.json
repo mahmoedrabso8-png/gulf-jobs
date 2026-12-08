@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T20:27:40.480Z",
+  "runAt": "2026-12-08T23:49:40.513Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -11,7 +11,7 @@
     {
       "source": "greenhouse:deliveroo",
       "ok": true,
-      "fetched": 191,
+      "fetched": 192,
       "kept": 19,
       "error": "",
       "dup": 1
@@ -308,7 +308,7 @@
     {
       "source": "workable:robusta",
       "ok": true,
-      "fetched": 87,
+      "fetched": 86,
       "kept": 19,
       "error": "",
       "old": 9
@@ -346,7 +346,7 @@
     {
       "source": "ashby:uipath",
       "ok": true,
-      "fetched": 115,
+      "fetched": 116,
       "kept": 2,
       "error": "",
       "old": 1
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2614,
+      "fetched": 2627,
       "kept": 11,
       "error": ""
     },
@@ -416,7 +416,7 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 20,
+      "kept": 21,
       "error": ""
     },
     {
@@ -506,7 +506,7 @@
     {
       "source": "lever:pingwind",
       "ok": true,
-      "fetched": 79,
+      "fetched": 80,
       "kept": 0,
       "error": "",
       "old": 9
@@ -608,7 +608,7 @@
     {
       "source": "ashby:cognition",
       "ok": true,
-      "fetched": 126,
+      "fetched": 129,
       "kept": 5,
       "error": "",
       "old": 1
@@ -647,7 +647,7 @@
     {
       "source": "ashby:brainco",
       "ok": true,
-      "fetched": 42,
+      "fetched": 41,
       "kept": 2,
       "error": "",
       "old": 5
@@ -678,17 +678,17 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 737,
+      "fetched": 738,
       "kept": 0,
       "error": ""
     },
     {
       "source": "ashby:Cohere",
       "ok": true,
-      "fetched": 110,
+      "fetched": 108,
       "kept": 2,
       "error": "",
-      "old": 5
+      "old": 4
     },
     {
       "source": "ashby:checkout.com",
@@ -700,7 +700,7 @@
     {
       "source": "ashby:mistral.ai",
       "ok": true,
-      "fetched": 286,
+      "fetched": 287,
       "kept": 4,
       "error": "",
       "old": 2
@@ -778,8 +778,8 @@
     {
       "source": "ashby:harmattan-ai",
       "ok": true,
-      "fetched": 206,
-      "kept": 4,
+      "fetched": 207,
+      "kept": 5,
       "error": "",
       "junk": 1,
       "old": 1
@@ -879,7 +879,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 434,
+      "fetched": 433,
       "kept": 1,
       "error": ""
     },
@@ -994,7 +994,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 448,
+      "fetched": 450,
       "kept": 3,
       "error": ""
     },
@@ -1285,16 +1285,16 @@
       "source": "jobicy:emea",
       "ok": true,
       "fetched": 50,
-      "kept": 2,
+      "kept": 1,
       "error": ""
     },
     {
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 1,
+      "kept": 0,
       "error": "",
-      "junk": 3
+      "junk": 5
     },
     {
       "source": "workable:gathern",
@@ -1313,28 +1313,28 @@
     {
       "source": "greenhouse:binance",
       "ok": true,
-      "fetched": 225,
+      "fetched": 224,
       "kept": 51,
       "error": ""
     },
     {
       "source": "greenhouse:okx",
       "ok": true,
-      "fetched": 407,
+      "fetched": 405,
       "kept": 2,
       "error": ""
     },
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 395,
+      "fetched": 394,
       "kept": 4,
       "error": ""
     },
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 883,
+      "fetched": 879,
       "kept": 3,
       "error": "",
       "junk": 1
@@ -1344,7 +1344,7 @@
   "byCountry": {
     "الإمارات": 775,
     "الكويت": 33,
-    "السعودية": 447,
+    "السعودية": 448,
     "عُمان": 16,
     "قطر": 32,
     "البحرين": 51
