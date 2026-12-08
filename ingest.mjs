@@ -66,9 +66,46 @@ function pickSummary(paras) {
   return shortText(useful.length ? useful.slice(0, 3) : paras);
 }
 
+// ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
+// جملة كاملة، ونقطعه عند جملة إذا كانت الفقرة نفسها أطول من الحد. لا نقطع في منتصف جملة أبدًا.
+function sentenceCut(t, max = 220) {
+  const s = String(t || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const parts = (s.match(/[^.!?؟]+[.!?؟]+["'”’)\]]*\s*/g) || []).map((x) => x.trim());
+  let out = '';
+  for (const p of parts) {
+    const next = out ? out + ' ' + p : p;
+    if (next.length > max && out) break;
+    out = next;
+    if (out.length >= 100) break;
+  }
+  if (out.length >= 40 && out.length <= max + 140) return out;
+  return '';
+}
+const TERM = /[.!?؟]["'”’)\]]?$/;
+function summaryFrom(paras, max = 220) {
+  const ps = (paras || []).map((p) => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (!ps.length) return '';
+  if (ps[0].length > max) return sentenceCut(ps[0], max);
+  let out = '';
+  for (const p of ps) {
+    const next = out ? out + ' ' + p : p;
+    if (next.length > max && out) break;
+    out = next;
+    if (out.length >= 100 && TERM.test(out)) break;
+    if (out.length > max + 140) break;
+  }
+  if (/\.(jpe?g|png|gif|webp)\]?$|user-content\/|\]\(/.test(out)) return ''; // بقايا صورة/ماركداون لا تصلح ملخصًا
+  if (out.length >= 40 && !TERM.test(out)) {
+    // نص كامل لكن صاحبه لم يضع نقطة (نقاط قائمة غالبًا): نُنهيه بنقطة حتى لا يبدو مقطوعًا
+    if (/[:：]$/.test(out)) out = out.replace(/[:：]$/, '.');
+    else { out = out.replace(/[,،;؛]+$/, ''); if (/[\p{L}\p{N})\]]$/u.test(out)) out += '.'; }
+  }
+  return out.length >= 40 ? out : '';
+}
+
 function shortText(paras, max = 220) {
-  const t = paras.join(' ').replace(/\s+/g, ' ').trim();
-  return t.length > max ? t.slice(0, max).replace(/[\s,;:.،-]+$/, '') + '…' : t;
+  return summaryFrom(paras, max);
 }
 
 function matchCountry(locationText = '') {

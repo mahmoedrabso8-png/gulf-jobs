@@ -9,6 +9,44 @@ const OUT = path.join(ROOT, 'docs');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
 const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+// ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
+// جملة كاملة، ونقطعه عند جملة إذا كانت الفقرة نفسها أطول من الحد. لا نقطع في منتصف جملة أبدًا.
+function sentenceCut(t, max = 220) {
+  const s = String(t || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const parts = (s.match(/[^.!?؟]+[.!?؟]+["'”’)\]]*\s*/g) || []).map((x) => x.trim());
+  let out = '';
+  for (const p of parts) {
+    const next = out ? out + ' ' + p : p;
+    if (next.length > max && out) break;
+    out = next;
+    if (out.length >= 100) break;
+  }
+  if (out.length >= 40 && out.length <= max + 140) return out;
+  return '';
+}
+const TERM = /[.!?؟]["'”’)\]]?$/;
+function summaryFrom(paras, max = 220) {
+  const ps = (paras || []).map((p) => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
+  if (!ps.length) return '';
+  if (ps[0].length > max) return sentenceCut(ps[0], max);
+  let out = '';
+  for (const p of ps) {
+    const next = out ? out + ' ' + p : p;
+    if (next.length > max && out) break;
+    out = next;
+    if (out.length >= 100 && TERM.test(out)) break;
+    if (out.length > max + 140) break;
+  }
+  if (/\.(jpe?g|png|gif|webp)\]?$|user-content\/|\]\(/.test(out)) return ''; // بقايا صورة/ماركداون لا تصلح ملخصًا
+  if (out.length >= 40 && !TERM.test(out)) {
+    // نص كامل لكن صاحبه لم يضع نقطة (نقاط قائمة غالبًا): نُنهيه بنقطة حتى لا يبدو مقطوعًا
+    if (/[:：]$/.test(out)) out = out.replace(/[:：]$/, '.');
+    else { out = out.replace(/[,،;؛]+$/, ''); if (/[\p{L}\p{N})\]]$/u.test(out)) out += '.'; }
+  }
+  return out.length >= 40 ? out : '';
+}
+
 // ملخص البطاقة: نتجاوز فقرات تعريف صاحب العمل المكررة بين إعلانات عدة
 {
   const key = (p) => p.toLowerCase().replace(/\s+/g, ' ').trim().slice(0, 120);
@@ -17,7 +55,7 @@ const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
   for (const j of jobs) {
     const ps = (j.paragraphs || []).map((p) => p.replace(/^[•\-*\s]+/, '').trim()).filter((p) => p.length > 60 && freq.get(key(p)) < 2);
     const t = ps.slice(0, 2).join(' ').replace(/\s+/g, ' ');
-    j.summary = t ? (t.length > 220 ? t.slice(0, 220).replace(/[\s,;:.،-]+$/, '') + '…' : t) : 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.';
+    j.summary = summaryFrom(ps.slice(0, 3), 220) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.';
   }
 }
 // Titles are shown exactly as the employer published them. No machine translation: a mangled
@@ -277,6 +315,7 @@ function card(j, rel = '') {
     ${showSum ? `<p class="job-card__summary" dir="auto">${esc(j.summary)}</p>` : ''}
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
+      <span class="tag" data-lang-tag>${j.lang === 'ar' ? 'عربي' : 'إنجليزي'}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
       ${j.country && j.country !== j.type ? `<span class="tag">${esc(j.country)}</span>` : ''}
       ${agency ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}
