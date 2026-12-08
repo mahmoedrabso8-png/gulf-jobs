@@ -659,7 +659,10 @@ for (const j of jobs) {
       { '@type': 'ListItem', position: cslug ? 3 : 2, name: j.title, item: jobUrl },
     ],
   };
-  const realDesc = paras.join(' ').length >= 200;
+  // قرار 8 ديسمبر: أي صفحة تحمل نص إعلان صاحب العمل تُصدر JobPosting. كان الشرط 200 حرف، وهو
+  // عتبة من عندنا لا من الإعلان، فمنعت الكتلة عن صفحات تحمل نص صاحب العمل فعلاً. الشرط الآن
+  // وجود نص للإعلان أصلاً (40 حرفًا بعد التنظيف)؛ الصفحة التي لا نص لها لا تدّعي وظيفة.
+  const realDesc = paras.join(' ').replace(/\s+/g, ' ').trim().length >= 40;
   const jsonld = (realDesc && !j.closed) ? [posting, crumbs] : [crumbs];
 
   const body = `
