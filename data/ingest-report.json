@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T12:30:52.132Z",
+  "runAt": "2026-12-08T12:44:12.547Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -267,7 +267,7 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 78,
+      "fetched": 79,
       "kept": 36,
       "error": "",
       "old": 5
@@ -452,7 +452,7 @@
     {
       "source": "lever:aleph",
       "ok": true,
-      "fetched": 163,
+      "fetched": 164,
       "kept": 8,
       "error": ""
     },
@@ -570,8 +570,8 @@
     {
       "source": "recruitee:fundamentalhospitality",
       "ok": true,
-      "fetched": 27,
-      "kept": 10,
+      "fetched": 26,
+      "kept": 9,
       "error": ""
     },
     {
@@ -625,7 +625,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 36,
+      "kept": 35,
       "error": "",
       "dup": 3
     },
@@ -1340,11 +1340,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1395,
+  "jobs": 1393,
   "byCountry": {
-    "الإمارات": 791,
+    "الإمارات": 790,
     "الكويت": 33,
-    "السعودية": 445,
+    "السعودية": 444,
     "عُمان": 16,
     "قطر": 30,
     "البحرين": 51
