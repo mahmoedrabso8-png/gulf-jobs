@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T06:49:35.820Z",
+  "runAt": "2026-12-08T06:54:52.089Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -626,7 +626,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 40,
+      "kept": 41,
       "error": "",
       "dup": 1
     },
@@ -810,8 +810,8 @@
     {
       "source": "recruitee:lenskartcareers",
       "ok": true,
-      "fetched": 86,
-      "kept": 0,
+      "fetched": 88,
+      "kept": 2,
       "error": "",
       "old": 3
     },
@@ -1214,8 +1214,8 @@
     {
       "source": "workable:nass",
       "ok": true,
-      "fetched": 47,
-      "kept": 35,
+      "fetched": 48,
+      "kept": 36,
       "error": "",
       "old": 11,
       "dup": 1
@@ -1341,11 +1341,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1374,
+  "jobs": 1378,
   "byCountry": {
-    "الإمارات": 776,
+    "الإمارات": 778,
     "الكويت": 28,
-    "السعودية": 443,
+    "السعودية": 445,
     "عُمان": 14,
     "قطر": 32,
     "البحرين": 48
