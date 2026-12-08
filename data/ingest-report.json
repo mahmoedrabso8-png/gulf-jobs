@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-08T16:07:35.654Z",
+  "runAt": "2026-12-08T16:20:43.506Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -11,7 +11,7 @@
     {
       "source": "greenhouse:deliveroo",
       "ok": true,
-      "fetched": 190,
+      "fetched": 191,
       "kept": 19,
       "error": "",
       "dup": 1
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2607,
+      "fetched": 2613,
       "kept": 11,
       "error": ""
     },
@@ -416,7 +416,7 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 22,
+      "kept": 21,
       "error": ""
     },
     {
@@ -678,7 +678,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 738,
+      "fetched": 740,
       "kept": 0,
       "error": ""
     },
@@ -834,7 +834,7 @@
       "source": "smartrecruiters:sapitbusinesssysteme",
       "ok": true,
       "fetched": 200,
-      "kept": 3,
+      "kept": 4,
       "error": ""
     },
     {
@@ -994,7 +994,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 445,
+      "fetched": 446,
       "kept": 3,
       "error": ""
     },
@@ -1327,7 +1327,7 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 392,
+      "fetched": 393,
       "kept": 4,
       "error": ""
     },
@@ -1342,9 +1342,9 @@
   ],
   "jobs": 1391,
   "byCountry": {
-    "الإمارات": 793,
+    "الإمارات": 792,
     "الكويت": 33,
-    "السعودية": 445,
+    "السعودية": 446,
     "عُمان": 16,
     "قطر": 32,
     "البحرين": 49
