@@ -15,7 +15,7 @@
   "slug": "sales",
   "label": "مبيعات",
   "url": "https://jobs.maelumatii.com/category/sales.html",
-  "jobs": 132
+  "jobs": 133
  },
  {
   "slug": "marketing",
@@ -27,7 +27,7 @@
   "slug": "finance",
   "label": "محاسبة ومالية",
   "url": "https://jobs.maelumatii.com/category/finance.html",
-  "jobs": 105
+  "jobs": 106
  },
  {
   "slug": "design",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 196
+  "jobs": 195
  }
 ]

@@ -1,13 +1,14 @@
 {
   "date": "2026-12-08",
-  "generated_at": "2026-12-08T06:58:09.636Z",
+  "generated_at": "2026-12-08T07:03:09.049Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 143,
+  "total_new": 144,
   "counts_by_country": {
     "الإمارات": 96,
     "السعودية": 15,
     "عن بعد": 22,
+    "عُمان": 1,
     "قطر": 8,
     "البحرين": 2
   },
@@ -201,6 +202,23 @@
     },
     {
       "fresh": true,
+      "title": "Senior Account Manager – FinTech",
+      "title_ar": "",
+      "title_en": "Senior Account Manager – FinTech",
+      "link": "https://jobs.maelumatii.com/jobs/sr-ghobashgroup-744000165913539.html",
+      "country_slug": "oman",
+      "company": "GhobashGroup",
+      "country": "oman",
+      "country_ar": "عُمان",
+      "countryCode": "OM",
+      "city": "Muscat, om",
+      "lang": "en",
+      "posted": "2026-12-08",
+      "url": "https://jobs.maelumatii.com/jobs/sr-ghobashgroup-744000165913539.html",
+      "original_url": "https://jobs.smartrecruiters.com/GhobashGroup/744000165913539"
+    },
+    {
+      "fresh": true,
       "title": "Director Sales",
       "title_ar": "",
       "title_en": "Director Sales",
@@ -332,23 +350,6 @@
       "posted": "2026-12-08",
       "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mercor-jobs-audio-engineer-fully-remote-upto-15-hr-6652492898.html",
       "original_url": "https://himalayas.app/companies/mercor/jobs/audio-engineer-fully-remote-upto-15-hr-6652492898?utm_source=api"
-    },
-    {
-      "fresh": true,
-      "title": "Oracle ERP Sales Associate | Saudi Nationals Only",
-      "title_ar": "",
-      "title_en": "Oracle ERP Sales Associate | Saudi Nationals Only",
-      "link": "https://jobs.maelumatii.com/jobs/sr-btranz-744000165908929.html",
-      "country_slug": "saudi",
-      "company": "BTranz",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Riyadh, sa",
-      "lang": "en",
-      "posted": "2026-12-08",
-      "url": "https://jobs.maelumatii.com/jobs/sr-btranz-744000165908929.html",
-      "original_url": "https://jobs.smartrecruiters.com/BTranz/744000165908929"
     }
   ]
 }
