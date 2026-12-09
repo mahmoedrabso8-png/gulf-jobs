@@ -1,15 +1,15 @@
 {
   "date": "2026-12-09",
-  "generated_at": "2026-12-09T16:08:45.260Z",
+  "generated_at": "2026-12-09T20:18:02.516Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 179,
+  "total_new": 149,
   "counts_by_country": {
     "البحرين": 5,
     "قطر": 5,
-    "الإمارات": 144,
-    "السعودية": 21,
-    "عن بعد": 4
+    "الإمارات": 123,
+    "السعودية": 14,
+    "عن بعد": 2
   },
   "arabic_count": 8,
   "arabic_new_count": 0,
@@ -220,18 +220,18 @@
     },
     {
       "fresh": true,
-      "title": "Industrial Parts and Quoting Specialist",
+      "title": "Member of Technical Staff, Vulnerability Researcher",
       "title_ar": "",
-      "title_en": "Industrial Parts and Quoting Specialist",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-industrial-parts-and-quoting-specialist.html",
+      "title_en": "Member of Technical Staff, Vulnerability Researcher",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-member-of-technical-staff-vulnerability-researcher.html",
       "company": "micro1",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Worldwide",
       "lang": "en",
       "posted": "2026-12-09",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-industrial-parts-and-quoting-specialist.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/industrial-parts-and-quoting-specialist?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-member-of-technical-staff-vulnerability-researcher.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/member-of-technical-staff-vulnerability-researcher?utm_source=api"
     },
     {
       "fresh": true,
@@ -303,18 +303,18 @@
     },
     {
       "fresh": true,
-      "title": "Loading Supervisor and Cargo Inspector",
+      "title": "Senior Designer",
       "title_ar": "",
-      "title_en": "Loading Supervisor and Cargo Inspector",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-loading-supervisor-and-cargo-inspector.html",
+      "title_en": "Senior Designer",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-senior-designer.html",
       "company": "micro1",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Worldwide",
       "lang": "en",
       "posted": "2026-12-09",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-loading-supervisor-and-cargo-inspector.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/loading-supervisor-and-cargo-inspector?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-senior-designer.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/senior-designer?utm_source=api"
     },
     {
       "fresh": true,
