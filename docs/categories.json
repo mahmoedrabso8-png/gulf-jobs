@@ -27,7 +27,7 @@
   "slug": "finance",
   "label": "محاسبة ومالية",
   "url": "https://jobs.maelumatii.com/category/finance.html",
-  "jobs": 106
+  "jobs": 107
  },
  {
   "slug": "design",
@@ -57,7 +57,7 @@
   "slug": "hospitality",
   "label": "ضيافة وفنادق",
   "url": "https://jobs.maelumatii.com/category/hospitality.html",
-  "jobs": 82
+  "jobs": 77
  },
  {
   "slug": "admin",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 195
+  "jobs": 194
  }
 ]

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-09T20:14:50.645Z",
+  "runAt": "2026-12-09T20:58:47.693Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2641,
+      "fetched": 2643,
       "kept": 11,
       "error": ""
     },
@@ -531,9 +531,9 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 39,
+      "kept": 34,
       "error": "",
-      "dup": 3
+      "dup": 2
     },
     {
       "source": "smartrecruiters:BESIX",
@@ -627,7 +627,7 @@
       "fetched": 200,
       "kept": 53,
       "error": "",
-      "dup": 10
+      "dup": 9
     },
     {
       "source": "workable:horizontal-digital",
@@ -663,7 +663,7 @@
     {
       "source": "recruitee:infoprolearning",
       "ok": true,
-      "fetched": 43,
+      "fetched": 44,
       "kept": 3,
       "error": "",
       "old": 3
@@ -678,7 +678,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 739,
+      "fetched": 738,
       "kept": 0,
       "error": ""
     },
@@ -688,7 +688,7 @@
       "fetched": 110,
       "kept": 1,
       "error": "",
-      "old": 5
+      "old": 4
     },
     {
       "source": "ashby:checkout.com",
@@ -849,7 +849,7 @@
     {
       "source": "lever:flowlife",
       "ok": true,
-      "fetched": 17,
+      "fetched": 18,
       "kept": 0,
       "error": "",
       "old": 1
@@ -880,7 +880,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 442,
+      "fetched": 441,
       "kept": 1,
       "error": ""
     },
@@ -1328,7 +1328,7 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 391,
+      "fetched": 390,
       "kept": 4,
       "error": ""
     },
@@ -1341,9 +1341,9 @@
       "junk": 1
     }
   ],
-  "jobs": 1410,
+  "jobs": 1405,
   "byCountry": {
-    "الإمارات": 816,
+    "الإمارات": 811,
     "الكويت": 27,
     "السعودية": 450,
     "عُمان": 14,
