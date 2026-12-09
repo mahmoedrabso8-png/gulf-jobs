@@ -7,6 +7,8 @@ const COS_INT = { name: 'CareerOneStop: Interview tips', url: 'https://www.caree
 const COS_NEG = { name: 'CareerOneStop: Negotiate your salary', url: 'https://www.careeronestop.org/JobSearch/Interview/negotiate-your-salary.aspx' };
 const UAE_OFFER = { name: 'UAE Government portal: Job offers and the employment process', url: 'https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/job-offers-and-the-employment-process' };
 const UAE_PERMITS = { name: 'UAE Government portal: Work permits', url: 'https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/work-permits' };
+const UAE_LABOR_LAW = { name: 'UAE Federal Decree-Law No. 33 of 2021, consolidated text (uaelegislation.gov.ae)', url: 'https://uaelegislation.gov.ae/en/legislations/1541' };
+const UAE_LABOR_LAW_AR = { name: 'UAE Federal Decree-Law No. 33 of 2021, Arabic text (uaelegislation.gov.ae)', url: 'https://www.uaelegislation.gov.ae/ar/legislations/1541' };
 const UAE_EOS = { name: 'UAE Government portal: End of service benefits for workers in the private sector', url: 'https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector' };
 const KSA_EOS = { name: 'Saudi Ministry of Human Resources and Social Development: End-of-service award regulations', url: 'https://www.hrsd.gov.sa/en/knowledge-centre/articles/317' };
 const KSA_TRANSFER = { name: 'Saudi Ministry of Human Resources and Social Development: Transferring expatriate worker service', url: 'https://www.hrsd.gov.sa/en/ministry-services/services/%D9%86%D9%82%D9%84-%D8%AE%D8%AF%D9%85%D8%A9-%D8%B9%D8%A7%D9%85%D9%84-%D9%88%D8%A7%D9%81%D8%AF' };
@@ -201,7 +203,7 @@ export const articles = [
     slug: 'uae-job-offer-contract-work-permit',
     cat: 'hr',
     country: 'uae',
-    sources: [UAE_OFFER, UAE_PERMITS],
+    sources: [UAE_OFFER, UAE_LABOR_LAW, UAE_LABOR_LAW_AR, UAE_PERMITS],
     ar: {
       title: 'الإمارات: عرض العمل وعقد العمل وتصريح العمل خطوة بخطوة',
       desc: 'كيف تمر الوظيفة في القطاع الخاص بالإمارات: عرض العمل، عقد العمل، تصريح العمل ثم تأشيرة العمل، وأنواع تصاريح العمل. من البوابة الرسمية لحكومة الإمارات.',
@@ -209,7 +211,7 @@ export const articles = [
       sections: [
         { h: 'الخطوات بالترتيب', p: ['تقول البوابة إن العملية تشمل: استلام عرض عمل رسمي، توقيع عقد العمل، استلام تصريح العمل، ثم تأشيرة العمل. وبعد توقيع العقد لا يجوز لصاحب العمل تغيير أو استبدال بنود عرض العمل إلا بموافقتك وفي حدود القانون.'] },
         { h: 'عرض العمل', p: ['يحتوي العرض على وصف لحقوق والتزامات الطرفين وفق قانون العمل الإماراتي مع شروط التوظيف. يجب أن يكون بالعربية والإنجليزية ولغة ثالثة يفهمها العامل، ومعه ملحق من موقع وزارة الموارد البشرية والتوطين يوضح أحكام القانون. يوقع صاحب العمل إلكترونيًا ويرسله إليك، وعليك أن تقرأه وتفهمه قبل التوقيع.'] },
-        { h: 'عقد العمل', p: ['يجب أن يحدد العقد تاريخ البدء ونوع العمل ومكانه وشروطه ومدته والراتب. ويقدَّم إلى الوزارة خلال 14 يومًا من وصولك إلى الإمارات (أو من تاريخ تغيير الوضع إن كنت في الدولة). وحسب القانون الاتحادي رقم 33 لسنة 2021، يجب أن يكون العقد محدد المدة بما لا يزيد على ثلاث سنوات، ويمكن تجديده.'] },
+        { h: 'عقد العمل', p: ['يجب أن يحدد العقد تاريخ البدء ونوع العمل ومكانه وشروطه ومدته والراتب. ويقدَّم إلى الوزارة خلال 14 يومًا من وصولك إلى الإمارات (أو من تاريخ تغيير الوضع إن كنت في الدولة). وحسب القانون الاتحادي رقم 33 لسنة 2021، يُبرم عقد العمل لمدة محددة قابلة للتجديد وفقًا لما يتفق عليه الطرفان، وتُضاف مدة التجديد أو المدد الجديدة إلى المدة الأصلية في احتساب مدة الخدمة المستمرة. ملاحظة: صفحة البوابة المذكورة في المصادر ما زالت تعرض الحد القديم (ثلاث سنوات)، والنص أعلاه هو النص النافذ في القانون.'] },
         { h: 'تصريح العمل', p: ['العمل في الإمارات بدون تصريح عمل ساري من الوزارة غير قانوني، ولا يجوز لأصحاب العمل توظيف شخص بدونه. وللوزارة 13 نوعًا من تصاريح العمل، منها تصريح استقدام عامل من خارج الدولة (صالح سنتين)، وتصريح نقل عامل بين منشأتين (سنتان)، وتصريح العمل بدوام جزئي، وتصريح العمل الحر، وتصريح عمل لحامل التأشيرة الذهبية، وتصريح مؤقت وتصريح مهمة.'] },
         { h: 'ماذا تفعل عمليًا (نصائح عامة منا)', p: [], ul: ['لا تدفع رسومًا لأحد مقابل تصريح العمل قبل أن تتأكد من الجهة الرسمية.', 'اقرأ عرض العمل جيدًا، ولا توقع قبل أن تفهم الراتب والمدة ومكان العمل.', 'احتفظ بنسخة من العرض والعقد.', 'إن شككت في أي إجراء فتحقق من موقع الوزارة أو البوابة الرسمية.'] },
       ],
@@ -221,7 +223,7 @@ export const articles = [
       sections: [
         { h: 'The steps in order', p: ['The portal says the process involves receiving a formal job offer, signing the employment contract, receiving the work permit and then the work visa. After the contract is signed, the employer may not alter or replace provisions of the offer unless you consent and the change is within the law.'] },
         { h: 'The job offer', p: ['The offer describes the rights and obligations of both parties under UAE Labour Law, with the terms of employment. It must be in Arabic and English and a third language the worker understands, with an annex from the Ministry of Human Resources and Emiratisation (MoHRE) outlining the law. The employer signs electronically and sends it to you. You should read and understand it before signing.'] },
-        { h: 'The employment contract', p: ['The contract must specify the start date, type of work, workplace, terms, duration and salary. It must be submitted to MoHRE within 14 days of your arrival in the UAE (or from the date of status change if you are already in the country). Under Federal Decree-Law No. 33 of 2021, a contract must be for a fixed term not exceeding three years, and can be renewed.'] },
+        { h: 'The employment contract', p: ['The contract must specify the start date, type of work, workplace, terms, duration and salary. It must be submitted to MoHRE within 14 days of your arrival in the UAE (or from the date of status change if you are already in the country). Under Federal Decree-Law No. 33 of 2021, the contract is concluded for a definite period, renewable by agreement of the parties, and any renewal period is added to the original period when counting continuous service. Note: the government portal page listed in the sources still shows the older three-year cap; the legislation text above is the current one.'] },
         { h: 'The work permit', p: ['Working in the UAE without a valid work permit issued by MoHRE is illegal, and employers may not employ a person without one. MoHRE has 13 types of work permit, including a permit to recruit a worker from outside the UAE (valid two years), a permit to transfer a worker between establishments (two years), part-time, freelance, Golden visa holder, temporary and mission permits.'] },
         { h: 'What to do in practice (our general tips)', p: [], ul: ['Do not pay anyone a fee for a work permit before you confirm with the official authority.', 'Read the job offer carefully and do not sign before you understand the salary, duration and workplace.', 'Keep a copy of the offer and the contract.', 'If anything looks doubtful, check the ministry website or the official portal.'] },
       ],
