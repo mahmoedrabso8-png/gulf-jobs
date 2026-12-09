@@ -547,3 +547,4 @@ html,body{overflow-x:clip;max-width:100%}
 .prose a.btn--ghost:hover,.panel a.btn--ghost:hover{color:var(--brand)}
 :root[data-theme="dark"] .article-toc,:root[data-theme="dark"] .faq-list details{background:#162538;border-color:var(--line)}
 :root[data-theme="dark"] .btn--ghost{background:#18263a;color:var(--ink);border-color:var(--line)}
+.ad-unit{margin:18px 0}

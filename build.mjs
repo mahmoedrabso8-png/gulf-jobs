@@ -212,6 +212,27 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
   </div>
 </footer>`;
 
+const AD_UNIT = `<div class="ad-unit"><!-- malumati --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1982414703735990" data-ad-slot="2267043327" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
+// Article units: one after the 2nd paragraph of the guide body, a second before an h2 past the middle only when the body is over 800 words.
+function placeArticleAds(html) {
+  const a = html.indexOf('<div class="panel prose">');
+  if (a < 0) return html;
+  const e = html.indexOf('id="faq"', a) > 0 ? html.lastIndexOf('<div class="panel prose" id="faq">') : html.indexOf('</main>', a);
+  const end = e > a ? e : html.indexOf('</main>', a);
+  let seg = html.slice(a, end);
+  const words = seg.replace(/<script[\s\S]*?<\/script>|<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
+  if (words < 400) return html;
+  let i = 0, n = 0, p2 = -1;
+  while (n < 2) { const j = seg.indexOf('</p>', i); if (j < 0) return html; n++; i = j + 4; if (n === 2) p2 = i; }
+  const hs = [...seg.matchAll(/<h2[\s>]/g)].map((x) => x.index).filter((x) => x > p2);
+  let out = seg.slice(0, p2) + AD_UNIT + seg.slice(p2);
+  if (words > 800) {
+    const mid = Math.floor(out.length / 2);
+    const nx = [...out.matchAll(/<h2[\s>]/g)].map((x) => x.index).find((x) => x > mid);
+    if (nx) out = out.slice(0, nx) + AD_UNIT + out.slice(nx);
+  }
+  return html.slice(0, a) + out + html.slice(end);
+}
 function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website', noindex = false }) {
   const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
@@ -1090,7 +1111,7 @@ for (const a of articles) {
     const faqHtml = faq.length
       ? `<div class="panel prose" id="faq"><h2>${l === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2><div class="faq-list">${faq.map(([q, ans], idx) => `<details${idx === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div></div>`
       : '';
-    const body = `
+    let body = `
 <main>
   <section class="job-hero"><div class="container">
     <div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / <a href="index.html">${l === 'ar' ? 'المقالات' : 'Career guides'}</a></div>
@@ -1112,6 +1133,7 @@ for (const a of articles) {
   <div class="panel"><h2>${l === 'ar' ? 'اقرأ أيضًا' : 'Read next'}</h2><ul>${otherArts.map((x) => `<li><a href="${x.slug}.html">${esc(x[l].title)}</a></li>`).join('')}</ul></div>
   </div>
 </main>`;
+    body = placeArticleAds(body);
     const url = artUrl(a, l);
     const ld = [
       { '@context': 'https://schema.org', '@type': 'Article', headline: t.title, description: t.desc, inLanguage: l, datePublished: REVIEW_DATE, dateModified: REVIEW_DATE, mainEntityOfPage: url, author: { '@type': 'Organization', name: site.brand.nameAr }, publisher: { '@type': 'Organization', name: site.brand.nameAr } },
