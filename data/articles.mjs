@@ -50,6 +50,16 @@ const QIWA = { name: 'Qiwa platform (Saudi Ministry of Human Resources and Socia
 const UAE_GOLDEN = { name: 'UAE Government portal: Golden Visa', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/golden-visa' };
 const UAE_GREEN = { name: 'UAE Government portal: Green Visa', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/green-visa' };
 
+const ET_CAREERS = { name: 'Emirates Transport: Careers (official site)', url: 'https://et.ae/en/careers/' };
+const ET_CAREERS_AR = { name: 'مواصلات الإمارات: صفحة الوظائف (الموقع الرسمي)', url: 'https://et.ae/ar/careers/' };
+const ET_DRIVER = { name: 'Emirates Transport: School Bus Driver Opportunity Registration Form (official site)', url: 'https://et.ae/en/school-bus-driver-opportunity-registration-form/' };
+const ET_ABOUT = { name: 'Emirates Transport: About (official site)', url: 'https://et.ae/en/about/' };
+const MOURJAN_ABOUT = { name: 'Mourjan.com: About (official site)', url: 'https://www.mourjan.com/about/en/' };
+const MOURJAN_ABOUT_AR = { name: 'مرجان: عن الموقع (الموقع الرسمي)', url: 'https://www.mourjan.com/about/' };
+const MOURJAN_ALAIN = { name: 'مرجان: وظائف العين (قسم الوظائف)', url: 'https://www.mourjan.com/ae/al-ain/jobs/vacancies/' };
+const MOURJAN_ALAIN_EN = { name: 'Mourjan: Job vacancies in Al Ain', url: 'https://www.mourjan.com/ae/al-ain/jobs/vacancies/en/' };
+const UAE_FRAUD = { name: 'UAE Government portal: Tips to stay safe from labour and visa fraud', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud' };
+
 export const REVIEW_DATE = REVIEWED;
 export const articles = [
   {
@@ -199,7 +209,7 @@ export const articles = [
       sections: [
         { h: 'الخطوات بالترتيب', p: ['تقول البوابة إن العملية تشمل: استلام عرض عمل رسمي، توقيع عقد العمل، استلام تصريح العمل، ثم تأشيرة العمل. وبعد توقيع العقد لا يجوز لصاحب العمل تغيير أو استبدال بنود عرض العمل إلا بموافقتك وفي حدود القانون.'] },
         { h: 'عرض العمل', p: ['يحتوي العرض على وصف لحقوق والتزامات الطرفين وفق قانون العمل الإماراتي مع شروط التوظيف. يجب أن يكون بالعربية والإنجليزية ولغة ثالثة يفهمها العامل، ومعه ملحق من موقع وزارة الموارد البشرية والتوطين يوضح أحكام القانون. يوقع صاحب العمل إلكترونيًا ويرسله إليك، وعليك أن تقرأه وتفهمه قبل التوقيع.'] },
-        { h: 'عقد العمل', p: ['يجب أن يحدد العقد تاريخ البدء ونوع العمل ومكانه وشروطه ومدته والراتب. ويقدَّم إلى الوزارة خلال 14 يومًا من وصولك إلى الإمارات (أو من تاريخ تغيير الوضع إن كنت في الدولة). وحسب القانون الاتحادي رقم 33 لسنة 2021، يُبرم عقد العمل لمدة محددة قابلة للتجديد وفقًا لما يتفق عليه الطرفان، وتُضاف مدة التجديد أو المدد الجديدة إلى المدة الأصلية في احتساب مدة الخدمة المستمرة.'] },
+        { h: 'عقد العمل', p: ['يجب أن يحدد العقد تاريخ البدء ونوع العمل ومكانه وشروطه ومدته والراتب. ويقدَّم إلى الوزارة خلال 14 يومًا من وصولك إلى الإمارات (أو من تاريخ تغيير الوضع إن كنت في الدولة). وحسب القانون الاتحادي رقم 33 لسنة 2021، يجب أن يكون العقد محدد المدة بما لا يزيد على ثلاث سنوات، ويمكن تجديده.'] },
         { h: 'تصريح العمل', p: ['العمل في الإمارات بدون تصريح عمل ساري من الوزارة غير قانوني، ولا يجوز لأصحاب العمل توظيف شخص بدونه. وللوزارة 13 نوعًا من تصاريح العمل، منها تصريح استقدام عامل من خارج الدولة (صالح سنتين)، وتصريح نقل عامل بين منشأتين (سنتان)، وتصريح العمل بدوام جزئي، وتصريح العمل الحر، وتصريح عمل لحامل التأشيرة الذهبية، وتصريح مؤقت وتصريح مهمة.'] },
         { h: 'ماذا تفعل عمليًا (نصائح عامة منا)', p: [], ul: ['لا تدفع رسومًا لأحد مقابل تصريح العمل قبل أن تتأكد من الجهة الرسمية.', 'اقرأ عرض العمل جيدًا، ولا توقع قبل أن تفهم الراتب والمدة ومكان العمل.', 'احتفظ بنسخة من العرض والعقد.', 'إن شككت في أي إجراء فتحقق من موقع الوزارة أو البوابة الرسمية.'] },
       ],
@@ -211,7 +221,7 @@ export const articles = [
       sections: [
         { h: 'The steps in order', p: ['The portal says the process involves receiving a formal job offer, signing the employment contract, receiving the work permit and then the work visa. After the contract is signed, the employer may not alter or replace provisions of the offer unless you consent and the change is within the law.'] },
         { h: 'The job offer', p: ['The offer describes the rights and obligations of both parties under UAE Labour Law, with the terms of employment. It must be in Arabic and English and a third language the worker understands, with an annex from the Ministry of Human Resources and Emiratisation (MoHRE) outlining the law. The employer signs electronically and sends it to you. You should read and understand it before signing.'] },
-        { h: 'The employment contract', p: ['The contract must specify the start date, type of work, workplace, terms, duration and salary. It must be submitted to MoHRE within 14 days of your arrival in the UAE (or from the date of status change if you are already in the country). Under Federal Decree-Law No. 33 of 2021, the contract is concluded for a definite period, renewable by agreement of the parties, and any renewal period is added to the original period when counting continuous service.'] },
+        { h: 'The employment contract', p: ['The contract must specify the start date, type of work, workplace, terms, duration and salary. It must be submitted to MoHRE within 14 days of your arrival in the UAE (or from the date of status change if you are already in the country). Under Federal Decree-Law No. 33 of 2021, a contract must be for a fixed term not exceeding three years, and can be renewed.'] },
         { h: 'The work permit', p: ['Working in the UAE without a valid work permit issued by MoHRE is illegal, and employers may not employ a person without one. MoHRE has 13 types of work permit, including a permit to recruit a worker from outside the UAE (valid two years), a permit to transfer a worker between establishments (two years), part-time, freelance, Golden visa holder, temporary and mission permits.'] },
         { h: 'What to do in practice (our general tips)', p: [], ul: ['Do not pay anyone a fee for a work permit before you confirm with the official authority.', 'Read the job offer carefully and do not sign before you understand the salary, duration and workplace.', 'Keep a copy of the offer and the contract.', 'If anything looks doubtful, check the ministry website or the official portal.'] },
       ],
@@ -1490,6 +1500,94 @@ export const articles = [
           h: '3. Public Sector vs Private Sector & PPP Growth',
           p: ['Public-sector roles offer strong stability and standardized governance, while private and semi-government mega-projects (NEOM, PIF companies, banks, tech) offer higher salary ceilings and performance-based progression.'],
         },
+      ],
+    },
+  },
+  {
+    slug: 'emirates-transport-careers',
+    cat: 'other',
+    country: 'uae',
+    sources: [ET_CAREERS, ET_CAREERS_AR, ET_DRIVER, ET_ABOUT, UAE_FRAUD],
+    ar: {
+      title: 'وظائف مواصلات الإمارات: القناة الرسمية للتقديم والتحقق من العرض',
+      desc: 'دليل التقديم على وظائف مواصلات الإمارات (Emirates Transport): صفحة الوظائف الرسمية، نموذج سائقي الحافلات المدرسية، وحدات الشركة وأرقامها، وخطوات التحقق الرسمية من أي عرض عمل.',
+      intro: '«وظائف مواصلات الإمارات» من عبارات البحث المتكررة في الإمارات، والشركة تستقبل الطلبات عبر موقعها الرسمي فقط. هذا الدليل يشرح القناة المعتمدة، وما تنشره الشركة عن نفسها، والخطوات الرسمية للتحقق من أي عرض عمل يصلك باسمها.',
+      sections: [
+        { h: 'القناة الرسمية للتقديم', p: ['صفحة الوظائف على موقع الشركة (et.ae/en/careers، وبالعربية et.ae/ar/careers) تعرض نموذج «قدّم الآن»: تدخل بياناتك وترفع سيرتك الذاتية، وتقول الصفحة إن الفريق سيتواصل معك. الصفحة لا تنشر قائمة بوظائف مفتوحة بأسمائها؛ عند مراجعتها بتاريخ 9 ديسمبر 2026 كان المعروض هو النموذج فقط.', 'معنى ذلك أن التقديم يبدأ بتسجيل بياناتك، لا باختيار إعلان محدد. اكتب في سيرتك المسمى الذي تريده بوضوح (سائق حافلة، فني صيانة، عمل إداري) لأن من يقرأ الطلب يحتاج أن يعرف أين يضعك.'] },
+        { h: 'نموذج تسجيل سائقي الحافلات المدرسية', p: ['للراغبين في العمل سائق حافلة مدرسية صفحة تسجيل منفصلة على موقع الشركة (School Bus Driver Opportunity Registration Form) بنفس الأسلوب: بيانات وسيرة ذاتية. من يبحث عن وظائف سائق حافلة مدرسية في الإمارات يبدأ من هذه الصفحة، لا من إعلانات وسطاء.'] },
+        { h: 'حجم الشركة وما تنشره عن نفسها', p: ['بحسب صفحة «About» على موقعها، تأسست مواصلات الإمارات عام 1981 وتعمل تحت جهاز الإمارات للاستثمار، ووحداتها الرئيسية: النقل المدرسي، والنقل والتأجير، وإدارة الأسطول، والصيانة. وتعرض الصفحة أرقامًا من عندها: أكثر من 30,000 موظف، وأسطول يفوق 35,000 مركبة منها أكثر من 12,000 حافلة، وأكثر من 17,000 سائق، وأكثر من 1,000 عميل.', 'هذه الأرقام تحدد طبيعة العمل أكثر مما تحدد الوظائف: العدد الأكبر مرتبط بالقيادة والتشغيل والصيانة، لا بالمكاتب. والصفحة نفسها لا تفصّل الوظائف ولا الشروط ولا الرواتب، فلا تبنِ عليها توقعًا بمسمى أو راتب.'] },
+        { h: 'ما تجهزه قبل التقديم (نصائح عامة منا)', p: [], ul: ['سيرة ذاتية بصيغة PDF باسم ملف واضح، ورقم هاتف إماراتي إن وُجد، وبريد إلكتروني تفتحه فعلاً.', 'اذكر نوع رخصة القيادة التي تحملها وتاريخ صلاحيتها إن كنت تتقدم لوظيفة قيادة.', 'اكتب سنوات الخبرة ونوع المركبات أو المعدات التي عملت عليها.', 'احتفظ بنسخة من كل طلب قدمته وتاريخه؛ الشركة تقول إنها ستتواصل ولا تعطي رقم متابعة.'] },
+        { h: 'التحقق الرسمي من أي عرض عمل', p: ['بوابة حكومة الإمارات (u.ae) تنشر خطوات التحقق: عرض العمل يجب أن يكون صادرًا عن وزارة الموارد البشرية والتوطين وموقّعًا من المدير المخوّل، ويمكن التحقق من صحته برقمه المرجعي عبر خدمة الوزارة. وتذكر البوابة أن صاحب العمل هو من يتحمل تكاليف الاستقدام وفق قانون العمل، وأن تأشيرة الزيارة لا تعطي حق العمل.', 'وللتحقق من وجود الشركة، تتيح البوابة البحث باسمها العربي والإنجليزي في السجل الاقتصادي الوطني. وللاستفسار عن العقود والاستقدام: 009716-802-7666 أو ask@mohre.gov.ae.'] },
+        { h: 'تنبيه', p: ['أي عرض باسم مواصلات الإمارات يطلب منك مالًا مقابل التعيين أو «تثبيت» الطلب لا يمر عبر القناة الرسمية أعلاه. القناة المعتمدة هي موقع الشركة، والتحقق من أي عرض يكون عبر وزارة الموارد البشرية والتوطين.'] },
+      ],
+      faq: [
+        ['هل توجد وظائف معلنة بأسمائها على موقع مواصلات الإمارات؟', 'صفحة الوظائف الرسمية تعرض نموذج تقديم عام بدلًا من قائمة إعلانات. عند مراجعتنا بتاريخ 9 ديسمبر 2026 لم تكن هناك قائمة وظائف منشورة ولا صفحة بحث عن وظائف على الموقع.'],
+        ['هل التقديم مجاني؟', 'الصفحة الرسمية لا تطلب أي رسوم مقابل التقديم، وبوابة حكومة الإمارات توضح أن تكاليف الاستقدام على صاحب العمل.'],
+        ['ما اسم الشركة بالعربية؟', '«مواصلات الإمارات»، كما تظهر في النسخة العربية من موقعها على et.ae/ar.'],
+        ['هل هناك رقم توظيف مباشر؟', 'صفحة الوظائف لا تنشر رقمًا خاصًا بالتوظيف. الاستفسارات الرسمية عن العقود والاستقدام تُوجَّه إلى وزارة الموارد البشرية والتوطين على 009716-802-7666.'],
+      ],
+    },
+    en: {
+      title: 'Emirates Transport careers: the official application channel',
+      desc: 'A guide to Emirates Transport jobs: the official careers page, the school bus driver registration form, the company units and its own published figures, and the official checks for any job offer.',
+      intro: 'Emirates Transport hiring runs through the company official site only. This guide covers the approved channel, what the company publishes about itself, and the official steps for checking any job offer that uses its name.',
+      sections: [
+        { h: 'The official application channel', p: ['The careers page on the company site (et.ae/en/careers, Arabic at et.ae/ar/careers) shows an Apply Now form: you enter your details and upload your resume, and the page says the team will get in touch. The page does not list open vacancies by name; when we reviewed it on 9 December 2026 the form was all it showed.', 'So the first step is registering your details, not picking a specific ad. State the job you want clearly in your CV (bus driver, maintenance technician, administrative role), because whoever reads the form needs to know where you fit.'] },
+        { h: 'The school bus driver registration form', p: ['For school bus driving there is a separate registration page on the company site (School Bus Driver Opportunity Registration Form), the same pattern: details and a CV. Anyone searching for school bus driver jobs in the UAE starts there rather than with a middleman ad.'] },
+        { h: 'Company size and what it publishes', p: ['According to the About page, Emirates Transport was established in 1981 and operates under the Emirates Investment Authority. Its main business units are school transport, transport and leasing, fleet management, and maintenance. The page gives its own figures: more than 30,000 employees, a fleet of over 35,000 vehicles including more than 12,000 buses, more than 17,000 drivers, and over 1,000 clients.', 'Those figures say more about the kind of work than about specific jobs: the largest numbers sit in driving, operations and maintenance, not in offices. The page does not detail roles, requirements or pay, so do not build an expectation of a title or salary on it.'] },
+        { h: 'What to prepare before applying (our general tips)', p: [], ul: ['A PDF CV with a clear file name, a UAE phone number if you have one, and an email you actually open.', 'State the driving licence you hold and its expiry if you are applying for a driving role.', 'Give years of experience and the vehicles or equipment you have worked on.', 'Keep a copy of every application and its date; the company says it will be in touch but gives no reference number.'] },
+        { h: 'The official checks on any job offer', p: ['The UAE Government portal (u.ae) sets out the checks: a job offer must be issued by the Ministry of Human Resources and Emiratisation and signed by the authorised manager, and its validity can be checked by reference number through the ministry enquiry service. The portal also says the employer is responsible for recruitment expenses under UAE Labour Law, and that a visit or tourist visa does not give the right to work.', 'To confirm a company exists, the portal points to the National Economic Register, searchable by Arabic and English name. For questions on contracts and recruitment: 009716-802-7666 or ask@mohre.gov.ae.'] },
+        { h: 'Warning', p: ['Any offer in the Emirates Transport name that asks you for money for a placement, or to confirm your application, is not coming through the official channel above. The approved route is the company site, and verification of any offer goes through the Ministry of Human Resources and Emiratisation.'] },
+      ],
+      faq: [
+        ['Does the Emirates Transport site list open vacancies?', 'The official careers page shows a general application form rather than a list of ads. When we reviewed it on 9 December 2026 there was no published vacancy list and no job search page on the site.'],
+        ['Is applying free?', 'The official page asks for no fee to apply, and the UAE Government portal states that recruitment expenses are the employer responsibility.'],
+        ['What is the company called in Arabic?', 'Mawaslat Al Emarat (مواصلات الإمارات), as used on the Arabic version of its site at et.ae/ar.'],
+        ['Is there a direct recruitment phone number?', 'The careers page publishes no recruitment-specific number. Official questions on contracts and recruitment go to the Ministry of Human Resources and Emiratisation on 009716-802-7666.'],
+      ],
+    },
+  },
+  {
+    slug: 'mourjan-jobs-uae',
+    cat: 'other',
+    country: 'uae',
+    sources: [MOURJAN_ABOUT, MOURJAN_ABOUT_AR, MOURJAN_ALAIN, MOURJAN_ALAIN_EN, UAE_FRAUD],
+    ar: {
+      title: 'وظائف مرجان العين والإمارات: كيف تقرأ إعلانات مرجان وتتحقق منها',
+      desc: 'دليل قسم الوظائف في موقع مرجان (mourjan.com): ما هو الموقع، كيف تقرأ إعلان وظيفة في العين، وكيف تتحقق من صاحب العمل عبر القنوات الرسمية قبل أن ترسل سيرتك.',
+      intro: '«مرجان العين» و«مرجان الامارات» من أكثر عبارات البحث عن وظائف في الإمارات، والمقصود بها قسم الوظائف في موقع مرجان للإعلانات المبوبة (mourjan.com). هذا الدليل يشرح ما هو الموقع، وكيف تقرأ إعلاناته، وكيف تتحقق من صاحب العمل قبل أن ترسل سيرتك.',
+      sections: [
+        { h: 'ما هو موقع مرجان', p: ['يعرّف موقع mourjan.com نفسه بأنه منصة إعلانات مبوبة مملوكة ومدارة من شركة Mourjan Classifieds FZ-LLC، وأقسامه الرئيسية: العقارات والمركبات والإلكترونيات والوظائف والخدمات العامة. النشر الأساسي مجاني، والموقع يبيع خدمات إعلانية مدفوعة: إعلانات مميزة، وترويج للإعلانات، واشتراكات للشركات.', 'المهم للمتقدم: مرجان ليس جهة توظيف ولا يتحقق من صاحب العمل. هو لوحة إعلانات، والإعلان يكتبه معلن، فردًا كان أو شركة، ويبقى على المعلن مسؤولية ما يكتبه.'] },
+        { h: 'قسم وظائف العين', p: ['للمدينة صفحة وظائف خاصة: mourjan.com/ae/al-ain/jobs/vacancies/ بالعربية، وبإضافة /en/ للإنجليزية. تبدأ الصفحة بإعلانات مميزة ثم بقية الإعلانات، ويظهر تحت بعضها «قبل 40 دقيقة» أو «قبل 3 ساعات».', 'الإعلانات قصيرة وعملية: المسمى، والمنطقة، والراتب أحيانًا، وطريقة التواصل كما كتبها المعلن (هاتف أو واتساب). عند مراجعتنا للصفحة بتاريخ 9 ديسمبر 2026 كانت إعلانات العين في الغالب لوظائف صغيرة: سائقون، وعمال نظافة، وطهاة، وبائعون، ومهن منزلية، وفنيون.'] },
+        { h: 'كيف تقرأ الإعلان قبل أن تتصل', p: [], ul: ['ابحث عن اسم الشركة. إعلان لا يذكر اسم صاحب العمل ولا موقعه لا يمكنك التحقق منه.', 'الراتب المكتوب في العنوان ليس عرضًا رسميًا، هو ما يقوله المعلن.', 'انتبه لشرط «إقامة سارية» أو «تأشيرة خاصة»؛ كثير من إعلانات العين تشترطه.', 'احتفظ بلقطة شاشة للإعلان ورقم المعلن قبل أن تتصل.'] },
+        { h: 'التحقق من صاحب العمل رسميًا', p: ['بوابة حكومة الإمارات (u.ae) تنشر خطوات التحقق: عرض العمل يجب أن يكون صادرًا عن وزارة الموارد البشرية والتوطين وموقّعًا من المدير المخوّل، ويمكن التحقق منه برقمه المرجعي عبر خدمة الوزارة. وتذكر البوابة أن صاحب العمل هو من يتحمل تكاليف الاستقدام، وأن تأشيرة الزيارة لا تعطي حق العمل.', 'وللتحقق من وجود الشركة، ابحث باسمها العربي والإنجليزي في السجل الاقتصادي الوطني. وللاستفسار عن العقود والاستقدام: 009716-802-7666 أو ask@mohre.gov.ae.'] },
+        { h: 'علامات خطر في إعلان وظيفة', p: [], ul: ['طلب مبلغ مقابل «تأشيرة» أو «تثبيت الوظيفة» أو «تدريب».', 'طلب صورة جواز السفر أو بيانات بنكية قبل أي مقابلة رسمية.', 'إعلان بلا اسم شركة ولا عنوان، والتواصل عبر واتساب فقط.', 'وعد براتب عالٍ مقابل عمل لا يحتاج خبرة، مع استعجال في الرد.'] },
+        { h: 'ماذا تفعل عمليًا (نصائح عامة منا)', p: [], ul: ['قدّم على إعلان مرجان، وفي الوقت نفسه قدّم على الموقع الرسمي للشركة إن كان لها موقع.', 'لا ترسل صورة جواز سفرك كاملة في أول رسالة؛ أرسل السيرة أولًا.', 'اسأل عن اسم الشركة وعنوانها قبل أي دفعة أو موعد.', 'تابع إعلانات الشركات على مواقعها مباشرة، فهي أوضح من الوسيط.'] },
+      ],
+      faq: [
+        ['هل مرجان موقع توظيف رسمي؟', 'لا. هو منصة إعلانات مبوبة فيها قسم وظائف، والإعلانات من معلنين وليست بالضرورة من إدارات التوظيف في الشركات.'],
+        ['هل أدفع مقابل وظيفة من مرجان؟', 'الموقع يبيع خدمات إعلانية مدفوعة للمعلنين، ولا يذكر أنه يبيع وظائف. وبوابة حكومة الإمارات توضح أن تكاليف الاستقدام على صاحب العمل، فأي طلب مال مقابل وظيفة علامة خطر.'],
+        ['هل توجد وظائف مرجان في دبي وبقية الإمارات؟', 'الموقع ينظّم قسم الوظائف بحسب المدينة والإمارة؛ للعين صفحة عربية وإنجليزية، وكذلك لمدن أخرى.'],
+        ['كيف أتحقق من الشركة قبل المقابلة؟', 'ابحث باسمها العربي والإنجليزي في السجل الاقتصادي الوطني، وتحقّق من عرض العمل برقمه المرجعي عبر وزارة الموارد البشرية والتوطين.'],
+      ],
+    },
+    en: {
+      title: 'Mourjan jobs in Al Ain and the UAE: how to read the ads and check them',
+      desc: 'A guide to the jobs section on Mourjan.com: what the site is, how to read a job ad in Al Ain, and how to check the employer through official channels before you send a CV.',
+      intro: 'Mourjan Al Ain and Mourjan UAE are among the most searched job terms in the Emirates, and they point to the jobs section of the Mourjan classifieds site (mourjan.com). This guide explains what the site is, how to read its ads, and how to check an employer before you send a CV.',
+      sections: [
+        { h: 'What Mourjan is', p: ['Mourjan.com describes itself as an online classifieds marketplace owned and managed by Mourjan Classifieds FZ-LLC. Its main categories are real estate, vehicles, electronics, jobs and general services. Basic ad posting is free, and the site sells paid advertising: featured listings, ad boosting and business subscriptions.', 'What matters for a job seeker: Mourjan is not a recruiter and does not verify employers. It is a noticeboard. The ad is written by whoever posts it, a person or a company, and the poster carries responsibility for what it says.'] },
+        { h: 'The Al Ain jobs section', p: ['The city has its own jobs page: mourjan.com/ae/al-ain/jobs/vacancies/ in Arabic, with /en/ for English. Featured ads come first, then the rest, with markers such as 40 minutes ago or 3 hours ago under some of them.', 'The ads are short and practical: the role, the area, sometimes a salary, and contact as the poster wrote it, phone or WhatsApp. When we reviewed the page on 9 December 2026 the Al Ain ads were mostly small-scale work: drivers, cleaners, cooks, sales staff, domestic roles and technicians.'] },
+        { h: 'How to read an ad before you call', p: [], ul: ['Look for the company name. An ad with no employer name and no location cannot be checked.', 'A salary in the headline is not an offer; it is what the poster says.', 'Watch for the condition of a valid residence visa or your own visa; many Al Ain ads require it.', 'Save a screenshot of the ad and the poster number before you call.'] },
+        { h: 'Checking the employer officially', p: ['The UAE Government portal (u.ae) sets out the checks: a job offer must be issued by the Ministry of Human Resources and Emiratisation and signed by the authorised manager, and its validity can be checked by reference number through the ministry enquiry service. The portal says the employer is responsible for recruitment expenses, and that a visit or tourist visa does not give the right to work.', 'To confirm a company exists, search its Arabic and English name in the National Economic Register. For questions on contracts and recruitment: 009716-802-7666 or ask@mohre.gov.ae.'] },
+        { h: 'Danger signs in a job ad', p: [], ul: ['A request for money for a visa, to confirm the job, or for training.', 'A request for your passport photo page or bank details before any formal interview.', 'An ad with no company name and no address, contactable on WhatsApp only.', 'A high salary for work that needs no experience, with pressure to answer fast.'] },
+        { h: 'What to do in practice (our general tips)', p: [], ul: ['Apply to the Mourjan ad, and apply on the company official site at the same time if it has one.', 'Do not send a full passport copy in the first message; send the CV first.', 'Ask for the company name and address before any payment or appointment.', 'Follow company job postings on their own sites; they are clearer than a middleman.'] },
+      ],
+      faq: [
+        ['Is Mourjan an official job site?', 'No. It is a classifieds marketplace with a jobs category, and the ads come from posters rather than necessarily from company recruitment teams.'],
+        ['Should I pay for a job from Mourjan?', 'The site sells paid advertising to posters and does not present itself as selling jobs. The UAE Government portal states that recruitment expenses are the employer responsibility, so any request for money for a job is a danger sign.'],
+        ['Are there Mourjan jobs in Dubai and the other emirates?', 'The site organises its jobs section by city and emirate; Al Ain has an Arabic and an English page, as do other cities.'],
+        ['How do I check the company before an interview?', 'Search its Arabic and English name in the National Economic Register, and check the job offer by reference number through the Ministry of Human Resources and Emiratisation.'],
       ],
     },
   },
