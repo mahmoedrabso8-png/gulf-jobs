@@ -228,8 +228,6 @@ img { max-width: 100%; }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .8rem; }
 
 /* ---------- فتحة الإعلان ---------- */
-.ad-slot { margin: 28px 0; min-height: 90px; text-align: center; }
-.ad-slot .adsbygoogle { width: 100%; }
 
 /* ---------- استجابة الشاشات ---------- */
 @media (max-width: 900px) {

@@ -23,7 +23,7 @@ const VSEO = {
   'saudi-arabia': ['تأشيرة السعودية السياحية eVisa: الشروط والتقديم', 'التأشيرة السياحية الإلكترونية للسعودية eVisa: صلاحية سنة وإقامة حتى 90 يومًا، وشروط جواز السفر وخطوات التقديم من البوابة الرسمية. آخر تحديث 28-11-2026.']
 };
 
-export function buildSections({ page, esc, AD, site, OUT }) {
+export function buildSections({ page, esc, site, OUT }) {
   const urls = [];
   const brand = site.brand.nameAr;
   const crumb = (items) => ({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) });
@@ -52,7 +52,7 @@ export function buildSections({ page, esc, AD, site, OUT }) {
 <h2>رابط التقديم الرسمي</h2><p><a class="btn" href="${s.apply.url}" target="_blank" rel="noopener nofollow">${esc(s.apply.name)}</a></p>
 <p class="article-meta">نحن لا نقبل طلبات ولا نأخذ رسومًا. التقديم يتم على موقع الجهة الرسمية فقط.</p>
 ${srcList(s, SCH_UPDATED)}
-</div>${AD}
+</div>
 <div class="panel"><h2>منح أخرى</h2><ul>${scholarships.filter((x) => x.slug !== s.slug).map((x) => `<li><a href="${x.slug}.html">${esc(x.name)}</a></li>`).join('')}</ul><p><a href="index.html">كل المنح الدراسية</a></p></div>
 </div></main>`;
     const ld = [
@@ -76,7 +76,7 @@ ${srcList(s, SCH_UPDATED)}
 <span id="fCount" class="article-meta"></span></div>
 <div class="sec-grid" id="schGrid">${scholarships.map((s) => { const [stl, scls] = STATUS[s.deadline.status]; return `<a class="sec-card" href="${s.slug}.html" data-country="${esc(s.country)}" data-levels="${esc(s.levels.join('|'))}" data-full="${s.fully ? 1 : 0}"><span class="badge ${scls}">${stl}</span><h3>${esc(s.name)}</h3><p class="sec-meta">${esc(s.country)} · ${s.levels.map(esc).join('، ')}</p><p>${esc(s.deadline.text.length > 150 ? s.deadline.text.slice(0, 147).replace(/\s+\S*$/, '') + '…' : s.deadline.text)}</p></a>`; }).join('')}</div>
 <p id="noRes" class="article-meta" hidden>لا توجد منح بهذه المعايير الآن. نضيف منحًا جديدة باستمرار.</p>
-${AD}
+
 <div class="panel prose wide"><h2>كيف نختار المنح هنا</h2><p>نضيف فقط منحًا تنشرها جهة رسمية: الحكومة المانحة أو الجامعة أو برنامج رسمي. لا نعتمد على المدونات كمصدر للمواعيد. إذا لم تعلن الجهة موعد الدورة القادمة نقول إنه لم يُعلن بعد، وننقل لك الفترة الرسمية السابقة لتستعد. نراجع الصفحات الرسمية قبل كل تحديث ونكتب تاريخ آخر تحديث على كل منحة.</p></div>
 </div></main>
 <script>(function(){var c=document.getElementById('fCountry'),l=document.getElementById('fLevel'),f=document.getElementById('fFull'),g=document.getElementById('schGrid'),n=document.getElementById('fCount'),nr=document.getElementById('noRes');function run(){var k=0;g.querySelectorAll('.sec-card').forEach(function(e){var ok=(!c.value||e.dataset.country===c.value)&&(!l.value||e.dataset.levels.split('|').indexOf(l.value)>-1)&&(!f.value||e.dataset.full==='1');e.hidden=!ok;if(ok)k++});n.textContent=k+' منحة';nr.hidden=k>0}[c,l,f].forEach(function(e){e.addEventListener('change',run)});run()})();</script>`;
@@ -99,7 +99,7 @@ ${v.notes.map((n) => `<p class="article-meta">${esc(n)}</p>`).join('')}
 <h2>البوابة الرسمية</h2><p><a class="btn" href="${v.portal.url}" target="_blank" rel="noopener nofollow">${esc(v.portal.name)}</a></p>
 <p class="article-meta">نحن موقع معلومات ولسنا جهة تأشيرات. لا نقدّم طلبات ولا نأخذ رسومًا، والتقديم يتم على الموقع الحكومي فقط. الرسوم قد تتغير.</p>
 ${srcList(v, VISA_UPDATED)}
-</div>${AD}
+</div>
 <div class="panel"><h2>تأشيرات أخرى</h2><ul>${visas.filter((x) => x.slug !== v.slug).map((x) => `<li><a href="${x.slug}.html">${esc(x.title)}</a></li>`).join('')}</ul></div>
 </div></main>`;
     const ld = [
@@ -111,7 +111,7 @@ ${srcList(v, VISA_UPDATED)}
   }
   const vHub = `${site.baseUrl}/visas/index.html`;
   const vBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / تأشيرات وهجرة</div><h1>تأشيرات وهجرة: المتطلبات والرسوم والبوابات الرسمية</h1><p class="article-meta">صفحات من المصادر الحكومية الرسمية فقط، بتاريخ آخر تحديث <bdi>${VISA_UPDATED}</bdi>. الرسوم تتغير، فتحقق من البوابة الرسمية قبل الدفع.</p></div></section>
-<div class="container"><div class="sec-grid">${visas.map((v) => `<a class="sec-card" href="${v.slug}.html"><h3>${esc(v.name)}</h3><p>${esc(v.desc)}</p></a>`).join('')}</div>${AD}
+<div class="container"><div class="sec-grid">${visas.map((v) => `<a class="sec-card" href="${v.slug}.html"><h3>${esc(v.name)}</h3><p>${esc(v.desc)}</p></a>`).join('')}</div>
 <div class="panel prose wide"><h2>قاعدتنا</h2><p>نكتب فقط ما تنشره الجهة الحكومية: الأنواع والشروط والرسوم والبوابة. ما لم نتحقق منه رسميًا لا نكتبه، ونشير إلى الصفحة التي تحتوي التفاصيل. نضيف وجهات جديدة باستمرار.</p></div></div></main>`;
   write('', 'visas/index.html', page({ title: `تأشيرات وهجرة: كندا وبريطانيا وألمانيا والسعودية | ${brand}`, desc: 'أنواع التأشيرات والمتطلبات والرسوم والبوابات الرسمية لكندا وبريطانيا وألمانيا والسعودية، من مصادر حكومية فقط، مع تاريخ آخر تحديث لكل صفحة.', body: vBody, rel: '../', canonical: vHub, jsonld: [crumb([['الرئيسية', site.baseUrl + '/'], ['تأشيرات وهجرة', vHub]]), { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: visas.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.name, url: `${site.baseUrl}/visas/${v.slug}.html` })) }] }));
   urls.push([vHub, VISA_UPDATED]);

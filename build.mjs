@@ -95,17 +95,6 @@ const catName = (id) => CATS.find((c) => c.id === id)?.ar || 'أخرى';
 
 // كود الإعلان كما هو في موقع صاحب الموقع (بدون تعديل)
 const ADS_HEAD = `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>`;
-const AD = `<div class="ad-slot">
-<!-- HIJUN -->
-<ins class="adsbygoogle"
-     style="display:block"
-     data-ad-client="ca-pub-1982414703735990"
-     data-ad-slot="2556841535"
-     data-page-url="https://www.uaewazyef.xyz/"
-     data-ad-format="auto"
-     data-full-width-responsive="true"></ins>
-<script>(function(){var s=document.currentScript,el=s&&s.previousElementSibling,t=Date.now();function p(){if(!el||el.offsetWidth>0||Date.now()-t>10000){(window.adsbygoogle=window.adsbygoogle||[]).push({});}else{requestAnimationFrame(p);}}requestAnimationFrame(p);})();</script>
-</div>`;
 
 const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
 const fmtDate = (iso) => {
@@ -442,7 +431,7 @@ const indexBody = `
     </div>
   </section>
 
-  ${AD}
+  
 
   <section class="section section--tight">
     <div class="container">
@@ -756,7 +745,7 @@ for (const j of jobs) {
           ${cslug ? `<li><a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a></li>` : ''}
           <li><a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a></li>
         </ul></div>
-        ${AD}
+        
         ${(() => {
           const L = (x) => `<li><a dir="auto" href="${x.id}.html">${esc(x.titleAr || x.title)}${x.company !== j.company ? ' — ' + esc(x.company) : ''}</a></li>`;
           const used = new Set([j.id, ...related.map((x) => x.id)]);
@@ -918,7 +907,7 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     ${first && cc === 'السعودية' ? `<div class="panel"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
     <div class="jobs-grid" style="margin-top:20px">${pageList.map((j) => card(j, '../')).join('\n')}</div>
     ${pager}
-        ${AD}
+        
     <div class="panel"><h2>تصفح حسب</h2><p>${extraLinks}</p></div>
   </div>
 </main>`;
@@ -1117,7 +1106,7 @@ for (const a of articles) {
     <p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'أنشئ سيرتك الذاتية الآن' : 'Build your CV now'}</a> <a class="btn btn--ghost" href="${rel}ats-checker.html">${l === 'ar' ? 'افحص سيرتك مع ATS' : 'Check CV vs ATS'}</a></p>
   </div>
   ${faqHtml}
-  ${AD}
+  
   ${latest.length ? `<div class="panel"><h2>${l === 'ar' ? (cslug ? 'وظائف حديثة في هذه الدولة' : 'وظائف حديثة في هذا المجال') : 'Recent jobs on the Arabic site'}</h2><div class="jobs-grid">${latest.map((j) => card(j, rel)).join('')}</div>
     <p>${cslug ? `<a href="${rel}country/${cslug}.html">${l === 'ar' ? 'كل وظائف ' + esc(Object.keys(CSLUG).find((k) => CSLUG[k] === cslug)) : 'All jobs in ' + CEN[cslug]}</a>` : `<a href="${rel}category/${a.cat}.html">${l === 'ar' ? 'كل وظائف ' + esc(catName(a.cat)) : 'All jobs in this field'}</a>`}</p></div>` : ''}
   <div class="panel"><h2>${l === 'ar' ? 'اقرأ أيضًا' : 'Read next'}</h2><ul>${otherArts.map((x) => `<li><a href="${x.slug}.html">${esc(x[l].title)}</a></li>`).join('')}</ul></div>
@@ -1375,7 +1364,7 @@ for (const l of ['ar', 'en']) {
   extraSitemapPages.push([url, TODAY]);
 }
 
-extraSitemapPages.push(...buildSections({ page, esc, AD, site, OUT }));
+extraSitemapPages.push(...buildSections({ page, esc, site, OUT }));
 
 // ---------- انشر وظيفة ----------
 const postBody = `
@@ -1604,7 +1593,7 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
 <div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
 <div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-${AD}<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div>
+<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div>
 <script>
 document.getElementById('dlInfog').addEventListener('click',function(){
   var data=${chartData};
