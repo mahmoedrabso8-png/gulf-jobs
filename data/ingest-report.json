@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-09T12:08:31.803Z",
+  "runAt": "2026-12-09T12:16:53.973Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -626,7 +626,7 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 81,
+      "kept": 80,
       "error": "",
       "dup": 25
     },
@@ -880,7 +880,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 434,
+      "fetched": 435,
       "kept": 1,
       "error": ""
     },
@@ -1222,10 +1222,10 @@
     {
       "source": "workable:searchplus-hr-4",
       "ok": true,
-      "fetched": 229,
+      "fetched": 231,
       "kept": 92,
       "error": "",
-      "junk": 19,
+      "junk": 21,
       "old": 17
     },
     {
@@ -1343,9 +1343,9 @@
       "junk": 1
     }
   ],
-  "jobs": 1426,
+  "jobs": 1425,
   "byCountry": {
-    "الإمارات": 832,
+    "الإمارات": 831,
     "الكويت": 28,
     "السعودية": 449,
     "عُمان": 14,
@@ -1361,6 +1361,12 @@
     },
     {
       "source": "workable:aofgroup-1",
+      "fetched": 0,
+      "error": "",
+      "note": "zero results or error in two consecutive runs"
+    },
+    {
+      "source": "recruitee:aurorajetfueldmcc",
       "fetched": 0,
       "error": "",
       "note": "zero results or error in two consecutive runs"
