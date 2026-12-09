@@ -8,6 +8,8 @@ on:
 permissions:
   contents: write
 concurrency:
+  # One publish lock for every trigger: scheduled runs and workflow_dispatch share this group, so two
+  # publishes never overlap and an older queued run cannot overtake a newer one.
   group: refresh-jobs
   cancel-in-progress: false
 jobs:
@@ -32,6 +34,9 @@ jobs:
         run: node build.mjs
       - if: steps.chk.outputs.skip != 'true'
         run: node digest.mjs
+      - name: Record what this build was built from
+        if: steps.chk.outputs.skip != 'true'
+        run: node scripts/publish-guard.mjs record
       - name: Commit refreshed pages
         if: steps.chk.outputs.skip != 'true'
         run: |
@@ -44,6 +49,9 @@ jobs:
             git rebase -X theirs origin/main
             git push
           fi
+      - name: Publish guard (refuse to ship a build whose source moved)
+        if: steps.chk.outputs.skip != 'true'
+        run: node scripts/publish-guard.mjs check
       - name: Deploy to Cloudflare Pages
         if: steps.chk.outputs.skip != 'true'
         env:
