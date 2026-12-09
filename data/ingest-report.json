@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-09T12:16:53.973Z",
+  "runAt": "2026-12-09T12:20:18.101Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -1054,7 +1054,7 @@
     {
       "source": "recruitee:castolin",
       "ok": true,
-      "fetched": 23,
+      "fetched": 24,
       "kept": 1,
       "error": "",
       "junk": 4,
