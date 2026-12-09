@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-09T12:23:41.351Z",
+  "runAt": "2026-12-09T12:29:52.009Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -416,7 +416,7 @@
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
       "fetched": 200,
-      "kept": 19,
+      "kept": 18,
       "error": ""
     },
     {
@@ -531,7 +531,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 33,
+      "kept": 34,
       "error": "",
       "dup": 2,
       "junk": 1
@@ -880,7 +880,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 435,
+      "fetched": 434,
       "kept": 1,
       "error": ""
     },
@@ -1204,8 +1204,8 @@
     {
       "source": "workable:eramtalent-1",
       "ok": true,
-      "fetched": 1403,
-      "kept": 119,
+      "fetched": 1404,
+      "kept": 120,
       "error": "",
       "old": 911,
       "dup": 2
@@ -1222,8 +1222,8 @@
     {
       "source": "workable:searchplus-hr-4",
       "ok": true,
-      "fetched": 231,
-      "kept": 92,
+      "fetched": 233,
+      "kept": 93,
       "error": "",
       "junk": 21,
       "old": 17
@@ -1343,11 +1343,11 @@
       "junk": 1
     }
   ],
-  "jobs": 1424,
+  "jobs": 1426,
   "byCountry": {
-    "الإمارات": 830,
+    "الإمارات": 831,
     "الكويت": 28,
-    "السعودية": 449,
+    "السعودية": 450,
     "عُمان": 14,
     "قطر": 30,
     "البحرين": 52
