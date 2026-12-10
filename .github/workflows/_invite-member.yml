@@ -11,16 +11,16 @@ jobs:
           A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           set +e
-          echo "--- roles: looking for Super Administrator"
           curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/roles" -o /tmp/roles.json
-          jq -c '{success, sa:([.result[]?|select(.name=="Super Administrator")|{id,name}])}' /tmp/roles.json
-          RID=$(jq -r '[.result[]?|select(.name=="Super Administrator")|.id][0] // ""' /tmp/roles.json)
+          echo "--- all role names"
+          jq -r '.result[]?.name' /tmp/roles.json
+          RID=$(jq -r '[.result[]?|select(.name|test("super administrator";"i"))|.id][0] // ""' /tmp/roles.json)
           echo "role id found: ${RID:-none}"
-          if [ -z "$RID" ]; then echo "ABORT: no Super Administrator role id readable"; exit 0; fi
+          if [ -z "$RID" ]; then echo "ABORT: no Super Administrator role id in this account"; exit 0; fi
           echo "--- POST account members"
           curl -s -X POST -H "Authorization: Bearer $T" -H "Content-Type: application/json" \
             "https://api.cloudflare.com/client/v4/accounts/$A/members" \
             -d "{\"email\":\"mahmoedrabso8@gmail.com\",\"roles\":[\"$RID\"],\"status\":\"pending\"}" \
-            -w "\nHTTP_STATUS=%{http_code}\n" | tee /tmp/post.json
+            -w "\nHTTP_STATUS=%{http_code}\n"
           echo "--- members after attempt"
           curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/members" | jq -c '{success,members:[.result[]?|{id,status,user:.user.email}]}'
