@@ -878,5 +878,85 @@
     "type": "ashby",
     "org": "openai",
     "name": "OpenAI"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "RHG",
+    "name": "Radisson Hotel Group"
+  },
+  {
+    "type": "greenhouse",
+    "org": "decimainternational",
+    "name": "Decima International"
+  },
+  {
+    "type": "greenhouse",
+    "org": "dmgevents",
+    "name": "dmg events"
+  },
+  {
+    "type": "greenhouse",
+    "org": "scaleai",
+    "name": "Scale AI"
+  },
+  {
+    "type": "greenhouse",
+    "org": "jensenhughes",
+    "name": "Jensen Hughes"
+  },
+  {
+    "type": "greenhouse",
+    "org": "namaa",
+    "name": "Namaa"
+  },
+  {
+    "type": "greenhouse",
+    "org": "teneolinkedin",
+    "name": "Teneo"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "TurnerTownsend",
+    "name": "Turner & Townsend"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "VeoliaEnvironnementSA",
+    "name": "Veolia Environnement"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AbuDhabiGolfClub",
+    "name": "Abu Dhabi Golf Club"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "CliffordChance",
+    "name": "Clifford Chance"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "CheckPointSoftwareTechnologies2",
+    "name": "Check Point Software Technologies"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "TalentDimensionsConsulting",
+    "name": "Talent Dimensions"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "PrestigeIFAJobs",
+    "name": "Prestige IFA jobs"
+  },
+  {
+    "type": "lever",
+    "org": "kpler",
+    "name": "Kpler"
+  },
+  {
+    "type": "lever",
+    "org": "infinitepl",
+    "name": "infinitepl"
   }
 ]

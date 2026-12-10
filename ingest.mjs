@@ -8,6 +8,18 @@ const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DATA = path.join(ROOT, 'data');
 const sources = JSON.parse(fs.readFileSync(path.join(DATA, 'sources.json'), 'utf8'));
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+// آخر بناء منشور: نعيد استخدام الأوصاف التي عندنا بدل إعادة تنزيلها كل ساعة
+const PREV = (() => {
+  try {
+    const prev = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+    return new Map((Array.isArray(prev) ? prev : []).map((j) => [j.id, j]));
+  } catch {
+    return new Map();
+  }
+})();
+const jobIdOf = (externalId) => String(externalId).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+
 const COUNTRY_RULES = [
   { code: 'AE', ar: 'الإمارات', kw: ['dubai', 'abu dhabi', 'sharjah', 'ajman', 'ras al khaimah', 'fujairah', 'umm al quwain', 'uae', 'united arab emirates', 'دبي', 'أبوظبي', 'ابوظبي', 'الشارقة', 'الإمارات'] },
   { code: 'SA', ar: 'السعودية', kw: ['riyadh', 'jeddah', 'dammam', 'khobar', 'makkah', 'mecca', 'medina', 'medinah', 'neom', 'jubail', 'abha', 'as sulay', 'sulay', 'saudi', 'ksa', 'الرياض', 'جدة', 'الدمام', 'الخبر', 'مكة', 'المدينة', 'السعودية'] },
@@ -331,30 +343,151 @@ const adapters = {
   },
 
   async smartrecruiters(src) {
-    const out = [];
-    for (let offset = 0; offset < 200; offset += 100) {
-      const d = await getJson(`https://api.smartrecruiters.com/v1/companies/${src.org}/postings?limit=100&offset=${offset}`);
-      const rows = d.content || [];
-      for (const j of rows) {
-        out.push({
-          externalId: `sr:${src.org}:${j.id}`,
-          title: j.name,
-          company: src.name || j.company?.name || src.org,
-          location: [j.location?.city, j.location?.country].filter(Boolean).join(', '),
-          department: j.department?.label || '',
-          type: normType(j.typeOfEmployment?.label, false),
-          remote: !!j.location?.remote,
-          posted: (j.releasedDate || '').slice(0, 10),
-          applyUrl: `https://jobs.smartrecruiters.com/${src.org}/${j.id}`,
-          paragraphs: [],
-          srRef: j.ref,
-          salary: '',
-          addr: addrOf(j.location?.address, j.location?.region, j.location?.postalCode),
+    const GULF_CC = [['ae', 'United Arab Emirates'], ['sa', 'Saudi Arabia'], ['kw', 'Kuwait'], ['qa', 'Qatar'], ['bh', 'Bahrain'], ['om', 'Oman']];
+    const MAX = Number(process.env.SMARTRECRUITERS_MAX || 3000);
+    const DETAIL_MAX = Number(process.env.SMARTRECRUITERS_DETAIL_MAX || 4000);
+    const BUDGET_S = Number(process.env.SMARTRECRUITERS_BUDGET_S || 240);
+    const SMALL_BOARD = 400;
+    const t0 = Date.now();
+    const meta = { totalFound: 0, gulfFound: 0, pages: 0, details: 0, http429: 0, httpErr: 0, truncated: false };
+    const byId = new Map();
+    const add = (rows) => { for (const j of rows || []) if (j && j.id && !byId.has(j.id)) byId.set(j.id, j); };
+    const outOfTime = () => Date.now() - t0 > BUDGET_S * 1000;
+    const page = async (qs) => {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 20000);
+      try {
+        const res = await fetch(`https://api.smartrecruiters.com/v1/companies/${src.org}/postings?${qs}`, {
+          signal: ctrl.signal,
+          headers: { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' },
         });
+        if (res.status === 429) meta.http429++;
+        if (!res.ok) { meta.httpErr++; throw new Error(`${res.status} ${res.statusText}`); }
+        return await res.json();
+      } finally {
+        clearTimeout(t);
       }
-      if (rows.length < 100) break;
+    };
+    // يجيب بقية صفحات استعلام واحد بالتوازي (٤ في الوقت نفسه)، بحد أقصى MAX لكل مصدر
+    const restOf = async (qs, total) => {
+      const want = Math.min(Math.ceil(total / 100), Math.ceil(MAX / 100), 40);
+      const offs = [];
+      for (let i = 1; i < want; i++) offs.push(i * 100);
+      const out = [];
+      let idx = 0;
+      const worker = async () => {
+        while (idx < offs.length) {
+          if (outOfTime()) { meta.truncated = true; return; }
+          const o = offs[idx++];
+          try {
+            const d = await page(`${qs}&offset=${o}`);
+            meta.pages++;
+            out.push(...(d.content || []));
+          } catch (e) {
+            if (meta.httpErr >= 5) { meta.truncated = true; return; }
+          }
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(4, offs.length) }, worker));
+      return out;
+    };
+
+    // الصفحة الأولى عموماً: تعطينا totalFound وأحدث ١٠٠ إعلان (تشمل ما بلا دولة)
+    try {
+      const d = await page('limit=100&offset=0');
+      meta.totalFound = d.totalFound || 0;
+      meta.pages++;
+      add(d.content);
+      if (meta.totalFound <= SMALL_BOARD) {
+        // لوحة صغيرة: كل الإعلانات تُقرأ كاملة بلا سقف، فلا داعي لاستعلامات الدول
+        add(await restOf('limit=100', meta.totalFound));
+      } else {
+        // لوحة كبيرة: نجلب كل دولة خليجية على حدة حتى totalFound، بلا سقف ٢٠٠
+        const firsts = await Promise.all(GULF_CC.map(async ([cc]) => {
+          try {
+            const r = await page(`limit=100&offset=0&country=${cc}`);
+            meta.pages++;
+            add(r.content);
+            meta.gulfFound += r.totalFound || (r.content || []).length;
+            return [cc, r.totalFound || 0];
+          } catch (e) {
+            return [cc, 0];
+          }
+        }));
+        const rests = await Promise.all(firsts.map(([cc, total]) => (total > 100 ? restOf(`limit=100&country=${cc}`, total) : [])));
+        for (const r of rests) add(r);
+      }
+    } catch (e) {
+      meta.httpErr++;
     }
-    return out;
+
+    const gulfName = (cc) => (GULF_CC.find(([c]) => c === cc) || [])[1] || '';
+    const rows = [];
+    for (const j of byId.values()) {
+      const cc = String(j.location?.country || '').toLowerCase();
+      rows.push({
+        externalId: `sr:${src.org}:${j.id}`,
+        title: j.name,
+        company: src.name || j.company?.name || src.org,
+        location: [j.location?.city, gulfName(cc) || j.location?.country].filter(Boolean).join(', '),
+        department: j.department?.label || '',
+        type: normType(j.typeOfEmployment?.label, false),
+        remote: !!j.location?.remote,
+        posted: (j.releasedDate || '').slice(0, 10),
+        applyUrl: `https://jobs.smartrecruiters.com/${src.org}/${j.id}`,
+        paragraphs: [],
+        srRef: j.ref,
+        srCountry: cc,
+        salary: '',
+        addr: addrOf(j.location?.address, j.location?.region, j.location?.postalCode),
+      });
+    }
+
+    // الأوصاف: نعيد استخدام ما عندنا من البناء السابق، وننزّل الباقي فقط لإعلانات الخليج
+    const roleSeen = new Set();
+    let work = [];
+    for (const r of rows) {
+      const cached = PREV.get(jobIdOf(r.externalId));
+      if (cached && Array.isArray(cached.paragraphs) && cached.paragraphs.length) {
+        r.paragraphs = cached.paragraphs;
+        r.srRef = null;
+        continue;
+      }
+      if (!GULF_CC.some(([c]) => c === r.srCountry)) continue;
+      if (r.posted && ageDays(r.posted) > MAX_AGE_DAYS) continue;
+      const rk = [r.company, r.title, (r.location || '').split(',')[0]].map((x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
+      if (roleSeen.has(rk)) continue;
+      roleSeen.add(rk);
+      work.push(r);
+    }
+    if (work.length > DETAIL_MAX) {
+      meta.detailSkipped = work.length - DETAIL_MAX;
+      work = work.slice(0, DETAIL_MAX);
+      meta.truncated = true;
+    }
+    let cursor = 0;
+    let fails = 0;
+    const worker = async () => {
+      while (cursor < work.length) {
+        if (Date.now() - t0 > BUDGET_S * 2000) { meta.truncated = true; return; }
+        const r = work[cursor++];
+        try {
+          const d = await getJson(r.srRef, 15000);
+          const secs = d.jobAd?.sections || {};
+          r.paragraphs = ['companyDescription', 'jobDescription', 'qualifications', 'additionalInformation']
+            .flatMap((k) => (secs[k]?.text ? [secs[k].title || '', ...toParagraphs(secs[k].text)] : []))
+            .filter(Boolean);
+          r.srRef = null;
+          fails = 0;
+          meta.details++;
+        } catch (e) {
+          if (/^429/.test(String(e.message || ''))) { meta.http429++; await sleep(800); }
+          if (++fails >= 8) { meta.truncated = true; return; }
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: 8 }, worker));
+    return { rows, meta };
   },
 
   async remotive() {
@@ -446,13 +579,19 @@ const seen = new Set();
 const seenRole = new Set();
 const jobs = [];
 
-for (const src of sources) {
+const ONLY = (process.env.ONLY_SOURCES || '').split(',').map((x) => x.trim()).filter(Boolean);
+const activeSources = ONLY.length ? sources.filter((s) => ONLY.includes(`${s.type}:${s.org}`)) : sources;
+
+for (const src of activeSources) {
+  const tSrc = Date.now();
   if (src.type === 'workable') await new Promise((r) => setTimeout(r, 600));
   const adapter = adapters[src.type];
   const line = { source: `${src.type}:${src.org}`, ok: false, fetched: 0, kept: 0, error: '' };
   if (!adapter) { line.error = 'unknown adapter'; report.sources.push(line); continue; }
   try {
-    const raw = await adapter(src);
+    const res = await adapter(src);
+    const raw = Array.isArray(res) ? res : (res && res.rows) || [];
+    if (res && !Array.isArray(res) && res.meta) Object.assign(line, res.meta);
     line.fetched = raw.length;
     for (const j of raw) {
       if (!j.applyUrl || !j.title) continue;
@@ -474,7 +613,7 @@ for (const src of sources) {
       if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
       if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
       const key = j.applyUrl.split('?')[0];
-      if (seen.has(key)) continue;
+      if (seen.has(key)) { line.dupUrl = (line.dupUrl || 0) + 1; continue; }
       seen.add(key);
       let paragraphs = j.paragraphs || [];
       if (!paragraphs.length && j.srRef) {
@@ -526,6 +665,7 @@ for (const src of sources) {
     line.error = String(e.message || e);
   }
   report.sources.push(line);
+  if (process.env.INGEST_VERBOSE) console.error(`[${report.sources.length}/${activeSources.length}] ${line.source} fetched=${line.fetched} kept=${line.kept} total=${line.totalFound ?? ''} details=${line.details ?? ''} ${((Date.now() - tSrc) / 1000).toFixed(1)}s`);
 }
 
 jobs.sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.title.localeCompare(b.title, 'ar'));
