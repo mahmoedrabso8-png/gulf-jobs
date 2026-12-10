@@ -1,0 +1,30 @@
+name: probe cf
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: read-only cloudflare probe
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          A: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set +e
+          echo "ACCOUNT_ID_SECRET=$A"
+          echo "--- verify (user token)"
+          curl -s -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/user/tokens/verify | jq -c '{success,errors:[.errors[].code],status:.result.status}'
+          echo "--- accounts visible to token"
+          curl -s -H "Authorization: Bearer $T" https://api.cloudflare.com/client/v4/accounts | jq -c '{success,errors:[.errors[]|{code,message}],accounts:[.result[]|{id,name}]}'
+          echo "--- account detail"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A" | jq -c '{success,errors:[.errors[]|{code,message}],name:.result.name,id:.result.id,type:.result.type}'
+          echo "--- members (account settings read)"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/members" | jq -c '{success,errors:[.errors[]|{code,message}],members:[.result[]?|{id,status,user:.user.email}]}'
+          echo "--- account tokens list (account api tokens read)"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/tokens" | jq -c '{success,errors:[.errors[]|{code,message}],n:(.result|length)}'
+          echo "--- zones"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/zones?account.id=$A" | jq -c '{success,errors:[.errors[]|{code,message}],zones:[.result[]?|{id,name}]}'
+          echo "--- pages projects"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/$A/pages/projects" | jq -c '{success,errors:[.errors[]|{code,message}],projects:[.result[]?|{name,subdomain}]}'
+          echo "--- permission groups (token mint capability)"
+          curl -s -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/user/tokens/permission_groups" | jq -c '{success,errors:[.errors[]|{code,message}]}'
