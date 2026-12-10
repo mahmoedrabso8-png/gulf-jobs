@@ -72,6 +72,33 @@ const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahr
 const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
 Object.assign(CITY_AR, { askar: 'عسكر', haradh: 'حرض', "ma'ameer": 'المعامير', hofuf: 'الهفوف' });
 const CITY_KEYS = Object.keys(CITY_AR).sort((a, b) => b.length - a.length);
+// منطقة العنوان بالعربية: صفحة عربية تعني عنوانًا عربيًا بالكامل. ما لا نعرفه نحذفه بدل خلط لغتين.
+const REGION_AR = {
+  dubai: 'دبي', 'abu dhabi': 'أبوظبي', 'abu dhabi emirate': 'أبوظبي', sharjah: 'الشارقة', ajman: 'عجمان',
+  'ras al khaimah': 'رأس الخيمة', fujairah: 'الفجيرة', 'umm al quwain': 'أم القيوين', 'al ain': 'العين',
+  'riyadh province': 'منطقة الرياض', riyadh: 'منطقة الرياض', 'makkah province': 'منطقة مكة المكرمة', makkah: 'منطقة مكة المكرمة',
+  'madinah province': 'منطقة المدينة المنورة', 'eastern province': 'المنطقة الشرقية', 'qassim province': 'منطقة القصيم',
+  'asir province': 'منطقة عسير', 'tabuk province': 'منطقة تبوك', 'jazan province': 'منطقة جازان', 'hail province': 'منطقة حائل',
+  'najran province': 'منطقة نجران', 'al bahah province': 'منطقة الباحة', 'al jouf province': 'منطقة الجوف',
+  'northern borders province': 'منطقة الحدود الشمالية', 'al madinah province': 'منطقة المدينة المنورة',
+  'doha municipality': 'بلدية الدوحة', doha: 'الدوحة', 'al rayyan': 'الريان', 'al wakrah': 'الوكرة',
+  'capital governorate': 'محافظة العاصمة', 'southern governorate': 'المحافظة الجنوبية', 'northern governorate': 'المحافظة الشمالية',
+  'muharraq governorate': 'محافظة المحرق', 'muharraq': 'المحرق',
+  muscat: 'مسقط', 'muscat governorate': 'محافظة مسقط', 'al ahmadi': 'الأحمدي', hawalli: 'حولي', 'al asimah': 'العاصمة',
+  farwaniya: 'الفروانية', jahra: 'الجهراء', 'mubarak al kabeer': 'مبارك الكبير',
+  'al farwaniyah': 'الفروانية', 'al farwānīyah': 'الفروانية', 'al asimah governate': 'العاصمة', 'al asimah governorate': 'العاصمة',
+  tabuk: 'منطقة تبوك', 'southern government': 'المحافظة الجنوبية', 'hawalli governorate': 'حولي', 'capital': 'محافظة العاصمة',
+  'central governorate': 'المحافظة الوسطى', 'northern borders': 'منطقة الحدود الشمالية',
+};
+const REGION_COUNTRY_ONLY = new Set(['uae', 'united arab emirates', 'sa', 'saudi arabia', 'ksa', 'qatar', 'qa', 'kuwait', 'kw', 'bahrain', 'bh', 'oman', 'om']);
+const arRegion = (r) => {
+  const k = String(r || '').toLowerCase().replace(/\s+/g, ' ').trim();
+  if (!k || REGION_COUNTRY_ONLY.has(k)) return '';
+  if (REGION_AR[k]) return REGION_AR[k];
+  if (/[\u0600-\u06FF]/.test(k)) return String(r).trim();
+  const hit = Object.keys(REGION_AR).find((x) => x.length > 3 && (k === x || k.startsWith(x + ' ') || k.endsWith(' ' + x)));
+  return hit ? REGION_AR[hit] : '';
+};
 const COUNTRY_NAMES = new Set(['الإمارات', 'السعودية', 'قطر', 'الكويت', 'البحرين', 'عُمان']);
 // قائمة بيضاء: لا تُعرض إلا مدينة معروفة في CITY_AR، وأي شيء آخر (شارع، منطقة، اسم غير مدينة) يصبح غير محدد
 const cleanCity = (raw, country) => {
@@ -672,26 +699,60 @@ for (const j of jobs) {
     title: j.title,
     description: (() => {
       const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      let html = paras.join('\n').slice(0, 5000).split(/\n+/).map((x) => x.trim()).filter(Boolean).map((x) => '<p>' + e(x) + '</p>').join('');
+      const LIMIT = 5000;
+      // نقطع عند نهاية جملة أو فقرة، لا في منتصف كلمة أو جملة
+      const cutAtSentence = (t, room) => {
+        const s = String(t);
+        if (s.length <= room) return s;
+        const head = s.slice(0, Math.max(0, room));
+        const marks = ['. ', '! ', '? ', '؟ ', '۔ ', '\n'];
+        let at = -1;
+        for (const m of marks) at = Math.max(at, head.lastIndexOf(m));
+        return (at > 200 ? head.slice(0, at + 1) : head).trim();
+      };
+      const blocks = [];
+      let used = 0;
+      for (const raw of paras) {
+        const t = String(raw).trim();
+        if (!t) continue;
+        if (used + t.length + 8 > LIMIT) {
+          const room = LIMIT - used - 8;
+          if (room > 200) blocks.push(cutAtSentence(t, room));
+          break;
+        }
+        blocks.push(t);
+        used += t.length + 8;
+      }
+      let html = blocks.map((x) => '<p>' + e(x) + '</p>').join('');
       if (html.replace(/<[^>]+>/g, '').length < 120) html += '<p>' + e(`${j.title} - ${j.company}${j.city ? '، ' + j.city : ''}${j.country ? '، ' + j.country : ''}. ${j.summary || ''} للتفاصيل الكاملة والتقديم راجع الإعلان الأصلي لدى صاحب العمل.`) + '</p>';
       return html;
     })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
     employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
-    hiringOrganization: { '@type': 'Organization', name: j.company },
+    hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.sourceUrl ? { sameAs: j.sourceUrl } : {}) },
     jobLocation: {
       '@type': 'Place',
-      address: { '@type': 'PostalAddress', addressLocality: j.city || undefined, addressCountry: j.countryCode || undefined, streetAddress: j.addr?.street, addressRegion: j.addr?.region, postalCode: j.addr?.postal },
+      address: { '@type': 'PostalAddress', addressLocality: j.city || undefined, addressCountry: j.countryCode || undefined, streetAddress: j.addr?.street, addressRegion: arRegion(j.addr?.region) || undefined, postalCode: j.addr?.postal },
     },
     url: jobUrl,
     directApply: false,
   };
-  // validThrough only when the source itself confirms an expiry (Greenhouse application_deadline,
-  // Recruitee close_at). Our own 60-day visibility window lives in data/jobs.json (reviewUntil) and
-  // never goes into the markup: it is not the employer's closing date. Google's JobPosting guidance
-  // is to omit validThrough when the expiry is unknown, which is the case for every ad we carry today.
-  if (j.expires && /^\d{4}-\d{2}-\d{2}$/.test(j.expires)) posting.validThrough = j.expires + 'T23:59:59+00:00';
+  // validThrough = تاريخ إزالة الإعلان من عندنا، لا موعد اختراعه.
+  // ١) إن نشر صاحب العمل موعد إغلاق (Greenhouse application_deadline، Recruitee close_at) وكان في المستقبل، نستخدمه.
+  // ٢) وإلا نستخدم قاعدتنا المعلنة: ٩٠ يومًا من تاريخ النشر، وهي نفسها التي يُسقط بها ingest.mjs الإعلان
+  //    (MAX_AGE_DAYS = 90)، فتختفي الصفحة في اليوم الذي ينتهي فيه الحقل.
+  // ٣) لا نكتب تاريخًا في الماضي على صفحة حيّة، وإن لم يتوفر تاريخ صحيح نحذف الحقل بدل أن نكذب.
+  const validUntil = (() => {
+    const exp = /^\d{4}-\d{2}-\d{2}$/.test(j.expires || '') ? j.expires : '';
+    if (exp && exp >= TODAY) return exp;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(j.posted || '')) {
+      const own = addDays(j.posted, 90);
+      if (own >= TODAY) return own;
+    }
+    return '';
+  })();
+  if (validUntil) posting.validThrough = validUntil + 'T23:59:59+00:00';
   if (j.pay) posting.baseSalary = { '@type': 'MonetaryAmount', currency: j.pay.cur, value: j.pay.min === j.pay.max ? { '@type': 'QuantitativeValue', value: j.pay.min, unitText: j.pay.unit } : { '@type': 'QuantitativeValue', minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } };
   if (j.remote) {
     posting.jobLocationType = 'TELECOMMUTE';

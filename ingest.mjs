@@ -573,6 +573,20 @@ function isNonTargetLang(text, min = 2) {
 const GLOBAL_REMOTE_OK = /\b(worldwide|anywhere|global|mena|middle east|emea|international)\b/i;
 const GLOBAL_REMOTE_BLOCK = /\b(usa|us only|united states|canada|uk only|europe only|eu only|latam|latin america|argentina|brazil|germany|france|spain|poland|australia|india only)\b/i;
 
+// رابط لوحة صاحب العمل نفسه على نظام التوظيف الذي نشر عليه الإعلان (sameAs في JobPosting)
+const boardUrlOf = (src) => {
+  const org = encodeURIComponent(src.org);
+  switch (src.type) {
+    case 'greenhouse': return `https://boards.greenhouse.io/${org}`;
+    case 'ashby': return `https://jobs.ashbyhq.com/${org}`;
+    case 'lever': return `https://jobs.lever.co/${org}`;
+    case 'workable': return `https://apply.workable.com/${org}/`;
+    case 'recruitee': return `https://${org}.recruitee.com/`;
+    case 'smartrecruiters': return `https://jobs.smartrecruiters.com/${org}`;
+    default: return '';
+  }
+};
+
 // ---------- التشغيل ----------
 const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountry: {} };
 const seen = new Set();
@@ -654,6 +668,7 @@ for (const src of activeSources) {
         paragraphs: paragraphs.slice(0, 40),
         applyUrl: j.applyUrl,
         source: j.company,
+        sourceUrl: boardUrlOf(src),
         remote,
         lang: /[\u0600-\u06FF]/.test(j.title + ' ' + paragraphs.slice(0, 3).join(' ')) ? 'ar' : 'en',
       });
