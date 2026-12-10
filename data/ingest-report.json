@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-10T01:37:31.085Z",
+  "runAt": "2026-12-10T03:47:15.540Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -408,7 +408,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2634,
+      "fetched": 2631,
       "kept": 11,
       "error": ""
     },
@@ -531,7 +531,7 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 200,
-      "kept": 33,
+      "kept": 31,
       "error": "",
       "dup": 2
     },
@@ -608,7 +608,7 @@
     {
       "source": "ashby:cognition",
       "ok": true,
-      "fetched": 134,
+      "fetched": 132,
       "kept": 4,
       "error": "",
       "old": 2
@@ -625,9 +625,9 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 200,
-      "kept": 49,
+      "kept": 46,
       "error": "",
-      "dup": 8
+      "dup": 7
     },
     {
       "source": "workable:horizontal-digital",
@@ -678,7 +678,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 739,
+      "fetched": 737,
       "kept": 0,
       "error": ""
     },
@@ -788,7 +788,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 703,
+      "fetched": 705,
       "kept": 3,
       "error": ""
     },
@@ -880,7 +880,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 441,
+      "fetched": 442,
       "kept": 1,
       "error": ""
     },
@@ -925,7 +925,7 @@
     {
       "source": "ashby:kong",
       "ok": true,
-      "fetched": 133,
+      "fetched": 134,
       "kept": 2,
       "error": "",
       "junk": 1
@@ -987,7 +987,7 @@
     {
       "source": "lever:lalamove",
       "ok": true,
-      "fetched": 140,
+      "fetched": 139,
       "kept": 0,
       "error": "",
       "junk": 17
@@ -1017,7 +1017,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 522,
+      "fetched": 524,
       "kept": 2,
       "error": ""
     },
@@ -1295,7 +1295,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 1
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1314,14 +1314,14 @@
     {
       "source": "greenhouse:binance",
       "ok": true,
-      "fetched": 222,
+      "fetched": 223,
       "kept": 50,
       "error": ""
     },
     {
       "source": "greenhouse:okx",
       "ok": true,
-      "fetched": 404,
+      "fetched": 403,
       "kept": 2,
       "error": ""
     },
@@ -1341,9 +1341,9 @@
       "junk": 1
     }
   ],
-  "jobs": 1397,
+  "jobs": 1392,
   "byCountry": {
-    "الإمارات": 805,
+    "الإمارات": 800,
     "الكويت": 27,
     "السعودية": 450,
     "عُمان": 14,
