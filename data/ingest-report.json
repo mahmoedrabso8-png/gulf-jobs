@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T08:16:58.645Z",
+  "runAt": "2026-12-11T08:21:22.046Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -305,8 +305,8 @@
     {
       "source": "recruitee:palazzoversacedubai",
       "ok": true,
-      "fetched": 31,
-      "kept": 29,
+      "fetched": 32,
+      "kept": 30,
       "error": "",
       "old": 2
     },
@@ -593,7 +593,7 @@
       "totalFound": 5820,
       "gulfFound": 710,
       "pages": 12,
-      "details": 55,
+      "details": 54,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -710,7 +710,7 @@
       "fetched": 547,
       "kept": 330,
       "error": "",
-      "totalFound": 5917,
+      "totalFound": 5918,
       "gulfFound": 450,
       "pages": 10,
       "details": 42,
@@ -1237,7 +1237,7 @@
       "fetched": 117,
       "kept": 18,
       "error": "",
-      "totalFound": 3388,
+      "totalFound": 3386,
       "gulfFound": 20,
       "pages": 7,
       "details": 0,
@@ -1789,11 +1789,11 @@
       "old": 3
     }
   ],
-  "jobs": 2680,
+  "jobs": 2681,
   "byCountry": {
     "الإمارات": 1473,
     "الكويت": 62,
-    "السعودية": 825,
+    "السعودية": 826,
     "عُمان": 29,
     "قطر": 171,
     "البحرين": 98
