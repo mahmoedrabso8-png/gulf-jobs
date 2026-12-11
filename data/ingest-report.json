@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T02:41:03.300Z",
+  "runAt": "2026-12-11T03:28:58.692Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -456,7 +456,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2645,
+      "fetched": 2643,
       "kept": 11,
       "error": ""
     },
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 2,
-      "old": 25
+      "old": 25,
+      "dup": 2
     },
     {
       "source": "lever:stanleygroup",
@@ -587,18 +587,18 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 787,
+      "fetched": 788,
       "kept": 590,
       "error": "",
-      "totalFound": 5822,
+      "totalFound": 5800,
       "gulfFound": 699,
       "pages": 12,
-      "details": 55,
+      "details": 53,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 77,
       "old": 31,
+      "dup": 77,
       "junk": 1
     },
     {
@@ -710,7 +710,7 @@
       "fetched": 547,
       "kept": 327,
       "error": "",
-      "totalFound": 5910,
+      "totalFound": 5911,
       "gulfFound": 447,
       "pages": 10,
       "details": 42,
@@ -1166,7 +1166,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 527,
+      "fetched": 526,
       "kept": 2,
       "error": ""
     },
@@ -1539,10 +1539,10 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 49,
+      "fetched": 22,
       "kept": 14,
       "error": "",
-      "junk": 35
+      "junk": 8
     },
     {
       "source": "jobicy:emea",
@@ -1557,7 +1557,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1590,7 +1590,7 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 386,
+      "fetched": 384,
       "kept": 4,
       "error": ""
     },
@@ -1608,10 +1608,10 @@
       "fetched": 301,
       "kept": 90,
       "error": "",
-      "totalFound": 1024,
+      "totalFound": 1025,
       "gulfFound": 217,
       "pages": 8,
-      "details": 2,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
