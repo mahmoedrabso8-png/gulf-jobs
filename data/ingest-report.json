@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T08:21:22.046Z",
+  "runAt": "2026-12-11T11:12:59.809Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -11,7 +11,7 @@
     {
       "source": "greenhouse:deliveroo",
       "ok": true,
-      "fetched": 184,
+      "fetched": 183,
       "kept": 19,
       "error": "",
       "dup": 1
@@ -42,7 +42,7 @@
     {
       "source": "workable:foodics",
       "ok": true,
-      "fetched": 33,
+      "fetched": 32,
       "kept": 11,
       "error": "",
       "old": 12
@@ -289,10 +289,10 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 76,
+      "fetched": 75,
       "kept": 38,
       "error": "",
-      "totalFound": 76,
+      "totalFound": 75,
       "gulfFound": 0,
       "pages": 1,
       "details": 1,
@@ -355,10 +355,10 @@
     {
       "source": "smartrecruiters:Masdar",
       "ok": true,
-      "fetched": 40,
-      "kept": 15,
+      "fetched": 39,
+      "kept": 14,
       "error": "",
-      "totalFound": 40,
+      "totalFound": 39,
       "gulfFound": 0,
       "pages": 1,
       "details": 0,
@@ -463,10 +463,10 @@
     {
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
-      "fetched": 187,
+      "fetched": 188,
       "kept": 67,
       "error": "",
-      "totalFound": 807,
+      "totalFound": 806,
       "gulfFound": 93,
       "pages": 7,
       "details": 1,
@@ -540,8 +540,8 @@
     {
       "source": "ashby:qlub",
       "ok": true,
-      "fetched": 28,
-      "kept": 13,
+      "fetched": 29,
+      "kept": 14,
       "error": ""
     },
     {
@@ -587,27 +587,27 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 796,
-      "kept": 595,
+      "fetched": 793,
+      "kept": 593,
       "error": "",
-      "totalFound": 5820,
-      "gulfFound": 710,
+      "totalFound": 5819,
+      "gulfFound": 706,
       "pages": 12,
       "details": 54,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 83,
+      "dup": 81,
       "old": 31,
       "junk": 1
     },
     {
       "source": "smartrecruiters:BESIX",
       "ok": true,
-      "fetched": 363,
+      "fetched": 367,
       "kept": 12,
       "error": "",
-      "totalFound": 363,
+      "totalFound": 367,
       "gulfFound": 0,
       "pages": 4,
       "details": 0,
@@ -651,11 +651,11 @@
     {
       "source": "smartrecruiters:EgisGroup",
       "ok": true,
-      "fetched": 340,
-      "kept": 165,
+      "fetched": 341,
+      "kept": 164,
       "error": "",
-      "totalFound": 1650,
-      "gulfFound": 258,
+      "totalFound": 1649,
+      "gulfFound": 257,
       "pages": 8,
       "details": 8,
       "http429": 0,
@@ -707,24 +707,24 @@
     {
       "source": "smartrecruiters:AECOM2",
       "ok": true,
-      "fetched": 547,
-      "kept": 330,
+      "fetched": 545,
+      "kept": 334,
       "error": "",
-      "totalFound": 5918,
-      "gulfFound": 450,
+      "totalFound": 5925,
+      "gulfFound": 454,
       "pages": 10,
-      "details": 42,
+      "details": 48,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 31,
-      "dup": 89
+      "dup": 89,
+      "old": 31
     },
     {
       "source": "workable:horizontal-digital",
       "ok": true,
-      "fetched": 18,
-      "kept": 8,
+      "fetched": 19,
+      "kept": 9,
       "error": "",
       "old": 1
     },
@@ -776,7 +776,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 726,
+      "fetched": 727,
       "kept": 0,
       "error": ""
     },
@@ -876,7 +876,7 @@
     {
       "source": "greenhouse:thunes",
       "ok": true,
-      "fetched": 42,
+      "fetched": 41,
       "kept": 4,
       "error": ""
     },
@@ -963,7 +963,7 @@
       "fetched": 128,
       "kept": 33,
       "error": "",
-      "totalFound": 1467,
+      "totalFound": 1470,
       "gulfFound": 33,
       "pages": 7,
       "details": 0,
@@ -973,11 +973,10 @@
     },
     {
       "source": "lever:ajax",
-      "ok": true,
-      "fetched": 191,
-      "kept": 3,
-      "error": "",
-      "junk": 9
+      "ok": false,
+      "fetched": 0,
+      "kept": 0,
+      "error": "This operation was aborted"
     },
     {
       "source": "lever:flowlife",
@@ -997,7 +996,7 @@
     {
       "source": "lever:trendyol",
       "ok": true,
-      "fetched": 30,
+      "fetched": 29,
       "kept": 4,
       "error": "",
       "junk": 3
@@ -1013,7 +1012,7 @@
     {
       "source": "greenhouse:mongodb",
       "ok": true,
-      "fetched": 443,
+      "fetched": 444,
       "kept": 1,
       "error": "",
       "dupUrl": 1
@@ -1021,7 +1020,7 @@
     {
       "source": "greenhouse:sentinellabs",
       "ok": true,
-      "fetched": 190,
+      "fetched": 186,
       "kept": 1,
       "error": "",
       "dupUrl": 1
@@ -1136,7 +1135,7 @@
     {
       "source": "lever:lalamove",
       "ok": true,
-      "fetched": 140,
+      "fetched": 141,
       "kept": 0,
       "error": "",
       "junk": 17
@@ -1144,7 +1143,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 452,
+      "fetched": 451,
       "kept": 4,
       "error": ""
     },
@@ -1166,7 +1165,7 @@
     {
       "source": "ashby:airwallex",
       "ok": true,
-      "fetched": 526,
+      "fetched": 527,
       "kept": 2,
       "error": ""
     },
@@ -1234,10 +1233,10 @@
     {
       "source": "smartrecruiters:SGS",
       "ok": true,
-      "fetched": 117,
+      "fetched": 118,
       "kept": 18,
       "error": "",
-      "totalFound": 3386,
+      "totalFound": 3375,
       "gulfFound": 20,
       "pages": 7,
       "details": 0,
@@ -1355,13 +1354,13 @@
     {
       "source": "smartrecruiters:novabykornferry",
       "ok": true,
-      "fetched": 69,
-      "kept": 31,
+      "fetched": 70,
+      "kept": 32,
       "error": "",
-      "totalFound": 69,
+      "totalFound": 70,
       "gulfFound": 0,
       "pages": 1,
-      "details": 4,
+      "details": 5,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -1483,11 +1482,11 @@
     {
       "source": "workable:searchplus-hr-4",
       "ok": true,
-      "fetched": 264,
-      "kept": 107,
+      "fetched": 180,
+      "kept": 82,
       "error": "",
-      "dupUrl": 106,
-      "junk": 24,
+      "dupUrl": 32,
+      "junk": 30,
       "old": 17
     },
     {
@@ -1532,7 +1531,7 @@
     {
       "source": "remotive:worldwide",
       "ok": true,
-      "fetched": 14,
+      "fetched": 13,
       "kept": 6,
       "error": ""
     },
@@ -1592,14 +1591,14 @@
     {
       "source": "greenhouse:datadog",
       "ok": true,
-      "fetched": 385,
-      "kept": 4,
+      "fetched": 396,
+      "kept": 5,
       "error": ""
     },
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 900,
+      "fetched": 904,
       "kept": 3,
       "error": "",
       "junk": 1
@@ -1607,10 +1606,10 @@
     {
       "source": "smartrecruiters:RHG",
       "ok": true,
-      "fetched": 302,
+      "fetched": 304,
       "kept": 90,
       "error": "",
-      "totalFound": 1028,
+      "totalFound": 1030,
       "gulfFound": 217,
       "pages": 8,
       "details": 1,
@@ -1631,10 +1630,10 @@
     {
       "source": "greenhouse:dmgevents",
       "ok": true,
-      "fetched": 32,
+      "fetched": 34,
       "kept": 16,
       "error": "",
-      "dup": 2,
+      "dup": 3,
       "old": 1
     },
     {
@@ -1671,16 +1670,16 @@
       "source": "smartrecruiters:TurnerTownsend",
       "ok": true,
       "fetched": 111,
-      "kept": 11,
+      "kept": 15,
       "error": "",
-      "totalFound": 3625,
-      "gulfFound": 11,
+      "totalFound": 3633,
+      "gulfFound": 15,
       "pages": 7,
-      "details": 0,
+      "details": 4,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "junk": 3
+      "junk": 2
     },
     {
       "source": "smartrecruiters:VeoliaEnvironnementSA",
@@ -1688,7 +1687,7 @@
       "fetched": 114,
       "kept": 6,
       "error": "",
-      "totalFound": 2678,
+      "totalFound": 2683,
       "gulfFound": 14,
       "pages": 7,
       "details": 0,
@@ -1776,7 +1775,7 @@
       "source": "lever:kpler",
       "ok": true,
       "fetched": 99,
-      "kept": 5,
+      "kept": 4,
       "error": "",
       "old": 1
     },
@@ -1789,13 +1788,13 @@
       "old": 3
     }
   ],
-  "jobs": 2681,
+  "jobs": 2660,
   "byCountry": {
-    "الإمارات": 1473,
+    "الإمارات": 1455,
     "الكويت": 62,
-    "السعودية": 826,
+    "السعودية": 825,
     "عُمان": 29,
-    "قطر": 171,
+    "قطر": 169,
     "البحرين": 98
   },
   "alerts": [
