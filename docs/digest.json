@@ -1,20 +1,19 @@
 {
-  "date": "2026-12-10",
-  "generated_at": "2026-12-10T18:39:56.555Z",
+  "date": "2026-12-11",
+  "generated_at": "2026-12-11T02:43:22.002Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 197,
+  "total_new": 182,
   "counts_by_country": {
-    "الإمارات": 129,
-    "السعودية": 48,
-    "قطر": 13,
+    "السعودية": 42,
+    "الإمارات": 123,
+    "قطر": 11,
     "البحرين": 1,
     "عن بعد": 2,
-    "الكويت": 3,
-    "عُمان": 1
+    "الكويت": 3
   },
   "arabic_count": 8,
-  "arabic_new_count": 4,
+  "arabic_new_count": 2,
   "items": [
     {
       "fresh": true,
@@ -51,7 +50,7 @@
       "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000166398159"
     },
     {
-      "fresh": true,
+      "fresh": false,
       "title": "Customer Care Supervisor E-commerce",
       "title_ar": "",
       "title_en": "",
@@ -68,7 +67,7 @@
       "original_url": "https://apply.workable.com/j/F3BA3626FD"
     },
     {
-      "fresh": true,
+      "fresh": false,
       "title": "Customer Care Supervisor E-commerce Remote",
       "title_ar": "",
       "title_en": "",
@@ -154,6 +153,23 @@
     },
     {
       "fresh": true,
+      "title": "Field Marketing Activation Manager",
+      "title_ar": "",
+      "title_en": "Field Marketing Activation Manager",
+      "link": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166575010.html",
+      "country_slug": "saudi",
+      "company": "Radisson Hotel Group",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-11",
+      "url": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166575010.html",
+      "original_url": "https://jobs.smartrecruiters.com/RHG/744000166575010"
+    },
+    {
+      "fresh": true,
       "title": "Accommodation Attendant",
       "title_ar": "",
       "title_en": "Accommodation Attendant",
@@ -168,23 +184,6 @@
       "posted": "2026-12-10",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166481759.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166481759"
-    },
-    {
-      "fresh": true,
-      "title": "ACCOUNT PAYABLE",
-      "title_ar": "",
-      "title_en": "ACCOUNT PAYABLE",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166405189.html",
-      "country_slug": "saudi",
-      "company": "AccorHotel",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Jeddah, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-10",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166405189.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166405189"
     },
     {
       "fresh": true,
@@ -254,20 +253,20 @@
     },
     {
       "fresh": true,
-      "title": "Hotel Sales - Sales Executive",
+      "title": "ACCOUNT PAYABLE",
       "title_ar": "",
-      "title_en": "Hotel Sales - Sales Executive",
-      "link": "https://jobs.maelumatii.com/jobs/sr-rhg-744000165056431.html",
-      "country_slug": "oman",
-      "company": "Radisson Hotel Group",
-      "country": "oman",
-      "country_ar": "عُمان",
-      "countryCode": "OM",
-      "city": "Muscat, Oman",
+      "title_en": "ACCOUNT PAYABLE",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166405189.html",
+      "country_slug": "saudi",
+      "company": "AccorHotel",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Jeddah, Saudi Arabia",
       "lang": "en",
-      "posted": "2026-12-03",
-      "url": "https://jobs.maelumatii.com/jobs/sr-rhg-744000165056431.html",
-      "original_url": "https://jobs.smartrecruiters.com/RHG/744000165056431"
+      "posted": "2026-12-10",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166405189.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166405189"
     },
     {
       "fresh": true,
@@ -285,23 +284,6 @@
       "posted": "2026-12-10",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166435511.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166435511"
-    },
-    {
-      "fresh": true,
-      "title": "Accounts Payable",
-      "title_ar": "",
-      "title_en": "Accounts Payable",
-      "link": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166467149.html",
-      "country_slug": "saudi",
-      "company": "Radisson Hotel Group",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-10",
-      "url": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166467149.html",
-      "original_url": "https://jobs.smartrecruiters.com/RHG/744000166467149"
     },
     {
       "fresh": true,
@@ -351,6 +333,23 @@
       "posted": "2026-12-08",
       "url": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000165955250.html",
       "original_url": "https://jobs.smartrecruiters.com/DeliveryHero/744000165955250"
+    },
+    {
+      "fresh": true,
+      "title": "Accounts Payable",
+      "title_ar": "",
+      "title_en": "Accounts Payable",
+      "link": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166467149.html",
+      "country_slug": "saudi",
+      "company": "Radisson Hotel Group",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-10",
+      "url": "https://jobs.maelumatii.com/jobs/sr-rhg-744000166467149.html",
+      "original_url": "https://jobs.smartrecruiters.com/RHG/744000166467149"
     }
   ]
 }
