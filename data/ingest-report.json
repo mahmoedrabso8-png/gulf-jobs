@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T08:11:17.750Z",
+  "runAt": "2026-12-11T08:16:58.645Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -466,15 +466,15 @@
       "fetched": 187,
       "kept": 67,
       "error": "",
-      "totalFound": 806,
+      "totalFound": 807,
       "gulfFound": 93,
       "pages": 7,
       "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -587,13 +587,13 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 797,
+      "fetched": 796,
       "kept": 595,
       "error": "",
       "totalFound": 5820,
       "gulfFound": 710,
       "pages": 12,
-      "details": 56,
+      "details": 55,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -662,8 +662,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "old": 83,
-      "dup": 9
+      "dup": 9,
+      "old": 83
     },
     {
       "source": "lever:capital",
@@ -717,8 +717,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 89,
-      "old": 31
+      "old": 31,
+      "dup": 89
     },
     {
       "source": "workable:horizontal-digital",
@@ -963,7 +963,7 @@
       "fetched": 128,
       "kept": 33,
       "error": "",
-      "totalFound": 1466,
+      "totalFound": 1467,
       "gulfFound": 33,
       "pages": 7,
       "details": 0,
@@ -1559,7 +1559,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 1
     },
     {
       "source": "workable:gathern",
@@ -1688,7 +1688,7 @@
       "fetched": 114,
       "kept": 6,
       "error": "",
-      "totalFound": 2679,
+      "totalFound": 2678,
       "gulfFound": 14,
       "pages": 7,
       "details": 0,
@@ -1791,9 +1791,9 @@
   ],
   "jobs": 2680,
   "byCountry": {
-    "الإمارات": 1472,
+    "الإمارات": 1473,
     "الكويت": 62,
-    "السعودية": 826,
+    "السعودية": 825,
     "عُمان": 29,
     "قطر": 171,
     "البحرين": 98
