@@ -1,14 +1,14 @@
 {
   "date": "2026-12-11",
-  "generated_at": "2026-12-11T15:05:15.827Z",
+  "generated_at": "2026-12-11T18:55:32.127Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 115,
+  "total_new": 95,
   "counts_by_country": {
-    "عن بعد": 6,
-    "الإمارات": 97,
+    "عن بعد": 12,
+    "الإمارات": 72,
     "قطر": 7,
-    "السعودية": 5
+    "السعودية": 4
   },
   "arabic_count": 8,
   "arabic_new_count": 1,
@@ -151,18 +151,18 @@
     },
     {
       "fresh": true,
-      "title": "AI Trainer (ML Engineering)",
+      "title": "Addiction Therapist (LPC or LCSW + LCDC in Pennsylvania)",
       "title_ar": "",
-      "title_en": "AI Trainer (ML Engineering)",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-ai-trainer-ml-engineering.html",
-      "company": "micro1",
+      "title_en": "Addiction Therapist (LPC or LCSW + LCDC in Pennsylvania)",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-168502.html",
+      "company": "Sunflower Sober",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Worldwide",
+      "city": "Anywhere",
       "lang": "en",
       "posted": "2026-12-11",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-ai-trainer-ml-engineering.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/ai-trainer-ml-engineering?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-168502.html",
+      "original_url": "https://jobicy.com/jobs/168502-addiction-therapist-lpc-or-lcsw-lcdc-in-pennsylvania"
     },
     {
       "fresh": true,
@@ -217,18 +217,18 @@
     },
     {
       "fresh": true,
-      "title": "AI Trainer (Physical Sciences)",
+      "title": "Customer Success Manager, Public Sector (German Speaking)",
       "title_ar": "",
-      "title_en": "AI Trainer (Physical Sciences)",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-ai-trainer-physical-sciences.html",
-      "company": "micro1",
+      "title_en": "Customer Success Manager, Public Sector (German Speaking)",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-168521.html",
+      "company": "TRM Labs",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Worldwide",
+      "city": "EMEA",
       "lang": "en",
       "posted": "2026-12-11",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-ai-trainer-physical-sciences.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/ai-trainer-physical-sciences?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-168521.html",
+      "original_url": "https://jobicy.com/jobs/168521-customer-success-manager-public-sector-german-speaking"
     },
     {
       "fresh": true,
@@ -283,18 +283,18 @@
     },
     {
       "fresh": true,
-      "title": "International Audio/Video Remote Burmese and Karen Interpreter",
+      "title": "Growth Manager, GEO / AEO",
       "title_ar": "",
-      "title_en": "International Audio/Video Remote Burmese and Karen Interpreter",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-152785.html",
-      "company": "Language Services Associates",
+      "title_en": "Growth Manager, GEO / AEO",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-168506.html",
+      "company": "Supabase",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Anywhere",
       "lang": "en",
       "posted": "2026-12-11",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-152785.html",
-      "original_url": "https://jobicy.com/jobs/152785-international-audio-video-remote-burmese-and-karen-interpreter"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-168506.html",
+      "original_url": "https://jobicy.com/jobs/168506-growth-manager-geo-aeo"
     },
     {
       "fresh": true,
