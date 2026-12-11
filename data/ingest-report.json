@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-11T08:04:58.780Z",
+  "runAt": "2026-12-11T08:11:17.750Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -295,7 +295,7 @@
       "totalFound": 76,
       "gulfFound": 0,
       "pages": 1,
-      "details": 3,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -469,12 +469,12 @@
       "totalFound": 806,
       "gulfFound": 93,
       "pages": 7,
-      "details": 3,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -588,10 +588,10 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 797,
-      "kept": 593,
+      "kept": 595,
       "error": "",
-      "totalFound": 5817,
-      "gulfFound": 708,
+      "totalFound": 5820,
+      "gulfFound": 710,
       "pages": 12,
       "details": 56,
       "http429": 0,
@@ -662,8 +662,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "dup": 9,
-      "old": 83
+      "old": 83,
+      "dup": 9
     },
     {
       "source": "lever:capital",
@@ -717,8 +717,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 31,
-      "dup": 89
+      "dup": 89,
+      "old": 31
     },
     {
       "source": "workable:horizontal-digital",
@@ -768,7 +768,7 @@
       "totalFound": 20,
       "gulfFound": 0,
       "pages": 1,
-      "details": 1,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false
@@ -1237,7 +1237,7 @@
       "fetched": 117,
       "kept": 18,
       "error": "",
-      "totalFound": 3391,
+      "totalFound": 3388,
       "gulfFound": 20,
       "pages": 7,
       "details": 0,
@@ -1559,7 +1559,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 2
+      "junk": 4
     },
     {
       "source": "workable:gathern",
@@ -1789,13 +1789,13 @@
       "old": 3
     }
   ],
-  "jobs": 2678,
+  "jobs": 2680,
   "byCountry": {
-    "الإمارات": 1471,
+    "الإمارات": 1472,
     "الكويت": 62,
     "السعودية": 826,
     "عُمان": 29,
-    "قطر": 170,
+    "قطر": 171,
     "البحرين": 98
   },
   "alerts": [
