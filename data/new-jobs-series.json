@@ -47,14 +47,14 @@
   },
   {
    "date": "2026-12-11",
-   "first_seen": 31,
-   "first_seen_new16": 1,
-   "first_seen_old": 30,
-   "posted_that_day": 33,
-   "max_batch": 15,
-   "max_batch_at": "2026-12-11T06:44",
-   "snapshot_at": "2026-12-11T09:31:27.695Z",
-   "partial": true
+   "first_seen": 98,
+   "first_seen_new16": 8,
+   "first_seen_old": 90,
+   "posted_that_day": 112,
+   "max_batch": 40,
+   "max_batch_at": "2026-12-11T15:05",
+   "snapshot_at": "2026-12-11T22:20:04.079Z",
+   "partial": false
   }
  ]
 }

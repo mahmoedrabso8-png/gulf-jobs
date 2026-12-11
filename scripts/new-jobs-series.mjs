@@ -17,7 +17,11 @@ const NEW_16 = new Set([
 const cairoDay = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(iso));
 const now = new Date();
 const todayCairo = cairoDay(now.toISOString());
-const dates = process.argv.slice(2).length ? process.argv.slice(2) : [todayCairo];
+// إن عملت اللقطة بعد منتصف الليل بقليل (تأخير في الجدولة) نحسب يوم القاهرة الذي انتهى للتو،
+// حتى لا نسجّل يومًا فارغًا ونترك اليوم الفعلي غير مكتمل.
+const cairoHour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', hour: '2-digit', hour12: false }).format(now));
+const defaultDay = cairoHour < 3 ? cairoDay(new Date(now.getTime() - 86400e3)) : todayCairo;
+const dates = process.argv.slice(2).length ? process.argv.slice(2) : [defaultDay];
 
 const series = fs.existsSync(SERIES_PATH) ? JSON.parse(fs.readFileSync(SERIES_PATH, 'utf8')) : { note: '', days: [] };
 series.note = 'first_seen = أول ظهور للإعلان في data/seen.json (ساعة الخادم UTC، يُنسب إلى يوم القاهرة). posted = تاريخ النشر عند صاحب العمل. max_batch = أكبر عدد إعلانات ظهرت أول مرة في نفس الدقيقة، يكشف دفعات الاستيراد الكبيرة. partial = اليوم لم ينتهِ بعد عند أخذ اللقطة.';
