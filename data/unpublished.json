@@ -1,0 +1,21 @@
+{
+ "note": "Rows stay in data/jobs.json. Ids listed here are not published (no page, no sitemap entry, no landing lists). Remove an id to republish it.",
+ "since": "2026-12-11",
+ "reason": "Russian-language ads (Spectral::Technologies HFT). The board is Arabic and English, so these are off-audience and a machine summary from Russian would be the least reliable text on the site.",
+ "items": [
+  "ashby-wjb-45042feb-339e-48cb-9cac-58a2cd018251",
+  "ashby-wjb-f15d71c0-4e96-4f83-9eb9-f980691e9da9",
+  "ashby-wjb-3e738e1d-3621-4c79-a1c6-6db5585cb7f9",
+  "ashby-wjb-8d78823d-76dc-4cda-b735-ba2c15262e38",
+  "ashby-wjb-ccdfe53a-f461-4d72-9fe5-342eb26ebc80",
+  "ashby-wjb-97525be7-feb0-4310-992d-84bef5b0e243",
+  "ashby-wjb-1f52fcfb-27d5-456a-8cf3-5c426ffadb4e",
+  "ashby-wjb-539f17ae-d4e9-4803-8d0e-862fbd94b133",
+  "ashby-wjb-8285b415-14d5-47bc-9824-49229c2d8f1d",
+  "ashby-wjb-b1d6ba5e-777f-44f3-b490-a2d4848c6bec",
+  "ashby-wjb-9005acda-7f24-4e61-b595-a75f5d27cacb",
+  "ashby-wjb-3feebd86-0e2d-46c0-a37b-d47d63ac716a",
+  "ashby-wjb-1256d07c-14c8-41ec-a677-eca777d055c2",
+  "ashby-wjb-10b3a84b-9f1b-4995-ab27-4a83967b2730"
+ ]
+}

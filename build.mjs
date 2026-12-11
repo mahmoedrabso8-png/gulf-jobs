@@ -8,7 +8,12 @@ const DATA = path.join(ROOT, 'data');
 const OUT = path.join(ROOT, 'docs');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
-const jobs = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+const jobsAll = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+// قائمة إخفاء النشر: الصفوف تبقى في data/jobs.json، وهذا الملف يمنع نشرها فقط (لا صفحة ولا sitemap
+// ولا قوائم). إزالة المعرّف من data/unpublished.json تعيد نشر الإعلان كما كان.
+const UNPUBLISHED = fs.existsSync(path.join(DATA, 'unpublished.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'unpublished.json'), 'utf8')) : { items: [] };
+const UNPUB_IDS = new Set((UNPUBLISHED.items || []).map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean));
+const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
 // ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
 // جملة كاملة، ونقطعه عند جملة إذا كانت الفقرة نفسها أطول من الحد. لا نقطع في منتصف جملة أبدًا.
 function sentenceCut(t, max = 220) {
@@ -1751,7 +1756,8 @@ fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
 { // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)
   const todo = new Set(); let nj = 0;
-  for (const j of jobs) if (nj < 250 && j.lang !== 'ar' && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
+  const NON_LATIN = (j) => { const t = (j.paragraphs || []).join(' '); const cy = (t.match(/[\u0400-\u04FF]/g) || []).length; const la = (t.match(/[A-Za-z]/g) || []).length; return cy > 0 && cy / ((cy + la) || 1) > 0.2; };
+  for (const j of jobs) if (nj < 250 && j.lang !== 'ar' && !NON_LATIN(j) && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
 }
 const sitemapJobs = jobs.filter((j) => !j.lowValue);
