@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T07:55:42.252Z",
+  "runAt": "2026-12-12T08:13:06.885Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -587,11 +587,11 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 766,
-      "kept": 596,
+      "fetched": 765,
+      "kept": 595,
       "error": "",
-      "totalFound": 5585,
-      "gulfFound": 677,
+      "totalFound": 5584,
+      "gulfFound": 676,
       "pages": 12,
       "details": 54,
       "http429": 0,
@@ -661,8 +661,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "dup": 9,
-      "old": 83
+      "old": 83,
+      "dup": 9
     },
     {
       "source": "lever:capital",
@@ -707,17 +707,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84
+      "dup": 84,
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -2338,9 +2339,9 @@
       "junk": 3
     }
   ],
-  "jobs": 3918,
+  "jobs": 3916,
   "byCountry": {
-    "الإمارات": 2133,
+    "الإمارات": 2131,
     "الكويت": 63,
     "السعودية": 1343,
     "عُمان": 39,
