@@ -53,6 +53,37 @@ function sections(html) {
 const findings = [];
 const missing = [];
 
+// Section numbers a reader sees in the heading text, in page order: "1)", "1." and "1 -"
+// all count. An article whose own numbered sections grow (a rewrite adds a section) can
+// collide with a fixed number inside its enrichment block, and the page then shows two
+// section 4s. That is a reader-facing break, not a style choice, so it is checked here.
+function numberedHeadings(html) {
+  const out = [];
+  for (const m of html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/g)) {
+    const t = strip(m[1]);
+    const n = t.match(/^(\d+)\s*[).\-\u2013]/);
+    if (n) out.push({ n: Number(n[1]), h: t.slice(0, 60) });
+  }
+  return out;
+}
+
+function numberingFinding(slug, lang, html) {
+  const hs = numberedHeadings(html);
+  if (!hs.length) return null;
+  const seq = hs.map((x) => x.n);
+  const expected = Array.from({ length: seq.length }, (_, i) => i + 1);
+  const ok = seq.every((n, i) => n === expected[i]);
+  if (ok) return null;
+  return {
+    slug,
+    sec: '-',
+    kind: `heading numbering (${lang})`,
+    ar: lang === 'ar' ? seq.join(',') : '-',
+    en: lang === 'en' ? seq.join(',') : '-',
+    h: `expected 1..${seq.length}; headings: ${hs.map((x) => x.h).join(' | ')}`,
+  };
+}
+
 for (const slug of slugs.sort()) {
   const arPath = path.join(DOCS, 'articles', `${slug}.html`);
   const enPath = path.join(DOCS, 'en', 'articles', `${slug}.html`);
@@ -60,8 +91,15 @@ for (const slug of slugs.sort()) {
     missing.push(`${slug} (${!fs.existsSync(arPath) ? 'no Arabic render' : 'no English render'})`);
     continue;
   }
-  const ar = sections(fs.readFileSync(arPath, 'utf8'));
-  const en = sections(fs.readFileSync(enPath, 'utf8'));
+  const arHtml = fs.readFileSync(arPath, 'utf8');
+  const enHtml = fs.readFileSync(enPath, 'utf8');
+  const ar = sections(arHtml);
+  const en = sections(enHtml);
+
+  for (const [lang, html] of [['ar', arHtml], ['en', enHtml]]) {
+    const f = numberingFinding(slug, lang, html);
+    if (f) findings.push(f);
+  }
 
   // Two languages of the same article should have the same sections in the same order.
   // When they do not, the two versions are different pieces and a section-by-section
