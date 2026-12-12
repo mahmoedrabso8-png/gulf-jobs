@@ -1230,25 +1230,25 @@ export const articles = [
       intro: 'Selecting the right cloud HR and payroll system (HRIS/HRMS) is critical for GCC companies to automate attendance, WPS payroll compliance, employee self-service, and end-of-service calculations.',
       sections: [
         {
-          h: '1. Top HR Software Platforms in Saudi Arabia & the GCC',
+          h: '1. Why a Cloud HR System Matters for GCC Employers',
+          p: ["Managing employee records on paper sheets and spreadsheets exposes a company to costly errors in overtime, absence, social insurance (GOSI) contributions, and end-of-service awards. A modern cloud HR platform brings every process into one system and adds a mobile employee self-service app, so staff submit leave, request letters, and check payslips without going through HR. The saving is not only time: it is the record showing each calculation followed the labour law in force, which is what an inspection asks for."],
+        },
+        {
+          h: '2. Comparing the Leading HR Systems in Saudi Arabia and the Gulf',
           ul: [
-            'Jisr HR: Purpose-built for Saudi Arabia with native Saudi Labor Law compliance, Mudad (WPS), GOSI, and Muqeem integrations plus mobile GPS/biometric attendance.',
-            'SAP SuccessFactors: Enterprise leader across major GCC corporations and banks, offering end-to-end talent, performance, and ERP-integrated payroll.',
-            'Oracle Fusion Cloud HCM: Widely adopted by government entities and large enterprises for workforce analytics and self-service.',
-            'MenaITech (MenaHR / MenaME): Established MENA HR suite supporting multi-country Arab labor and tax laws.',
-            'ZenHR & Bayzat: Popular modern cloud HR & payroll options for SMEs across Saudi Arabia, the UAE, and Jordan.',
+            'Jisr HR: one of the best-known cloud systems built specifically for the Saudi market, with full compliance with Saudi Labour Law, direct integration with Mudad for wage protection, Muqeem, and GOSI, plus fingerprint and GPS attendance on mobile.',
+            'SAP SuccessFactors: the global standard for very large employers and multi-branch groups in the Gulf, covering recruitment, performance management, career planning, and complex payroll with full integration into SAP ERP.',
+            'Oracle Fusion Cloud HCM: strongly represented in ministries, government entities, and large enterprises, offering advanced workforce analytics and self-service for both employees and managers.',
+            'MenaITech (MenaHR / MenaME): a long-established Arab HR suite used widely in Jordan, Saudi Arabia, the UAE, and Egypt, supporting labour and tax law in more than one Arab country with an integrated payroll and self-service module.',
+            'Other notable regional options: ZenHR, Bayzat in the UAE and Saudi Arabia (which bundles medical insurance benefits), and Aktfaa and Towteen/Mawarid for small and medium businesses.',
           ],
         },
         {
-          h: '2. Free HR Software & Excel Templates for Small Teams',
-          p: ['Startups under 15 employees often begin with structured HR Excel sheets or community tiers of OrangeHRM / Odoo HR before upgrading to WPS-integrated cloud HR software as headcount grows.'],
+          h: '3. Free HR Software & Excel Templates for Small Teams',
+          p: ['A startup with fewer than 15 employees can start temporarily with a structured HR and payroll Excel template, or with the limited free tiers of open-source systems such as OrangeHRM or Odoo HR. Once headcount passes 20 to 30, or you need direct integration with Mudad, GOSI, and fingerprint devices, a dedicated cloud system saves far more time and produces far fewer errors than the spreadsheet.'],
         },
         {
-          h: '3. Key Buying Checklist for GCC Employers',
-          ul: ['Native local labor law & EOSB calculations.', 'Direct WPS / Mudad / GOSI integration.', 'Bilingual Arabic/English mobile Employee Self-Service (ESS).', 'Transparent per-employee-per-month pricing and local Arabic support.'],
-        },
-        {
-          h: "4. Seven Criteria to Check Before Buying Any HR System",
+          h: '4. Seven Criteria to Check Before Buying Any HR System',
           p: ["A demo can look convincing and still fail on the two things that matter: local compliance and payroll. Check these seven before you sign:"],
           ul: [
             "Full compliance with the local labour law (Saudi, UAE, or Egyptian), with automatic end-of-service, leave, and overtime calculations.",
@@ -1414,15 +1414,23 @@ export const articles = [
       sections: [
         {
           h: '1. Saudi Official Remote Work Portal (Teleworks.sa)',
-          p: ['Operated under HRSD, Teleworks.sa connects Saudi men and women with verified private-sector employers offering formal remote contracts, fixed monthly salaries, and full GOSI coverage across customer service, data entry, marketing, HR, accounting, and tech.'],
+          p: ['The Teleworks portal (teleworks.sa) is the official platform approved by the Ministry of Human Resources and Social Development to connect Saudi men and women with employers that offer formal remote jobs under a documented contract, full GOSI registration, and a fixed monthly salary. Registration is free through the national single sign-on (Nafath).'],
+          ul: [
+            'Registration is free and runs through the national single sign-on (Nafath / Absher).',
+            'Roles range across remote customer service, data entry, digital marketing, accounting, human resources, design, and programming.',
+            'Openings suit high-school, diploma, and degree holders, with priority for women, people with disabilities, and job seekers in remote regions.',
+          ],
         },
         {
           h: '2. Part-Time & Flexible Hourly Jobs for Students (MRN.sa)',
-          p: ['University and high-school students looking for evening shifts or 4-hour part-time roles can register on HRSD’s Flexible Work platform (mrn.sa) for documented hourly contracts in retail, cafes, events, and customer support.'],
+          p: ['For university and high-school students who want evening work or four hours a day without a full-time commitment, the Ministry of Human Resources launched the Flexible Work platform (mrn.sa), which offers hourly work under documented contracts with large employers in retail, restaurants, cafes, events, and sales.'],
+          ul: [
+            'The most common student roles are cashier, barista, shelf stocker, customer service, event organiser, and delivery representative.',
+            'Flexible-work hours are counted officially with GOSI once the monthly threshold is reached, without interfering with study.',
+          ],
         },
         {
           h: "3. Where the Remote Work Actually Is for Women and Students Without Experience",
-          p: ["The remote roles that hire without experience are concentrated in a few fields. These are the ones that keep appearing on the official Saudi platforms:"],
           ul: [
             "Customer service and call-centre work: answering calls, WhatsApp, and support tickets for e-commerce and telecom companies.",
             "Data entry and online store coordination: adding products and updating stock on Salla, Zid, and Shopify.",
@@ -1432,8 +1440,13 @@ export const articles = [
           ],
         },
         {
-          h: '4. Avoiding Fake Work-From-Home Scams',
-          p: ['Never pay registration fees, buy packaging kits, or share Nafath/Absher credentials for promised high-salary home jobs. Legitimate employers never charge applicants, and fake Saudization without real work is illegal.'],
+          h: '4. "No GOSI" Jobs and Fake Work-From-Home Ads',
+          p: ['Some people search for "jobs without social insurance", "Saudization without attendance for SAR 5,000", or "packing accessories and sweets at home". Treat each of these with care:'],
+          ul: [
+            'Fake Saudization, where a national is registered but does no real work, is a clear legal violation that exposes both the employer and the worker to penalties and blocks Hadaf support.',
+            'Formal private-sector work requires GOSI registration and a contract documented on Qiwa, or a flexible-work contract on MRN, to protect your salary and your end-of-service entitlement.',
+            'Any WhatsApp or Telegram ad asking for a registration fee, a transfer to buy "packing materials", or your bank details and Absher access in exchange for "a home job at SAR 7,500" is a certain scam.',
+          ],
         },
       ],
     },
