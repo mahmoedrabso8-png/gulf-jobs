@@ -516,7 +516,7 @@ fs.mkdirSync(path.join(OUT, 'jobs'), { recursive: true });
 fs.writeFileSync(
   path.join(OUT, 'index.html'),
   page({
-    title: `وظائف الخليج اليوم: توظيف محدّث يوميًا من مواقع الشركات وجهات التوظيف | ${site.brand.nameAr}`,
+    title: `وظائف الخليج اليوم: توظيف محدّث يوميًا من مواقع الشركات | ${site.brand.nameAr}`,
     desc: `وظائف الخليج محدَّثة يوميًا: الإمارات والسعودية والكويت وقطر والبحرين وعُمان، ووظائف عن بعد. ابحث عن وظيفتك وقدّم على الإعلان الأصلي.`,
     body: indexBody,
     canonical: site.baseUrl + '/',
