@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T07:29:10.406Z",
+  "runAt": "2026-12-12T07:35:46.641Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -463,18 +463,18 @@
     {
       "source": "smartrecruiters:DeliveryHero",
       "ok": true,
-      "fetched": 189,
+      "fetched": 188,
       "kept": 66,
       "error": "",
-      "totalFound": 802,
+      "totalFound": 798,
       "gulfFound": 92,
       "pages": 7,
       "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -707,16 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
+      "junk": 1,
       "dup": 84
     },
     {
@@ -1556,7 +1557,8 @@
       "ok": true,
       "fetched": 20,
       "kept": 0,
-      "error": ""
+      "error": "",
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -2337,9 +2339,9 @@
       "junk": 3
     }
   ],
-  "jobs": 3919,
+  "jobs": 3918,
   "byCountry": {
-    "الإمارات": 2133,
+    "الإمارات": 2132,
     "الكويت": 63,
     "السعودية": 1343,
     "عُمان": 39,
@@ -2357,6 +2359,12 @@
       "source": "workable:aofgroup-1",
       "fetched": 0,
       "error": "",
+      "note": "zero results or error in two consecutive runs"
+    },
+    {
+      "source": "ashby:lndmrk",
+      "fetched": 0,
+      "error": "404 Not Found",
       "note": "zero results or error in two consecutive runs"
     },
     {
