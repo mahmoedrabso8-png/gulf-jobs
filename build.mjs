@@ -245,7 +245,9 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
   </div>
 </footer>`;
 
-const AD_UNIT = `<div class="ad-unit"><!-- malumati --><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-1982414703735990" data-ad-slot="2267043327" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</script></div>`;
+// Manual in-page ad unit removed at the owner's request (2026-12-12).
+// Auto ads stay on: the adsbygoogle.js loader in the head is untouched.
+const AD_UNIT = '';
 // Article units: one after the 2nd paragraph of the guide body, a second before an h2 past the middle only when the body is over 800 words.
 function placeArticleAds(html) {
   const a = html.indexOf('<div class="panel prose">');

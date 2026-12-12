@@ -9,3 +9,10 @@
 - **الفهرسة:** كل صفحة وظيفة مفهرسة، وكل رابط وظيفة مدرج في `sitemap-jobs-1.xml` و`sitemap-jobs-2.xml` بمساره النظيف `/jobs/<id>` (قرار 8 ديسمبر 2026). لا تُخفِ صفحة لأنها قصيرة؛ الصفحات الفارغة تُبلَّغ ولا تُحجب.
 - **تاريخ الصلاحية:** `validThrough` نافذة الإعلان من تاريخ نشره (60 يومًا)، أو 30 يومًا من آخر تأكيد أنه ما زال منشورًا عند المصدر. الصفحة تقول ذلك للقارئ صراحة، ولا تقدّمه كموعد إغلاق من صاحب العمل.
 - لإضافة شركة: أضف سطرًا في `data/sources.json` ثم شغّل `node ingest.mjs && node build.mjs`.
+
+## Ads
+
+Auto ads only. No manual in-page ad unit is served: the unit marked `<!-- malumati -->`
+(slot 2267043327 on ca-pub-1982414703735990) was removed on 12 Dec 2026 because the owner
+asked for the manual unit to come out and the automatic ones to stay. The adsbygoogle.js
+loader stays in the head, and nothing in the AdSense account was changed.
