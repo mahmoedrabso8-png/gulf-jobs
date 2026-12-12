@@ -2038,5 +2038,71 @@
     "org": "interocean",
     "name": "Interocean",
     "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "deluxeholidayhomes",
+    "name": "Deluxe Holiday Homes",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "emirates-investment-authority",
+    "name": "Emirates Investment Authority",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "digital-zone",
+    "name": "Digital Zone",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "arcsen",
+    "name": "Arcsen",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "beond",
+    "name": "BEOND",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "whiteshield",
+    "name": "Whiteshield",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "flatgigs",
+    "name": "Flatgigs",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "elevate-47",
+    "name": "Elevate",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "playmirai",
+    "name": "Mirai Arabian International Company Limited",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "luxarabia-1",
+    "name": "Luxarabia Real Estate L.L.C.",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "star-sa",
+    "name": "Star",
+    "auto": true
   }
 ]
