@@ -564,7 +564,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '4. Direct Hiring vs. Manpower & Outsourcing Contracts in Saudi Arabia',
+          h: '5. Direct Hiring vs. Manpower & Outsourcing Contracts in Saudi Arabia',
           p: ['Understand the contract model before accepting an offer through Saudi HR staffing firms (Tamkeen, Maharah, Emdad, Mihan):'],
           ul: [
             'Under outsourcing contracts, the staffing firm is your legal employer on Qiwa/GOSI while you work on-site at a client bank, ministry, or enterprise.',
