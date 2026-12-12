@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T07:35:46.641Z",
+  "runAt": "2026-12-12T07:42:07.436Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -590,7 +590,7 @@
       "fetched": 767,
       "kept": 597,
       "error": "",
-      "totalFound": 5583,
+      "totalFound": 5586,
       "gulfFound": 678,
       "pages": 12,
       "details": 54,
@@ -707,17 +707,16 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "junk": 1,
       "dup": 84
     },
     {
@@ -2092,7 +2091,7 @@
       "fetched": 122,
       "kept": 0,
       "error": "",
-      "totalFound": 622,
+      "totalFound": 623,
       "gulfFound": 22,
       "pages": 7,
       "details": 0,
@@ -2339,9 +2338,9 @@
       "junk": 3
     }
   ],
-  "jobs": 3918,
+  "jobs": 3919,
   "byCountry": {
-    "الإمارات": 2132,
+    "الإمارات": 2133,
     "الكويت": 63,
     "السعودية": 1343,
     "عُمان": 39,
