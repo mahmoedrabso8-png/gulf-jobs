@@ -350,11 +350,11 @@ export const LABOR_VISAS = {
       extraSections: [
         {
           h: 'متى يحق لك نقل الخدمات عبر قوى دون موافقة صاحب العمل الحالي؟',
-          p: ['أتاحت مبادرة تحسين العلاقة التعاقدية عبر منصة «قوى» حالات واضحة ينتقل فيها العامل الوافد دون اشتراط موافقة صاحب العمل الحالي:'],
+          p: ['أتاحت مبادرة تحسين العلاقة التعاقدية عبر منصة «قوى» حالات واضحة ينتقل فيها العامل الوافد دون اشتراط موافقة صاحب العمل الحالي:', 'كانت «غياب صاحب العمل» مذكورة في هذه القائمة سابقًا، وحذفناها لأنها لا ترد في دليل الوزارة لمبادرة تحسين العلاقة التعاقدية ولا في صفحة الخدمة، ولا نُبقي حالة قانونية بلا مصدر في مقال عن الإقامة. إن صدرت بها ضوابط رسمية سنعيدها مع مصدرها.'],
           ul: [
             'إذا لم يوجد عقد عمل موثق في منصة قوى خلال 3 أشهر من دخول العامل للمملكة.',
             'إذا تأخر صاحب العمل عن دفع الأجر لمدة 3 أشهر متتالية.',
-            'انتهاء رخصة العمل أو الإقامة للعامل دون تجديد من صاحب العمل، أو غياب صاحب العمل أو وقوع المنشأة في النطاق الأحمر.',
+            'انتهاء رخصة العمل أو الإقامة للعامل دون تجديد من صاحب العمل، أو وقوع المنشأة في النطاق الأحمر.',
             'في حالة العقد الساري الموثق: يمكنك الانتقال بعد إتمام السنة الأولى مع الالتزام بفترة الإشعار (عادةً 90 يومًا) عبر قبول طلب النقل من المنشأة الجديدة في «قوى أفراد».',
           ],
         },
@@ -378,7 +378,7 @@ export const LABOR_VISAS = {
       extraSections: [
         {
           h: 'When You Can Transfer Sponsorship on Qiwa Without Current Employer Approval',
-          p: ['Under Saudi Arabia’s Labor Reform Initiative, expatriate employees can transfer without current employer consent in defined cases:'],
+          p: ['Under Saudi Arabia’s Labor Reform Initiative, expatriate employees can transfer without current employer consent in defined cases:', 'The employer’s own absence used to appear in this list. We removed it: it is not in the Ministry’s guide to the Labour Reform Initiative services or on its service page, and we do not keep an unsourced legal ground in an article about residency. If the Ministry publishes rules for it, it comes back with the citation.'],
           ul: [
             'No documented employment contract exists on Qiwa within 3 months of arrival.',
             'Wages have gone unpaid for 3 consecutive months.',
