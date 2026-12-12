@@ -1119,33 +1119,50 @@ export const articles = [
       intro: 'Human Resources (HR) is one of the fastest-growing career fields in Saudi Arabia and the GCC, driven by localization policies and digital workplace transformation. This guide covers HR foundations, departments, job descriptions, education tracks, salaries, and KPIs.',
       sections: [
         {
-          h: '1. What is Human Resources (HR) vs Personnel Administration?',
-          p: ['Personnel administration (HR Operations) focuses on day-to-day compliance: contracts, attendance, leave, payroll, and government portals (Qiwa, Mudad, GOSI). Strategic Human Resources covers workforce planning, talent acquisition, learning and development, organizational development (OD), and employee engagement.'],
+          h: "1. What is Human Resources (HR), and how is it different from personnel administration?",
+          p: ["Human Resources is the function responsible for attracting talent, developing it, motivating it, measuring its performance, and aligning the workforce plan with the organisation’s strategy. Personnel administration (Personnel, or HR Operations) is one operational part inside HR: it runs the daily files, meaning employment contracts, attendance, leave, payroll, and social insurance.", "In short: personnel handles the statutory, paper and government-platform work (in Saudi Arabia that is Qiwa, Mudad, GOSI and Muqeem), while strategic HR covers planning, recruitment, training, organisational development (OD), and building the workplace culture."],
         },
         {
-          h: '2. Core HR Departments and Responsibilities',
+          h: "2. The main HR departments and what each one actually does",
+          p: ["In a medium or large company, HR splits into six departments that depend on each other:"],
           ul: [
-            'Talent Acquisition & Recruitment: workforce planning, job ads, ATS screening, interviews, and offers.',
-            'HR Operations: contract authentication on Qiwa, employee files, attendance, transfers, and offboarding.',
-            'Compensation & Benefits (C&B): monthly payroll, salary grading, medical insurance, and WPS compliance.',
-            'Learning & Development (L&D): training needs analysis, onboarding, and leadership programs.',
-            'Organizational Development (OD): org charts, job descriptions, KPIs, and annual appraisals.',
-            'Employee Relations & Compliance: labor law adherence, grievances, and workplace policy enforcement.',
+            "Talent Acquisition & Recruitment: analysing the workforce need, writing the job ad, screening CVs, running interviews, and issuing offers.",
+            "HR Operations: authenticating contracts on Qiwa, keeping employee files, tracking attendance and leave, handling sponsorship transfers, and running offboarding.",
+            "Compensation & Benefits (C&B): preparing the monthly payroll, structuring salary grades, allowances and bonuses, managing medical insurance, and complying with wage protection through Mudad.",
+            "Learning & Development (L&D): identifying skills gaps, designing training plans, and running onboarding programmes for new joiners.",
+            "Organisational Development & Performance Management: designing the org structure, writing job descriptions, setting KPIs, and running the annual appraisal.",
+            "Employee Relations & Compliance: handling grievances and the disciplinary process, and keeping the company inside the labour law.",
           ],
         },
         {
-          h: '3. Career Ladder and Typical Salary Ranges (Saudi Market)',
-          p: ['Entry-level HR Coordinators and Operations Specialists typically start around SAR 5,500–8,000/month, Senior HR Specialists and HRBPs range from SAR 9,000–16,000/month, and HR Managers/Directors in large enterprises earn SAR 20,000–45,000+/month depending on sector and certifications.'],
-        },
-        {
-          h: '4. Essential HR KPIs and Templates',
+          h: "3. The job titles and the daily work, from coordinator to HR manager",
+          p: ["The HR career runs through clear titles, and knowing what each one does tells you which to apply for:"],
           ul: [
-            'Key KPIs: Employee Turnover Rate, Time to Hire, Cost per Hire, Saudization/Localization compliance, and Training ROI.',
-            'Core HR templates: Requisition form, Job Description, Interview scorecard, Offer letter, Joining report, Performance appraisal, Salary certificate, and Final settlement clearance.',
+            "HR Coordinator: keeping employee files, scheduling interviews, issuing salary certificates, and following up leave requests.",
+            "HR Operations Specialist: running Qiwa, Mudad, GOSI and Absher Business, keeping employee data current, and holding the company inside its Saudization band.",
+            "Recruitment Specialist: sourcing candidates on LinkedIn, Taqat and job boards, and managing the candidate journey through to the first day.",
+            "HR Business Partner (HRBP): the link between senior management and HR, translating business goals into workforce plans.",
+            "HR Manager / HR Director: setting the annual HR strategy, approving budgets and policies, leading the HR team, and owning legal compliance.",
           ],
         },
         {
-          h: "5. A Quick Glossary of the HR Terms You Will Hear in Interviews",
+          h: "4. Studying HR (diploma, bachelor’s, master’s) and where the field is going",
+          p: ["HR is taught at Saudi and Gulf universities and at the Technical and Vocational Training Corporation, in three tracks. A two-year diploma qualifies you for coordinator and operations roles; a four-year bachelor’s opens recruitment, compensation, and organisational development; an executive master’s (MBA or MSc HR) speeds the route to HR manager and consultant positions."],
+          ul: [
+            "Core subjects: HR principles, workforce planning, labour law and social insurance, performance and compensation management, organisational behaviour, and HR information systems (HRIS).",
+            "The field’s prospects: demand is very high in Saudi Arabia and the Gulf, driven by the Saudization of HR professions and by the expansion of large companies and projects.",
+          ],
+        },
+        {
+          h: "5. Typical HR salaries, the KPIs that matter, and the forms every HR desk needs",
+          p: ["Salaries vary with experience, company size and city. In the Saudi market they run roughly SAR 5,500–8,000 for a coordinator or junior specialist, SAR 9,000–16,000 for a senior specialist or HR business partner, and SAR 20,000–45,000+ for HR managers in large companies."],
+          ul: [
+            "The KPIs that matter: turnover rate, time to hire, cost per hire, Saudization compliance, and employee engagement and satisfaction.",
+            "The forms every HR desk needs: job requisition, job description, interview scorecard, joining report, performance appraisal, leave request, salary certificate, and end-of-service settlement.",
+          ],
+        },
+        {
+          h: "6. A quick glossary of the HR terms you will hear in interviews",
           p: ["These seven terms come up in almost every HR interview and on almost every HR job description. Learn them in English, because that is how they are written on the contract and in the systems you will use:"],
           ul: [
             "Onboarding: bringing a new employee into the role, the team, and the workplace.",
@@ -1156,7 +1173,7 @@ export const articles = [
             "ATS (Applicant Tracking System): the system that screens and ranks incoming CVs.",
             "EOSB (End of Service Benefit): the end-of-service award.",
           ],
-        },
+        }
       ],
     },
   },
@@ -1302,15 +1319,17 @@ export const articles = [
       sections: [
         {
           h: '1. SHRM (US) vs CIPD (UK): Which Should You Choose?',
+          p: ['Every HR jobseeker in Saudi Arabia and the UAE reaches the same question: SHRM or CIPD. The comparison that decides it has four parts, not one:'],
           ul: [
-            'SHRM-CP / SHRM-SCP: Exam-based US credential highly valued by multinational corporations and Saudi private-sector employers; faster to complete (2–4 months of focused study).',
-            'CIPD Level 3 / 5 / 7: Assignment-based UK qualification widely preferred in the UAE, Qatar, and semi-government entities; takes 6–12 months with deep practical coursework.',
-            'Entry-level option: HRCI aPHRi is ideal for fresh graduates with zero HR experience.',
+            'Who issues it: SHRM comes from the US Society for Human Resource Management, which carries most weight with American and multinational companies and with the Saudi private sector. CIPD comes from the UK Chartered Institute of Personnel and Development, which is the qualification most often asked for in the UAE, Qatar, British companies, and Gulf semi-government employers.',
+            'How you earn it: SHRM is a single comprehensive computer-based exam, SHRM-CP for practitioners and SHRM-SCP for senior leaders, and it does not require you to complete a long course first. CIPD is study plus submitted assignments and applied research, across three levels: Level 3 for beginners, Level 5 for mid-career, Level 7 for managers.',
+            'How long and how much: SHRM can be passed in two to four months of focused study. CIPD usually takes six to twelve months and costs more, and in return it gives you a deeper applied foundation rather than exam preparation.',
+            'What to choose: if you want a fast exam-based credential that the Saudi market asks for by name, start with SHRM-CP, or aPHRi if you have no experience at all. If you are targeting the UAE, or you learn better through applied projects than through one decisive exam, take CIPD Level 3 or Level 5.',
           ],
         },
         {
           h: '2. HADAF Professional Certification Reimbursement & Free Courses',
-          p: ['Saudi nationals can check HADAF’s Professional Certifications Support program for reimbursement eligibility on approved HR credentials, and complete free national HR courses on Doroob.sa covering Saudi Labor Law and HR fundamentals.'],
+          p: ['HADAF, the Saudi Human Resources Development Fund, runs a Professional Certifications Support programme that reimburses Saudi nationals for exam and training costs on a long list of internationally accredited credentials, HR among them. The HR credentials named on the programme include SHRM-CP, SHRM-SCP, PHRi, SPHRi, and accredited CIPD qualifications. Reimbursement is governed by the rules published on the HADAF portal, so check the currently supported list on the official site before you register and pay: the list changes, and a certificate that was covered last year may not be covered today.'],
         },
         {
           h: "3. Free and Accredited HR Courses for Beginners",

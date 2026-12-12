@@ -400,7 +400,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '6. Breaking Into Human Resources (HR) Without Prior Experience',
+          h: '7. Breaking Into Human Resources (HR) Without Prior Experience',
           p: ['Even without an HR degree, you can enter the GCC HR field through a practical three-step path:'],
           ul: [
             'Master local labor law and statutory portals (Qiwa, Mudad, GOSI in Saudi Arabia; MOHRE/WPS in the UAE).',
