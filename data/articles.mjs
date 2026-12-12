@@ -1512,19 +1512,36 @@ export const articles = [
       intro: 'Beyond oil and banking, Saudi Arabia’s retail, healthcare, logistics, manpower, and regulatory sectors hire thousands of professionals every year. Use this verified directory to apply directly through official portals.',
       sections: [
         {
-          h: '1. Licensed HR & Manpower Companies (Tamkeen HR, Maharah, Mihan)',
-          p: ['Licensed Saudi manpower providers such as Tamkeen HR and Maharah recruit operational, healthcare, hospitality, and administrative talent for major public and private clients. Always apply directly via their official websites with zero fees.'],
+          h: '1. Licensed HR & Manpower Companies (Tamkeen HR, Maharah, Mihan, Emdad)',
+          p: ['Licensed Saudi manpower companies are a main route into operational, administrative, and field work under formal contracts:'],
+          ul: [
+            'Tamkeen Human Resources: hires for operations, services, hospitality, healthcare, and administrative functions through its official site and app.',
+            'Maharah Human Resources, Mihan (Al Jazeera Support Services), Emdad, and International Human Resources: supply Saudi and resident staff to large companies and public entities across the Kingdom.',
+            'Warning: apply only through these companies’ official websites, and make sure you are never asked to pay money in exchange for a job.',
+          ],
         },
         {
           h: '2. Healthcare & Insurance Leaders (JHAH & Bupa Arabia)',
-          p: ['Johns Hopkins Aramco Healthcare (JHAH) hires doctors, nurses, allied health, IT, and admin staff in the Eastern Province via jhah.com/careers, while Bupa Arabia recruits across healthcare, sales, claims, and digital roles.'],
+          ul: [
+            'Johns Hopkins Aramco Healthcare (JHAH): among the most sought-after employers in the Eastern Province, advertising nursing, physician, pharmacy, technician, administrative, and IT vacancies on its official careers portal (jhah.com/careers).',
+            'Bupa Arabia: recruits in sales, customer service, IT, nursing, medical roles, and claims administration, with strong graduate programmes.',
+          ],
         },
         {
-          h: '3. Retail, Logistics & Government Authorities',
+          h: '3. Retail, Pharmacy & Food Companies (Alshaya, Al-Othaim, Nahdi, eXtra, NADEC)',
           ul: [
-            'Retail & Pharma: Alshaya Group, Al-Othaim Markets, Nahdi Medical, eXtra, and NADEC.',
-            'Authorities & Aviation: ZATCA (careers.zatca.gov.sa), SFDA, and Saudi Ground Services (SGS).',
-            'Delivery & Logistics: Aramex, Naqel Express, SMSA, and HungerStation.',
+            'Alshaya Group: runs dozens of global brands across the Gulf and hires for sales, store management, and barista roles (Starbucks among them) on both full-time and part-time contracts.',
+            'Al-Othaim Markets and eXtra: wide openings for men and women with high-school, diploma, or degree qualifications in sales, cashier work, branch management, and supply chains.',
+            'Nahdi Medical Company: hires pharmacists, pharmacy assistants, customer service, administrative, and logistics staff in every region of the Kingdom.',
+            'NADEC: engineering, technical, sales, distribution-driving, and food-production vacancies.',
+          ],
+        },
+        {
+          h: '4. Government Authorities, Aviation & Shipping (ZATCA, SFDA, SGS, Aramex, Naqel)',
+          ul: [
+            'The Zakat, Tax and Customs Authority (ZATCA) and the Saudi Food and Drug Authority (SFDA): direct online recruitment portals and graduate development programmes with competitive pay and benefits.',
+            'Saudi Ground Services (SGS) and the airports: passenger service, apron, and airport operations roles for men and women.',
+            'Shipping and delivery companies (Aramex, Naqel, SMSA, HungerStation): parcel courier, driver, warehouse supervisor, and customer service jobs.',
           ],
         },
       ],
@@ -1590,22 +1607,29 @@ export const articles = [
         {
           h: '1. Best Trusted Job Portals in the GCC & Egypt',
           ul: [
-            'Jadarat & Taqat: Saudi Arabia’s official national platforms for government and private-sector hiring.',
-            'LinkedIn: Top channel for corporate, tech, finance, engineering, and leadership roles across the GCC.',
-            'Indeed, Bayt, Tanqeeb & WUZZUF (Egypt): Broad coverage across SMEs, accounting, sales, and technical jobs.',
-            'Direct Company Career Portals: Applying directly eliminates middlemen and speeds up ATS screening.',
+            'Jadarat, the national unified employment platform (formerly Masar): the official gateway for government and private-sector vacancies in Saudi Arabia.',
+            'Taqat (Hadaf) and Absher for Employment: Taqat for training and private-sector hiring support, Absher for Employment for military and security roles at the Ministry of Interior.',
+            'LinkedIn: the strongest channel for administrative, technical, engineering, finance, and leadership roles in Saudi Arabia, the UAE, and Qatar. Keep the profile in English with precise keywords.',
+            'Indeed, Bayt, Tanqeeb, and WUZZUF in Egypt: broad search engines covering small and medium companies, accounting, sales, and technical trades.',
+            'Direct company career pages, including the daily-updated jobs section on our own site: applying on the employer portal puts your CV in front of their HR team with no middleman.',
           ],
         },
         {
           h: '2. High-Demand & Future Careers Toward 2030',
+          p: ['With the Vision 2030 programmes and the digital shift across the Gulf, two groups of roles lead the market:'],
           ul: [
-            'Future-growth tracks: AI & Data Analytics, Cybersecurity, Cloud Engineering, Renewable Energy, FinTech, and Supply Chain.',
-            'Evergreen high-demand roles: Nursing & Healthcare, Accounting (IFRS/SOCPA), Civil/Electrical/Mechanical Engineering, Legal, HR, Hospitality, Aviation, and Logistics.',
+            'High-growth future tracks: artificial intelligence and data analysis, cybersecurity, cloud computing, renewable energy and sustainability, financial technology, and supply chain and logistics management.',
+            'Evergreen roles with daily demand: nursing, medicine and pharmacy; accounting and audit (IFRS / SOCPA); civil, mechanical, electrical, architectural and surveying engineering; law and legal affairs; digital marketing and graphic design; human resources; security guards; drivers and logistics; and the seasonal Hajj and airport jobs.',
           ],
         },
         {
           h: '3. Public Sector vs Private Sector & PPP Growth',
-          p: ['Public-sector roles offer strong stability and standardized governance, while private and semi-government mega-projects (NEOM, PIF companies, banks, tech) offer higher salary ceilings and performance-based progression.'],
+          p: ['Graduates ask constantly about the difference between a government post and the private sector:'],
+          ul: [
+            'The public sector (government and civil service roles) offers high job stability, regular hours, and defined pension, governance and procedure, including international public-sector accounting standards (IPSAS), but entry runs through specific competitions and shortlists.',
+            'The private sector and semi-government companies offer a higher salary ceiling, faster performance-linked promotion, and more room on the large projects (NEOM, the Red Sea, Qiddiya, the banks, technology).',
+            'Public-private partnership (PPP): a growing model in the Gulf that combines the stability of government projects with the operating efficiency of the private sector in infrastructure, health, energy and transport.',
+          ],
         },
         {
           h: "4. Practical Advice for Residents, and How to Search for Jobs Near You",
