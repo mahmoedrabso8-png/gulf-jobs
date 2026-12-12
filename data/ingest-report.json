@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T08:13:06.885Z",
+  "runAt": "2026-12-12T08:18:50.558Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -661,8 +661,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "old": 83,
-      "dup": 9
+      "dup": 9,
+      "old": 83
     },
     {
       "source": "lever:capital",
@@ -707,18 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84,
-      "junk": 1
+      "dup": 84
     },
     {
       "source": "workable:horizontal-digital",
@@ -2141,7 +2140,7 @@
     {
       "source": "workable:toloka-ai",
       "ok": true,
-      "fetched": 4264,
+      "fetched": 4145,
       "kept": 2,
       "error": "",
       "dupUrl": 10
@@ -2339,9 +2338,9 @@
       "junk": 3
     }
   ],
-  "jobs": 3916,
+  "jobs": 3917,
   "byCountry": {
-    "الإمارات": 2131,
+    "الإمارات": 2132,
     "الكويت": 63,
     "السعودية": 1343,
     "عُمان": 39,
