@@ -32,6 +32,15 @@ jobs:
         run: node ingest.mjs
       - if: steps.chk.outputs.skip != 'true'
         run: node build.mjs
+      # Warning, never a block: an article built from data/articles.mjs plus an extra block in
+      # data/enrichment/*.mjs can be corrected in one file and not the other, which leaves the Arabic
+      # and English pages disagreeing while both look finished. Known divergences are in
+      # data/article-parity-baseline.json; only a new one is printed. Refresh the baseline with
+      # `node scripts/article-parity.mjs --update` after reviewing.
+      - name: Article parity check (Arabic vs English structure, warning only)
+        if: steps.chk.outputs.skip != 'true'
+        continue-on-error: true
+        run: node scripts/article-parity.mjs
       - if: steps.chk.outputs.skip != 'true'
         run: node digest.mjs
       - name: Record what this build was built from
