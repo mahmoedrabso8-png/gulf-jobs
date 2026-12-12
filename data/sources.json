@@ -1318,5 +1318,725 @@
     "org": "transperfect4",
     "name": "TransPerfect",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "ouihelp",
+    "name": "Ouihelp",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "nasoft-eg",
+    "name": "Nasoft.eg",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "progressoft",
+    "name": "ProgressSoft",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "generalassembly",
+    "name": "General Assembly",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "VAMSystems",
+    "name": "VAM Systems",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "khibraty",
+    "name": "Khibraty",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "dbfinancial",
+    "name": "DB Financial",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "capco",
+    "name": "Capco",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "enviricorporation",
+    "name": "Enviri Corporation",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "kaizenams",
+    "name": "Kaizen Asset Management Services",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "two95-international-inc-3",
+    "name": "Two95 International Inc.",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "SaharaKuwaitResort",
+    "name": "Sahara Kuwait Resort",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "irth",
+    "name": "IRTH",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "acs-group-2",
+    "name": "ACS Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "codeninjapk",
+    "name": "CodeNinja",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "emaratech-2",
+    "name": "Emaratech",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "LiftedanUpworkCompany",
+    "name": "Lifted, an Upwork Company™",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "azeus-convene",
+    "name": "Azeus Convene",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "QIMA",
+    "name": "QIMA",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "SmithsGroup2",
+    "name": "Smiths Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AccorCorpo",
+    "name": "AccorCorpo",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "B71",
+    "name": "B7",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "adia",
+    "name": "Abu Dhabi Investment Authority",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "wppmedia",
+    "name": "WPP Media",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "lamdax",
+    "name": "Lamdax",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AbbVie",
+    "name": "AbbVie",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "ParkerDrilling1",
+    "name": "Parker Wellbore",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "wundermanthompson",
+    "name": "VML",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "agency",
+    "name": "Meridial",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "gramian",
+    "name": "Gramian Consulting Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "stranger-soccer-1",
+    "name": "Stranger Soccer",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "petroapp",
+    "name": "PetroApp",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "easygenerator",
+    "name": "easygenerator",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "SikaAG",
+    "name": "Sika AG",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "SOSi1",
+    "name": "SOSi",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "hayat-universal-school-hubs",
+    "name": "Hayat Universal School (HUBS)",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "saildroneinc",
+    "name": "Saildrone",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "unisongroup",
+    "name": "Unison Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "apm-monaco",
+    "name": "APM Monaco",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "eva-pharma",
+    "name": "Eva Pharma",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "ogilvymena",
+    "name": "Ogilvy MENA",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Sia",
+    "name": "Sia",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "feverup",
+    "name": "FeverUp",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "veeamsoftware",
+    "name": "Veeam Software",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "alex-staff-agency-careers",
+    "name": "Alex Staff Agency",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "sigmadefense",
+    "name": "Sigma Defense",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "devsinc-17",
+    "name": "Devsinc",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "fpmarkets",
+    "name": "FP Markets",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "marcura",
+    "name": "Marcura",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Keenfinity",
+    "name": "Keenfinity",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "EthosInteractive",
+    "name": "Ethos Interactive",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Namshi",
+    "name": "Namshi",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "alborg-diagnostics",
+    "name": "AlBorg Diagnostics",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "alwatania-information-systems",
+    "name": "Al-Watania Information Systems",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "opswat",
+    "name": "OPSWAT",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "avomind",
+    "name": "Avomind",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "secure-iq-services",
+    "name": "Secure IQ Services",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "royal-ocean-marine",
+    "name": "Royal Ocean Marine",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "gomining",
+    "name": "GoMining",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "ibmcid",
+    "name": "IBMC",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "partner-one-capital",
+    "name": "Partner One Software Inc",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Iqarus",
+    "name": "Iqarus",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "shipa",
+    "name": "Shipa",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "bank-of-jordan",
+    "name": "Bank of Jordan",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "inbox-business-technologies",
+    "name": "Inbox Business Technologies",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "platinum-list",
+    "name": "Platinumlist",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "cognna",
+    "name": "COGNNA",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "blackduck",
+    "name": "Black Duck Software, Inc.",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "d2l",
+    "name": "D2L",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "jove",
+    "name": "JoVE",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "utopia-life-worth-living",
+    "name": "Utopia",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "ten-group",
+    "name": "Ten Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "division50",
+    "name": "division50",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "acutechgroupinc",
+    "name": "AcuTech Group, Inc.",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "envisiones",
+    "name": "Envision Employment Solutions",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "hextrust",
+    "name": "Hex Trust",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "squareitservices",
+    "name": "Square IT Services",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "harvey",
+    "name": "harvey",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "applied",
+    "name": "applied",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "hopper",
+    "name": "hopper",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "sumerge-1",
+    "name": "Sumerge",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "KanadeviaInova",
+    "name": "Kanadevia Inova",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "UmdaschGroup",
+    "name": "Umdasch Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "beckersgroup",
+    "name": "Beckers Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "EI-TechnologiesMena",
+    "name": "EI-Technologies Mena",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "joinbeam",
+    "name": "Beam AI",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "gtech",
+    "name": "GTECH Information Technology LLC",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "adree",
+    "name": "Adree",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "invygo",
+    "name": "invygo",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "akeed",
+    "name": "FlyAkeed",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "theultima",
+    "name": "The Ultima",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "monks",
+    "name": "Monks",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "gitlab",
+    "name": "GitLab",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "coinbase",
+    "name": "Coinbase",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "bursonglobalcareers",
+    "name": "Burson",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "huzzle",
+    "name": "Huzzle",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "workatbackbase",
+    "name": "Backbase",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "minio",
+    "name": "MinIO",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "c3el",
+    "name": "C3EL",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "pronto",
+    "name": "Pronto",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "behavox",
+    "name": "Behavox",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "nintex",
+    "name": "Nintex",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "control-risks-6",
+    "name": "Control Risks",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "goglobal",
+    "name": "GoGlobal",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "fuseenergy",
+    "name": "Fuse Energy",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "teleport-careers",
+    "name": "Teleport",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "mm-coaching-limited",
+    "name": "MM Coaching Limited",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "onebullex",
+    "name": "OneBullEx",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "corasps",
+    "name": "Coras, An AtkinsRéalis Company",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "horizon3ai",
+    "name": "horizon3ai",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "legora",
+    "name": "legora",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "bbgc",
+    "name": "BBGC",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "blitzed",
+    "name": "Blitzed",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "kayali",
+    "name": "Kayali",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Sutherland",
+    "name": "Sutherland",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Coface",
+    "name": "Coface",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "BEUMERGroup1",
+    "name": "BEUMER Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Bosch-HomeComfort",
+    "name": "Bosch-HomeComfort",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "ShijiGroup",
+    "name": "Shiji Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "interocean",
+    "name": "Interocean",
+    "auto": true
   }
 ]
