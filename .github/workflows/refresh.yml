@@ -30,6 +30,10 @@ jobs:
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - if: steps.chk.outputs.skip != 'true'
         run: node ingest.mjs
+      - name: Arabic job titles (new titles only)
+        if: steps.chk.outputs.skip != 'true'
+        timeout-minutes: 10
+        run: node scripts/ar-titles.mjs || echo "ar-titles skipped"
       - if: steps.chk.outputs.skip != 'true'
         run: node build.mjs
       # Warning, never a block: an article built from data/articles.mjs plus an extra block in

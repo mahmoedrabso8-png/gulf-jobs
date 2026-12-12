@@ -64,11 +64,12 @@ function summaryFrom(paras, max = 220) {
     j.summary = summaryFrom(ps.slice(0, 3), 220) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.';
   }
 }
-// Titles are shown exactly as the employer published them. No machine translation: a mangled
-// title is the first thing a reader sees, and it costs more trust than an English title would.
-// An Arabic rendering appears only when it is written by hand in data/ar-titles.json, keyed by
-// the exact original title.
-const AR_TITLES = fs.existsSync(path.join(DATA, 'ar-titles.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-titles.json'), 'utf8')) : {};
+// Arabic titles, keyed by the exact original title. data/ar-titles.json is filled by
+// scripts/ar-titles.mjs (model translation, checked: Arabic, short, no Latin word that is not in
+// the original); data/ar-titles-manual.json holds hand-written titles and always wins. Pages keep
+// the employer's original title right under the Arabic one, so a reader can check it.
+const readTitles = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')) : {});
+const AR_TITLES = { ...readTitles('ar-titles.json'), ...readTitles('ar-titles-manual.json') };
 for (const j of jobs) { j.titleAr = AR_TITLES[j.title] || ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
 const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
@@ -192,7 +193,7 @@ const nav = (rel, lang = 'ar') => lang === 'en' ? `
   </div>
 </header>`;
 
-const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="${rel}terms.html">Terms</a> · <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://qahwa.maelumatii.com/">Coffee guide</a> · <a href="https://tools.maelumatii.com/">Tools</a> · <a href="https://www.mawaqitak.tech/">Mawaqitak</a></span></div></div></footer>` : `
+const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer"><div class="container"><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${site.brand.nameEn}</span><span><a href="${rel}en/articles/index.html">Career guides</a> · <a href="${rel}cv.html">CV builder</a> · <a href="${rel}about.html">About</a> · <a href="${rel}contact.html">Contact</a> · <a href="${rel}privacy.html">Privacy</a> · <a href="${rel}terms.html">Terms</a></span><span>Other Maelumatii sites: <a href="https://www.maelumatii.com/">Gold prices</a> · <a href="https://mobiles.maelumatii.com/">Mobiles</a> · <a href="https://qahwa.maelumatii.com/">Coffee guide</a> · <a href="https://tools.maelumatii.com/">Tools</a> · <a href="https://www.mawaqitak.tech/">Mawaqitak</a></span></div></div></footer>` : `
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
@@ -230,7 +231,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <p>التقديم يتم على موقع الشركة الأصلي.</p>
       </div>
       <div>
-        <h3>مواقعنا (معلوماتي)</h3>
+        <h3>مواقع أخرى من معلوماتي</h3>
         <a href="https://www.maelumatii.com/">أسعار الذهب اليوم</a>
         <a href="https://mobiles.maelumatii.com/">أسعار الموبايلات</a>
         <a href="https://qahwa.maelumatii.com/">دليل القهوة الخليجي</a>

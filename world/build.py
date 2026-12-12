@@ -491,9 +491,9 @@ def main():
         with lock:
             jobs.extend(r)
             stats[kind] += len(r)
-            g = sum(1 for x in r if x['k'] in GULF)
-            if g and kind in BOARDS:
-                gulf[(kind, slug, name or (r[0]['c'] if r else slug))] = g
+            by_cc = Counter(x['k'] for x in r if x['k'] in GULF)
+            if by_cc and kind in BOARDS:
+                gulf[(kind, slug, name or (r[0]['c'] if r else slug))] = by_cc
 
     slow = [(k, s, n) for (k, s), n in boards.items() if k == 'workable']
     fast = [(k, s, n) for (k, s), n in boards.items() if k != 'workable']
@@ -567,7 +567,12 @@ def main():
             'sources': dict(stats), 'unknown_country': len(by.get('XX', [])),
             'credit': 'Board list: StoreSignal ATS job boards directory (CC BY 4.0)'}
     json.dump(meta, open(os.path.join(root, 'meta.json'), 'w'), ensure_ascii=False, indent=1)
-    gb = [{'type': k, 'org': s, 'name': n, 'gulf_jobs': c} for (k, s, n), c in gulf.most_common()]
+    # boards with jobs where the site is thin come first (Kuwait, Oman, Bahrain, Qatar)
+    scarce = {'KW': 4, 'OM': 4, 'BH': 3, 'QA': 2}
+    def score(c):
+        return sum(v * scarce.get(cc, 1) for cc, v in c.items())
+    gb = [{'type': k, 'org': s, 'name': n, 'gulf_jobs': sum(c.values()), 'countries': dict(c), 'score': score(c)}
+          for (k, s, n), c in sorted(gulf.items(), key=lambda kv: -score(kv[1]))]
     json.dump(gb, open(os.path.join(OUT, 'gulf_boards.json'), 'w'), ensure_ascii=False, indent=1)
     print('UNKNOWN locations:', Counter(j['l'] for j in by.get('XX', [])).most_common(50))
     print(json.dumps({k: v for k, v in meta.items() if k != 'totals'}, indent=1)[:2500])

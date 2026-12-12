@@ -45,9 +45,11 @@ jobs:
           src = json.load(open('data/sources.json'))
           have = {(s.get('type'), str(s.get('org')).lower()) for s in src}
           # the hourly ingest reads sources one by one: grow slowly, strongest boards first
-          room = max(0, 300 - sum(1 for s in src if s.get('auto')))
+          room = max(0, 600 - sum(1 for s in src if s.get('auto')))
+          # thin countries first (score weights Kuwait/Oman/Bahrain/Qatar); one job there is enough
           new = [b for b in json.load(open('world-out/gulf_boards.json'))
-                 if b['gulf_jobs'] >= 3 and (b['type'], b['org'].lower()) not in have][:min(60, room)]
+                 if (b['gulf_jobs'] >= 3 or any(c in b.get('countries', {}) for c in ('KW', 'OM', 'BH')))
+                 and (b['type'], b['org'].lower()) not in have][:min(120, room)]
           for b in new:
               src.append({'type': b['type'], 'org': b['org'], 'name': b['name'] or b['org'], 'auto': True})
           json.dump(src, open('data/sources.json', 'w'), ensure_ascii=False, indent=2)
