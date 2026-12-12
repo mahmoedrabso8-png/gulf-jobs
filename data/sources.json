@@ -958,5 +958,365 @@
     "type": "lever",
     "org": "infinitepl",
     "name": "infinitepl"
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "JobsForHumanity",
+    "name": "Jobs for Humanity",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "mullers-solutions-1",
+    "name": "Müller`s Solutions",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "apt-resources",
+    "name": "Apt Resources",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "rotana-hotels",
+    "name": "Rotana Hotels",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "hire-resolve-the-top-recruitment-agency",
+    "name": "Hire Resolve.com",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "qiddiya-investment-company-1",
+    "name": "Qiddiya Investment Company",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "experts-plus",
+    "name": "Experts Plus Recruitment Services",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "pavago",
+    "name": "Pavago",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "jobgether",
+    "name": "Jobgether",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "ATIALtd",
+    "name": "ATIA Ltd",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "blackstone-eit-2",
+    "name": "BlackStone eIT",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "mira-construction-l-dot-l-c-1",
+    "name": "MIRA CONSTRUCTION L.L.C",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "lucidmotors",
+    "name": "Lucid Motors",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "hanmiglobal-saudi",
+    "name": "HanmiGlobal Saudi",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "tawantech",
+    "name": "TAWANTECH",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "cxg",
+    "name": "CXG",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "max-accelerate",
+    "name": "MaxAccelerate",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "matar-al-baqmi",
+    "name": "Matar Al Baqmi Holding Company",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "innovationteam",
+    "name": "InnovationTeam",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "lucidya",
+    "name": "Lucidya",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "fuku",
+    "name": "Fuku",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "sunreef-yachts-1",
+    "name": "Sunreef Yachts",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "visioneers",
+    "name": "Visioneers",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "menaconsultant",
+    "name": "MENA Consultant",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "gsstech-group",
+    "name": "GSSTech Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "ASSYSTEM",
+    "name": "ASSYSTEM",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "high-street-resources",
+    "name": "High Street Resources",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "squadio23",
+    "name": "Squadio",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "al-jomaih-energy-and-water",
+    "name": "Al Jomaih Energy and Water",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "eworgmbh",
+    "name": "EWOR GmbH",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "bybit",
+    "name": "Bybit",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "sideinc",
+    "name": "Side",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "hudabeauty",
+    "name": "Huda Beauty",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Nagarro1",
+    "name": "Nagarro",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "rentokil-initial",
+    "name": "Rentokil Initial",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "mozn-ai",
+    "name": "Mozn",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "cssmerge",
+    "name": "ATOMS Careers page",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "deeplight",
+    "name": "Deeplight",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "toloka-ai",
+    "name": "Mindrift",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "meraki-global",
+    "name": "Meraki Integrated Contracting LLC",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "caseinpointconsulting",
+    "name": "Case in Point Consulting",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "enermech",
+    "name": "EnerMech",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "sfors",
+    "name": "SFORS",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "RolandBerger",
+    "name": "Roland Berger",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "ssc-hr",
+    "name": "SSC HR Solutions",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "chain-reaction-1",
+    "name": "Chain Reaction",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "tether",
+    "name": "Tether Operations Limited",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "moomoo",
+    "name": "moomoo",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "optasia",
+    "name": "Optasia",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "zaintech",
+    "name": "ZainTECH",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Devoteam",
+    "name": "Devoteam",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Trigo",
+    "name": "TRIGO",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "moyasar-financial-company-1",
+    "name": "Moyasar Financial Company",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "theproductionteam",
+    "name": "The Production Team",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "weekday-1",
+    "name": "Weekday AI",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "brkz",
+    "name": "BRKZ",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "momentumcorporateservicesllcdbamomentum",
+    "name": "Fanatics Momentum ",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "tgs",
+    "name": "TransPerfect",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "transperfect",
+    "name": "TransPerfect",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "transperfect4",
+    "name": "TransPerfect",
+    "auto": true
   }
 ]
