@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T13:16:25.824Z",
+  "runAt": "2026-12-12T14:10:39.669Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -264,7 +264,7 @@
     {
       "source": "recruitee:hudsonmanpower",
       "ok": true,
-      "fetched": 190,
+      "fetched": 191,
       "kept": 45,
       "error": "",
       "junk": 1,
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -707,17 +707,16 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "junk": 1,
       "dup": 84
     },
     {
@@ -2287,7 +2286,7 @@
     {
       "source": "workable:weekday-1",
       "ok": true,
-      "fetched": 1401,
+      "fetched": 1405,
       "kept": 3,
       "error": "",
       "old": 4,
@@ -2653,7 +2652,7 @@
     {
       "source": "workable:stranger-soccer-1",
       "ok": true,
-      "fetched": 124,
+      "fetched": 125,
       "kept": 5,
       "error": ""
     },
@@ -3464,11 +3463,11 @@
       "old": 3
     }
   ],
-  "jobs": 4242,
+  "jobs": 4243,
   "byCountry": {
     "الإمارات": 2296,
     "الكويت": 76,
-    "السعودية": 1458,
+    "السعودية": 1459,
     "عُمان": 43,
     "قطر": 229,
     "البحرين": 117
