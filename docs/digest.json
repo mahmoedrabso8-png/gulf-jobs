@@ -1,13 +1,13 @@
 {
   "date": "2026-12-12",
-  "generated_at": "2026-12-12T07:45:00.651Z",
+  "generated_at": "2026-12-12T07:49:38.661Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
   "total_new": 383,
   "counts_by_country": {
     "عن بعد": 11,
-    "قطر": 16,
     "الإمارات": 231,
+    "قطر": 16,
     "السعودية": 120,
     "البحرين": 4,
     "الكويت": 1
@@ -168,6 +168,23 @@
     },
     {
       "fresh": true,
+      "title": "Culture Change Agent",
+      "title_ar": "",
+      "title_en": "Culture Change Agent",
+      "link": "https://jobs.maelumatii.com/jobs/sr-samsungena-744000166782989.html",
+      "country_slug": "uae",
+      "company": "SamsungEnA",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Al Ruwais, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-12",
+      "url": "https://jobs.maelumatii.com/jobs/sr-samsungena-744000166782989.html",
+      "original_url": "https://jobs.smartrecruiters.com/SamsungEnA/744000166782989"
+    },
+    {
+      "fresh": true,
       "title": "Fire and Life Safety Consultant",
       "title_ar": "",
       "title_en": "Fire and Life Safety Consultant",
@@ -182,23 +199,6 @@
       "posted": "2026-12-12",
       "url": "https://jobs.maelumatii.com/jobs/gh-jensenhughes-5509507008.html",
       "original_url": "https://job-boards.greenhouse.io/jensenhughes/jobs/5509507008"
-    },
-    {
-      "fresh": true,
-      "title": "Health Lab Report Documents - Freelance AI Data Contributor",
-      "title_ar": "",
-      "title_en": "Health Lab Report Documents - Freelance AI Data Contributor",
-      "link": "https://jobs.maelumatii.com/jobs/wk-toloka-ai-54571c1960.html",
-      "country_slug": "uae",
-      "company": "Mindrift",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-12",
-      "url": "https://jobs.maelumatii.com/jobs/wk-toloka-ai-54571c1960.html",
-      "original_url": "https://apply.workable.com/j/54571C1960"
     },
     {
       "fresh": true,
@@ -268,6 +268,23 @@
     },
     {
       "fresh": true,
+      "title": "Health Lab Report Documents - Freelance AI Data Contributor",
+      "title_ar": "",
+      "title_en": "Health Lab Report Documents - Freelance AI Data Contributor",
+      "link": "https://jobs.maelumatii.com/jobs/wk-toloka-ai-54571c1960.html",
+      "country_slug": "uae",
+      "company": "Mindrift",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-12",
+      "url": "https://jobs.maelumatii.com/jobs/wk-toloka-ai-54571c1960.html",
+      "original_url": "https://apply.workable.com/j/54571C1960"
+    },
+    {
+      "fresh": true,
       "title": "Agentic AI Co-Founder / CCO (100 % remote) (m/f/d)",
       "title_ar": "",
       "title_en": "Agentic AI Co-Founder / CCO (100 % remote) (m/f/d)",
@@ -282,23 +299,6 @@
       "posted": "2026-12-11",
       "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2868418.html",
       "original_url": "https://ewor.com/o/agentic-ai-co-founder-cco-100-remote-mfd-113"
-    },
-    {
-      "fresh": true,
-      "title": "Sales Development - Turkey",
-      "title_ar": "",
-      "title_en": "Sales Development - Turkey",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-161347.html",
-      "country_slug": "uae",
-      "company": "Elevenlabs",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Türkiye,  UAE",
-      "lang": "en",
-      "posted": "2026-12-12",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-161347.html",
-      "original_url": "https://jobicy.com/jobs/161347-sales-development-turkey"
     },
     {
       "fresh": true,

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T07:42:07.436Z",
+  "runAt": "2026-12-12T07:47:05.186Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -707,17 +707,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84
+      "dup": 84,
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -829,13 +830,13 @@
     {
       "source": "smartrecruiters:SamsungEnA",
       "ok": true,
-      "fetched": 82,
-      "kept": 9,
+      "fetched": 83,
+      "kept": 10,
       "error": "",
-      "totalFound": 82,
+      "totalFound": 83,
       "gulfFound": 0,
       "pages": 1,
-      "details": 1,
+      "details": 2,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -1615,8 +1616,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 126,
-      "dup": 1
+      "dup": 1,
+      "old": 126
     },
     {
       "source": "greenhouse:decimainternational",
@@ -2091,7 +2092,7 @@
       "fetched": 122,
       "kept": 0,
       "error": "",
-      "totalFound": 623,
+      "totalFound": 624,
       "gulfFound": 22,
       "pages": 7,
       "details": 0,
