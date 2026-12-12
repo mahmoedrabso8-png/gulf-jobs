@@ -68,6 +68,8 @@ async function ask(batch) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });
+      // 402: this hour's free quota is used up; the next hourly run carries on
+      if (r.status === 402) { console.log('  quota reached for now'); return null; }
       if (r.status === 429 || r.status === 503) { await new Promise((ok) => setTimeout(ok, 20000 * (attempt + 1))); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();

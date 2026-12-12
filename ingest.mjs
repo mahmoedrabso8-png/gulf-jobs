@@ -578,8 +578,10 @@ const GLOBAL_REMOTE_OK = /\b(worldwide|anywhere|global|mena|middle east|emea|int
 const US_STATES = 'alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington state|west virginia|wisconsin|wyoming';
 const REMOTE_FOREIGN_TITLE = new RegExp(`\\b(${US_STATES})\\b|\\b(LPC|LCSW|LCDC|LMFT|LMHC|LPCC|PMHNP|NCLEX|CPA license)\\b|\\(([a-z]+ )?(german|french|spanish|portuguese|italian|dutch|polish|japanese|korean|mandarin|chinese|russian|turkish|hindi|swedish|norwegian|danish|finnish|czech|hungarian|greek|hebrew|vietnamese|thai|indonesian)[ -]?speak`, 'i');
 const REMOTE_FOREIGN_BODY = /\b(licensed in (the state of )?[A-Z][a-z]+|state licensure|must (reside|live|be located) in the (us|u\.s\.|united states|uk|eu|european union)|(us|u\.s\.|eastern|pacific|central) (time zone|business hours|hours)|\b(EST|PST|CST|MST)\b (hours|time zone)|w-2 employee|1099 contractor|401\(k\)|us citizens? only|authorized to work in the (us|u\.s\.|united states))/i;
+// "(m/f/d)" / "(m/w/d)" mark German-market ads
+const DE_MARKET = /\((m|w|f|d)\s*\/\s*(m|w|f|d)\s*\/\s*(m|w|f|d|x)\)/i;
 const NON_ARABIC_INTERPRETER = (t) => /\b(interpreter|translator|linguist)\b/i.test(t) && !/\barab/i.test(t);
-const remoteForeign = (title, body) => REMOTE_FOREIGN_TITLE.test(title) || NON_ARABIC_INTERPRETER(title) || REMOTE_FOREIGN_BODY.test(body);
+const remoteForeign = (title, body) => DE_MARKET.test(title) || REMOTE_FOREIGN_TITLE.test(title) || NON_ARABIC_INTERPRETER(title) || REMOTE_FOREIGN_BODY.test(body);
 const GLOBAL_REMOTE_BLOCK = /\b(usa|us only|united states|canada|uk only|europe only|eu only|latam|latin america|argentina|brazil|germany|france|spain|poland|australia|india only)\b/i;
 
 // رابط لوحة صاحب العمل نفسه على نظام التوظيف الذي نشر عليه الإعلان (sameAs في JobPosting)
