@@ -487,6 +487,13 @@ const indexBody = `
 
   
 
+  <section class="section section--tight" id="walk-in-guide">
+    <div class="container">
+      <div class="section-head"><div><h2>المقابلات المباشرة</h2><p>في الضيافة والتجزئة والخدمات تُعلن شركات كثيرة في الإمارات مقابلات مباشرة في مقرها دون موعد مسبق.</p></div></div>
+      <div class="panel"><p>الدليل يشرح كيف تُعلن هذه المقابلات، وما تأخذه معك، وكيف تتأكد أن الإعلان ليس مقابل رسوم: <a href="/walk-in">المقابلات المباشرة في الإمارات: دليل عملي</a></p></div>
+    </div>
+  </section>
+
   <section class="section section--tight">
     <div class="container">
       <div class="cta">
@@ -1682,7 +1689,8 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
 <div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
 <div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div>
+<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div>
+<div class="panel"><p>بعض الشركات في هذه القائمة تستقبل باحثين عن عمل في مقرها دون موعد مسبق. إذا كان الإعلان يذكر مقابلة مباشرة، فهذا الدليل يشرح ما تحتاجه قبل الذهاب: <a href="/walk-in">المقابلات المباشرة في الإمارات</a></p></div></div>
 <script>
 document.getElementById('dlInfog').addEventListener('click',function(){
   var data=${chartData};
