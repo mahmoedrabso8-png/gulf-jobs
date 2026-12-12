@@ -3,13 +3,13 @@
   "slug": "tech",
   "label": "تقنية المعلومات",
   "url": "https://jobs.maelumatii.com/category/tech.html",
-  "jobs": 292
+  "jobs": 291
  },
  {
   "slug": "engineering",
   "label": "هندسة",
   "url": "https://jobs.maelumatii.com/category/engineering.html",
-  "jobs": 974
+  "jobs": 976
  },
  {
   "slug": "sales",
@@ -57,7 +57,7 @@
   "slug": "hospitality",
   "label": "ضيافة وفنادق",
   "url": "https://jobs.maelumatii.com/category/hospitality.html",
-  "jobs": 716
+  "jobs": 715
  },
  {
   "slug": "admin",

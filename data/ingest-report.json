@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T03:36:29.118Z",
+  "runAt": "2026-12-12T04:29:08.922Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -456,7 +456,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2637,
+      "fetched": 2635,
       "kept": 12,
       "error": ""
     },
@@ -587,10 +587,10 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 768,
+      "fetched": 769,
       "kept": 598,
       "error": "",
-      "totalFound": 5588,
+      "totalFound": 5589,
       "gulfFound": 680,
       "pages": 12,
       "details": 54,
@@ -708,18 +708,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 448,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "junk": 1,
-      "dup": 84,
-      "old": 31
+      "old": 31,
+      "dup": 84
     },
     {
       "source": "workable:horizontal-digital",
@@ -901,7 +900,7 @@
     {
       "source": "ashby:shield",
       "ok": true,
-      "fetched": 707,
+      "fetched": 706,
       "kept": 3,
       "error": ""
     },
@@ -1798,7 +1797,7 @@
       "totalFound": 3122,
       "gulfFound": 638,
       "pages": 12,
-      "details": 35,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2024,7 +2023,7 @@
       "totalFound": 1018,
       "gulfFound": 28,
       "pages": 7,
-      "details": 15,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2143,10 +2142,10 @@
     {
       "source": "workable:toloka-ai",
       "ok": true,
-      "fetched": 4616,
-      "kept": 3,
+      "fetched": 4479,
+      "kept": 2,
       "error": "",
-      "dupUrl": 15
+      "dupUrl": 10
     },
     {
       "source": "workable:meraki-global",
@@ -2189,7 +2188,7 @@
       "totalFound": 216,
       "gulfFound": 0,
       "pages": 3,
-      "details": 10,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2251,7 +2250,7 @@
       "totalFound": 997,
       "gulfFound": 13,
       "pages": 7,
-      "details": 9,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2266,7 +2265,7 @@
       "totalFound": 138,
       "gulfFound": 0,
       "pages": 2,
-      "details": 13,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false
@@ -2343,9 +2342,9 @@
   ],
   "jobs": 3918,
   "byCountry": {
-    "الإمارات": 2133,
+    "الإمارات": 2132,
     "الكويت": 65,
-    "السعودية": 1342,
+    "السعودية": 1343,
     "عُمان": 39,
     "قطر": 200,
     "البحرين": 111
