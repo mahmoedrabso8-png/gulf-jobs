@@ -14,6 +14,11 @@ const NEW_16 = new Set([
   'Talent Dimensions', 'Teneo', 'Turner & Townsend', 'Veolia Environnement', 'dmg events', 'infinitepl',
 ]);
 
+// مصادر أضافها world.yml تلقائيًا (auto: true) مقابل مصادر اختارها إنسان. العمودان منفصلان حتى
+// يبقى الرقم اليومي قابلًا للمقارنة مع ما قبله، ويظهر أثر التوسع التلقائي بدل أن يُدمج فيه.
+const SOURCES = fs.existsSync('data/sources.json') ? JSON.parse(fs.readFileSync('data/sources.json', 'utf8')) : [];
+const AUTO = new Set((Array.isArray(SOURCES) ? SOURCES : []).filter((x) => x && x.auto).map((x) => String(x.name || x.org || '')));
+
 const cairoDay = (iso) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo' }).format(new Date(iso));
 const now = new Date();
 const todayCairo = cairoDay(now.toISOString());
@@ -24,7 +29,7 @@ const defaultDay = cairoHour < 3 ? cairoDay(new Date(now.getTime() - 86400e3)) :
 const dates = process.argv.slice(2).length ? process.argv.slice(2) : [defaultDay];
 
 const series = fs.existsSync(SERIES_PATH) ? JSON.parse(fs.readFileSync(SERIES_PATH, 'utf8')) : { note: '', days: [] };
-series.note = 'first_seen = أول ظهور للإعلان في data/seen.json (ساعة الخادم UTC، يُنسب إلى يوم القاهرة). posted = تاريخ النشر عند صاحب العمل. max_batch = أكبر عدد إعلانات ظهرت أول مرة في نفس الدقيقة، يكشف دفعات الاستيراد الكبيرة. partial = اليوم لم ينتهِ بعد عند أخذ اللقطة.';
+series.note = 'first_seen_auto = إعلانات من مصادر أضافها world.yml (auto:true). first_seen_human = من مصادر اختارها إنسان. first_seen = أول ظهور للإعلان في data/seen.json (ساعة الخادم UTC، يُنسب إلى يوم القاهرة). posted = تاريخ النشر عند صاحب العمل. max_batch = أكبر عدد إعلانات ظهرت أول مرة في نفس الدقيقة، يكشف دفعات الاستيراد الكبيرة. partial = اليوم لم ينتهِ بعد عند أخذ اللقطة.';
 
 for (const date of dates) {
   const rows = JOBS.filter((j) => SEEN[j.id] && SEEN[j.id] !== 'seed' && cairoDay(SEEN[j.id]) === date);
@@ -40,6 +45,8 @@ for (const date of dates) {
     first_seen: rows.length,
     first_seen_new16: rows.filter((j) => NEW_16.has(j.source)).length,
     first_seen_old: rows.filter((j) => !NEW_16.has(j.source)).length,
+    first_seen_auto: rows.filter((j) => AUTO.has(String(j.source || ''))).length,
+    first_seen_human: rows.filter((j) => !AUTO.has(String(j.source || ''))).length,
     posted_that_day: JOBS.filter((j) => j.posted === date).length,
     max_batch: maxBatch,
     max_batch_at: maxBatchAt,

@@ -1,5 +1,5 @@
 {
- "note": "first_seen = أول ظهور للإعلان في data/seen.json (ساعة الخادم UTC، يُنسب إلى يوم القاهرة). posted = تاريخ النشر عند صاحب العمل. max_batch = أكبر عدد إعلانات ظهرت أول مرة في نفس الدقيقة، يكشف دفعات الاستيراد الكبيرة. partial = اليوم لم ينتهِ بعد عند أخذ اللقطة.",
+ "note": "first_seen_auto = إعلانات من مصادر أضافها world.yml (auto:true). first_seen_human = من مصادر اختارها إنسان. first_seen = أول ظهور للإعلان في data/seen.json (ساعة الخادم UTC، يُنسب إلى يوم القاهرة). posted = تاريخ النشر عند صاحب العمل. max_batch = أكبر عدد إعلانات ظهرت أول مرة في نفس الدقيقة، يكشف دفعات الاستيراد الكبيرة. partial = اليوم لم ينتهِ بعد عند أخذ اللقطة.",
  "days": [
   {
    "date": "2026-12-07",
@@ -50,11 +50,26 @@
    "first_seen": 98,
    "first_seen_new16": 8,
    "first_seen_old": 90,
+   "first_seen_auto": 0,
+   "first_seen_human": 98,
    "posted_that_day": 112,
    "max_batch": 40,
    "max_batch_at": "2026-12-11T15:05",
-   "snapshot_at": "2026-12-11T22:20:04.079Z",
+   "snapshot_at": "2026-12-12T01:09:24.881Z",
    "partial": false
+  },
+  {
+   "date": "2026-12-12",
+   "first_seen": 0,
+   "first_seen_new16": 0,
+   "first_seen_old": 0,
+   "first_seen_auto": 0,
+   "first_seen_human": 0,
+   "posted_that_day": 0,
+   "max_batch": 0,
+   "max_batch_at": "",
+   "snapshot_at": "2026-12-12T01:09:24.881Z",
+   "partial": true
   }
  ]
 }
