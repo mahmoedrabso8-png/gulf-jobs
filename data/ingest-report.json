@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T18:54:16.990Z",
+  "runAt": "2026-12-12T21:25:19.183Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -587,11 +587,11 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 764,
-      "kept": 595,
+      "fetched": 763,
+      "kept": 593,
       "error": "",
-      "totalFound": 5586,
-      "gulfFound": 677,
+      "totalFound": 5584,
+      "gulfFound": 675,
       "pages": 12,
       "details": 55,
       "http429": 0,
@@ -706,18 +706,19 @@
     {
       "source": "smartrecruiters:AECOM2",
       "ok": true,
-      "fetched": 548,
-      "kept": 336,
+      "fetched": 543,
+      "kept": 331,
       "error": "",
-      "totalFound": 5951,
-      "gulfFound": 451,
+      "totalFound": 5946,
+      "gulfFound": 446,
       "pages": 10,
-      "details": 45,
+      "details": 40,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84
+      "dup": 83,
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -775,14 +776,14 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 733,
+      "fetched": 732,
       "kept": 0,
       "error": ""
     },
     {
       "source": "ashby:Cohere",
       "ok": true,
-      "fetched": 118,
+      "fetched": 117,
       "kept": 1,
       "error": "",
       "old": 4
@@ -1236,7 +1237,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3375,
+      "totalFound": 3373,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1556,7 +1557,8 @@
       "ok": true,
       "fetched": 20,
       "kept": 0,
-      "error": ""
+      "error": "",
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1867,10 +1869,10 @@
     {
       "source": "lever:jobgether",
       "ok": true,
-      "fetched": 3728,
+      "fetched": 3453,
       "kept": 78,
       "error": "",
-      "junk": 62
+      "junk": 59
     },
     {
       "source": "smartrecruiters:ATIALtd",
@@ -3547,11 +3549,11 @@
       "old": 1
     }
   ],
-  "jobs": 4274,
+  "jobs": 4267,
   "byCountry": {
-    "الإمارات": 2323,
+    "الإمارات": 2320,
     "الكويت": 77,
-    "السعودية": 1467,
+    "السعودية": 1463,
     "عُمان": 43,
     "قطر": 229,
     "البحرين": 114
