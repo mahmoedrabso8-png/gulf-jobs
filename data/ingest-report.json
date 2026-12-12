@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T01:18:30.372Z",
+  "runAt": "2026-12-12T03:36:29.118Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -456,7 +456,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2639,
+      "fetched": 2637,
       "kept": 12,
       "error": ""
     },
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -590,7 +590,7 @@
       "fetched": 768,
       "kept": 598,
       "error": "",
-      "totalFound": 5589,
+      "totalFound": 5588,
       "gulfFound": 680,
       "pages": 12,
       "details": 54,
@@ -691,7 +691,7 @@
     {
       "source": "ashby:cognition",
       "ok": true,
-      "fetched": 146,
+      "fetched": 147,
       "kept": 3,
       "error": "",
       "old": 3
@@ -708,17 +708,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 31,
-      "dup": 84
+      "junk": 1,
+      "dup": 84,
+      "old": 31
     },
     {
       "source": "workable:horizontal-digital",
@@ -1237,7 +1238,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3386,
+      "totalFound": 3383,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1540,10 +1541,10 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 34,
-      "kept": 24,
+      "fetched": 25,
+      "kept": 21,
       "error": "",
-      "junk": 10
+      "junk": 4
     },
     {
       "source": "jobicy:emea",
@@ -1559,8 +1560,7 @@
       "ok": true,
       "fetched": 20,
       "kept": 0,
-      "error": "",
-      "junk": 1
+      "error": ""
     },
     {
       "source": "workable:gathern",
@@ -1600,7 +1600,7 @@
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 906,
+      "fetched": 905,
       "kept": 3,
       "error": "",
       "junk": 1
@@ -1788,16 +1788,567 @@
       "kept": 3,
       "error": "",
       "old": 3
+    },
+    {
+      "source": "smartrecruiters:JobsForHumanity",
+      "ok": true,
+      "fetched": 721,
+      "kept": 35,
+      "error": "",
+      "totalFound": 3122,
+      "gulfFound": 638,
+      "pages": 12,
+      "details": 35,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "dup": 1,
+      "old": 602
+    },
+    {
+      "source": "workable:mullers-solutions-1",
+      "ok": true,
+      "fetched": 917,
+      "kept": 42,
+      "error": "",
+      "old": 406,
+      "dupUrl": 27,
+      "junk": 6
+    },
+    {
+      "source": "workable:apt-resources",
+      "ok": true,
+      "fetched": 659,
+      "kept": 46,
+      "error": "",
+      "junk": 42,
+      "old": 215,
+      "dupUrl": 136,
+      "dup": 5
+    },
+    {
+      "source": "workable:rotana-hotels",
+      "ok": true,
+      "fetched": 404,
+      "kept": 284,
+      "error": "",
+      "dup": 75
+    },
+    {
+      "source": "workable:hire-resolve-the-top-recruitment-agency",
+      "ok": true,
+      "fetched": 1669,
+      "kept": 0,
+      "error": "",
+      "old": 280
+    },
+    {
+      "source": "workable:qiddiya-investment-company-1",
+      "ok": true,
+      "fetched": 264,
+      "kept": 138,
+      "error": "",
+      "old": 123,
+      "dup": 3
+    },
+    {
+      "source": "workable:experts-plus",
+      "ok": true,
+      "fetched": 165,
+      "kept": 24,
+      "error": "",
+      "old": 129
+    },
+    {
+      "source": "workable:pavago",
+      "ok": true,
+      "fetched": 2626,
+      "kept": 22,
+      "error": "",
+      "dupUrl": 67,
+      "old": 10
+    },
+    {
+      "source": "lever:jobgether",
+      "ok": true,
+      "fetched": 3728,
+      "kept": 78,
+      "error": "",
+      "junk": 62
+    },
+    {
+      "source": "smartrecruiters:ATIALtd",
+      "ok": true,
+      "fetched": 172,
+      "kept": 0,
+      "error": "",
+      "totalFound": 823,
+      "gulfFound": 75,
+      "pages": 7,
+      "details": 0,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "old": 75
+    },
+    {
+      "source": "workable:blackstone-eit-2",
+      "ok": true,
+      "fetched": 151,
+      "kept": 35,
+      "error": "",
+      "old": 34,
+      "dupUrl": 5
+    },
+    {
+      "source": "workable:mira-construction-l-dot-l-c-1",
+      "ok": true,
+      "fetched": 85,
+      "kept": 29,
+      "error": "",
+      "old": 34
+    },
+    {
+      "source": "greenhouse:lucidmotors",
+      "ok": true,
+      "fetched": 564,
+      "kept": 49,
+      "error": "",
+      "dup": 12
+    },
+    {
+      "source": "workable:hanmiglobal-saudi",
+      "ok": true,
+      "fetched": 56,
+      "kept": 33,
+      "error": "",
+      "dupUrl": 1,
+      "old": 22
+    },
+    {
+      "source": "workable:tawantech",
+      "ok": true,
+      "fetched": 57,
+      "kept": 39,
+      "error": "",
+      "old": 14
+    },
+    {
+      "source": "workable:cxg",
+      "ok": true,
+      "fetched": 1601,
+      "kept": 0,
+      "error": "",
+      "junk": 177,
+      "old": 45
+    },
+    {
+      "source": "workable:max-accelerate",
+      "ok": true,
+      "fetched": 206,
+      "kept": 6,
+      "error": "",
+      "old": 39
+    },
+    {
+      "source": "workable:matar-al-baqmi",
+      "ok": true,
+      "fetched": 47,
+      "kept": 10,
+      "error": "",
+      "old": 32
+    },
+    {
+      "source": "workable:innovationteam",
+      "ok": true,
+      "fetched": 74,
+      "kept": 12,
+      "error": "",
+      "old": 28,
+      "junk": 1
+    },
+    {
+      "source": "workable:lucidya",
+      "ok": true,
+      "fetched": 52,
+      "kept": 10,
+      "error": "",
+      "old": 29
+    },
+    {
+      "source": "workable:fuku",
+      "ok": true,
+      "fetched": 916,
+      "kept": 2,
+      "error": "",
+      "old": 35
+    },
+    {
+      "source": "workable:sunreef-yachts-1",
+      "ok": true,
+      "fetched": 43,
+      "kept": 8,
+      "error": "",
+      "old": 26
+    },
+    {
+      "source": "workable:visioneers",
+      "ok": true,
+      "fetched": 33,
+      "kept": 18,
+      "error": "",
+      "old": 15
+    },
+    {
+      "source": "greenhouse:menaconsultant",
+      "ok": true,
+      "fetched": 51,
+      "kept": 13,
+      "error": "",
+      "old": 18
+    },
+    {
+      "source": "workable:gsstech-group",
+      "ok": true,
+      "fetched": 64,
+      "kept": 17,
+      "error": "",
+      "old": 12
+    },
+    {
+      "source": "smartrecruiters:ASSYSTEM",
+      "ok": true,
+      "fetched": 128,
+      "kept": 15,
+      "error": "",
+      "totalFound": 1018,
+      "gulfFound": 28,
+      "pages": 7,
+      "details": 15,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "old": 13
+    },
+    {
+      "source": "workable:high-street-resources",
+      "ok": true,
+      "fetched": 34,
+      "kept": 5,
+      "error": "",
+      "dupUrl": 1,
+      "old": 20
+    },
+    {
+      "source": "workable:squadio23",
+      "ok": true,
+      "fetched": 58,
+      "kept": 6,
+      "error": "",
+      "old": 19
+    },
+    {
+      "source": "workable:al-jomaih-energy-and-water",
+      "ok": true,
+      "fetched": 28,
+      "kept": 5,
+      "error": "",
+      "old": 19,
+      "junk": 1
+    },
+    {
+      "source": "recruitee:eworgmbh",
+      "ok": true,
+      "fetched": 500,
+      "kept": 12,
+      "error": ""
+    },
+    {
+      "source": "greenhouse:bybit",
+      "ok": true,
+      "fetched": 162,
+      "kept": 61,
+      "error": "",
+      "dup": 3
+    },
+    {
+      "source": "workable:sideinc",
+      "ok": true,
+      "fetched": 368,
+      "kept": 0,
+      "error": "",
+      "old": 22,
+      "junk": 1
+    },
+    {
+      "source": "workable:hudabeauty",
+      "ok": true,
+      "fetched": 30,
+      "kept": 21,
+      "error": "",
+      "old": 1
+    },
+    {
+      "source": "smartrecruiters:Nagarro1",
+      "ok": true,
+      "fetched": 122,
+      "kept": 0,
+      "error": "",
+      "totalFound": 622,
+      "gulfFound": 22,
+      "pages": 7,
+      "details": 0,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "old": 22
+    },
+    {
+      "source": "workable:rentokil-initial",
+      "ok": true,
+      "fetched": 641,
+      "kept": 12,
+      "error": "",
+      "junk": 39,
+      "old": 4,
+      "dupUrl": 5
+    },
+    {
+      "source": "workable:mozn-ai",
+      "ok": true,
+      "fetched": 26,
+      "kept": 9,
+      "error": "",
+      "old": 10,
+      "dupUrl": 1
+    },
+    {
+      "source": "greenhouse:cssmerge",
+      "ok": true,
+      "fetched": 327,
+      "kept": 16,
+      "error": "",
+      "dup": 2,
+      "junk": 7
+    },
+    {
+      "source": "workable:deeplight",
+      "ok": true,
+      "fetched": 19,
+      "kept": 6,
+      "error": "",
+      "old": 10,
+      "dupUrl": 3
+    },
+    {
+      "source": "workable:toloka-ai",
+      "ok": true,
+      "fetched": 4616,
+      "kept": 3,
+      "error": "",
+      "dupUrl": 15
+    },
+    {
+      "source": "workable:meraki-global",
+      "ok": true,
+      "fetched": 20,
+      "kept": 6,
+      "error": "",
+      "old": 12
+    },
+    {
+      "source": "greenhouse:caseinpointconsulting",
+      "ok": true,
+      "fetched": 26,
+      "kept": 7,
+      "error": "",
+      "old": 10
+    },
+    {
+      "source": "workable:enermech",
+      "ok": true,
+      "fetched": 111,
+      "kept": 6,
+      "error": "",
+      "old": 11
+    },
+    {
+      "source": "recruitee:sfors",
+      "ok": true,
+      "fetched": 23,
+      "kept": 8,
+      "error": "",
+      "old": 6
+    },
+    {
+      "source": "smartrecruiters:RolandBerger",
+      "ok": true,
+      "fetched": 216,
+      "kept": 9,
+      "error": "",
+      "totalFound": 216,
+      "gulfFound": 0,
+      "pages": 3,
+      "details": 10,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "junk": 1,
+      "old": 6
+    },
+    {
+      "source": "workable:ssc-hr",
+      "ok": true,
+      "fetched": 168,
+      "kept": 7,
+      "error": "",
+      "old": 8
+    },
+    {
+      "source": "workable:chain-reaction-1",
+      "ok": true,
+      "fetched": 63,
+      "kept": 3,
+      "error": "",
+      "old": 11
+    },
+    {
+      "source": "recruitee:tether",
+      "ok": true,
+      "fetched": 176,
+      "kept": 0,
+      "error": ""
+    },
+    {
+      "source": "workable:moomoo",
+      "ok": true,
+      "fetched": 235,
+      "kept": 8,
+      "error": "",
+      "old": 5
+    },
+    {
+      "source": "workable:optasia",
+      "ok": true,
+      "fetched": 57,
+      "kept": 13,
+      "error": ""
+    },
+    {
+      "source": "workable:zaintech",
+      "ok": true,
+      "fetched": 35,
+      "kept": 11,
+      "error": "",
+      "old": 2
+    },
+    {
+      "source": "smartrecruiters:Devoteam",
+      "ok": true,
+      "fetched": 113,
+      "kept": 9,
+      "error": "",
+      "totalFound": 997,
+      "gulfFound": 13,
+      "pages": 7,
+      "details": 9,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false,
+      "old": 4
+    },
+    {
+      "source": "smartrecruiters:Trigo",
+      "ok": true,
+      "fetched": 138,
+      "kept": 13,
+      "error": "",
+      "totalFound": 138,
+      "gulfFound": 0,
+      "pages": 2,
+      "details": 13,
+      "http429": 0,
+      "httpErr": 0,
+      "truncated": false
+    },
+    {
+      "source": "workable:moyasar-financial-company-1",
+      "ok": true,
+      "fetched": 17,
+      "kept": 5,
+      "error": "",
+      "old": 8
+    },
+    {
+      "source": "workable:theproductionteam",
+      "ok": true,
+      "fetched": 13,
+      "kept": 0,
+      "error": "",
+      "old": 13
+    },
+    {
+      "source": "workable:weekday-1",
+      "ok": true,
+      "fetched": 1401,
+      "kept": 3,
+      "error": "",
+      "old": 4,
+      "dupUrl": 5
+    },
+    {
+      "source": "greenhouse:brkz",
+      "ok": true,
+      "fetched": 16,
+      "kept": 4,
+      "error": "",
+      "old": 6
+    },
+    {
+      "source": "greenhouse:momentumcorporateservicesllcdbamomentum",
+      "ok": true,
+      "fetched": 12,
+      "kept": 12,
+      "error": ""
+    },
+    {
+      "source": "recruitee:tgs",
+      "ok": true,
+      "fetched": 798,
+      "kept": 4,
+      "error": "",
+      "old": 8,
+      "junk": 3
+    },
+    {
+      "source": "recruitee:transperfect",
+      "ok": true,
+      "fetched": 798,
+      "kept": 0,
+      "error": "",
+      "dupUrl": 4,
+      "old": 8,
+      "junk": 3
+    },
+    {
+      "source": "recruitee:transperfect4",
+      "ok": true,
+      "fetched": 798,
+      "kept": 0,
+      "error": "",
+      "dupUrl": 4,
+      "old": 8,
+      "junk": 3
     }
   ],
-  "jobs": 2673,
+  "jobs": 3918,
   "byCountry": {
-    "الإمارات": 1473,
-    "الكويت": 62,
-    "السعودية": 819,
-    "عُمان": 29,
-    "قطر": 168,
-    "البحرين": 91
+    "الإمارات": 2133,
+    "الكويت": 65,
+    "السعودية": 1342,
+    "عُمان": 39,
+    "قطر": 200,
+    "البحرين": 111
   },
   "alerts": [
     {
