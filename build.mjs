@@ -1,5 +1,6 @@
 // build.mjs — يبني صفحات الموقع الثابتة إلى docs/
 import fs from 'node:fs';
+import { AR as AR_WALKIN, EN as EN_WALKIN, AR_CITY, EN_CITY, eventsBlock } from './walkin-content.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1717,6 +1718,31 @@ document.getElementById('dlInfog').addEventListener('click',function(){
   landingUrls.push(url);
 }
 
+
+// ---- صفحات المقابلات المباشرة (walk-in): دليل عربي وإنجليزي، ونسخة دبي مع وحدة أحداث ----
+{
+  const WALKIN = fs.existsSync(path.join(DATA, 'walk-ins.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'walk-ins.json'), 'utf8')) : { events: [] };
+  const eventsFor = (slug) => (WALKIN.events || []).filter((e) => e && (!e.city || e.city === slug));
+  const render = (c, rel, canonical, events, city) => {
+    const isEn = canonical.includes('/en/walk-in');
+    const arHref = isEn ? canonical.replace('/en/walk-in', '/walk-in') : canonical;
+    const enHref = isEn ? canonical : canonical.replace('/walk-in', '/en/walk-in');
+    const alternates = [{ hreflang: 'ar', href: arHref }, { hreflang: 'en', href: enHref }, { hreflang: 'x-default', href: arHref }];
+    const cc = city ? { ...c, ...city } : c;
+    const sections = city ? [...city.sections, ...c.sections] : c.sections;
+    const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${c.lang === 'ar' ? 'الرئيسية' : 'Home'}</a> / ${c.lang === 'ar' ? 'المقابلات المباشرة' : 'Walk-in interviews'}</div><h1>${esc(cc.h1)}</h1><div class="job-hero__meta"><span>${esc(c.notListingsNote)}</span><span>·</span><span>${esc(c.updatedLabel)} ${TODAY}</span></div></div></section>
+<div class="container">${eventsBlock(events, c.lang)}<div class="panel" style="margin-top:20px"><p>${esc(cc.lede)}</p></div>${sections.map((x) => `<div class="panel"><h2>${esc(x.h2)}</h2>${x.html.replace(/\{base\}/g, site.baseUrl)}</div>`).join('')}<div class="panel"><h2>${c.lang === 'ar' ? 'المصادر' : 'Sources'}</h2><ul>${c.sources.map(([t, u]) => `<li><a href="${u}" rel="nofollow noopener">${esc(t)}</a></li>`).join('')}</ul></div></div></main>`;
+    return page({ title: `${cc.title} | ${site.brand.nameAr}`, desc: cc.desc, body, rel, canonical, lang: c.lang, alternates, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: c.lang === 'ar' ? 'الرئيسية' : 'Home', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: cc.h1, item: canonical }] } });
+  };
+  fs.mkdirSync(path.join(OUT, 'walk-in'), { recursive: true });
+  fs.mkdirSync(path.join(OUT, 'en', 'walk-in'), { recursive: true });
+  fs.writeFileSync(path.join(OUT, 'walk-in', 'index.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/`, []));
+  fs.writeFileSync(path.join(OUT, 'walk-in', 'dubai.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/dubai`, eventsFor('dubai'), AR_CITY.dubai));
+  fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'index.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/`, []));
+  fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'dubai.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/dubai`, eventsFor('dubai'), EN_CITY.dubai));
+  extraSitemapPages.push([`${site.baseUrl}/walk-in`, TODAY], [`${site.baseUrl}/walk-in/dubai`, TODAY], [`${site.baseUrl}/en/walk-in`, TODAY], [`${site.baseUrl}/en/walk-in/dubai`, TODAY]);
+}
+
 fs.mkdirSync(path.join(OUT, 'city'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'hub'), { recursive: true });
 for (const [city, sl] of CITY_SLUG) {
@@ -1731,7 +1757,9 @@ for (const [city, sl] of CITY_SLUG) {
     desc: `${list.length} وظيفة في ${city}، ${ctry}، من ${new Set(list.map((j) => j.company)).size} شركة، منقولة من صفحات التوظيف الرسمية مع رابط التقديم الأصلي.`,
     list, cid: undefined, cc: ctry,
     intro: `الوظائف المعلنة حاليًا في ${city} (${ctry}) من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
-    extraLinks: `${countryLinks}<br>${catLinks}`,
+    extraLinks: sl === 'dubai'
+      ? `${countryLinks}<br>${catLinks}<br><a href="../walk-in/dubai.html">المقابلات المباشرة في دبي: كيف تعمل وماذا تأخذ معك</a>`
+      : `${countryLinks}<br>${catLinks}`,
     crumbName: `وظائف ${city}`, crumbUrl: url,
   });
 }
