@@ -1,11 +1,11 @@
 {
   "date": "2026-12-12",
-  "generated_at": "2026-12-12T08:38:48.641Z",
+  "generated_at": "2026-12-12T08:43:40.038Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 369,
+  "total_new": 366,
   "counts_by_country": {
-    "عن بعد": 10,
+    "عن بعد": 7,
     "الإمارات": 219,
     "قطر": 15,
     "السعودية": 120,
@@ -253,18 +253,18 @@
     },
     {
       "fresh": true,
-      "title": "Content Marketing Manager",
+      "title": "Growth Manager, GEO / AEO",
       "title_ar": "",
-      "title_en": "Content Marketing Manager",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-148920.html",
-      "company": "Canonical",
+      "title_en": "Growth Manager, GEO / AEO",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-168506.html",
+      "company": "Supabase",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "EMEA",
+      "city": "Anywhere",
       "lang": "en",
-      "posted": "2026-12-12",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-148920.html",
-      "original_url": "https://jobicy.com/jobs/148920-content-marketing-manager-3"
+      "posted": "2026-12-11",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-168506.html",
+      "original_url": "https://jobicy.com/jobs/168506-growth-manager-geo-aeo"
     },
     {
       "fresh": true,
@@ -336,18 +336,18 @@
     },
     {
       "fresh": true,
-      "title": "Addiction Therapist (LPC or LCSW + LCDC in Pennsylvania)",
+      "title": "Legal Operations Specialist",
       "title_ar": "",
-      "title_en": "Addiction Therapist (LPC or LCSW + LCDC in Pennsylvania)",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-168502.html",
-      "company": "Sunflower Sober",
+      "title_en": "Legal Operations Specialist",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-168503.html",
+      "company": "Supabase",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "Anywhere",
       "lang": "en",
       "posted": "2026-12-11",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-168502.html",
-      "original_url": "https://jobicy.com/jobs/168502-addiction-therapist-lpc-or-lcsw-lcdc-in-pennsylvania"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-168503.html",
+      "original_url": "https://jobicy.com/jobs/168503-legal-operations-specialist"
     }
   ]
 }
