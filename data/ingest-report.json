@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T16:26:27.256Z",
+  "runAt": "2026-12-12T18:54:16.990Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -11,8 +11,8 @@
     {
       "source": "greenhouse:deliveroo",
       "ok": true,
-      "fetched": 185,
-      "kept": 19,
+      "fetched": 186,
+      "kept": 20,
       "error": "",
       "dup": 1
     },
@@ -248,8 +248,8 @@
     {
       "source": "workable:capitex",
       "ok": true,
-      "fetched": 130,
-      "kept": 2,
+      "fetched": 131,
+      "kept": 3,
       "error": "",
       "old": 75
     },
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -590,10 +590,10 @@
       "fetched": 764,
       "kept": 595,
       "error": "",
-      "totalFound": 5589,
+      "totalFound": 5586,
       "gulfFound": 677,
       "pages": 12,
-      "details": 56,
+      "details": 55,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -707,18 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 336,
       "error": "",
-      "totalFound": 5945,
-      "gulfFound": 448,
+      "totalFound": 5951,
+      "gulfFound": 451,
       "pages": 10,
-      "details": 41,
+      "details": 45,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84,
-      "junk": 1
+      "dup": 84
     },
     {
       "source": "workable:horizontal-digital",
@@ -776,14 +775,14 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 734,
+      "fetched": 733,
       "kept": 0,
       "error": ""
     },
     {
       "source": "ashby:Cohere",
       "ok": true,
-      "fetched": 116,
+      "fetched": 118,
       "kept": 1,
       "error": "",
       "old": 4
@@ -963,7 +962,7 @@
       "fetched": 131,
       "kept": 33,
       "error": "",
-      "totalFound": 1484,
+      "totalFound": 1483,
       "gulfFound": 33,
       "pages": 7,
       "details": 0,
@@ -1091,10 +1090,10 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 168,
+      "fetched": 167,
       "kept": 3,
       "error": "",
-      "totalFound": 168,
+      "totalFound": 167,
       "gulfFound": 0,
       "pages": 2,
       "details": 0,
@@ -1237,7 +1236,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3383,
+      "totalFound": 3375,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1540,8 +1539,8 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 25,
-      "kept": 17,
+      "fetched": 24,
+      "kept": 16,
       "error": "",
       "junk": 8
     },
@@ -1557,8 +1556,7 @@
       "ok": true,
       "fetched": 20,
       "kept": 0,
-      "error": "",
-      "junk": 5
+      "error": ""
     },
     {
       "source": "workable:gathern",
@@ -1616,8 +1614,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 126
+      "old": 126,
+      "dup": 1
     },
     {
       "source": "greenhouse:decimainternational",
@@ -1715,10 +1713,10 @@
     {
       "source": "smartrecruiters:CliffordChance",
       "ok": true,
-      "fetched": 191,
+      "fetched": 190,
       "kept": 2,
       "error": "",
-      "totalFound": 191,
+      "totalFound": 190,
       "gulfFound": 0,
       "pages": 2,
       "details": 0,
@@ -2288,7 +2286,7 @@
     {
       "source": "workable:weekday-1",
       "ok": true,
-      "fetched": 1405,
+      "fetched": 1407,
       "kept": 3,
       "error": "",
       "old": 4,
@@ -3222,7 +3220,7 @@
     {
       "source": "greenhouse:coinbase",
       "ok": true,
-      "fetched": 243,
+      "fetched": 245,
       "kept": 3,
       "error": ""
     },
@@ -3463,13 +3461,97 @@
       "kept": 0,
       "error": "",
       "old": 3
+    },
+    {
+      "source": "recruitee:deluxeholidayhomes",
+      "ok": true,
+      "fetched": 12,
+      "kept": 8,
+      "error": "",
+      "dup": 1
+    },
+    {
+      "source": "workable:emirates-investment-authority",
+      "ok": true,
+      "fetched": 6,
+      "kept": 1,
+      "error": "",
+      "old": 5
+    },
+    {
+      "source": "workable:digital-zone",
+      "ok": true,
+      "fetched": 21,
+      "kept": 3,
+      "error": "",
+      "old": 2
+    },
+    {
+      "source": "workable:arcsen",
+      "ok": true,
+      "fetched": 21,
+      "kept": 2,
+      "error": "",
+      "old": 1
+    },
+    {
+      "source": "workable:beond",
+      "ok": true,
+      "fetched": 4,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "source": "workable:whiteshield",
+      "ok": true,
+      "fetched": 3,
+      "kept": 0,
+      "error": "",
+      "old": 3
+    },
+    {
+      "source": "workable:flatgigs",
+      "ok": true,
+      "fetched": 26,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "source": "workable:elevate-47",
+      "ok": true,
+      "fetched": 3,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "source": "workable:playmirai",
+      "ok": true,
+      "fetched": 3,
+      "kept": 2,
+      "error": "",
+      "old": 1
+    },
+    {
+      "source": "workable:luxarabia-1",
+      "ok": true,
+      "fetched": 3,
+      "kept": 3,
+      "error": ""
+    },
+    {
+      "source": "workable:star-sa",
+      "ok": true,
+      "fetched": 3,
+      "kept": 2,
+      "error": "",
+      "old": 1
     }
   ],
-  "jobs": 4239,
+  "jobs": 4274,
   "byCountry": {
-    "الإمارات": 2296,
-    "الكويت": 76,
-    "السعودية": 1459,
+    "الإمارات": 2323,
+    "الكويت": 77,
+    "السعودية": 1467,
     "عُمان": 43,
     "قطر": 229,
     "البحرين": 114
