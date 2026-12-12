@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T04:29:08.922Z",
+  "runAt": "2026-12-12T06:38:12.826Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -590,7 +590,7 @@
       "fetched": 769,
       "kept": 598,
       "error": "",
-      "totalFound": 5589,
+      "totalFound": 5587,
       "gulfFound": 680,
       "pages": 12,
       "details": 54,
@@ -654,7 +654,7 @@
       "fetched": 342,
       "kept": 164,
       "error": "",
-      "totalFound": 1654,
+      "totalFound": 1653,
       "gulfFound": 257,
       "pages": 8,
       "details": 8,
@@ -708,17 +708,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 31,
-      "dup": 84
+      "junk": 1,
+      "dup": 84,
+      "old": 31
     },
     {
       "source": "workable:horizontal-digital",
@@ -776,7 +777,7 @@
     {
       "source": "greenhouse:stripe",
       "ok": true,
-      "fetched": 733,
+      "fetched": 734,
       "kept": 0,
       "error": ""
     },
@@ -963,7 +964,7 @@
       "fetched": 131,
       "kept": 33,
       "error": "",
-      "totalFound": 1483,
+      "totalFound": 1485,
       "gulfFound": 33,
       "pages": 7,
       "details": 0,
@@ -1237,7 +1238,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3383,
+      "totalFound": 3382,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1910,7 +1911,7 @@
     {
       "source": "greenhouse:lucidmotors",
       "ok": true,
-      "fetched": 564,
+      "fetched": 563,
       "kept": 49,
       "error": "",
       "dup": 12
@@ -2142,7 +2143,7 @@
     {
       "source": "workable:toloka-ai",
       "ok": true,
-      "fetched": 4479,
+      "fetched": 4484,
       "kept": 2,
       "error": "",
       "dupUrl": 10
@@ -2340,11 +2341,11 @@
       "junk": 3
     }
   ],
-  "jobs": 3918,
+  "jobs": 3917,
   "byCountry": {
     "الإمارات": 2132,
     "الكويت": 65,
-    "السعودية": 1343,
+    "السعودية": 1342,
     "عُمان": 39,
     "قطر": 200,
     "البحرين": 111
