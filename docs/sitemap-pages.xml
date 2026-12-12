@@ -81,6 +81,11 @@
   <url><loc>https://jobs.maelumatii.com/category/tech-p4</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/tech-p5</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/tech-p6</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/logistics</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/logistics-p2</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/logistics-p3</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/logistics-p4</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/category/logistics-p5</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/engineering</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/engineering-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/engineering-p3</loc><lastmod>2026-12-12</lastmod></url>
@@ -132,11 +137,6 @@
   <url><loc>https://jobs.maelumatii.com/category/finance-p3</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/finance-p4</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/finance-p5</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/logistics</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/logistics-p2</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/logistics-p3</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/logistics-p4</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/category/logistics-p5</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/marketing</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/marketing-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/category/marketing-p3</loc><lastmod>2026-12-12</lastmod></url>
@@ -232,6 +232,7 @@
   <url><loc>https://jobs.maelumatii.com/fresh-graduates/saudi</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/fresh-graduates/uae</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/mindrift</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/company/apt-resources</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/samsung-e-a</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/accor</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/accor-p2</loc><lastmod>2026-12-12</lastmod></url>
@@ -330,7 +331,6 @@
   <url><loc>https://jobs.maelumatii.com/company/nasoft-eg</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/keenfinity</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/tamara</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/company/apt-resources</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/german-international-school-dubai</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/jobs-for-humanity</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/tawantech</loc><lastmod>2026-12-12</lastmod></url>
@@ -470,6 +470,27 @@
   <url><loc>https://jobs.maelumatii.com/company/infoprolearning</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/nmc-healthcare</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hiring/this-week</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p2</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p3</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p4</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p5</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p6</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p7</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p8</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p9</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p10</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p11</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p12</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p13</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p14</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p15</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p16</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p17</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p18</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p19</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p20</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/city/dubai-p21</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/doha</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/doha-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/doha-p3</loc><lastmod>2026-12-12</lastmod></url>
@@ -511,27 +532,6 @@
   <url><loc>https://jobs.maelumatii.com/city/ras-al-khaimah</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/ras-al-khaimah-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/muscat</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p2</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p3</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p4</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p5</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p6</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p7</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p8</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p9</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p10</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p11</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p12</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p13</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p14</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p15</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p16</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p17</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p18</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p19</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p20</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/city/dubai-p21</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/sharjah</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/khobar</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/city/dammam</loc><lastmod>2026-12-12</lastmod></url>
@@ -546,6 +546,8 @@
   <url><loc>https://jobs.maelumatii.com/hub/uae-tech</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-tech-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-tech-p3</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-logistics</loc><lastmod>2026-12-12</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-logistics-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-engineering</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-engineering-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-engineering-p3</loc><lastmod>2026-12-12</lastmod></url>
@@ -590,8 +592,6 @@
   <url><loc>https://jobs.maelumatii.com/hub/uae-hospitality-p7</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-hospitality-p8</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/oman-finance</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-logistics</loc><lastmod>2026-12-12</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-logistics-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-marketing</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-marketing-p2</loc><lastmod>2026-12-12</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-marketing-p3</loc><lastmod>2026-12-12</lastmod></url>

@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T14:10:39.669Z",
+  "runAt": "2026-12-12T16:26:27.256Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -587,13 +587,13 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 766,
-      "kept": 597,
+      "fetched": 764,
+      "kept": 595,
       "error": "",
-      "totalFound": 5591,
-      "gulfFound": 679,
+      "totalFound": 5589,
+      "gulfFound": 677,
       "pages": 12,
-      "details": 55,
+      "details": 56,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -707,17 +707,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 333,
+      "kept": 332,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 84
+      "dup": 84,
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -782,7 +783,7 @@
     {
       "source": "ashby:Cohere",
       "ok": true,
-      "fetched": 115,
+      "fetched": 116,
       "kept": 1,
       "error": "",
       "old": 4
@@ -1555,8 +1556,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 1,
-      "error": ""
+      "kept": 0,
+      "error": "",
+      "junk": 5
     },
     {
       "source": "workable:gathern",
@@ -1614,8 +1616,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 126,
-      "dup": 1
+      "dup": 1,
+      "old": 126
     },
     {
       "source": "greenhouse:decimainternational",
@@ -1789,10 +1791,10 @@
       "source": "smartrecruiters:JobsForHumanity",
       "ok": true,
       "fetched": 721,
-      "kept": 35,
+      "kept": 34,
       "error": "",
       "totalFound": 3122,
-      "gulfFound": 638,
+      "gulfFound": 637,
       "pages": 12,
       "details": 1,
       "http429": 0,
@@ -1814,10 +1816,10 @@
     {
       "source": "workable:apt-resources",
       "ok": true,
-      "fetched": 665,
-      "kept": 47,
+      "fetched": 671,
+      "kept": 48,
       "error": "",
-      "dupUrl": 141,
+      "dupUrl": 146,
       "junk": 42,
       "old": 215,
       "dup": 5
@@ -1974,7 +1976,7 @@
     {
       "source": "workable:fuku",
       "ok": true,
-      "fetched": 916,
+      "fetched": 920,
       "kept": 2,
       "error": "",
       "old": 35
@@ -2600,7 +2602,7 @@
       "fetched": 107,
       "kept": 8,
       "error": "",
-      "totalFound": 2115,
+      "totalFound": 2114,
       "gulfFound": 9,
       "pages": 7,
       "details": 0,
@@ -2776,7 +2778,7 @@
     {
       "source": "greenhouse:veeamsoftware",
       "ok": true,
-      "fetched": 204,
+      "fetched": 203,
       "kept": 6,
       "error": ""
     },
@@ -3349,7 +3351,7 @@
     {
       "source": "ashby:legora",
       "ok": true,
-      "fetched": 333,
+      "fetched": 332,
       "kept": 3,
       "error": "",
       "junk": 1
@@ -3463,14 +3465,14 @@
       "old": 3
     }
   ],
-  "jobs": 4243,
+  "jobs": 4239,
   "byCountry": {
     "الإمارات": 2296,
     "الكويت": 76,
     "السعودية": 1459,
     "عُمان": 43,
     "قطر": 229,
-    "البحرين": 117
+    "البحرين": 114
   },
   "alerts": [
     {
