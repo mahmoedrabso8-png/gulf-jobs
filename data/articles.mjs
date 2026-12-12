@@ -1144,6 +1144,19 @@ export const articles = [
             'Core HR templates: Requisition form, Job Description, Interview scorecard, Offer letter, Joining report, Performance appraisal, Salary certificate, and Final settlement clearance.',
           ],
         },
+        {
+          h: "5. A Quick Glossary of the HR Terms You Will Hear in Interviews",
+          p: ["These seven terms come up in almost every HR interview and on almost every HR job description. Learn them in English, because that is how they are written on the contract and in the systems you will use:"],
+          ul: [
+            "Onboarding: bringing a new employee into the role, the team, and the workplace.",
+            "Payroll: the monthly salary run and its deductions.",
+            "Turnover Rate: the share of employees who leave the company in a year.",
+            "OD (Organizational Development): organisational design and restructuring.",
+            "KPIs (Key Performance Indicators): the measures used to judge performance.",
+            "ATS (Applicant Tracking System): the system that screens and ranks incoming CVs.",
+            "EOSB (End of Service Benefit): the end-of-service award.",
+          ],
+        },
       ],
     },
   },
@@ -1217,6 +1230,19 @@ export const articles = [
           h: '3. Key Buying Checklist for GCC Employers',
           ul: ['Native local labor law & EOSB calculations.', 'Direct WPS / Mudad / GOSI integration.', 'Bilingual Arabic/English mobile Employee Self-Service (ESS).', 'Transparent per-employee-per-month pricing and local Arabic support.'],
         },
+        {
+          h: "4. Seven Criteria to Check Before Buying Any HR System",
+          p: ["A demo can look convincing and still fail on the two things that matter: local compliance and payroll. Check these seven before you sign:"],
+          ul: [
+            "Full compliance with the local labour law (Saudi, UAE, or Egyptian), with automatic end-of-service, leave, and overtime calculations.",
+            "Direct API integration with Mudad for wage protection (WPS), GOSI, and the Muqeem platform.",
+            "An easy Arabic and English mobile app for employee self-service (ESS) and approval chains.",
+            "Flexible integration with fingerprint devices or GPS attendance for field and remote teams.",
+            "Information security and data hosting that meet the cybersecurity and personal-data protection requirements that apply to you.",
+            "Fast local support in Arabic, and transparent subscription pricing: cost per employee per month, with no hidden fees.",
+            "Payroll and journal-entry exports that reach your accounting software (Qoyod, Daftra, SAP, Oracle).",
+          ],
+        },
       ],
     },
   },
@@ -1285,6 +1311,25 @@ export const articles = [
         {
           h: '2. HADAF Professional Certification Reimbursement & Free Courses',
           p: ['Saudi nationals can check HADAF’s Professional Certifications Support program for reimbursement eligibility on approved HR credentials, and complete free national HR courses on Doroob.sa covering Saudi Labor Law and HR fundamentals.'],
+        },
+        {
+          h: "3. Free and Accredited HR Courses for Beginners",
+          p: ["If you are starting from zero, you do not need to pay for a credential before you know the field. These are the free and low-cost routes that carry weight in the Gulf market:"],
+          ul: [
+            "Doroob (Doroob.sa), HADAF's national platform: free courses with accredited certificates in HR fundamentals, Saudi Labor Law, workforce planning, and the Qiwa platform.",
+            "HRCI aPHRi: designed for fresh graduates and people applying for a first HR role with no prior experience.",
+            "A two-year HR diploma from the Technical and Vocational Training Corporation or a Saudi university: the academic route for high-school holders who want a formal qualification.",
+            "HR operations and payroll practitioner courses: short applied programmes built around Qiwa, Mudad, GOSI, and the Excel skills payroll work actually needs.",
+          ],
+        },
+        {
+          h: "4. A Practical Plan to Pass the Exam and Build a CV That Survives Screening",
+          p: ["Most people fail these exams by studying broadly instead of practising the work. A plan that holds up:"],
+          ul: [
+            "Master the local labour law (Saudi or UAE) and Excel first: VLOOKUP and Pivot Tables for payroll and absence calculations are what the job asks for daily.",
+            "Complete three or four documented free courses on Doroob and add them to your CV the same week, with the certificate link.",
+            "Target one focused international credential (aPHRi, SHRM-CP, or CIPD Level 3 or 5) instead of spreading your time across dozens of unaccredited certificates.",
+          ],
         },
       ],
     },
@@ -1357,7 +1402,18 @@ export const articles = [
           p: ['University and high-school students looking for evening shifts or 4-hour part-time roles can register on HRSD’s Flexible Work platform (mrn.sa) for documented hourly contracts in retail, cafes, events, and customer support.'],
         },
         {
-          h: '3. Avoiding Fake Work-From-Home Scams',
+          h: "3. Where the Remote Work Actually Is for Women and Students Without Experience",
+          p: ["The remote roles that hire without experience are concentrated in a few fields. These are the ones that keep appearing on the official Saudi platforms:"],
+          ul: [
+            "Customer service and call-centre work: answering calls, WhatsApp, and support tickets for e-commerce and telecom companies.",
+            "Data entry and online store coordination: adding products and updating stock on Salla, Zid, and Shopify.",
+            "Digital marketing, social media account management, and replying to comments.",
+            "Remote HR and recruitment support: screening CVs and coordinating interviews.",
+            "Other trusted channels: Bab Rizq Jameel, Taqat, Smart Link, and licensed freelance platforms such as Bahar and Mostaql.",
+          ],
+        },
+        {
+          h: '4. Avoiding Fake Work-From-Home Scams',
           p: ['Never pay registration fees, buy packaging kits, or share Nafath/Absher credentials for promised high-salary home jobs. Legitimate employers never charge applicants, and fake Saudization without real work is illegal.'],
         },
       ],
@@ -1518,6 +1574,14 @@ export const articles = [
         {
           h: '3. Public Sector vs Private Sector & PPP Growth',
           p: ['Public-sector roles offer strong stability and standardized governance, while private and semi-government mega-projects (NEOM, PIF companies, banks, tech) offer higher salary ceilings and performance-based progression.'],
+        },
+        {
+          h: "4. Practical Advice for Residents, and How to Search for Jobs Near You",
+          p: ["Two questions decide most of the search for an expatriate reader: which ads will actually consider you, and how do you find the ones close enough to reach."],
+          ul: [
+            "In Saudi Arabia and the wider Gulf, look for ads that accept a transfer of sponsorship, or that say they are open to all nationalities, and make sure your contract is documented on Qiwa before you agree to move.",
+            "Use the city filters (Riyadh, Jeddah, Dammam, Dubai, Abu Dhabi, Doha, Kuwait, Cairo) and the remote section on our site to reach the vacancies published this week, rather than applying to listings that closed months ago.",
+          ],
         },
       ],
     },

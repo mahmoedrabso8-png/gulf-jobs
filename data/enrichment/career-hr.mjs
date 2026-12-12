@@ -400,7 +400,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '7) Breaking Into Human Resources (HR) Without Prior Experience',
+          h: '6. Breaking Into Human Resources (HR) Without Prior Experience',
           p: ['Even without an HR degree, you can enter the GCC HR field through a practical three-step path:'],
           ul: [
             'Master local labor law and statutory portals (Qiwa, Mudad, GOSI in Saudi Arabia; MOHRE/WPS in the UAE).',
@@ -441,7 +441,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '5) Common HRIS Implementation Mistakes in GCC Companies',
+          h: '5. Common HRIS Implementation Mistakes in GCC Companies',
           p: ['Even top cloud HR platforms underperform if rolled out poorly—avoid these frequent pitfalls:'],
           ul: [
             'Overlooking native WPS/Mudad payroll file exports, GOSI updates, and local EOSB formulas during vendor demos.',
@@ -482,7 +482,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '5) Choosing Between SHRM, CIPD, and HRCI by Career Stage',
+          h: '5. Choosing Between SHRM, CIPD, and HRCI by Career Stage',
           p: ['Match your certification choice to your experience level and preferred assessment style:'],
           ul: [
             'Entry-level (0–2 years): aPHRi or CIPD Level 3 for strong fundamentals.',
@@ -523,7 +523,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '5) Legal Rights Under Saudi Teleworks and Flexible Work (MRN)',
+          h: '5. Legal Rights Under Saudi Teleworks and Flexible Work (MRN)',
           p: ['Understanding how Saudi platforms regulate remote and hourly roles protects your pay and experience record:'],
           ul: [
             'MRN (Flexible Work): hourly contracts documented electronically with GOSI pension-credit accrual once monthly hour thresholds are met.',
@@ -564,7 +564,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '5) Direct Hiring vs. Manpower & Outsourcing Contracts in Saudi Arabia',
+          h: '4. Direct Hiring vs. Manpower & Outsourcing Contracts in Saudi Arabia',
           p: ['Understand the contract model before accepting an offer through Saudi HR staffing firms (Tamkeen, Maharah, Emdad, Mihan):'],
           ul: [
             'Under outsourcing contracts, the staffing firm is your legal employer on Qiwa/GOSI while you work on-site at a client bank, ministry, or enterprise.',
@@ -606,7 +606,7 @@ export const CAREER_HR = {
     en: {
       extraSections: [
         {
-          h: '5) A Focused Weekly Job-Search Routine That Beats Mass Applying',
+          h: '5. A Focused Weekly Job-Search Routine That Beats Mass Applying',
           p: ['Sending one generic CV to 100 listings rarely converts; run a disciplined weekly cadence instead:'],
           ul: [
             'Focus on 3 core channels (Jadarat + LinkedIn + direct company portals) with daily alerts enabled.',

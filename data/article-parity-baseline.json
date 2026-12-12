@@ -8,24 +8,38 @@
  },
  {
   "slug": "best-hr-software-systems-gulf",
-  "sec": "-",
-  "kind": "different structure (not comparable per section)",
-  "ar": "5 sections, 24 list items",
-  "en": "4 sections, 21 list items"
+  "sec": 1,
+  "kind": "list items",
+  "ar": "0li/1p",
+  "en": "5li/0p"
+ },
+ {
+  "slug": "best-hr-software-systems-gulf",
+  "sec": 2,
+  "kind": "list items",
+  "ar": "5li/0p",
+  "en": "0li/1p"
+ },
+ {
+  "slug": "best-hr-software-systems-gulf",
+  "sec": 3,
+  "kind": "list items",
+  "ar": "0li/1p",
+  "en": "4li/0p"
  },
  {
   "slug": "hr-certifications-shrm-cipd-courses",
-  "sec": "-",
-  "kind": "different structure (not comparable per section)",
-  "ar": "5 sections, 24 list items",
-  "en": "3 sections, 16 list items"
+  "sec": 1,
+  "kind": "list items",
+  "ar": "4li/1p",
+  "en": "3li/0p"
  },
  {
   "slug": "human-resources-complete-guide",
   "sec": "-",
   "kind": "different structure (not comparable per section)",
   "ar": "7 sections, 35 list items",
-  "en": "5 sections, 21 list items"
+  "en": "6 sections, 28 list items"
  },
  {
   "slug": "kfshrc-careers",
@@ -43,10 +57,24 @@
  },
  {
   "slug": "remote-part-time-jobs-women-students-saudi",
-  "sec": "-",
-  "kind": "different structure (not comparable per section)",
-  "ar": "5 sections, 26 list items",
-  "en": "4 sections, 13 list items"
+  "sec": 1,
+  "kind": "list items",
+  "ar": "3li/1p",
+  "en": "0li/1p"
+ },
+ {
+  "slug": "remote-part-time-jobs-women-students-saudi",
+  "sec": 2,
+  "kind": "list items",
+  "ar": "2li/1p",
+  "en": "0li/1p"
+ },
+ {
+  "slug": "remote-part-time-jobs-women-students-saudi",
+  "sec": 4,
+  "kind": "list items",
+  "ar": "3li/1p",
+  "en": "0li/1p"
  },
  {
   "slug": "saudi-hr-manpower-retail-companies-careers",
@@ -85,10 +113,17 @@
  },
  {
   "slug": "top-job-sites-future-careers-2030-public-vs-private",
-  "sec": "-",
-  "kind": "different structure (not comparable per section)",
-  "ar": "5 sections, 26 list items",
-  "en": "4 sections, 20 list items"
+  "sec": 1,
+  "kind": "list items",
+  "ar": "5li/0p",
+  "en": "4li/0p"
+ },
+ {
+  "slug": "top-job-sites-future-careers-2030-public-vs-private",
+  "sec": 3,
+  "kind": "list items",
+  "ar": "3li/1p",
+  "en": "0li/1p"
  },
  {
   "slug": "uae-golden-green-visa-professionals",
