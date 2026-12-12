@@ -52,6 +52,17 @@ jobs:
       - name: Publish guard (refuse to ship a build whose source moved)
         if: steps.chk.outputs.skip != 'true'
         run: node scripts/publish-guard.mjs check
+      - name: Restore the world index (built daily by world.yml)
+        if: steps.chk.outputs.skip != 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: world-out
+          key: world-index-none
+          restore-keys: world-index-
+      - name: Add the world index to the site
+        if: steps.chk.outputs.skip != 'true'
+        run: |
+          if [ -f world-out/api/v1/meta.json ]; then rm -rf docs/api && cp -r world-out/api docs/api && echo "api: $(find docs/api -type f | wc -l) files"; else echo "no world index yet"; fi
       - name: Deploy to Cloudflare Pages
         if: steps.chk.outputs.skip != 'true'
         env:

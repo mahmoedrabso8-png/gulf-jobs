@@ -1,0 +1,71 @@
+name: world-index
+# Daily: reads ~20k public company job boards plus open feeds and builds the per-country
+# job files the Job Search AI app reads from jobs.maelumatii.com/api/v1/. The files are not
+# committed (size); they go to the Actions cache and refresh.yml adds them to every deploy.
+# Boards found with Gulf jobs are added to data/sources.json so the site picks them up too.
+on:
+  schedule:
+    - cron: '41 1 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: world-index
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests pycountry geonamescache
+      - name: Build world index
+        run: python world/build.py world-out 2>&1 | tee world-build.log
+      - name: Check output
+        run: |
+          test -s world-out/api/v1/meta.json
+          python - <<'PY'
+          import json, sys
+          m = json.load(open('world-out/api/v1/meta.json'))
+          print('total', m['total'], 'countries', len(m['countries']))
+          sys.exit(0 if m['total'] > 20000 and len(m['countries']) > 30 else 1)
+          PY
+          du -sh world-out; find world-out -type f | wc -l
+      - uses: actions/cache/save@v4
+        with:
+          path: world-out
+          key: world-index-${{ github.run_id }}
+      - name: Add new Gulf boards to the site's sources
+        run: |
+          python - <<'PY'
+          import json
+          src = json.load(open('data/sources.json'))
+          have = {(s.get('type'), str(s.get('org')).lower()) for s in src}
+          # the hourly ingest reads sources one by one: grow slowly, strongest boards first
+          room = max(0, 300 - sum(1 for s in src if s.get('auto')))
+          new = [b for b in json.load(open('world-out/gulf_boards.json'))
+                 if b['gulf_jobs'] >= 3 and (b['type'], b['org'].lower()) not in have][:min(60, room)]
+          for b in new:
+              src.append({'type': b['type'], 'org': b['org'], 'name': b['name'] or b['org'], 'auto': True})
+          json.dump(src, open('data/sources.json', 'w'), ensure_ascii=False, indent=2)
+          open('data/sources.json', 'a').write('\n')
+          print('added', len(new), [b['org'] for b in new][:40])
+          PY
+          git config user.name "jobs-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/sources.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: add Gulf boards found by the world index"
+            for i in 1 2 3; do git fetch origin main && git rebase -X theirs origin/main && git push && break; sleep 15; done
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: world-build-log
+          path: |
+            world-build.log
+            world-out/api/v1/meta.json
+            world-out/gulf_boards.json

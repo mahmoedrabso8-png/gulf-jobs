@@ -2,3 +2,7 @@ node_modules/
 .vault/
 .wrangler/
 .publish-source.json
+docs/api/
+world-out/
+world-build.log
+world/__pycache__/
