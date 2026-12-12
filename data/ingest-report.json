@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T08:24:05.429Z",
+  "runAt": "2026-12-12T08:28:32.070Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -707,18 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 548,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5945,
       "gulfFound": 448,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 31,
-      "junk": 1,
-      "dup": 84
+      "dup": 84,
+      "old": 31
     },
     {
       "source": "workable:horizontal-digital",
@@ -1557,8 +1556,7 @@
       "ok": true,
       "fetched": 20,
       "kept": 0,
-      "error": "",
-      "junk": 2
+      "error": ""
     },
     {
       "source": "workable:gathern",
@@ -1616,8 +1614,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 126,
-      "dup": 1
+      "dup": 1,
+      "old": 126
     },
     {
       "source": "greenhouse:decimainternational",
@@ -2339,9 +2337,9 @@
       "junk": 3
     }
   ],
-  "jobs": 3916,
+  "jobs": 3917,
   "byCountry": {
-    "الإمارات": 2131,
+    "الإمارات": 2132,
     "الكويت": 63,
     "السعودية": 1343,
     "عُمان": 39,
