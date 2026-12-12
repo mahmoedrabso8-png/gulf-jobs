@@ -17,7 +17,9 @@ const DATA = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'd
 const OUT = path.join(DATA, 'ar-titles.json');
 const REJ = path.join(DATA, 'ar-titles-rejected.json');
 const MAX = Number(process.env.AR_TITLES_MAX || 400);
-const BATCH = 30;
+const BATCH = 40;
+// the free endpoint allows about one request every 15 s without a key
+const GAP_MS = 16000;
 const BUDGET_MS = Number(process.env.AR_TITLES_BUDGET_MS || 6 * 60 * 1000);
 const ENDPOINT = 'https://text.pollinations.ai/openai';
 
@@ -66,7 +68,7 @@ async function ask(batch) {
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });
-      if (r.status === 429) { await new Promise((ok) => setTimeout(ok, 8000 * (attempt + 1))); continue; }
+      if (r.status === 429 || r.status === 503) { await new Promise((ok) => setTimeout(ok, 20000 * (attempt + 1))); continue; }
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const d = await r.json();
       const text = d?.choices?.[0]?.message?.content || '';
@@ -94,7 +96,7 @@ for (let k = 0; k < work.length; k += BATCH) {
     const ar = valid(src, got.get(i));
     if (ar) { titles[src] = ar; added++; } else { rejected[src] = (rejected[src] || 0) + 1; bad++; }
   });
-  await new Promise((ok) => setTimeout(ok, 2500));
+  await new Promise((ok) => setTimeout(ok, GAP_MS));
 }
 
 const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
