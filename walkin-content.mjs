@@ -21,13 +21,10 @@ export const AR = {
       html: `<p>هذه هي الحزمة التي تطلبها إعلانات المقابلات المباشرة عادةً، رتّبها في ملف واحد قبل أن تخرج:</p>
 <ul>
 <li>سيرة ذاتية مطبوعة، ثلاث أو أربع نسخ. النسخة الورقية أهم هنا من الإيميل، لأنك تسلّمها باليد.</li>
-<li>صورة من جواز السفر.</li>
-<li>صورة من الإقامة أو التأشيرة إن كانت لديك، ومن Emirates ID إن كان صادرًا.</li>
-<li>صور شخصية بحجم جواز السفر، اثنتان أو ثلاث.</li>
 <li>صور من الشهادات والخبرة، وأي شهادة مهنية يطلبها الإعلان (رخصة قيادة للوظائف التي تقود).</li>
-<li>قلم، ونسخة من الإعلان نفسه على هاتفك.</li>
+<li>أسئلتك مكتوبة في دفتر صغير، وقلم، ونسخة من الإعلان نفسه على هاتفك.</li>
 </ul>
-<p>لا تسلّم أصول مستنداتك في مقابلة أولى. الصور تكفي في هذه المرحلة، والأصل يُطلب عند التوقيع على العرض لا قبل ذلك. وإن أصرّ أحد على الأصل مقابل «حجز الوظيفة»، فهذه إشارة تحذير لا طلب إجراء.</p>`,
+<p>صورة الجواز أو الإقامة أو Emirates ID ليست جزءًا من الحزمة الافتراضية. قدّمها فقط إذا طلبها صاحب عمل موثّق طلبًا محددًا، وعبر قناته الرسمية وحدها، لا عبر رقم شخصي أو حساب محادثة. وأبقِ كل أصل في حوزتك أثناء المقابلة ولا تتركه مع أحد: الأصل يُطلب عند التوقيع على العرض لا قبل ذلك. وإن أصرّ أحد على الأصل مقابل «حجز الوظيفة»، فهذه إشارة تحذير لا طلب إجراء.</p>`,
     },
     {
       h2: 'ماذا تلبس وكيف تصل',
@@ -60,6 +57,7 @@ export const AR = {
     ['وزارة الموارد البشرية والتوطين — دليل «اعرف حقوقك»', 'https://www.mohre.gov.ae/'],
     ['قانون العمل الاتحادي رقم 33 لسنة 2021 (بوابة التشريعات)', 'https://uaelegislation.gov.ae/'],
     ['البوابة الرسمية لحكومة الإمارات — البحث عن عمل', 'https://u.ae/en/information-and-services/jobs'],
+    ['البوابة الرسمية — نصائح لتجنّب الاحتيال في العمل والتأشيرات', 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud'],
   ],
   updatedLabel: 'آخر تحديث',
   notListingsNote: 'دليل، لا قائمة إعلانات',
@@ -83,13 +81,10 @@ export const EN = {
       html: `<p>This is the pack walk-in notices ask for, assembled in one folder before you leave:</p>
 <ul>
 <li>A printed CV, three or four copies. The paper copy matters more here than email, because you hand it over.</li>
-<li>A copy of your passport.</li>
-<li>A copy of your residence visa if you have one, and your Emirates ID if it has been issued.</li>
-<li>Two or three passport-size photographs.</li>
 <li>Copies of certificates and experience letters, plus any licence the notice asks for (a driving licence for driving roles).</li>
-<li>A pen, and the notice itself on your phone.</li>
+<li>Your questions written down, a pen, and the notice itself on your phone.</li>
 </ul>
-<p>Do not hand over original documents at a first interview. Copies are enough at this stage; originals are for the offer stage, not before. If someone insists on an original "to hold the job", that is a warning sign, not a procedure.</p>`,
+<p>Passport, residency and Emirates ID copies are not part of the default pack. Provide them only when a verified employer specifically asks for them, and only through that employer's official channel, never to a personal number or a chat account. Keep every original in your possession at the interview and never leave it with anyone: originals are for the offer stage, not before. If someone insists on an original "to hold the job", that is a warning sign, not a procedure.</p>`,
     },
     {
       h2: 'What to wear and when to arrive',
@@ -122,6 +117,7 @@ export const EN = {
     ['Ministry of Human Resources and Emiratisation — Know Your Rights', 'https://www.mohre.gov.ae/'],
     ['Federal Decree-Law No. 33 of 2021 (UAE legislation portal)', 'https://uaelegislation.gov.ae/'],
     ['UAE Government portal — searching for a job', 'https://u.ae/en/information-and-services/jobs'],
+    ['UAE Government portal — tips to avoid labour and visa fraud', 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud'],
   ],
   updatedLabel: 'Last updated',
   notListingsNote: 'A guide, not a listings page',
