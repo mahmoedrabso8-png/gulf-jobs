@@ -355,7 +355,7 @@ function card(j, rel = '') {
       ${fresh ? '<span class="badge-new">جديد</span>' : ''}
     </div>
     <p class="job-card__meta">${esc(j.company)}${j.city ? `<span class="dot"></span>${esc(cityClean(j.city))}` : ''}</p>
-    ${showSum ? `<p class="job-card__summary" dir="auto">${esc(j.summary)}</p>` : ''}
+    ${showSum ? `<p class="job-card__summary google-anno-skip" dir="auto">${esc(j.summary)}</p>` : ''}
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
       <span class="tag" data-lang-tag>${j.lang === 'ar' ? 'عربي' : 'إنجليزي'}</span>
@@ -490,7 +490,7 @@ const indexBody = `
   <section class="section section--tight" id="walk-in-guide">
     <div class="container">
       <div class="section-head"><div><h2>المقابلات المباشرة</h2><p>في الضيافة والتجزئة والخدمات تُعلن شركات كثيرة في الإمارات مقابلات مباشرة في مقرها دون موعد مسبق.</p></div></div>
-      <div class="panel"><p>الدليل يشرح كيف تُعلن هذه المقابلات، وما تأخذه معك، وكيف تتأكد أن الإعلان ليس مقابل رسوم: <a href="/walk-in">المقابلات المباشرة في الإمارات: دليل عملي</a></p></div>
+      <div class="panel google-anno-skip"><p>الدليل يشرح كيف تُعلن هذه المقابلات، وما تأخذه معك، وكيف تتأكد أن الإعلان ليس مقابل رسوم: <a href="/walk-in">المقابلات المباشرة في الإمارات: دليل عملي</a></p></div>
     </div>
   </section>
 
@@ -813,7 +813,7 @@ for (const j of jobs) {
         ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
         ${roleGuide(j)}
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
-        <div class="panel">
+        <div class="panel google-anno-skip">
           <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
           ${j.lang === 'en' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad"><summary>عرض نص الإعلان الأصلي بالإنجليزية</summary>${bodyHtml}</details>` : ''}
           ${!(j.lang === 'en' && j.arN >= 3 && bodyHtml) ? (bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}${j.city ? '، ' + esc(j.city) : ''}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`) : ''}
@@ -822,7 +822,7 @@ for (const j of jobs) {
             <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
           </div>
         </div>
-        <div class="panel">
+        <div class="panel google-anno-skip">
           <h2>تنبيه من الاحتيال</h2>
           <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه، وأبلغنا عنه من صفحة <a href="../contact.html">تواصل معنا</a>.</p>
           ${isAgency(j) ? '<p>هذا الإعلان منشور عبر وكالة توظيف تنوب عن صاحب العمل، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى إعلان الوكالة حيث تكمل الطلب.</p>' : '<p>هذا الإعلان منشور على صفحة التوظيف الرسمية للشركة، وقد يتوقف أو يُغلق في أي وقت. زر التقديم ينقلك إلى الإعلان الأصلي حيث تكمل الطلب.</p>'}
@@ -853,10 +853,10 @@ for (const j of jobs) {
           const hub = [`<a href="../category/${j.category}.html">كل وظائف ${esc(catName(j.category))}</a>`, cslug ? `<a href="../country/${cslug}.html">كل وظائف ${esc(j.country)}</a>` : '', cs ? `<a href="../company/${cs}.html">كل وظائف ${esc(j.company)}</a>` : '', CITY_SLUG.get(j.city) ? `<a href="../city/${CITY_SLUG.get(j.city)}.html">وظائف ${esc(j.city)}</a>` : '', COMBO.get(j.country + '|' + j.category) ? `<a href="../hub/${COMBO.get(j.country + '|' + j.category)}.html">وظائف ${esc(catName(j.category))} في ${esc(j.country)}</a>` : '', '<a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a>', '<a href="../articles/interview-preparation.html">التحضير للمقابلة</a>', '<a href="../articles/salary-negotiation.html">التفاوض على الراتب</a>', '<a href="../guides/job-ad-terms.html">مصطلحات إعلانات الوظائف</a>', '<a href="../cv.html">منشئ السيرة الذاتية</a>', '<a href="../scholarships/index.html">منح دراسية</a>', '<a href="../visas/index.html">تأشيرات وهجرة</a>'].filter(Boolean);
           return `<div class="panel more-links"><h2>استكشف المزيد</h2>${grp(`وظائف أخرى لدى ${esc(j.company)}`, sameCo)}${grp(`في مجال ${esc(catName(j.category))} داخل ${esc(j.country)}`, sameCat)}${grp(`وظائف في ${esc(cityClean(j.city))}`, sameCity)}<div><h3>صفحات مفيدة</h3><p class="hub-links">${hub.join(' · ')}</p></div></div>`;
         })()}
-        ${related.length ? `<div class="panel"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
+        ${related.length ? `<div class="panel google-anno-skip"><h2>وظائف مشابهة</h2><div class="jobs-grid">${related.map((x) => card(x, '../')).join('')}</div></div>` : ''}
       </div>
       <aside class="aside">
-        <div class="panel">
+        <div class="panel google-anno-skip">
           <h2>ملخص الوظيفة</h2>
           <dl class="facts">
             <div><dt>الشركة</dt><dd>${esc(j.company)}</dd></div>
@@ -988,22 +988,22 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     </div>
   </section>
   <div class="container">
-    <div class="panel" style="margin-top:20px"><p>${esc(intro)}</p>
+    <div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(intro)}</p>
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
     ${first ? marketNotes(list) : ''}
     ${first ? extraHtml : ''}
-    ${first && cc ? `<div class="panel"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
-    ${first && cid ? `<div class="panel"><h2>نصائح للتقديم في مجال ${esc(catName(cid))}</h2>${(CAT_GUIDE[cid] || CAT_GUIDE.other).map((t) => `<p>${esc(t)}</p>`).join('')}<p>اقرأ أيضًا: <a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> · <a href="../articles/cover-letter-guide.html">خطاب التقديم</a> · <a href="../articles/interview-preparation.html">التحضير للمقابلة</a> · <a href="../articles/salary-negotiation.html">التفاوض على الراتب</a> · <a href="../guides/job-ad-terms.html">مصطلحات الإعلانات</a></p></div>` : ''}
-    ${first && cc === 'الإمارات' ? `<div class="panel"><h2>قبل التقديم في الإمارات</h2><p>مقالاتنا المبنية على مصادر حكومية رسمية: <a href="../articles/uae-job-offer-contract-work-permit.html">عرض العمل والعقد وتصريح العمل</a> · <a href="../articles/uae-end-of-service-gratuity.html">مكافأة نهاية الخدمة</a>.</p></div>` : ''}
-    ${first && cc === 'قطر' ? `<div class="panel"><h2>قبل التقديم في قطر</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/qatar-end-of-service-gratuity.html">مكافأة نهاية الخدمة في قطر</a>.</p></div>` : ''}
-    ${first && cc === 'البحرين' ? `<div class="panel"><h2>قبل التقديم في البحرين</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/bahrain-end-of-service-gratuity-expats.html">مكافأة نهاية الخدمة للعاملين غير البحرينيين</a>.</p></div>` : ''}
-    ${first && cc === 'عُمان' ? `<div class="panel"><h2>قبل التقديم في عُمان</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/oman-end-of-service-gratuity-labour-law-2023.html">مكافأة نهاية الخدمة في قانون العمل العُماني</a>.</p></div>` : ''}
-    ${first && cc === 'السعودية' ? `<div class="panel"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
+    ${first && cc ? `<div class="panel google-anno-skip"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
+    ${first && cid ? `<div class="panel google-anno-skip"><h2>نصائح للتقديم في مجال ${esc(catName(cid))}</h2>${(CAT_GUIDE[cid] || CAT_GUIDE.other).map((t) => `<p>${esc(t)}</p>`).join('')}<p>اقرأ أيضًا: <a href="../articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> · <a href="../articles/cover-letter-guide.html">خطاب التقديم</a> · <a href="../articles/interview-preparation.html">التحضير للمقابلة</a> · <a href="../articles/salary-negotiation.html">التفاوض على الراتب</a> · <a href="../guides/job-ad-terms.html">مصطلحات الإعلانات</a></p></div>` : ''}
+    ${first && cc === 'الإمارات' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في الإمارات</h2><p>مقالاتنا المبنية على مصادر حكومية رسمية: <a href="../articles/uae-job-offer-contract-work-permit.html">عرض العمل والعقد وتصريح العمل</a> · <a href="../articles/uae-end-of-service-gratuity.html">مكافأة نهاية الخدمة</a>.</p></div>` : ''}
+    ${first && cc === 'قطر' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في قطر</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/qatar-end-of-service-gratuity.html">مكافأة نهاية الخدمة في قطر</a>.</p></div>` : ''}
+    ${first && cc === 'البحرين' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في البحرين</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/bahrain-end-of-service-gratuity-expats.html">مكافأة نهاية الخدمة للعاملين غير البحرينيين</a>.</p></div>` : ''}
+    ${first && cc === 'عُمان' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في عُمان</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/oman-end-of-service-gratuity-labour-law-2023.html">مكافأة نهاية الخدمة في قانون العمل العُماني</a>.</p></div>` : ''}
+    ${first && cc === 'السعودية' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
     <div class="jobs-grid" style="margin-top:20px">${pageList.map((j) => card(j, '../')).join('\n')}</div>
     ${pager}
         
-    <div class="panel"><h2>تصفح حسب</h2><p>${extraLinks}</p></div>
+    <div class="panel google-anno-skip"><h2>تصفح حسب</h2><p>${extraLinks}</p></div>
   </div>
 </main>`;
   const crumbs = {
@@ -1035,7 +1035,7 @@ for (const c of countryOrder) {
     title: `وظائف ${c} اليوم: ${list.length} وظيفة محدّثة | ${site.brand.nameAr}`,
     desc: `${list.length} وظيفة في ${c} من ${new Set(list.map((j) => j.company)).size} جهة، منقولة من صفحات التوظيف للشركات وجهات التوظيف مع رابط التقديم الأصلي.`,
     list,
-    extraHtml: `<div class="panel"><h2>حاسبات الموظفين في ${esc(c)}</h2><p class="hub-links"><a href="https://tools.maelumatii.com/calc/${c === 'الإمارات' ? 'end-of-service-uae/' : c === 'الكويت' ? 'end-of-service-kuwait/' : 'end-of-service/'}">حاسبة نهاية الخدمة</a> · <a href="https://tools.maelumatii.com/calc/annual-leave/">حاسبة الإجازة السنوية</a>${c === 'السعودية' ? ' · <a href="https://tools.maelumatii.com/calc/gosi-saudi/">التأمينات السعودية GOSI</a>' : ''} · <a href="https://tools.maelumatii.com/calc/salary-convert/">تحويل الراتب الشهري/السنوي</a></p></div>`,
+    extraHtml: `<div class="panel google-anno-skip"><h2>حاسبات الموظفين في ${esc(c)}</h2><p class="hub-links"><a href="https://tools.maelumatii.com/calc/${c === 'الإمارات' ? 'end-of-service-uae/' : c === 'الكويت' ? 'end-of-service-kuwait/' : 'end-of-service/'}">حاسبة نهاية الخدمة</a> · <a href="https://tools.maelumatii.com/calc/annual-leave/">حاسبة الإجازة السنوية</a>${c === 'السعودية' ? ' · <a href="https://tools.maelumatii.com/calc/gosi-saudi/">التأمينات السعودية GOSI</a>' : ''} · <a href="https://tools.maelumatii.com/calc/salary-convert/">تحويل الراتب الشهري/السنوي</a></p></div>`,
     intro: `إعلانات الوظائف المتاحة حاليًا في ${c}، مجمّعة من صفحات التوظيف للشركات وجهات التوظيف. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: `${countryLinks}<br>${catLinks}<br>${[...COMBO].filter(([k]) => k.startsWith(c + '|')).map(([k, sl]) => `<a href="../hub/${sl}.html">${esc(catName(k.split('|')[1]))} في ${esc(c)}</a>`).join(' · ')}<br>${[...CITY_SLUG].filter(([ct]) => jobs.find((j) => j.city === ct)?.country === c).map(([ct, sl]) => `<a href="../city/${sl}.html">وظائف ${esc(ct)}</a>`).join(' · ')}`,
     crumbName: `وظائف ${c}`,
@@ -1084,9 +1084,9 @@ for (const cid of presentCats) {
     const url = `${site.baseUrl}/remote/index.html`;
     landingUrls.push(url);
     const csRemote = list.filter((j) => /customer|عميل|عملاء|دعم فني/i.test(j.title));
-    const remoteExtra = `<div class="panel"><h2>وظائف خدمة عملاء عن بعد</h2>${csRemote.length ? `<div class="jobs-grid">${csRemote.slice(0, 6).map((j) => card(j, '../')).join('\n')}</div>` : '<p>لا توجد حاليًا إعلانات خدمة عملاء عن بعد في قاعدتنا، والإعلانات تتغير يوميًا فتابع هذه الصفحة.</p>'}</div>
-<div class="panel"><h2>وظائف عن بعد للنساء والرجال</h2><p>العمل عن بعد لا يشترط الحضور إلى مقر الشركة، لذلك يناسب من يبحث عن عمل من المنزل نساءً ورجالًا. شروط القبول من مؤهل وخبرة ولغة تختلف من إعلان لآخر، فراجع نص الإعلان الأصلي على موقع الشركة قبل التقديم.</p></div>
-<div class="panel"><h2>بوابة العمل عن بعد الرسمية في السعودية</h2><p>إضافة إلى إعلانات الشركات هنا، توفر منصة <a href="https://www.taqat.sa/" target="_blank" rel="noopener nofollow">طاقات</a> التابعة لصندوق تنمية الموارد البشرية (هدف) قناة رسمية للوظائف داخل السعودية ومنها برامج العمل عن بعد. اقرأ أيضًا في قسم المقالات: <a href="../articles/saudi-government-jobs.html">دليل الوظائف الحكومية السعودية</a>.</p></div>`;
+    const remoteExtra = `<div class="panel google-anno-skip"><h2>وظائف خدمة عملاء عن بعد</h2>${csRemote.length ? `<div class="jobs-grid">${csRemote.slice(0, 6).map((j) => card(j, '../')).join('\n')}</div>` : '<p>لا توجد حاليًا إعلانات خدمة عملاء عن بعد في قاعدتنا، والإعلانات تتغير يوميًا فتابع هذه الصفحة.</p>'}</div>
+<div class="panel google-anno-skip"><h2>وظائف عن بعد للنساء والرجال</h2><p>العمل عن بعد لا يشترط الحضور إلى مقر الشركة، لذلك يناسب من يبحث عن عمل من المنزل نساءً ورجالًا. شروط القبول من مؤهل وخبرة ولغة تختلف من إعلان لآخر، فراجع نص الإعلان الأصلي على موقع الشركة قبل التقديم.</p></div>
+<div class="panel google-anno-skip"><h2>بوابة العمل عن بعد الرسمية في السعودية</h2><p>إضافة إلى إعلانات الشركات هنا، توفر منصة <a href="https://www.taqat.sa/" target="_blank" rel="noopener nofollow">طاقات</a> التابعة لصندوق تنمية الموارد البشرية (هدف) قناة رسمية للوظائف داخل السعودية ومنها برامج العمل عن بعد. اقرأ أيضًا في قسم المقالات: <a href="../articles/saudi-government-jobs.html">دليل الوظائف الحكومية السعودية</a>.</p></div>`;
     landingPage({
       file: 'remote/index.html',
       h1: 'وظائف عن بعد',
@@ -1202,9 +1202,9 @@ for (const a of articles) {
   </div>
   ${faqHtml}
   
-  ${latest.length ? `<div class="panel"><h2>${l === 'ar' ? (cslug ? 'وظائف حديثة في هذه الدولة' : 'وظائف حديثة في هذا المجال') : 'Recent jobs on the Arabic site'}</h2><div class="jobs-grid">${latest.map((j) => card(j, rel)).join('')}</div>
+  ${latest.length ? `<div class="panel google-anno-skip"><h2>${l === 'ar' ? (cslug ? 'وظائف حديثة في هذه الدولة' : 'وظائف حديثة في هذا المجال') : 'Recent jobs on the Arabic site'}</h2><div class="jobs-grid">${latest.map((j) => card(j, rel)).join('')}</div>
     <p>${cslug ? `<a href="${rel}country/${cslug}.html">${l === 'ar' ? 'كل وظائف ' + esc(Object.keys(CSLUG).find((k) => CSLUG[k] === cslug)) : 'All jobs in ' + CEN[cslug]}</a>` : `<a href="${rel}category/${a.cat}.html">${l === 'ar' ? 'كل وظائف ' + esc(catName(a.cat)) : 'All jobs in this field'}</a>`}</p></div>` : ''}
-  <div class="panel"><h2>${l === 'ar' ? 'اقرأ أيضًا' : 'Read next'}</h2><ul>${otherArts.map((x) => `<li><a href="${x.slug}.html">${esc(x[l].title)}</a></li>`).join('')}</ul></div>
+  <div class="panel google-anno-skip"><h2>${l === 'ar' ? 'اقرأ أيضًا' : 'Read next'}</h2><ul>${otherArts.map((x) => `<li><a href="${x.slug}.html">${esc(x[l].title)}</a></li>`).join('')}</ul></div>
   </div>
 </main>`;
     body = placeArticleAds(body);
@@ -1232,7 +1232,7 @@ for (const l of ['ar', 'en']) {
   const rel = l === 'ar' ? '../' : '../../';
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / ${l === 'ar' ? 'المقالات' : 'Career guides'}</div><h1>${l === 'ar' ? 'مقالات التوظيف والسيرة الذاتية' : 'Job search and CV guides'}</h1><p class="article-meta">${l === 'ar' ? 'إرشادات مبنية على مصادر رسمية، بتاريخ مراجعة معلن.' : 'Guidance based on official sources, with a stated review date.'}</p></div></section>
   <div class="container"><div class="articles-grid" style="margin-top:20px">${articles.map((a) => `<a class="article-card" href="${a.slug}.html"><h3>${esc(a[l].title)}</h3><p>${esc(a[l].desc)}</p></a>`).join('')}</div>
-  <div class="panel" style="margin-top:20px"><p><a href="${l === 'en' ? rel + 'en/' : rel}guides/job-ad-terms.html">${l === 'ar' ? 'مصطلحات إعلانات الوظائف بالعربية' : 'Job ad terms with Arabic translations'}</a></p><p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'منشئ السيرة الذاتية' : 'CV builder'}</a> <a class="btn btn--ghost" href="${l === 'ar' ? '../en/articles/index.html' : '../../articles/index.html'}">${l === 'ar' ? 'English guides' : 'الأدلة بالعربية'}</a></p></div></div></main>`;
+  <div class="panel google-anno-skip" style="margin-top:20px"><p><a href="${l === 'en' ? rel + 'en/' : rel}guides/job-ad-terms.html">${l === 'ar' ? 'مصطلحات إعلانات الوظائف بالعربية' : 'Job ad terms with Arabic translations'}</a></p><p><a class="btn" href="${rel}cv.html">${l === 'ar' ? 'منشئ السيرة الذاتية' : 'CV builder'}</a> <a class="btn btn--ghost" href="${l === 'ar' ? '../en/articles/index.html' : '../../articles/index.html'}">${l === 'ar' ? 'English guides' : 'الأدلة بالعربية'}</a></p></div></div></main>`;
   const url = `${site.baseUrl}/${l === 'en' ? 'en/' : ''}articles/index.html`;
   fs.writeFileSync(path.join(OUT, l === 'en' ? 'en' : '', 'articles', 'index.html'), page({ title: l === 'ar' ? `مقالات التوظيف والسيرة الذاتية | ${site.brand.nameAr}` : `Job search and CV guides | ${site.brand.nameEn}`, desc: l === 'ar' ? 'مقالات عن كتابة السيرة الذاتية وخطاب التقديم والمقابلة والتفاوض على الراتب وأساسيات العمل في الإمارات والسعودية.' : 'Guides on CV writing, cover letters, interviews, salary negotiation and work basics in the UAE and Saudi Arabia.', body, rel, canonical: url, lang: l, alternates: [{ hreflang: 'ar', href: `${site.baseUrl}/articles/index.html` }, { hreflang: 'en', href: `${site.baseUrl}/en/articles/index.html` }, { hreflang: 'x-default', href: `${site.baseUrl}/articles/index.html` }] }));
   articleSitemap.push([url, REVIEW_DATE]);
@@ -1266,14 +1266,14 @@ articleSitemap.push([site.baseUrl + '/cv.html', TODAY]);
 // ---------- فاحص توافق السيرة الذاتية مع أنظمة ATS (يعمل محليًا في المتصفح بدون رفع بيانات) ----------
 const atsBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / فاحص توافق السيرة الذاتية مع ATS</div><h1>فاحص توافق السيرة الذاتية مع أنظمة الفرز (ATS)</h1><p>الصق نص سيرتك الذاتية ونص إعلان الوظيفة المستهدفة لقياس نسبة التطابق واكتشاف الكلمات المفتاحية والمهارات الناقصة فورًا — كل التحليل يتم داخل متصفحك دون إرسال بياناتك لأي خادم.</p></div></section>
 <div class="container" style="padding:26px 0 40px">
-<div class="panel">
+<div class="panel google-anno-skip">
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
 <div><label style="display:block;font-weight:700;margin-bottom:6px">1. نص سيرتك الذاتية (CV / Resume)</label><textarea id="atsCv" rows="10" style="width:100%;padding:12px;border:1px solid var(--line,#dbe3ea);border-radius:12px;font:inherit;background:var(--surface,#fff);color:var(--ink,#0f172a)" placeholder="الصق نص سيرتك الذاتية هنا بالعربية أو الإنجليزية..."></textarea></div>
 <div><label style="display:block;font-weight:700;margin-bottom:6px">2. نص إعلان الوظيفة المستهدفة (Job Description)</label><textarea id="atsJd" rows="10" style="width:100%;padding:12px;border:1px solid var(--line,#dbe3ea);border-radius:12px;font:inherit;background:var(--surface,#fff);color:var(--ink,#0f172a)" placeholder="الصق وصف الوظيفة والمتطلبات والمهارات المطلوبة هنا..."></textarea></div>
 </div>
 <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="btn" id="atsRun">فحص التوافق الآن</button><button type="button" class="btn btn--ghost" id="atsSample">تجربة مثال جاهز</button><button type="button" class="btn btn--ghost" id="atsClear">مسح الحقول</button></div>
 </div>
-<div id="atsResult" class="panel" style="display:none;margin-top:18px" aria-live="polite">
+<div id="atsResult" class="panel google-anno-skip" style="display:none;margin-top:18px" aria-live="polite">
 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
 <div><h2 style="margin:0">نتيجة التوافق مع الإعلان</h2><p id="atsVerdict" style="margin:6px 0 0;color:var(--muted)"></p></div>
 <div id="atsScore" style="font-size:2.4rem;font-weight:900;color:var(--primary,#0f766e)">0%</div>
@@ -1348,7 +1348,7 @@ articleSitemap.push([site.baseUrl + '/ats-check.html', TODAY]);
 const savedBody = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="index.html">الرئيسية</a> / الوظائف المحفوظة</div><h1>الوظائف المحفوظة</h1><p>الوظائف التي حفظتها للعودة إليها لاحقًا (مخزّنة على متصفحك فقط دون حساب).</p></div></section>
 <div class="container" style="padding:26px 0 40px">
 <div id="savedJobsSec"><div id="savedJobsList" class="jobs-grid"></div></div>
-<div id="savedEmpty" class="panel" style="display:none;text-align:center;padding:34px"><h2>لا توجد وظائف محفوظة بعد</h2><p>اضغط زر «☆ حفظ» في أي إعلان وظيفة لتظهر هنا فورًا وتعود إليها متى شئت.</p><p style="margin-top:14px"><a class="btn" href="index.html#jobs">تصفح أحدث وظائف الخليج ←</a></p></div>
+<div id="savedEmpty" class="panel google-anno-skip" style="display:none;text-align:center;padding:34px"><h2>لا توجد وظائف محفوظة بعد</h2><p>اضغط زر «☆ حفظ» في أي إعلان وظيفة لتظهر هنا فورًا وتعود إليها متى شئت.</p><p style="margin-top:14px"><a class="btn" href="index.html#jobs">تصفح أحدث وظائف الخليج ←</a></p></div>
 </div>
 <script>(function(){
   function checkEmpty(){
@@ -1474,7 +1474,7 @@ const postBody = `
   </section>
   <div class="container">
     <div class="job-layout">
-      <div class="panel">
+      <div class="panel google-anno-skip">
         <h2>أرسل تفاصيل الوظيفة</h2>
         <p>اكتب تفاصيل الوظيفة في النموذج، ثم انسخ النص وأرسله لنا على القناة التي نتفق عليها. سنراجع الإعلان وننشره.</p>
         <form id="postForm" class="post-form">
@@ -1500,7 +1500,7 @@ const postBody = `
         </div>
       </div>
       <aside class="aside">
-        <div class="panel">
+        <div class="panel google-anno-skip">
           <h2>قبل الإرسال</h2>
           <ul>
             <li>اكتب المهام والمتطلبات بشكل واضح ومختصر.</li>
@@ -1529,7 +1529,7 @@ const privacyBody = `
   </section>
   <div class="container">
     <div class="job-layout">
-      <div class="panel">
+      <div class="panel google-anno-skip">
         <h2>البيانات التي نجمعها</h2>
         <p>الموقع صفحة ثابتة، ولا يطلب منك تسجيل حساب ولا يخزّن سيرتك الذاتية. لا نجمع بيانات شخصية عند التصفح.</p>
         <h2>الإعلانات وملفات تعريف الارتباط</h2>
@@ -1542,7 +1542,7 @@ const privacyBody = `
         <p>إذا أرسلت إلينا إعلان وظيفة، نستخدم البيانات التي أرسلتها لنشر الإعلان فقط.</p>
       </div>
       <aside class="aside">
-        <div class="panel">
+        <div class="panel google-anno-skip">
           <h2>ملاحظة</h2>
           <p>هذه الصفحة توضح سياسة الموقع الحالية، ويتم تحديثها عند إضافة خدمات جديدة.</p>
         </div>
@@ -1661,7 +1661,7 @@ for (const [c, sl] of COMP_SLUG) {
   const ring = coByCountry.get(coCountry) || [];
   const related = [];
   if (ring.length > 1) { const idx = ring.indexOf(c); for (let k = 1; k <= Math.min(8, ring.length - 1); k++) related.push(ring[(idx + k) % ring.length]); }
-  const relPanel = related.length ? `<div class="panel"><h2>شركات أخرى توظّف${coCountry ? ` في ${esc(coCountry)}` : ''}</h2><p class="hub-links">${related.map((rc) => `<a href="../company/${COMP_SLUG.get(rc)}.html">وظائف ${esc(rc)}</a>`).join(' · ')}</p></div>` : '';
+  const relPanel = related.length ? `<div class="panel google-anno-skip"><h2>شركات أخرى توظّف${coCountry ? ` في ${esc(coCountry)}` : ''}</h2><p class="hub-links">${related.map((rc) => `<a href="../company/${COMP_SLUG.get(rc)}.html">وظائف ${esc(rc)}</a>`).join(' · ')}</p></div>` : '';
   landingPage({
     file: `company/${sl}.html`, noindex: thinCo, extraHtml: (thinCo ? '' : hubSnapshot(list, { co: true })) + relPanel,
     h1: `وظائف ${c}`,
@@ -1687,10 +1687,16 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
   const chartData = JSON.stringify(ranked.slice(0, 8).map((r) => ({ c: r.c, wk: r.wk, all: r.all, loc: top1(r.ctry) || '' })));
   const tr = ranked.map((r, i) => `<tr><td>${i + 1}</td><td>${COMP_SLUG.has(r.c) ? `<a href="../company/${COMP_SLUG.get(r.c)}.html">${esc(r.c)}</a>` : esc(r.c)}</td><td>${r.wk}</td><td>${r.all}</td><td>${esc(top1(r.ctry) || '')}${top1(r.cities) ? '، ' + esc(top1(r.cities)) : ''}</td><td><a href="../category/${top1(r.cats)}.html">${esc(catName(top1(r.cats)))}</a></td></tr>`).join('');
   const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">الرئيسية</a> / أكثر الشركات توظيفًا</div><h1>أكثر الشركات توظيفًا في الخليج هذا الأسبوع</h1><div class="job-hero__meta"><span>${wk.length} وظيفة جديدة خلال 7 أيام</span><span>·</span><span>آخر تحديث ${TODAY}</span></div></div></section>
-<div class="container"><div class="panel" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
-<div class="panel"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
-<div class="panel"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div>
-<div class="panel"><p>بعض الشركات في هذه القائمة تستقبل باحثين عن عمل في مقرها دون موعد مسبق. إذا كان الإعلان يذكر مقابلة مباشرة، فهذا الدليل يشرح ما تحتاجه قبل الذهاب: <a href="/walk-in">المقابلات المباشرة في الإمارات</a></p></div></div>
+<<<<<<< HEAD
+<div class="container"><div class="panel google-anno-skip" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
+<div class="panel google-anno-skip"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
+<div class="panel google-anno-skip"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div>
+<div class="panel google-anno-skip"><p>بعض الشركات في هذه القائمة تستقبل باحثين عن عمل في مقرها دون موعد مسبق. إذا كان الإعلان يذكر مقابلة مباشرة، فهذا الدليل يشرح ما تحتاجه قبل الذهاب: <a href="/walk-in">المقابلات المباشرة في الإمارات</a></p></div></div>
+=======
+<div class="container"><div class="panel google-anno-skip" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
+<div class="panel google-anno-skip"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
+<div class="panel google-anno-skip"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div></div>
+>>>>>>> 8b03eb080 (Keep ad intent chips off the job detail panel and card summaries)
 <script>
 document.getElementById('dlInfog').addEventListener('click',function(){
   var data=${chartData};
@@ -1739,7 +1745,7 @@ document.getElementById('dlInfog').addEventListener('click',function(){
     const cc = city ? { ...c, ...city } : c;
     const sections = city ? [...city.sections, ...c.sections] : c.sections;
     const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb"><a href="${rel}index.html">${c.lang === 'ar' ? 'الرئيسية' : 'Home'}</a> / ${c.lang === 'ar' ? 'المقابلات المباشرة' : 'Walk-in interviews'}</div><h1>${esc(cc.h1)}</h1><div class="job-hero__meta"><span>${esc(c.notListingsNote)}</span><span>·</span><span>${esc(c.updatedLabel)} ${TODAY}</span></div></div></section>
-<div class="container">${eventsBlock(events, c.lang)}<div class="panel" style="margin-top:20px"><p>${esc(cc.lede)}</p></div>${sections.map((x) => `<div class="panel"><h2>${esc(x.h2)}</h2>${x.html.replace(/\{base\}/g, site.baseUrl)}</div>`).join('')}<div class="panel"><h2>${c.lang === 'ar' ? 'المصادر' : 'Sources'}</h2><ul>${c.sources.map(([t, u]) => `<li><a href="${u}" rel="nofollow noopener">${esc(t)}</a></li>`).join('')}</ul></div></div></main>`;
+<div class="container">${eventsBlock(events, c.lang)}<div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(cc.lede)}</p></div>${sections.map((x) => `<div class="panel google-anno-skip"><h2>${esc(x.h2)}</h2>${x.html.replace(/\{base\}/g, site.baseUrl)}</div>`).join('')}<div class="panel google-anno-skip"><h2>${c.lang === 'ar' ? 'المصادر' : 'Sources'}</h2><ul>${c.sources.map(([t, u]) => `<li><a href="${u}" rel="nofollow noopener">${esc(t)}</a></li>`).join('')}</ul></div></div></main>`;
     return page({ title: `${cc.title} | ${site.brand.nameAr}`, desc: cc.desc, body, rel, canonical, lang: c.lang, alternates, jsonld: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: c.lang === 'ar' ? 'الرئيسية' : 'Home', item: site.baseUrl + '/' }, { '@type': 'ListItem', position: 2, name: cc.h1, item: canonical }] } });
   };
   fs.mkdirSync(path.join(OUT, 'walk-in'), { recursive: true });
