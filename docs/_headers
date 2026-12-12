@@ -4,3 +4,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=15552000
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/api/*
+  Cache-Control: public, max-age=1800
+  Access-Control-Allow-Origin: *
