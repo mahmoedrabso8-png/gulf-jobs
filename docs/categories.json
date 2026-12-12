@@ -9,25 +9,25 @@
   "slug": "engineering",
   "label": "هندسة",
   "url": "https://jobs.maelumatii.com/category/engineering.html",
-  "jobs": 974
+  "jobs": 976
  },
  {
   "slug": "sales",
   "label": "مبيعات",
   "url": "https://jobs.maelumatii.com/category/sales.html",
-  "jobs": 315
+  "jobs": 316
  },
  {
   "slug": "marketing",
   "label": "تسويق",
   "url": "https://jobs.maelumatii.com/category/marketing.html",
-  "jobs": 164
+  "jobs": 165
  },
  {
   "slug": "finance",
   "label": "محاسبة ومالية",
   "url": "https://jobs.maelumatii.com/category/finance.html",
-  "jobs": 245
+  "jobs": 246
  },
  {
   "slug": "design",
@@ -45,7 +45,7 @@
   "slug": "logistics",
   "label": "لوجستيات وسلاسل إمداد",
   "url": "https://jobs.maelumatii.com/category/logistics.html",
-  "jobs": 250
+  "jobs": 249
  },
  {
   "slug": "education",
@@ -57,7 +57,7 @@
   "slug": "hospitality",
   "label": "ضيافة وفنادق",
   "url": "https://jobs.maelumatii.com/category/hospitality.html",
-  "jobs": 716
+  "jobs": 714
  },
  {
   "slug": "admin",
