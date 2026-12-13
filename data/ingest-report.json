@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T10:43:40.162Z",
+  "runAt": "2026-12-13T12:35:13.457Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -316,7 +316,7 @@
       "fetched": 139,
       "kept": 8,
       "error": "",
-      "old": 21,
+      "old": 22,
       "junk": 3,
       "dupUrl": 2
     },
@@ -423,11 +423,12 @@
     {
       "source": "workable:arabicai",
       "ok": true,
-      "fetched": 35,
+      "fetched": 36,
       "kept": 15,
       "error": "",
       "old": 3,
-      "dupUrl": 1
+      "dupUrl": 1,
+      "junk": 1
     },
     {
       "source": "workable:smarttechsa",
@@ -586,13 +587,13 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 759,
-      "kept": 588,
+      "fetched": 756,
+      "kept": 587,
       "error": "",
-      "totalFound": 5568,
-      "gulfFound": 671,
+      "totalFound": 5566,
+      "gulfFound": 670,
       "pages": 12,
-      "details": 60,
+      "details": 58,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -706,17 +707,16 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 331,
+      "kept": 332,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 447,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "junk": 1,
       "dup": 84
     },
     {
@@ -860,8 +860,8 @@
     {
       "source": "workable:aubh",
       "ok": true,
-      "fetched": 12,
-      "kept": 11,
+      "fetched": 13,
+      "kept": 12,
       "error": "",
       "old": 1
     },
@@ -1129,7 +1129,7 @@
     {
       "source": "workable:whitecollarshrm",
       "ok": true,
-      "fetched": 12,
+      "fetched": 11,
       "kept": 4,
       "error": ""
     },
@@ -1237,7 +1237,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3371,
+      "totalFound": 3369,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1466,8 +1466,8 @@
     {
       "source": "workable:eramtalent-1",
       "ok": true,
-      "fetched": 1409,
-      "kept": 117,
+      "fetched": 1410,
+      "kept": 118,
       "error": "",
       "old": 923,
       "dupUrl": 81,
@@ -1559,7 +1559,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 2
+      "junk": 3
     },
     {
       "source": "workable:gathern",
@@ -1844,10 +1844,10 @@
     {
       "source": "workable:qiddiya-investment-company-1",
       "ok": true,
-      "fetched": 266,
+      "fetched": 265,
       "kept": 137,
       "error": "",
-      "old": 126,
+      "old": 125,
       "dup": 3
     },
     {
@@ -1910,7 +1910,7 @@
     {
       "source": "greenhouse:lucidmotors",
       "ok": true,
-      "fetched": 568,
+      "fetched": 569,
       "kept": 54,
       "error": "",
       "dup": 12
@@ -2093,7 +2093,7 @@
       "fetched": 122,
       "kept": 0,
       "error": "",
-      "totalFound": 622,
+      "totalFound": 621,
       "gulfFound": 22,
       "pages": 7,
       "details": 0,
@@ -2115,8 +2115,8 @@
     {
       "source": "workable:mozn-ai",
       "ok": true,
-      "fetched": 29,
-      "kept": 12,
+      "fetched": 28,
+      "kept": 11,
       "error": "",
       "old": 10,
       "dupUrl": 1
@@ -2606,7 +2606,7 @@
       "totalFound": 2118,
       "gulfFound": 10,
       "pages": 7,
-      "details": 1,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2678,11 +2678,11 @@
     {
       "source": "smartrecruiters:SikaAG",
       "ok": true,
-      "fetched": 104,
-      "kept": 3,
+      "fetched": 103,
+      "kept": 2,
       "error": "",
-      "totalFound": 704,
-      "gulfFound": 6,
+      "totalFound": 703,
+      "gulfFound": 5,
       "pages": 7,
       "details": 0,
       "http429": 0,
@@ -2879,8 +2879,8 @@
     {
       "source": "workable:alwatania-information-systems",
       "ok": true,
-      "fetched": 7,
-      "kept": 7,
+      "fetched": 6,
+      "kept": 6,
       "error": ""
     },
     {
@@ -3550,14 +3550,14 @@
       "old": 1
     }
   ],
-  "jobs": 4250,
+  "jobs": 4249,
   "byCountry": {
-    "الإمارات": 2319,
+    "الإمارات": 2318,
     "الكويت": 77,
-    "السعودية": 1444,
+    "السعودية": 1446,
     "عُمان": 43,
-    "قطر": 224,
-    "البحرين": 112
+    "قطر": 221,
+    "البحرين": 113
   },
   "alerts": [
     {
