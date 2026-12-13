@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T02:55:14.458Z",
+  "runAt": "2026-12-13T05:30:20.155Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -587,7 +587,7 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 762,
+      "fetched": 764,
       "kept": 590,
       "error": "",
       "totalFound": 5580,
@@ -707,17 +707,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 332,
+      "kept": 331,
       "error": "",
-      "totalFound": 5946,
+      "totalFound": 5945,
       "gulfFound": 446,
       "pages": 10,
-      "details": 41,
+      "details": 40,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
+      "dup": 83,
       "old": 31,
-      "dup": 83
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -883,7 +884,7 @@
     {
       "source": "ashby:ElevenLabs",
       "ok": true,
-      "fetched": 84,
+      "fetched": 83,
       "kept": 3,
       "error": "",
       "old": 2
@@ -963,7 +964,7 @@
       "fetched": 131,
       "kept": 33,
       "error": "",
-      "totalFound": 1483,
+      "totalFound": 1482,
       "gulfFound": 33,
       "pages": 7,
       "details": 0,
@@ -1237,7 +1238,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3371,
+      "totalFound": 3370,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1540,10 +1541,10 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 22,
-      "kept": 15,
+      "fetched": 19,
+      "kept": 13,
       "error": "",
-      "junk": 7
+      "junk": 6
     },
     {
       "source": "jobicy:emea",
@@ -1687,7 +1688,7 @@
       "fetched": 114,
       "kept": 6,
       "error": "",
-      "totalFound": 2677,
+      "totalFound": 2675,
       "gulfFound": 14,
       "pages": 7,
       "details": 0,
@@ -2544,10 +2545,10 @@
     {
       "source": "smartrecruiters:AccorCorpo",
       "ok": true,
-      "fetched": 191,
+      "fetched": 194,
       "kept": 6,
       "error": "",
-      "totalFound": 191,
+      "totalFound": 194,
       "gulfFound": 0,
       "pages": 2,
       "details": 3,
@@ -3549,11 +3550,11 @@
       "old": 1
     }
   ],
-  "jobs": 4227,
+  "jobs": 4224,
   "byCountry": {
-    "الإمارات": 2317,
+    "الإمارات": 2315,
     "الكويت": 77,
-    "السعودية": 1428,
+    "السعودية": 1429,
     "عُمان": 43,
     "قطر": 228,
     "البحرين": 114
