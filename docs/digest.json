@@ -1,16 +1,15 @@
 {
   "date": "2026-12-13",
-  "generated_at": "2026-12-13T17:48:38.472Z",
+  "generated_at": "2026-12-13T19:55:12.172Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 77,
+  "total_new": 68,
   "counts_by_country": {
     "قطر": 6,
-    "الإمارات": 11,
-    "السعودية": 42,
+    "الإمارات": 6,
+    "السعودية": 39,
     "البحرين": 5,
-    "عن بعد": 12,
-    "الكويت": 1
+    "عن بعد": 12
   },
   "arabic_count": 8,
   "arabic_new_count": 0,
@@ -236,23 +235,6 @@
     },
     {
       "fresh": true,
-      "title": "General Manager - Kuwait",
-      "title_ar": "",
-      "title_en": "General Manager - Kuwait",
-      "link": "https://jobs.maelumatii.com/jobs/gh-deliveroo-8472853.html",
-      "country_slug": "kuwait",
-      "company": "Deliveroo",
-      "country": "kuwait",
-      "country_ar": "الكويت",
-      "countryCode": "KW",
-      "city": "Kuwait, Kuwait",
-      "lang": "en",
-      "posted": "2026-12-12",
-      "url": "https://jobs.maelumatii.com/jobs/gh-deliveroo-8472853.html",
-      "original_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8472853"
-    },
-    {
-      "fresh": true,
       "title": "Chief Engineer",
       "title_ar": "",
       "title_en": "Chief Engineer",
@@ -350,6 +332,23 @@
       "posted": "2026-12-13",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166824579.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166824579"
+    },
+    {
+      "fresh": true,
+      "title": "Hybrid Mobile Architecture & Engineering Lead - Ionic-Angular/WebKit/WebView",
+      "title_ar": "",
+      "title_en": "Hybrid Mobile Architecture & Engineering Lead - Ionic-Angular/WebKit/WebView",
+      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000166829089.html",
+      "country_slug": "uae",
+      "company": "EtihadAirways5",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-13",
+      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000166829089.html",
+      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000166829089"
     }
   ]
 }

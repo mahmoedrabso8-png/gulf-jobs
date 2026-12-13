@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T17:43:37.816Z",
+  "runAt": "2026-12-13T19:50:49.930Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -289,13 +289,13 @@
     {
       "source": "smartrecruiters:EtihadAirways5",
       "ok": true,
-      "fetched": 74,
-      "kept": 37,
+      "fetched": 75,
+      "kept": 38,
       "error": "",
-      "totalFound": 74,
+      "totalFound": 75,
       "gulfFound": 0,
       "pages": 1,
-      "details": 1,
+      "details": 2,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -458,7 +458,7 @@
     {
       "source": "greenhouse:andurilindustries",
       "ok": true,
-      "fetched": 2635,
+      "fetched": 2636,
       "kept": 12,
       "error": ""
     },
@@ -475,8 +475,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -708,17 +708,16 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 542,
-      "kept": 332,
+      "kept": 333,
       "error": "",
       "totalFound": 5942,
       "gulfFound": 447,
       "pages": 10,
-      "details": 41,
+      "details": 42,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "junk": 1,
       "dup": 83
     },
     {
@@ -1912,7 +1911,7 @@
     {
       "source": "greenhouse:lucidmotors",
       "ok": true,
-      "fetched": 569,
+      "fetched": 565,
       "kept": 54,
       "error": "",
       "dup": 12
@@ -2022,7 +2021,7 @@
       "fetched": 128,
       "kept": 15,
       "error": "",
-      "totalFound": 1018,
+      "totalFound": 1017,
       "gulfFound": 28,
       "pages": 7,
       "details": 0,
@@ -2344,7 +2343,7 @@
     {
       "source": "greenhouse:ouihelp",
       "ok": true,
-      "fetched": 692,
+      "fetched": 691,
       "kept": 0,
       "error": "",
       "junk": 241
@@ -2414,10 +2413,10 @@
     {
       "source": "smartrecruiters:enviricorporation",
       "ok": true,
-      "fetched": 202,
+      "fetched": 203,
       "kept": 3,
       "error": "",
-      "totalFound": 202,
+      "totalFound": 203,
       "gulfFound": 0,
       "pages": 3,
       "details": 0,
@@ -2585,7 +2584,7 @@
     {
       "source": "greenhouse:wppmedia",
       "ok": true,
-      "fetched": 789,
+      "fetched": 788,
       "kept": 8,
       "error": "",
       "junk": 4
@@ -2683,7 +2682,7 @@
       "fetched": 103,
       "kept": 2,
       "error": "",
-      "totalFound": 703,
+      "totalFound": 704,
       "gulfFound": 5,
       "pages": 7,
       "details": 0,
@@ -2773,7 +2772,7 @@
     {
       "source": "greenhouse:feverup",
       "ok": true,
-      "fetched": 585,
+      "fetched": 605,
       "kept": 4,
       "error": "",
       "junk": 1
@@ -3559,9 +3558,9 @@
       "error": ""
     }
   ],
-  "jobs": 4260,
+  "jobs": 4262,
   "byCountry": {
-    "الإمارات": 2317,
+    "الإمارات": 2319,
     "الكويت": 77,
     "السعودية": 1456,
     "عُمان": 43,
