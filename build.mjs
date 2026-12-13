@@ -303,7 +303,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 <link rel="stylesheet" href="${rel}styles.css" />
 <script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 ${ADS_HEAD}
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{send_page_view:false});gtag('set',{page_location:location.origin+location.pathname});gtag('event','page_view',{page_location:location.origin+location.pathname});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('set',{page_location:location.origin+location.pathname});gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});</script>
 </head>
 <body>
 ${nav(rel, lang)}
