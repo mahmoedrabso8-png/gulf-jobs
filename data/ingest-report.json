@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T08:08:40.319Z",
+  "runAt": "2026-12-13T10:43:40.162Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -19,8 +19,8 @@
     {
       "source": "greenhouse:tamara",
       "ok": true,
-      "fetched": 37,
-      "kept": 21,
+      "fetched": 38,
+      "kept": 22,
       "error": "",
       "junk": 1
     },
@@ -273,8 +273,8 @@
     {
       "source": "workable:tajhr",
       "ok": true,
-      "fetched": 58,
-      "kept": 19,
+      "fetched": 59,
+      "kept": 20,
       "error": "",
       "old": 32
     },
@@ -415,8 +415,8 @@
     {
       "source": "workable:masterworksco",
       "ok": true,
-      "fetched": 25,
-      "kept": 17,
+      "fetched": 24,
+      "kept": 16,
       "error": "",
       "old": 6
     },
@@ -433,10 +433,10 @@
       "source": "workable:smarttechsa",
       "ok": true,
       "fetched": 27,
-      "kept": 3,
+      "kept": 4,
       "error": "",
-      "old": 9,
-      "dupUrl": 2
+      "old": 7,
+      "dupUrl": 3
     },
     {
       "source": "ashby:wjb",
@@ -524,10 +524,10 @@
     {
       "source": "workable:clear-4",
       "ok": true,
-      "fetched": 5,
+      "fetched": 6,
       "kept": 3,
       "error": "",
-      "old": 2
+      "old": 3
     },
     {
       "source": "lever:soum",
@@ -586,17 +586,17 @@
     {
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
-      "fetched": 758,
-      "kept": 583,
+      "fetched": 759,
+      "kept": 588,
       "error": "",
-      "totalFound": 5573,
-      "gulfFound": 667,
+      "totalFound": 5568,
+      "gulfFound": 671,
       "pages": 12,
-      "details": 58,
+      "details": 60,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 80,
+      "dup": 79,
       "junk": 1,
       "old": 3
     },
@@ -706,17 +706,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 332,
+      "kept": 331,
       "error": "",
-      "totalFound": 5945,
-      "gulfFound": 446,
+      "totalFound": 5946,
+      "gulfFound": 447,
       "pages": 10,
       "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 83
+      "junk": 1,
+      "dup": 84
     },
     {
       "source": "workable:horizontal-digital",
@@ -1236,7 +1237,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3370,
+      "totalFound": 3371,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1386,10 +1387,10 @@
     {
       "source": "smartrecruiters:BTranz",
       "ok": true,
-      "fetched": 6,
-      "kept": 2,
+      "fetched": 3,
+      "kept": 0,
       "error": "",
-      "totalFound": 6,
+      "totalFound": 3,
       "gulfFound": 0,
       "pages": 1,
       "details": 0,
@@ -1533,7 +1534,7 @@
       "source": "remotive:worldwide",
       "ok": true,
       "fetched": 12,
-      "kept": 5,
+      "kept": 6,
       "error": ""
     },
     {
@@ -1558,7 +1559,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 4
+      "junk": 2
     },
     {
       "source": "workable:gathern",
@@ -1612,7 +1613,7 @@
       "totalFound": 1025,
       "gulfFound": 218,
       "pages": 8,
-      "details": 2,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -1622,7 +1623,7 @@
     {
       "source": "greenhouse:decimainternational",
       "ok": true,
-      "fetched": 52,
+      "fetched": 53,
       "kept": 18,
       "error": "",
       "junk": 4
@@ -1827,10 +1828,10 @@
     {
       "source": "workable:rotana-hotels",
       "ok": true,
-      "fetched": 402,
-      "kept": 281,
+      "fetched": 406,
+      "kept": 286,
       "error": "",
-      "dup": 75
+      "dup": 74
     },
     {
       "source": "workable:hire-resolve-the-top-recruitment-agency",
@@ -1843,10 +1844,10 @@
     {
       "source": "workable:qiddiya-investment-company-1",
       "ok": true,
-      "fetched": 264,
-      "kept": 136,
+      "fetched": 266,
+      "kept": 137,
       "error": "",
-      "old": 125,
+      "old": 126,
       "dup": 3
     },
     {
@@ -2288,7 +2289,7 @@
     {
       "source": "workable:weekday-1",
       "ok": true,
-      "fetched": 1419,
+      "fetched": 1425,
       "kept": 3,
       "error": "",
       "old": 4,
@@ -2349,7 +2350,7 @@
     {
       "source": "workable:nasoft-eg",
       "ok": true,
-      "fetched": 20,
+      "fetched": 19,
       "kept": 6,
       "error": "",
       "old": 2
@@ -2379,7 +2380,7 @@
       "totalFound": 10,
       "gulfFound": 0,
       "pages": 1,
-      "details": 0,
+      "details": 2,
       "http429": 0,
       "httpErr": 0,
       "truncated": false
@@ -2582,7 +2583,7 @@
     {
       "source": "greenhouse:wppmedia",
       "ok": true,
-      "fetched": 788,
+      "fetched": 789,
       "kept": 8,
       "error": "",
       "junk": 4
@@ -2600,12 +2601,12 @@
       "source": "smartrecruiters:AbbVie",
       "ok": true,
       "fetched": 107,
-      "kept": 8,
+      "kept": 9,
       "error": "",
-      "totalFound": 2117,
-      "gulfFound": 9,
+      "totalFound": 2118,
+      "gulfFound": 10,
       "pages": 7,
-      "details": 0,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2683,7 +2684,7 @@
       "totalFound": 704,
       "gulfFound": 6,
       "pages": 7,
-      "details": 1,
+      "details": 0,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -2878,8 +2879,8 @@
     {
       "source": "workable:alwatania-information-systems",
       "ok": true,
-      "fetched": 6,
-      "kept": 6,
+      "fetched": 7,
+      "kept": 7,
       "error": ""
     },
     {
@@ -3549,14 +3550,14 @@
       "old": 1
     }
   ],
-  "jobs": 4237,
+  "jobs": 4250,
   "byCountry": {
-    "الإمارات": 2317,
+    "الإمارات": 2319,
     "الكويت": 77,
-    "السعودية": 1437,
+    "السعودية": 1444,
     "عُمان": 43,
-    "قطر": 222,
-    "البحرين": 111
+    "قطر": 224,
+    "البحرين": 112
   },
   "alerts": [
     {
@@ -3569,6 +3570,12 @@
       "source": "workable:aofgroup-1",
       "fetched": 0,
       "error": "",
+      "note": "zero results or error in two consecutive runs"
+    },
+    {
+      "source": "ashby:mexdigital",
+      "fetched": 0,
+      "error": "404 Not Found",
       "note": "zero results or error in two consecutive runs"
     },
     {
