@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-12T21:25:19.183Z",
+  "runAt": "2026-12-12T23:56:36.630Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -466,7 +466,7 @@
       "fetched": 188,
       "kept": 66,
       "error": "",
-      "totalFound": 797,
+      "totalFound": 796,
       "gulfFound": 92,
       "pages": 7,
       "details": 1,
@@ -590,7 +590,7 @@
       "fetched": 763,
       "kept": 593,
       "error": "",
-      "totalFound": 5584,
+      "totalFound": 5583,
       "gulfFound": 675,
       "pages": 12,
       "details": 55,
@@ -707,18 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 331,
+      "kept": 332,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 446,
       "pages": 10,
-      "details": 40,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 83,
-      "junk": 1
+      "dup": 83
     },
     {
       "source": "workable:horizontal-digital",
@@ -1237,7 +1236,7 @@
       "fetched": 118,
       "kept": 19,
       "error": "",
-      "totalFound": 3373,
+      "totalFound": 3372,
       "gulfFound": 21,
       "pages": 7,
       "details": 0,
@@ -1540,10 +1539,10 @@
     {
       "source": "jobicy:anywhere",
       "ok": true,
-      "fetched": 24,
-      "kept": 16,
+      "fetched": 22,
+      "kept": 15,
       "error": "",
-      "junk": 8
+      "junk": 7
     },
     {
       "source": "jobicy:emea",
@@ -1558,7 +1557,7 @@
       "fetched": 20,
       "kept": 0,
       "error": "",
-      "junk": 2
+      "junk": 3
     },
     {
       "source": "workable:gathern",
@@ -1598,7 +1597,7 @@
     {
       "source": "ashby:openai",
       "ok": true,
-      "fetched": 905,
+      "fetched": 904,
       "kept": 3,
       "error": "",
       "junk": 1
@@ -1609,7 +1608,7 @@
       "fetched": 304,
       "kept": 90,
       "error": "",
-      "totalFound": 1025,
+      "totalFound": 1024,
       "gulfFound": 217,
       "pages": 8,
       "details": 1,
@@ -1687,7 +1686,7 @@
       "fetched": 114,
       "kept": 6,
       "error": "",
-      "totalFound": 2680,
+      "totalFound": 2677,
       "gulfFound": 14,
       "pages": 7,
       "details": 0,
@@ -1730,10 +1729,10 @@
     {
       "source": "smartrecruiters:CheckPointSoftwareTechnologies2",
       "ok": true,
-      "fetched": 247,
+      "fetched": 246,
       "kept": 3,
       "error": "",
-      "totalFound": 247,
+      "totalFound": 246,
       "gulfFound": 0,
       "pages": 3,
       "details": 0,
@@ -2602,7 +2601,7 @@
       "fetched": 107,
       "kept": 8,
       "error": "",
-      "totalFound": 2114,
+      "totalFound": 2116,
       "gulfFound": 9,
       "pages": 7,
       "details": 0,
@@ -3397,10 +3396,10 @@
     {
       "source": "smartrecruiters:Coface",
       "ok": true,
-      "fetched": 231,
+      "fetched": 230,
       "kept": 2,
       "error": "",
-      "totalFound": 231,
+      "totalFound": 230,
       "gulfFound": 0,
       "pages": 3,
       "details": 0,
@@ -3551,7 +3550,7 @@
   ],
   "jobs": 4267,
   "byCountry": {
-    "الإمارات": 2320,
+    "الإمارات": 2321,
     "الكويت": 77,
     "السعودية": 1463,
     "عُمان": 43,
