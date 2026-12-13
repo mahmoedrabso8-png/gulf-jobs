@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T15:19:22.991Z",
+  "runAt": "2026-12-13T17:43:37.816Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -475,8 +475,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "dup": 1,
-      "old": 25
+      "old": 25,
+      "dup": 1
     },
     {
       "source": "lever:stanleygroup",
@@ -534,8 +534,8 @@
     {
       "source": "lever:soum",
       "ok": true,
-      "fetched": 31,
-      "kept": 7,
+      "fetched": 32,
+      "kept": 8,
       "error": "",
       "old": 8
     },
@@ -591,10 +591,10 @@
       "fetched": 754,
       "kept": 589,
       "error": "",
-      "totalFound": 5566,
+      "totalFound": 5562,
       "gulfFound": 672,
       "pages": 12,
-      "details": 56,
+      "details": 54,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -662,8 +662,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "dup": 9,
-      "old": 97
+      "old": 97,
+      "dup": 9
     },
     {
       "source": "lever:capital",
@@ -708,16 +708,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 542,
-      "kept": 333,
+      "kept": 332,
       "error": "",
-      "totalFound": 5945,
+      "totalFound": 5942,
       "gulfFound": 447,
       "pages": 10,
-      "details": 43,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
+      "junk": 1,
       "dup": 83
     },
     {
@@ -1092,10 +1093,10 @@
     {
       "source": "smartrecruiters:InformaGroupPlc",
       "ok": true,
-      "fetched": 167,
+      "fetched": 166,
       "kept": 3,
       "error": "",
-      "totalFound": 167,
+      "totalFound": 166,
       "gulfFound": 0,
       "pages": 2,
       "details": 0,
@@ -1145,7 +1146,7 @@
     {
       "source": "greenhouse:purestorage",
       "ok": true,
-      "fetched": 454,
+      "fetched": 455,
       "kept": 3,
       "error": ""
     },
@@ -1558,9 +1559,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 1,
+      "kept": 0,
       "error": "",
-      "junk": 2
+      "junk": 1
     },
     {
       "source": "workable:gathern",
@@ -1579,7 +1580,7 @@
     {
       "source": "greenhouse:binance",
       "ok": true,
-      "fetched": 229,
+      "fetched": 228,
       "kept": 52,
       "error": ""
     },
@@ -1674,7 +1675,7 @@
       "fetched": 111,
       "kept": 15,
       "error": "",
-      "totalFound": 3611,
+      "totalFound": 3607,
       "gulfFound": 15,
       "pages": 7,
       "details": 0,
@@ -1689,7 +1690,7 @@
       "fetched": 114,
       "kept": 6,
       "error": "",
-      "totalFound": 2675,
+      "totalFound": 2676,
       "gulfFound": 14,
       "pages": 7,
       "details": 0,
@@ -1894,8 +1895,8 @@
     {
       "source": "workable:blackstone-eit-2",
       "ok": true,
-      "fetched": 151,
-      "kept": 35,
+      "fetched": 152,
+      "kept": 36,
       "error": "",
       "old": 34,
       "dupUrl": 5
@@ -2290,7 +2291,7 @@
     {
       "source": "workable:weekday-1",
       "ok": true,
-      "fetched": 1425,
+      "fetched": 1420,
       "kept": 3,
       "error": "",
       "old": 4,
@@ -2546,17 +2547,17 @@
     {
       "source": "smartrecruiters:AccorCorpo",
       "ok": true,
-      "fetched": 194,
+      "fetched": 192,
       "kept": 6,
       "error": "",
-      "totalFound": 194,
+      "totalFound": 192,
       "gulfFound": 0,
       "pages": 2,
-      "details": 3,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "junk": 3
+      "junk": 1
     },
     {
       "source": "smartrecruiters:B71",
@@ -3549,16 +3550,23 @@
       "kept": 2,
       "error": "",
       "old": 1
+    },
+    {
+      "source": "ashby:quartermaster",
+      "ok": true,
+      "fetched": 21,
+      "kept": 1,
+      "error": ""
     }
   ],
-  "jobs": 4259,
+  "jobs": 4260,
   "byCountry": {
-    "الإمارات": 2318,
+    "الإمارات": 2317,
     "الكويت": 77,
-    "السعودية": 1455,
+    "السعودية": 1456,
     "عُمان": 43,
     "قطر": 222,
-    "البحرين": 113
+    "البحرين": 114
   },
   "alerts": [
     {
