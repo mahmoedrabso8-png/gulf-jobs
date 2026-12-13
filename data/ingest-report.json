@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T12:55:11.452Z",
+  "runAt": "2026-12-13T13:04:41.331Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -474,8 +474,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -588,12 +588,12 @@
       "source": "smartrecruiters:AccorHotel",
       "ok": true,
       "fetched": 756,
-      "kept": 587,
+      "kept": 588,
       "error": "",
       "totalFound": 5564,
-      "gulfFound": 670,
+      "gulfFound": 671,
       "pages": 12,
-      "details": 54,
+      "details": 55,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -661,8 +661,8 @@
       "httpErr": 0,
       "truncated": false,
       "junk": 1,
-      "dup": 9,
-      "old": 97
+      "old": 97,
+      "dup": 9
     },
     {
       "source": "lever:capital",
@@ -707,17 +707,18 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 332,
+      "kept": 331,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 447,
       "pages": 10,
-      "details": 42,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
+      "dup": 84,
       "old": 31,
-      "dup": 84
+      "junk": 1
     },
     {
       "source": "workable:horizontal-digital",
@@ -1557,9 +1558,9 @@
       "source": "himalayas:worldwide",
       "ok": true,
       "fetched": 20,
-      "kept": 1,
+      "kept": 0,
       "error": "",
-      "junk": 1
+      "junk": 3
     },
     {
       "source": "workable:gathern",
@@ -1613,7 +1614,7 @@
       "totalFound": 1026,
       "gulfFound": 219,
       "pages": 8,
-      "details": 2,
+      "details": 1,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
@@ -1869,11 +1870,10 @@
     },
     {
       "source": "lever:jobgether",
-      "ok": true,
-      "fetched": 3453,
-      "kept": 78,
-      "error": "",
-      "junk": 59
+      "ok": false,
+      "fetched": 0,
+      "kept": 0,
+      "error": "This operation was aborted"
     },
     {
       "source": "smartrecruiters:ATIALtd",
@@ -3550,11 +3550,11 @@
       "old": 1
     }
   ],
-  "jobs": 4249,
+  "jobs": 4170,
   "byCountry": {
-    "الإمارات": 2318,
+    "الإمارات": 2278,
     "الكويت": 77,
-    "السعودية": 1446,
+    "السعودية": 1407,
     "عُمان": 43,
     "قطر": 221,
     "البحرين": 113
