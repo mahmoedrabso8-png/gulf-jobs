@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-12-13T02:27:54.207Z",
+  "runAt": "2026-12-13T02:55:14.458Z",
   "sources": [
     {
       "source": "greenhouse:careem",
@@ -473,8 +473,8 @@
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
-      "old": 25,
-      "dup": 1
+      "dup": 1,
+      "old": 25
     },
     {
       "source": "lever:stanleygroup",
@@ -707,18 +707,17 @@
       "source": "smartrecruiters:AECOM2",
       "ok": true,
       "fetched": 543,
-      "kept": 331,
+      "kept": 332,
       "error": "",
       "totalFound": 5946,
       "gulfFound": 446,
       "pages": 10,
-      "details": 40,
+      "details": 41,
       "http429": 0,
       "httpErr": 0,
       "truncated": false,
       "old": 31,
-      "dup": 83,
-      "junk": 1
+      "dup": 83
     },
     {
       "source": "workable:horizontal-digital",
@@ -2545,10 +2544,10 @@
     {
       "source": "smartrecruiters:AccorCorpo",
       "ok": true,
-      "fetched": 189,
+      "fetched": 191,
       "kept": 6,
       "error": "",
-      "totalFound": 189,
+      "totalFound": 191,
       "gulfFound": 0,
       "pages": 2,
       "details": 3,
@@ -3550,11 +3549,11 @@
       "old": 1
     }
   ],
-  "jobs": 4226,
+  "jobs": 4227,
   "byCountry": {
-    "الإمارات": 2315,
+    "الإمارات": 2317,
     "الكويت": 77,
-    "السعودية": 1429,
+    "السعودية": 1428,
     "عُمان": 43,
     "قطر": 228,
     "البحرين": 114
