@@ -2104,5 +2104,11 @@
     "org": "star-sa",
     "name": "Star",
     "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "quartermaster",
+    "name": "quartermaster",
+    "auto": true
   }
 ]
