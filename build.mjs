@@ -213,6 +213,26 @@ for (const [id, e] of Object.entries(closedState.items)) {
 }
 // «مغلق» = MIN_MISS_PASSES تحديثات متتالية وأول غياب مضى عليه MIN_MISS_MS. ما دون ذلك «غير مؤكد».
 const isClosed = (e) => (e.missing_passes || 1) >= MIN_MISS_PASSES && e.first_missing && (Date.parse(NOW_ISO) - Date.parse(e.first_missing)) >= MIN_MISS_MS;
+
+// ---------- تشخيص التذبذب: أي مرحلة أسقطت الإعلان؟ ----------
+// 14 ديسمبر: 11 من 24 إعلانًا دخلت وخرجت بين بناء وآخر ومصادرها سليمة. المصادر لا تخطئ، فالسؤال
+// أي مرحلة عندنا أسقطته: parse أو فلتر أو عمر أو تكرار أو أنها لم تعد من المصدر أصلاً. نسجّل
+// العدّ لكل بناء في data/churn-report.json حتى يصبح للمشكلة اسم بدل التخمين.
+const ingestDrops = (readJsonOr(path.join(DATA, 'ingest-drops.json'), { drops: {} }).drops) || {};
+const churnStages = {};
+let churnDropped = 0;
+for (const p of prevIndex) {
+  if (!p || !p.i || liveIds.has(p.i) || UNPUB_IDS.has(p.i)) continue;
+  const stage = ingestDrops[p.i] || 'not-returned-by-source';
+  churnStages[stage] = (churnStages[stage] || 0) + 1;
+  churnDropped++;
+}
+const churnLog = readJsonOr(path.join(DATA, 'churn-report.json'), { note: 'per build: how many previously published listings disappeared and which stage dropped each one. not-returned-by-source means the adapter did not produce the id at all this run.', builds: [] });
+if (!Array.isArray(churnLog.builds)) churnLog.builds = [];
+churnLog.builds.push({ at: NOW_ISO, published: jobs.length, prev_published: prevIndex.length, dropped: churnDropped, by_stage: churnStages });
+if (churnLog.builds.length > 60) churnLog.builds = churnLog.builds.slice(-60);
+fs.writeFileSync(path.join(DATA, 'churn-report.json'), JSON.stringify(churnLog, null, 1));
+console.log(`churn: ${churnDropped} of ${prevIndex.length} dropped ${JSON.stringify(churnStages)}`);
 const initials = (s = '') => {
   const t = s.trim();
   if (!t) return 'و';
@@ -1067,7 +1087,10 @@ for (const [id, e] of Object.entries(closedState.items)) {
     body: tBody,
     rel: '../',
     canonical: tUrl,
-    noindex: true,
+    // 14 ديسمبر: noindex للمغلق المؤكد فقط. الحالة غير المؤكدة تبقى قابلة للفهرسة: مع 11 من 24
+    // إعلانًا تدخل وتخرج بين بناء وآخر، فإن noindex يشتعل وينطفئ أسوأ من صفحة صريحة تقول إننا
+    // لم نتحقق. الصفحة لا تدّعي أن الوظيفة ميتة، ولا تعرض رابط تقديم ولا JobPosting.
+    noindex: closed,
   }));
 }
 fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, min_miss_hours: MIN_MISS_MS / 3600000, min_miss_passes: MIN_MISS_PASSES, items: closedState.items }, null, 1)}

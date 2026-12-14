@@ -600,6 +600,9 @@ const boardUrlOf = (src) => {
 
 // ---------- التشغيل ----------
 const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountry: {} };
+// من 14 ديسمبر: لكل إعلان يسقط في هذا التشغيل نسجّل المرحلة التي أسقطته، لنعرف بالأسم ما يجعل الإعلان يختفي ويعود بين بناء وآخر.
+const drops = {};
+const jid = (j) => String(j.externalId || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 const seen = new Set();
 const seenRole = new Set();
 const jobs = [];
@@ -619,27 +622,27 @@ for (const src of activeSources) {
     if (res && !Array.isArray(res) && res.meta) Object.assign(line, res.meta);
     line.fetched = raw.length;
     for (const j of raw) {
-      if (!j.applyUrl || !j.title) continue;
+      if (!j.applyUrl || !j.title) { drops[jid(j)] = 'parse'; continue; }
       const country = matchCountry(j.location || '');
       const langSample = (j.title + ' ' + (j.summary || '') + ' ' + (j.paragraphs || []).slice(0, 3).join(' ')).slice(0, 4000);
       // فلتر اللغة للإعلانات بلا دولة خليجية فقط: إعلان داخل الخليج يبقى ولو كان بلغة أخرى
-      if (!country && !/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; continue; }
+      if (!country && !/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
       const globalOk = !!(j.allowGlobalRemote && remote && GLOBAL_REMOTE_OK.test(j.location || '') && !GLOBAL_REMOTE_BLOCK.test(j.location || ''));
-      if (!country && !globalOk) continue;
-      if (j.posted && ageDays(j.posted) > MAX_AGE_DAYS) { line.old = (line.old || 0) + 1; continue; }
-      if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; continue; }
+      if (!country && !globalOk) { drops[jid(j)] = 'no-country'; continue; }
+      if (j.posted && ageDays(j.posted) > MAX_AGE_DAYS) { line.old = (line.old || 0) + 1; { drops[jid(j)] = 'old'; continue; } }
+      if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       const regionText = `${j.title} ${j.location || ''}`;
-      if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; continue; }
+      if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       // قاعدة الخليج فقط: إعلانات تدريب الذكاء الاصطناعي/مراجعة لغات عن بعد (Welo وأمثالها) خارج الخليج تُستبعد ما لم تكن للعربية
-      if (!country && (/\b(AI Trainers? Network|Review Lead|language (specialist|trainer|annotator|expert)|linguist|annotator|rater)\b/i.test(j.title) || /^welo\b/i.test(j.company || '')) && !/arab|عرب|gulf|khaleej|\b(uae|ksa|saudi|dubai|qatar|kuwait|oman|bahrain)\b/i.test(`${j.title} ${j.location || ''}`)) { line.junk = (line.junk || 0) + 1; continue; }
+      if (!country && (/\b(AI Trainers? Network|Review Lead|language (specialist|trainer|annotator|expert)|linguist|annotator|rater)\b/i.test(j.title) || /^welo\b/i.test(j.company || '')) && !/arab|عرب|gulf|khaleej|\b(uae|ksa|saudi|dubai|qatar|kuwait|oman|bahrain)\b/i.test(`${j.title} ${j.location || ''}`)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       const remoteText = `${j.title} ${j.summary || ''} ${(j.paragraphs || []).join(' ')}`.slice(0, 8000);
-      if (!country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
-      if (!country && remoteForeign(j.title, remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
-      if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; continue; }
-      if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; continue; }
+      if (!country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (!country && remoteForeign(j.title, remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       const key = j.applyUrl.split('?')[0];
-      if (seen.has(key)) { line.dupUrl = (line.dupUrl || 0) + 1; continue; }
+      if (seen.has(key)) { line.dupUrl = (line.dupUrl || 0) + 1; { drops[jid(j)] = 'dup-url'; continue; } }
       seen.add(key);
       let paragraphs = j.paragraphs || [];
       if (!paragraphs.length && j.srRef) {
@@ -647,18 +650,18 @@ for (const src of activeSources) {
           const d = await getJson(j.srRef, 15000);
           const secs = d.jobAd?.sections || {};
           paragraphs = ['companyDescription', 'jobDescription', 'qualifications', 'additionalInformation'].flatMap((k) => (secs[k]?.text ? [secs[k].title || '', ...toParagraphs(secs[k].text)] : [])).filter(Boolean);
-          if (descCountryMismatch(country, paragraphs.join(' '))) continue;
+          if (descCountryMismatch(country, paragraphs.join(' '))) { drops[jid(j)] = 'desc-mismatch'; continue; }
           const lateSample = paragraphs.join(' ').slice(0, 4000);
-          if (!country && !/[\u0600-\u06FF]/.test(lateSample) && isNonTargetLang(lateSample, 3)) continue;
+          if (!country && !/[\u0600-\u06FF]/.test(lateSample) && isNonTargetLang(lateSample, 3)) { drops[jid(j)] = 'language-late'; continue; }
           if (!country) {
             const lateText = `${j.title} ${paragraphs.join(' ')}`.slice(0, 8000);
-            if (isUsOnly(lateText) || NON_GULF_LOC.test(lateText)) continue;
+            if (isUsOnly(lateText) || NON_GULF_LOC.test(lateText)) { drops[jid(j)] = 'remote-region-late'; continue; }
           }
         } catch {}
       }
       const cat = (() => { let c = matchCategory(j.title); if (c === 'other') c = matchCategory(j.department || ''); if (c === 'other') c = matchCategoryDesc(paragraphs.join(' ')); return c; })();
       const roleKey = [j.company, j.title, (j.location || "").split(",")[0]].map((x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
-      if (seenRole.has(roleKey)) { line.dup = (line.dup || 0) + 1; continue; }
+      if (seenRole.has(roleKey)) { line.dup = (line.dup || 0) + 1; { drops[jid(j)] = 'dup-role'; continue; } }
       seenRole.add(roleKey);
       jobs.push({
         id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
@@ -707,4 +710,5 @@ fs.writeFileSync(path.join(DATA, 'jobs.json'), JSON.stringify(jobs, null, 2));
   for (const a of report.alerts) console.log(`::warning title=Source returned nothing::${a.source} ${a.note}`);
 }
 fs.writeFileSync(path.join(DATA, 'ingest-report.json'), JSON.stringify(report, null, 2));
+fs.writeFileSync(path.join(DATA, 'ingest-drops.json'), JSON.stringify({ runAt: report.runAt, drops }, null, 0));
 console.log(JSON.stringify(report, null, 2));
