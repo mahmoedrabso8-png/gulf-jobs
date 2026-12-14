@@ -32,7 +32,36 @@
 <link rel="stylesheet" href="../styles.css" />
 <script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});window.maelumatiiAnalyticsGrant=function(){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R';document.head.appendChild(g);};</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});window.maelumatiiAnalyticsGrant=function(){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R';document.head.appendChild(g);};
+(function(){
+var K='maelumatii-consent';
+var L=((document.documentElement.lang||'ar')+'').slice(0,2).toLowerCase();
+var T={
+ar:{t:'نستخدم Google Analytics لنعرف أي الصفحات تفيد القارئ أكثر. لا يُرسل أي شيء قبل موافقتك.',y:'موافق',n:'لا أوافق'},
+en:{t:'We use Google Analytics to see which pages readers use. Nothing is sent before you agree.',y:'Agree',n:'No thanks'},
+de:{t:'Wir nutzen Google Analytics, um zu sehen, welche Seiten gelesen werden. Vor Ihrer Zustimmung wird nichts gesendet.',y:'Zustimmen',n:'Ablehnen'},
+es:{t:'Usamos Google Analytics para ver qué páginas se leen. No se envía nada hasta que aceptes.',y:'Aceptar',n:'Rechazar'}
+};
+var s=T[L]||T.en;
+var stored=null;try{stored=localStorage.getItem(K)}catch(e){}
+if(stored==='granted'){if(typeof window.maelumatiiAnalyticsGrant==='function')window.maelumatiiAnalyticsGrant();return}
+if(stored)return;
+function show(){
+var d=document.createElement('div');
+d.setAttribute('role','dialog');d.setAttribute('aria-label',s.t);
+d.setAttribute('dir',(L==='ar'||L==='ur')?'rtl':'ltr');
+d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#161616;color:#fff;font:14px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -2px 12px rgba(0,0,0,.28)';
+var p=document.createElement('span');p.style.cssText='max-width:640px';p.textContent=s.t;
+var bs='min-width:104px;padding:8px 16px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;cursor:pointer';
+var b1=document.createElement('button');b1.type='button';b1.style.cssText=bs;b1.textContent=s.y;
+var b2=document.createElement('button');b2.type='button';b2.style.cssText=bs;b2.textContent=s.n;
+b1.onclick=function(){try{localStorage.setItem(K,'granted')}catch(e){}d.remove();if(typeof window.maelumatiiAnalyticsGrant==='function')window.maelumatiiAnalyticsGrant();};
+b2.onclick=function(){try{localStorage.setItem(K,'denied')}catch(e){}d.remove();};
+d.appendChild(p);d.appendChild(b1);d.appendChild(b2);
+document.body.appendChild(d);
+}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();</script>
 </head>
 <body>
 
@@ -87,11 +116,11 @@
     
     
     
-    <div class="jobs-grid" style="margin-top:20px"><article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" manager - mep ops manager - city 204 - aa7 qiddiya investment company الرياض qiddiya investment company is seeking a manager – mep operations to oversee the safe, reliable and cost-effective operation of mechanical, electrical and plumbing systems across assigned assets within qiddiya city. هندسة">
+    <div class="jobs-grid" style="margin-top:20px"><article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدير - مدير عمليات mep - المدينة 204 - aa7 manager - mep ops manager - city 204 - aa7 qiddiya investment company الرياض qiddiya investment company is seeking a manager – mep operations to oversee the safe, reliable and cost-effective operation of mechanical, electrical and plumbing systems across assigned assets within qiddiya city. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-e528875eac">Manager - MEP Ops Manager - City 204 - AA7</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-e528875eac">مدير - مدير عمليات MEP - المدينة 204 - AA7</a></h3><p class="job-card__orig" dir="auto">Manager - MEP Ops Manager - City 204 - AA7</p>
       </div>
       
     </div>
@@ -107,14 +136,14 @@
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 29 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-e528875eac" data-save-title="Manager - MEP Ops Manager - City 204 - AA7" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-e528875eac" data-save-title="مدير - مدير عمليات MEP - المدينة 204 - AA7" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" manager - procurement - city292- da3 qiddiya investment company  embedded within the city operations finance &amp; control team, the procurement manager will support the directors in delivering procurement across city assets. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير المشتريات - المدينة292- da3 manager - procurement - city292- da3 qiddiya investment company  embedded within the city operations finance &amp; control team, the procurement manager will support the directors in delivering procurement across city assets. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-4a2e066917">Manager - Procurement - City292- DA3</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-4a2e066917">مدير المشتريات - المدينة292- DA3</a></h3><p class="job-card__orig" dir="auto">Manager - Procurement - City292- DA3</p>
       </div>
       
     </div>
@@ -130,14 +159,14 @@
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 29 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-4a2e066917" data-save-title="Manager - Procurement - City292- DA3" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-4a2e066917" data-save-title="مدير المشتريات - المدينة292- DA3" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" manager - roads maintenance - ag6 qiddiya investment company الرياض qiddiya investment company is seeking a manager of roads maintenance to manage the inspection, maintenance and operational safety of qiddiya city’s assigned road network and associated assets. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدير صيانة الطرق - ag6 manager - roads maintenance - ag6 qiddiya investment company الرياض qiddiya investment company is seeking a manager of roads maintenance to manage the inspection, maintenance and operational safety of qiddiya city’s assigned road network and associated assets. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-17a41c299e">Manager - Roads Maintenance - AG6</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-17a41c299e">مدير صيانة الطرق - AG6</a></h3><p class="job-card__orig" dir="auto">Manager - Roads Maintenance - AG6</p>
       </div>
       
     </div>
@@ -153,14 +182,14 @@
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 29 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-17a41c299e" data-save-title="Manager - Roads Maintenance - AG6" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-17a41c299e" data-save-title="مدير صيانة الطرق - AG6" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" manager - tunnels and geotechnical - ag6 qiddiya investment company الرياض qiddiya investment company is seeking a manager – tunnels and geotechnical to lead technical and geotechnical assurance across operational roads and mobility infrastructure. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدير الأنفاق والجيوتقنية - ag6 manager - tunnels and geotechnical - ag6 qiddiya investment company الرياض qiddiya investment company is seeking a manager – tunnels and geotechnical to lead technical and geotechnical assurance across operational roads and mobility infrastructure. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-1e76ce8356">Manager - Tunnels and Geotechnical - AG6</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-1e76ce8356">مدير الأنفاق والجيوتقنية - AG6</a></h3><p class="job-card__orig" dir="auto">Manager - Tunnels and Geotechnical - AG6</p>
       </div>
       
     </div>
@@ -176,7 +205,7 @@
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 29 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-1e76ce8356" data-save-title="Manager - Tunnels and Geotechnical - AG6" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-1e76ce8356" data-save-title="مدير الأنفاق والجيوتقنية - AG6" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" senior director - asset operations and soft services su7 qiddiya investment company الرياض shape the strategy and operating model for integrated asset operations and soft services across qiddiya’s city operations properties and public realm. لوجستيات وسلاسل إمداد">

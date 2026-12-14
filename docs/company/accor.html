@@ -32,7 +32,36 @@
 <link rel="stylesheet" href="../styles.css" />
 <script>try{if(localStorage.getItem('gj-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1982414703735990" crossorigin="anonymous"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});window.maelumatiiAnalyticsGrant=function(){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R';document.head.appendChild(g);};</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('set',{page_location:location.origin+location.pathname});gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});window.maelumatiiAnalyticsGrant=function(){gtag('consent','update',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'});gtag('js',new Date());gtag('config','G-Q7K73K3F6R',{page_location:location.origin+location.pathname});var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-Q7K73K3F6R';document.head.appendChild(g);};
+(function(){
+var K='maelumatii-consent';
+var L=((document.documentElement.lang||'ar')+'').slice(0,2).toLowerCase();
+var T={
+ar:{t:'نستخدم Google Analytics لنعرف أي الصفحات تفيد القارئ أكثر. لا يُرسل أي شيء قبل موافقتك.',y:'موافق',n:'لا أوافق'},
+en:{t:'We use Google Analytics to see which pages readers use. Nothing is sent before you agree.',y:'Agree',n:'No thanks'},
+de:{t:'Wir nutzen Google Analytics, um zu sehen, welche Seiten gelesen werden. Vor Ihrer Zustimmung wird nichts gesendet.',y:'Zustimmen',n:'Ablehnen'},
+es:{t:'Usamos Google Analytics para ver qué páginas se leen. No se envía nada hasta que aceptes.',y:'Aceptar',n:'Rechazar'}
+};
+var s=T[L]||T.en;
+var stored=null;try{stored=localStorage.getItem(K)}catch(e){}
+if(stored==='granted'){if(typeof window.maelumatiiAnalyticsGrant==='function')window.maelumatiiAnalyticsGrant();return}
+if(stored)return;
+function show(){
+var d=document.createElement('div');
+d.setAttribute('role','dialog');d.setAttribute('aria-label',s.t);
+d.setAttribute('dir',(L==='ar'||L==='ur')?'rtl':'ltr');
+d.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:2147483000;background:#161616;color:#fff;font:14px/1.5 system-ui,-apple-system,Segoe UI,Tahoma,Arial,sans-serif;padding:12px 16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;box-shadow:0 -2px 12px rgba(0,0,0,.28)';
+var p=document.createElement('span');p.style.cssText='max-width:640px';p.textContent=s.t;
+var bs='min-width:104px;padding:8px 16px;border-radius:8px;border:1px solid #fff;background:transparent;color:#fff;font:inherit;cursor:pointer';
+var b1=document.createElement('button');b1.type='button';b1.style.cssText=bs;b1.textContent=s.y;
+var b2=document.createElement('button');b2.type='button';b2.style.cssText=bs;b2.textContent=s.n;
+b1.onclick=function(){try{localStorage.setItem(K,'granted')}catch(e){}d.remove();if(typeof window.maelumatiiAnalyticsGrant==='function')window.maelumatiiAnalyticsGrant();};
+b2.onclick=function(){try{localStorage.setItem(K,'denied')}catch(e){}d.remove();};
+d.appendChild(p);d.appendChild(b1);d.appendChild(b2);
+document.body.appendChild(d);
+}
+if(document.body)show();else document.addEventListener('DOMContentLoaded',show);
+})();</script>
 </head>
 <body>
 
@@ -78,7 +107,7 @@
     <div class="panel google-anno-skip" style="margin-top:20px"><p>الوظائف المعلنة حاليًا لدى Accor في المدينة المنورة، الرياض، الدوحة، المنامة، كما وردت في صفحة التوظيف الرسمية للشركة. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.</p>
       <p><b>أكثر الشركات إعلانًا:</b> Accor (577)</p>
     </div>
-    <div class="panel market-box"><h2>نظرة على السوق من إعلاناتنا (حتى 14 ديسمبر 2026)</h2><ul><li>أكثر المدن إعلانًا: دبي (169)، الدوحة (82)، رأس الخيمة (71)، الرياض (37).</li><li>1 من 577 إعلانًا (0٪) يذكر العمل عن بعد.</li><li>100٪ من الإعلانات مكتوبة بالإنجليزية، فاحرص على سيرة ذاتية إنجليزية محدثة. 38 إعلانًا منها يذكر إتقان العربية.</li><li>ذكر 203 إعلانًا عدد سنوات الخبرة المطلوبة، والرقم المتوسط بينها 3 سنوات.</li><li>أكثر الأدوات والشهادات ذكرًا في نصوص الإعلانات: Excel (70)، CRM (31)، ERP (5)، SEO (5).</li><li>معظم الإعلانات لا تذكر الراتب، لذلك لا نعرض متوسطات رواتب لا يسندها مصدر.</li></ul><p class="muted-note">الأرقام محسوبة من الإعلانات المعروضة عندنا الآن فقط وتتغير كل ساعة. ليست إحصاءات رسمية للسوق.</p></div>
+    <div class="panel market-box"><h2>نظرة على السوق من إعلاناتنا (حتى 14 ديسمبر 2026)</h2><ul><li>أكثر المدن إعلانًا: دبي (169)، الدوحة (82)، رأس الخيمة (71)، الرياض (37).</li><li>1 من 577 إعلانًا (0٪) يذكر العمل عن بعد.</li><li>100٪ من الإعلانات مكتوبة بالإنجليزية، فاحرص على سيرة ذاتية إنجليزية محدثة. 38 إعلانًا منها يذكر إتقان العربية.</li><li>ذكر 204 إعلانًا عدد سنوات الخبرة المطلوبة، والرقم المتوسط بينها 3 سنوات.</li><li>أكثر الأدوات والشهادات ذكرًا في نصوص الإعلانات: Excel (70)، CRM (31)، ERP (5)، SEO (5).</li><li>معظم الإعلانات لا تذكر الراتب، لذلك لا نعرض متوسطات رواتب لا يسندها مصدر.</li></ul><p class="muted-note">الأرقام محسوبة من الإعلانات المعروضة عندنا الآن فقط وتتغير كل ساعة. ليست إحصاءات رسمية للسوق.</p></div>
     <div class="panel more-links"><h2>نظرة سريعة على الوظائف المعروضة</h2><div><h3>المجالات</h3><p class="hub-links"><a href="../category/hospitality">ضيافة وفنادق (387)</a> · <a href="../category/engineering">هندسة (39)</a> · <a href="../category/sales">مبيعات (38)</a> · <a href="../category/other">تخصصات أخرى (26)</a> · <a href="../category/beauty">تجميل وعناية (24)</a> · <a href="../category/logistics">لوجستيات وسلاسل إمداد (15)</a> · <a href="../category/finance">محاسبة ومالية (14)</a> · <a href="../category/marketing">تسويق (11)</a></p></div><div><h3>المدن</h3><p class="hub-links"><a href="../city/dubai">دبي (169)</a> · <a href="../city/doha">الدوحة (82)</a> · <a href="../city/ras-al-khaimah">رأس الخيمة (71)</a> · <a href="../city/riyadh">الرياض (37)</a> · <a href="../city/abu-dhabi">أبوظبي (35)</a> · <a href="../city/manama">المنامة (19)</a> · <a href="../city/makkah">مكة المكرمة (19)</a> · <a href="../city/ajman">عجمان (14)</a></p></div><div><h3>مستوى الوظائف حسب العناوين</h3><p>125 وظيفة بمسمى إشرافي أو أول من 577، و6 للمبتدئين أو الخريجين أو المتدربين. التصنيف من عناوين الإعلانات فقط.</p></div></div><div class="panel google-anno-skip"><h2>شركات أخرى توظّف في الإمارات</h2><p class="hub-links"><a href="../company/accor-corpo">وظائف Accor Corpo</a> · <a href="../company/ahsproperties">وظائف Ahsproperties</a> · <a href="../company/airwallex">وظائف Airwallex</a> · <a href="../company/ajax">وظائف Ajax</a> · <a href="../company/al-jomaih-energy-and-water">وظائف Al Jomaih Energy and Water</a> · <a href="../company/alcazar-energy">وظائف Alcazar Energy</a> · <a href="../company/aldar">وظائف Aldar</a> · <a href="../company/aleph">وظائف Aleph</a></p></div>
     
     
