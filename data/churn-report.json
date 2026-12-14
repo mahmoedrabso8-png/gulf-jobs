@@ -58,6 +58,15 @@
    "prev_published": 4275,
    "dropped": 0,
    "by_stage": {}
+  },
+  {
+   "at": "2026-12-14T20:08:32.806Z",
+   "published": 4276,
+   "prev_published": 4286,
+   "dropped": 15,
+   "by_stage": {
+    "not-returned-by-source": 15
+   }
   }
  ]
 }
