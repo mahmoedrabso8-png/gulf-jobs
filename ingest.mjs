@@ -353,7 +353,16 @@ const adapters = {
     const t0 = Date.now();
     const meta = { totalFound: 0, gulfFound: 0, pages: 0, details: 0, http429: 0, httpErr: 0, truncated: false };
     const byId = new Map();
-    const add = (rows) => { for (const j of rows || []) if (j && j.id && !byId.has(j.id)) byId.set(j.id, j); };
+    // 14 ديسمبر: نسجّل موقع كل إعلان في الاستعلام الذي جاء منه (الدولة والترتيب)،
+    // ليصير ممكنًا اختبار ما إذا كانت الإعلانات المختفية تتركّز في آخر القائمة أم لا. تغيير في التقرير فقط.
+    const rankMap = new Map();
+    const add = (rows, cc = '', base = 0) => {
+      let i = 0;
+      for (const j of rows || []) {
+        i++;
+        if (j && j.id && !byId.has(j.id)) { byId.set(j.id, j); rankMap.set(j.id, [cc || 'global', base + i]); }
+      }
+    };
     const outOfTime = () => Date.now() - t0 > BUDGET_S * 1000;
     const page = async (qs) => {
       const ctrl = new AbortController();
@@ -384,6 +393,7 @@ const adapters = {
           try {
             const d = await page(`${qs}&offset=${o}`);
             meta.pages++;
+            add(d.content, (qs.match(/country=([a-z]{2})/) || [, ''])[1], o);
             out.push(...(d.content || []));
           } catch (e) {
             if (meta.httpErr >= 5) { meta.truncated = true; return; }
@@ -409,20 +419,20 @@ const adapters = {
           try {
             const r = await page(`limit=100&offset=0&country=${cc}`);
             meta.pages++;
-            add(r.content);
+            add(r.content, cc, 0);
             meta.gulfFound += r.totalFound || (r.content || []).length;
             return [cc, r.totalFound || 0];
           } catch (e) {
             return [cc, 0];
           }
         }));
-        const rests = await Promise.all(firsts.map(([cc, total]) => (total > 100 ? restOf(`limit=100&country=${cc}`, total) : [])));
-        for (const r of rests) add(r);
+        await Promise.all(firsts.map(([cc, total]) => (total > 100 ? restOf(`limit=100&country=${cc}`, total) : [])));
       }
     } catch (e) {
       meta.httpErr++;
     }
 
+    meta.ranks = Object.fromEntries(rankMap);
     const gulfName = (cc) => (GULF_CC.find(([c]) => c === cc) || [])[1] || '';
     const rows = [];
     for (const j of byId.values()) {
