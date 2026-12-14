@@ -1,14 +1,14 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T07:59:59.405Z",
+  "generated_at": "2026-12-14T08:16:58.592Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 109,
+  "total_new": 87,
   "counts_by_country": {
     "الإمارات": 25,
-    "السعودية": 57,
+    "السعودية": 47,
     "قطر": 8,
-    "عن بعد": 14,
+    "عن بعد": 2,
     "البحرين": 5
   },
   "arabic_count": 8,
@@ -218,20 +218,20 @@
     },
     {
       "fresh": true,
-      "title": "Country Manager, Bahrain",
+      "title": "Sr. Manager Special Projects & Performance",
       "title_ar": "",
-      "title_en": "Country Manager, Bahrain",
-      "link": "https://jobs.maelumatii.com/jobs/ashby-quartermaster-d71a24bf-d783-4ca0-9bd8-d707f9364374.html",
+      "title_en": "Sr. Manager Special Projects & Performance",
+      "link": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000166886889.html",
       "country_slug": "bahrain",
-      "company": "quartermaster",
+      "company": "DeliveryHero",
       "country": "bahrain",
       "country_ar": "البحرين",
       "countryCode": "BH",
-      "city": "Bahrain",
+      "city": "Manama, Bahrain",
       "lang": "en",
-      "posted": "2026-12-13",
-      "url": "https://jobs.maelumatii.com/jobs/ashby-quartermaster-d71a24bf-d783-4ca0-9bd8-d707f9364374.html",
-      "original_url": "https://jobs.ashbyhq.com/quartermaster/d71a24bf-d783-4ca0-9bd8-d707f9364374/application"
+      "posted": "2026-12-14",
+      "url": "https://jobs.maelumatii.com/jobs/sr-deliveryhero-744000166886889.html",
+      "original_url": "https://jobs.smartrecruiters.com/DeliveryHero/744000166886889"
     },
     {
       "fresh": true,
@@ -255,7 +255,7 @@
       "title": "Autonomous Maintenance Team Lead",
       "title_ar": "",
       "title_en": "Autonomous Maintenance Team Lead",
-      "link": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299489007.html",
+      "link": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299477007.html",
       "country_slug": "saudi",
       "company": "Lucid Motors",
       "country": "saudi",
@@ -264,8 +264,8 @@
       "city": "Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-14",
-      "url": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299489007.html",
-      "original_url": "https://lucidmotors.com/careers/search/5299489007?gh_jid=5299489007"
+      "url": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299477007.html",
+      "original_url": "https://lucidmotors.com/careers/search/5299477007?gh_jid=5299477007"
     },
     {
       "fresh": true,
@@ -301,20 +301,20 @@
     },
     {
       "fresh": true,
-      "title": "Moroccan Bath Associate (Hammam Therapist)",
+      "title": "Country Manager, Bahrain",
       "title_ar": "",
-      "title_en": "Moroccan Bath Associate (Hammam Therapist)",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166820599.html",
+      "title_en": "Country Manager, Bahrain",
+      "link": "https://jobs.maelumatii.com/jobs/ashby-quartermaster-d71a24bf-d783-4ca0-9bd8-d707f9364374.html",
       "country_slug": "bahrain",
-      "company": "AccorHotel",
+      "company": "quartermaster",
       "country": "bahrain",
       "country_ar": "البحرين",
       "countryCode": "BH",
-      "city": "Manama, Bahrain",
+      "city": "Bahrain",
       "lang": "en",
       "posted": "2026-12-13",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000166820599.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000166820599"
+      "url": "https://jobs.maelumatii.com/jobs/ashby-quartermaster-d71a24bf-d783-4ca0-9bd8-d707f9364374.html",
+      "original_url": "https://jobs.ashbyhq.com/quartermaster/d71a24bf-d783-4ca0-9bd8-d707f9364374/application"
     },
     {
       "fresh": true,
