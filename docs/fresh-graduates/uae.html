@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -1003,11 +1003,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-7e54605c81" data-save-title="طاهٍ مبتدئ أول - المطبخ الساخن" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" intern - housekeeping rotana hotels أبوظبي the internship period will span at least 3 months and can extend up to 6 months/ and our training programs are comprehensive and designed to address the development requirements of our trainees. ضيافة وفنادق">
+<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="متدرب - التدبير الفندقي intern - housekeeping rotana hotels أبوظبي the internship period will span at least 3 months and can extend up to 6 months/ and our training programs are comprehensive and designed to address the development requirements of our trainees. ضيافة وفنادق">
     <div class="job-card__head">
       <div class="avatar" style="--h:338" aria-hidden="true">RH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-13292b2e7f">Intern - Housekeeping</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-13292b2e7f">متدرب - التدبير الفندقي</a></h3><p class="job-card__orig" dir="auto">Intern - Housekeeping</p>
       </div>
       
     </div>
@@ -1023,14 +1023,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-13292b2e7f" data-save-title="Intern - Housekeeping" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-13292b2e7f" data-save-title="متدرب - التدبير الفندقي" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" internship - food &amp; beverage - november 2026 rotana hotels الفجيرة تفاصيل الوظيفة على صفحة الإعلان الأصلي. ضيافة وفنادق">
+<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="تدريب - المأكولات والمشروبات - نوفمبر 2026 internship - food &amp; beverage - november 2026 rotana hotels الفجيرة تفاصيل الوظيفة على صفحة الإعلان الأصلي. ضيافة وفنادق">
     <div class="job-card__head">
       <div class="avatar" style="--h:338" aria-hidden="true">RH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-f36bb510d3">Internship - Food &amp; Beverage - November 2026</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-f36bb510d3">تدريب - المأكولات والمشروبات - نوفمبر 2026</a></h3><p class="job-card__orig" dir="auto">Internship - Food &amp; Beverage - November 2026</p>
       </div>
       
     </div>
@@ -1046,7 +1046,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-f36bb510d3" data-save-title="Internship - Food &amp; Beverage - November 2026" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-f36bb510d3" data-save-title="تدريب - المأكولات والمشروبات - نوفمبر 2026" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="تدريب - التدبير الفندقي - نوفمبر 2026 internship - housekeeping - november 2026 rotana hotels دبي as a housekeeping attendant you are responsible for the cleanliness of guest rooms and public areas as instructed by supervisors while adhering to hotel policies and procedures. ضيافة وفنادق">
@@ -1072,11 +1072,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-61c0abf3be" data-save-title="تدريب - التدبير الفندقي - نوفمبر 2026" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" pre graduate engineer (uae national)- electrical or mechanical egis group دبي the pre-graduate engineer (uae national) supports the delivery of electrical or mechanical building services design on major gcc developments, from concept to construction support. هندسة">
+<article class="job-card" data-country="الإمارات" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس قبل التخرج (uae national)- كهرباء أو ميكانيكا pre graduate engineer (uae national)- electrical or mechanical egis group دبي the pre-graduate engineer (uae national) supports the delivery of electrical or mechanical building services design on major gcc developments, from concept to construction support. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:19" aria-hidden="true">EG</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000160796710">Pre Graduate Engineer (UAE National)- Electrical or Mechanical</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000160796710">مهندس قبل التخرج (UAE National)- كهرباء أو ميكانيكا</a></h3><p class="job-card__orig" dir="auto">Pre Graduate Engineer (UAE National)- Electrical or Mechanical</p>
       </div>
       
     </div>
@@ -1092,14 +1092,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000160796710" data-save-title="Pre Graduate Engineer (UAE National)- Electrical or Mechanical" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000160796710" data-save-title="مهندس قبل التخرج (UAE National)- كهرباء أو ميكانيكا" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="beauty" data-type="دوام كامل" data-lang="en" data-text=" onboarding intern, beauty &amp; wellness qlub دبي as our beauty onboarding intern, you’ll help turn a signed partner into a live, high-performing one. تجميل وعناية">
+<article class="job-card" data-country="الإمارات" data-cat="beauty" data-type="دوام كامل" data-lang="en" data-text="متدرب في تهيئة الموظفين الجدد، الجمال والعافية onboarding intern, beauty &amp; wellness qlub دبي as our beauty onboarding intern, you’ll help turn a signed partner into a live, high-performing one. تجميل وعناية">
     <div class="job-card__head">
       <div class="avatar" style="--h:224" aria-hidden="true">Q</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/ashby-qlub-9f5d1bad-b9c2-4bc3-bfaa-3130ac1f51dc">Onboarding Intern, Beauty &amp; Wellness</a></h3>
+        <h3><a dir="auto" href="../jobs/ashby-qlub-9f5d1bad-b9c2-4bc3-bfaa-3130ac1f51dc">متدرب في تهيئة الموظفين الجدد، الجمال والعافية</a></h3><p class="job-card__orig" dir="auto">Onboarding Intern, Beauty &amp; Wellness</p>
       </div>
       
     </div>
@@ -1115,7 +1115,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="ashby-qlub-9f5d1bad-b9c2-4bc3-bfaa-3130ac1f51dc" data-save-title="Onboarding Intern, Beauty &amp; Wellness" data-save-co="Qlub">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="ashby-qlub-9f5d1bad-b9c2-4bc3-bfaa-3130ac1f51dc" data-save-title="متدرب في تهيئة الموظفين الجدد، الجمال والعافية" data-save-co="Qlub">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="طاهٍ مبتدئ أول - المطبخ الساخن commis i - hot kitchen rotana hotels أبوظبي تفاصيل الوظيفة على صفحة الإعلان الأصلي. ضيافة وفنادق">

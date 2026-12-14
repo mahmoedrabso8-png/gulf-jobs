@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -543,11 +543,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-pavago-b3a6fcebbe" data-save-title="محرر فيديو" data-save-co="Pavago">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="عن بعد" data-lang="en" data-text=" real estate operations coordinator pavago دبي real estate operations coordinator (property management, leasing &amp; tenant coordination) – remote | u.s. hours. مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="عن بعد" data-lang="en" data-text="منسق عمليات عقارية real estate operations coordinator pavago دبي real estate operations coordinator (property management, leasing &amp; tenant coordination) – remote | u.s. hours. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:36" aria-hidden="true">P</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-pavago-eee3000e04">Real Estate Operations Coordinator</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-pavago-eee3000e04">منسق عمليات عقارية</a></h3><p class="job-card__orig" dir="auto">Real Estate Operations Coordinator</p>
       </div>
       
     </div>
@@ -563,7 +563,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-pavago-eee3000e04" data-save-title="Real Estate Operations Coordinator" data-save-co="Pavago">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-pavago-eee3000e04" data-save-title="منسق عمليات عقارية" data-save-co="Pavago">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="other" data-type="عن بعد" data-lang="en" data-text=" cold email outreach specialist pavago دبي cold email outreach specialist (outbound email &amp; lead generation) – remote. تخصصات أخرى">

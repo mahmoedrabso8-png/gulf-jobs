@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -727,11 +727,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-7bb094354a" data-save-title="مدير مساعد تنفيذي" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" construction manager ( saudi national ) hanmiglobal saudi مكة المكرمة the construction manager will oversee all construction activities across the project, ensuring timely, safe, and high-quality delivery of major building and infrastructure works. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدير إنشاءات (مواطن سعودي) construction manager ( saudi national ) hanmiglobal saudi مكة المكرمة the construction manager will oversee all construction activities across the project, ensuring timely, safe, and high-quality delivery of major building and infrastructure works. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:0" aria-hidden="true">HS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-63d048e389">Construction Manager ( Saudi National )</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-63d048e389">مدير إنشاءات (مواطن سعودي)</a></h3><p class="job-card__orig" dir="auto">Construction Manager ( Saudi National )</p>
       </div>
       
     </div>
@@ -747,7 +747,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-63d048e389" data-save-title="Construction Manager ( Saudi National )" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-63d048e389" data-save-title="مدير إنشاءات (مواطن سعودي)" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="مشرف التدبير الفندقي housekeeping supervisor rotana hotels مكة المكرمة · prepare and delegate daily tasks to housekeeping attendants and provide houskeeping attendants with necessary resources such as keys and supplies to ensure efficient service on the floors. ضيافة وفنادق">
@@ -773,11 +773,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-5eb500aa8a" data-save-title="مشرف التدبير الفندقي" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" general cashier accor مكة المكرمة swissôtel al maqam is swissôtel’s second hotel to open in saudi arabia. the hotel offers 1623 elegant rooms and suites with modern design, complementing the values of today’s arab culture. ضيافة وفنادق">
+<article class="job-card" data-country="السعودية" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="أمين صندوق عام general cashier accor مكة المكرمة swissôtel al maqam is swissôtel’s second hotel to open in saudi arabia. the hotel offers 1623 elegant rooms and suites with modern design, complementing the values of today’s arab culture. ضيافة وفنادق">
     <div class="job-card__head">
       <div class="avatar" style="--h:188" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-accorhotel-744000160822842">General Cashier</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-accorhotel-744000160822842">أمين صندوق عام</a></h3><p class="job-card__orig" dir="auto">General Cashier</p>
       </div>
       
     </div>
@@ -793,14 +793,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-accorhotel-744000160822842" data-save-title="General Cashier" data-save-co="Accor">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-accorhotel-744000160822842" data-save-title="أمين صندوق عام" data-save-co="Accor">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" chief loss prevention officer rotana hotels مكة المكرمة as a chief loss prevention officer you are responsible to protect and safeguard all hotel guests, employees, their belongings and all hotel assets. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="رئيس قسم منع الخسائر chief loss prevention officer rotana hotels مكة المكرمة as a chief loss prevention officer you are responsible to protect and safeguard all hotel guests, employees, their belongings and all hotel assets. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:338" aria-hidden="true">RH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-e0668b39c4">Chief Loss Prevention Officer</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-e0668b39c4">رئيس قسم منع الخسائر</a></h3><p class="job-card__orig" dir="auto">Chief Loss Prevention Officer</p>
       </div>
       
     </div>
@@ -816,7 +816,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-e0668b39c4" data-save-title="Chief Loss Prevention Officer" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-e0668b39c4" data-save-title="رئيس قسم منع الخسائر" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="سكرتير تنفيذي executive secretary rotana hotels مكة المكرمة as an executive secretary you are responsible to provide a full range of executive secretarial and administrative support activities for the general manager, inclusive of highly confidential and sensitive matters to ensure smooth operation of the executive office. إداري وسكرتارية">

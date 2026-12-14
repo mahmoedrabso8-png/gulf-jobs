@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -152,11 +152,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     
     
     
-    <div class="jobs-grid" style="margin-top:20px"><article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" business development manager electro voice &amp; dynacord keenfinity الرياض we are seeking a highly skilled and detail-oriented business development manager to to join our inspiring audio business and drive business growth by identifying new business opportunities, developing strategic partnerships, expanding customer relationships, and achieving revenue targets. مبيعات">
+    <div class="jobs-grid" style="margin-top:20px"><article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير تطوير الأعمال electro voice &amp; dynacord business development manager electro voice &amp; dynacord keenfinity الرياض we are seeking a highly skilled and detail-oriented business development manager to to join our inspiring audio business and drive business growth by identifying new business opportunities, developing strategic partnerships, expanding customer relationships, and achieving revenue targets. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:206" aria-hidden="true">K</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-keenfinity-744000161055575">Business Development Manager Electro Voice &amp; Dynacord</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-keenfinity-744000161055575">مدير تطوير الأعمال Electro Voice &amp; Dynacord</a></h3><p class="job-card__orig" dir="auto">Business Development Manager Electro Voice &amp; Dynacord</p>
       </div>
       
     </div>
@@ -172,14 +172,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-keenfinity-744000161055575" data-save-title="Business Development Manager Electro Voice &amp; Dynacord" data-save-co="Keenfinity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-keenfinity-744000161055575" data-save-title="مدير تطوير الأعمال Electro Voice &amp; Dynacord" data-save-co="Keenfinity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" field sales representative foodics الرياض foodics is the leading restaurant management platform in the region, built around a pos core with modules and api integrations that run restaurants and cafes end to end. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مندوب مبيعات ميداني field sales representative foodics الرياض foodics is the leading restaurant management platform in the region, built around a pos core with modules and api integrations that run restaurants and cafes end to end. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:171" aria-hidden="true">F</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-foodics-d84b028e41">Field Sales Representative</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-foodics-d84b028e41">مندوب مبيعات ميداني</a></h3><p class="job-card__orig" dir="auto">Field Sales Representative</p>
       </div>
       
     </div>
@@ -195,14 +195,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-d84b028e41" data-save-title="Field Sales Representative" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-d84b028e41" data-save-title="مندوب مبيعات ميداني" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" investment and business development director- saudi national egis group الرياض as the investment and business development director, you will spearhead the company's efforts in identifying and capitalizing on investment opportunities for sustainable urban development projects. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير الاستثمار وتطوير الأعمال- سعودي investment and business development director- saudi national egis group الرياض as the investment and business development director, you will spearhead the company's efforts in identifying and capitalizing on investment opportunities for sustainable urban development projects. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:19" aria-hidden="true">EG</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000161074459">Investment and Business Development Director- Saudi National</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000161074459">مدير الاستثمار وتطوير الأعمال- سعودي</a></h3><p class="job-card__orig" dir="auto">Investment and Business Development Director- Saudi National</p>
       </div>
       
     </div>
@@ -218,7 +218,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000161074459" data-save-title="Investment and Business Development Director- Saudi National" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000161074459" data-save-title="مدير الاستثمار وتطوير الأعمال- سعودي" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مسؤول مبيعات sales executive careem دبي as a sales executive at careem, you will be driving day-to-day operations, strategic growth, and partner satisfaction. مبيعات">
@@ -244,11 +244,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-careem-8873980002" data-save-title="مسؤول مبيعات" data-save-co="Careem">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" sales operations specialist lamdax الرياض lamdax builds scalable digital solutions and software that help organizations streamline business processes and turn data into actionable insights. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="أخصائي عمليات المبيعات sales operations specialist lamdax الرياض lamdax builds scalable digital solutions and software that help organizations streamline business processes and turn data into actionable insights. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:59" aria-hidden="true">L</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-lamdax-166c3a7bc5">Sales Operations Specialist</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-lamdax-166c3a7bc5">أخصائي عمليات المبيعات</a></h3><p class="job-card__orig" dir="auto">Sales Operations Specialist</p>
       </div>
       
     </div>
@@ -264,14 +264,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-lamdax-166c3a7bc5" data-save-title="Sales Operations Specialist" data-save-co="Lamdax">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-lamdax-166c3a7bc5" data-save-title="أخصائي عمليات المبيعات" data-save-co="Lamdax">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" senior engineer - business development jensen hughes  the senior engineer - business development will report to the al khobar team leader. this is a technical, client-facing engineering role. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مهندس أول - تطوير الأعمال senior engineer - business development jensen hughes  the senior engineer - business development will report to the al khobar team leader. this is a technical, client-facing engineering role. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:355" aria-hidden="true">JH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-jensenhughes-5476606008">Senior Engineer - Business Development</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-jensenhughes-5476606008">مهندس أول - تطوير الأعمال</a></h3><p class="job-card__orig" dir="auto">Senior Engineer - Business Development</p>
       </div>
       
     </div>
@@ -287,7 +287,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-jensenhughes-5476606008" data-save-title="Senior Engineer - Business Development" data-save-co="Jensen Hughes">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-jensenhughes-5476606008" data-save-title="مهندس أول - تطوير الأعمال" data-save-co="Jensen Hughes">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير حسابات - الشركات المتوسطة account manager - mid-market zaintech دبي تفاصيل الوظيفة على صفحة الإعلان الأصلي. مبيعات">
@@ -313,11 +313,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-zaintech-9edd436151" data-save-title="مدير حسابات - الشركات المتوسطة" data-save-co="ZainTECH">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" business development representative - dutch speaking sanacommerce دبي we’re looking for a business development representative (bdr) to be a core contributor to pipeline creation in the benefr region, combining ai-supported outreach with sharp market insight to open the right conversations with manufacturers and distributors. مبيعات">
+<article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مندوب تطوير أعمال - متحدث باللغة الهولندية business development representative - dutch speaking sanacommerce دبي we’re looking for a business development representative (bdr) to be a core contributor to pipeline creation in the benefr region, combining ai-supported outreach with sharp market insight to open the right conversations with manufacturers and distributors. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:180" aria-hidden="true">S</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-sanacommerce-744000160798049">Business Development Representative - Dutch speaking</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-sanacommerce-744000160798049">مندوب تطوير أعمال - متحدث باللغة الهولندية</a></h3><p class="job-card__orig" dir="auto">Business Development Representative - Dutch speaking</p>
       </div>
       
     </div>
@@ -333,14 +333,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-sanacommerce-744000160798049" data-save-title="Business Development Representative - Dutch speaking" data-save-co="Sanacommerce">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-sanacommerce-744000160798049" data-save-title="مندوب تطوير أعمال - متحدث باللغة الهولندية" data-save-co="Sanacommerce">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" product associate lucid motors  as a studio associate, you will be the first point of contact for guests, embodying lucid’s mission and values while delivering an exceptional, educational experience. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مساعد منتج product associate lucid motors  as a studio associate, you will be the first point of contact for guests, embodying lucid’s mission and values while delivering an exceptional, educational experience. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:33" aria-hidden="true">LM</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5268088007">Product Associate</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5268088007">مساعد منتج</a></h3><p class="job-card__orig" dir="auto">Product Associate</p>
       </div>
       
     </div>
@@ -356,7 +356,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5268088007" data-save-title="Product Associate" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5268088007" data-save-title="مساعد منتج" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مسؤول مبيعات sales executive rotana hotels دبي maintain a high level of exposure for the hotel through direct sales. مبيعات">
@@ -405,11 +405,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="rc-tgs-2820986" data-save-title="مسؤول مبيعات حسابات" data-save-co="Trans Perfect">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" customer success specialist (trainee) smarttechsa جدة the customer success specialist owns a portfolio of smart services clients from the moment the contract is signed through to renewal and expansion. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="أخصائي نجاح العملاء (متدرب) customer success specialist (trainee) smarttechsa جدة the customer success specialist owns a portfolio of smart services clients from the moment the contract is signed through to renewal and expansion. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:341" aria-hidden="true">S</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-smarttechsa-077fea5b54">Customer Success Specialist (Trainee)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-smarttechsa-077fea5b54">أخصائي نجاح العملاء (متدرب)</a></h3><p class="job-card__orig" dir="auto">Customer Success Specialist (Trainee)</p>
       </div>
       
     </div>
@@ -425,14 +425,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-smarttechsa-077fea5b54" data-save-title="Customer Success Specialist (Trainee)" data-save-co="Smarttechsa">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-smarttechsa-077fea5b54" data-save-title="أخصائي نجاح العملاء (متدرب)" data-save-co="Smarttechsa">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" sales development, representative masterworksco الرياض adree is seeking a motivated and results-driven sales development, representatives to join our dynamic sales team. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مندوب تطوير المبيعات sales development, representative masterworksco الرياض adree is seeking a motivated and results-driven sales development, representatives to join our dynamic sales team. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:316" aria-hidden="true">M</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-masterworksco-28090e63f9">Sales Development, Representative</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-masterworksco-28090e63f9">مندوب تطوير المبيعات</a></h3><p class="job-card__orig" dir="auto">Sales Development, Representative</p>
       </div>
       
     </div>
@@ -448,7 +448,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-masterworksco-28090e63f9" data-save-title="Sales Development, Representative" data-save-co="Masterworksco">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-masterworksco-28090e63f9" data-save-title="مندوب تطوير المبيعات" data-save-co="Masterworksco">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مسؤول مبيعات sales executive rotana hotels أبوظبي ensure that selling strategies are adhered to during negotiations and maximize up selling opportunities whenever possible. مبيعات">

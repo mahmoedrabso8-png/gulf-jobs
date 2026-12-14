@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -520,11 +520,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-9f35481f12" data-save-title="كهربائي" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" food &amp; beverage ambassador rotana hotels أبوظبي we are currently looking for dynamic/ and self motivated food beverage professionals who assist to organize and direct a team that develops top quality of food beverage products/ with prompt/ accurate and personalized service. ضيافة وفنادق">
+<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="سفير الأطعمة والمشروبات food &amp; beverage ambassador rotana hotels أبوظبي we are currently looking for dynamic/ and self motivated food beverage professionals who assist to organize and direct a team that develops top quality of food beverage products/ with prompt/ accurate and personalized service. ضيافة وفنادق">
     <div class="job-card__head">
       <div class="avatar" style="--h:338" aria-hidden="true">RH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-9b6bbd6e70">Food &amp; Beverage Ambassador</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-9b6bbd6e70">سفير الأطعمة والمشروبات</a></h3><p class="job-card__orig" dir="auto">Food &amp; Beverage Ambassador</p>
       </div>
       
     </div>
@@ -540,7 +540,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 38 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-9b6bbd6e70" data-save-title="Food &amp; Beverage Ambassador" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-9b6bbd6e70" data-save-title="سفير الأطعمة والمشروبات" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" food &amp; beverage artist rotana hotels أبوظبي we are currently seeking passionate and dynamic kitchen professionals who take pride in delivering extraordinary levels of guest service and providing creative solutions to our guests. ضيافة وفنادق">
@@ -612,11 +612,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-53d41a5172" data-save-title="Front Desk Agent - Emirati Talent" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" front desk agent - russian speaker rotana hotels الفجيرة as a front desk agent, you are responsible to provide professional and customer focused service to our guests/ ensuring their stay will become a memorable experience, and your role will include key responsibilities such. ضيافة وفنادق">
+<article class="job-card" data-country="الإمارات" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="موظف استقبال - متحدث باللغة الروسية front desk agent - russian speaker rotana hotels الفجيرة as a front desk agent, you are responsible to provide professional and customer focused service to our guests/ ensuring their stay will become a memorable experience, and your role will include key responsibilities such. ضيافة وفنادق">
     <div class="job-card__head">
       <div class="avatar" style="--h:338" aria-hidden="true">RH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-565e0ae93b">Front Desk Agent - Russian Speaker</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-rotana-hotels-565e0ae93b">موظف استقبال - متحدث باللغة الروسية</a></h3><p class="job-card__orig" dir="auto">Front Desk Agent - Russian Speaker</p>
       </div>
       
     </div>
@@ -632,7 +632,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 38 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-565e0ae93b" data-save-title="Front Desk Agent - Russian Speaker" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-565e0ae93b" data-save-title="موظف استقبال - متحدث باللغة الروسية" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="البحرين" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text=" head bartender/head bartendress rotana hotels المنامة we are currently looking for a dynamic, passionate, and self-motivated food &amp; beverage professional who is ready to take the next step in their hospitality career. ضيافة وفنادق">

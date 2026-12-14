@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -290,11 +290,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-accorhotel-744000161232655" data-save-title="موظف علاقات النزلاء - Fairmont The Red Sea (مواطن سعودي)" data-save-co="Accor">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" regional sales manager - cross border trading &amp; imported building material brkz الرياض we are seeking a strategic, results-driven regional sales manager – cross-border (x-border) to lead and scale our international sales operations for imported building materials with extended lead times. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير مبيعات إقليمي - التجارة عبر الحدود ومواد البناء المستوردة regional sales manager - cross border trading &amp; imported building material brkz الرياض we are seeking a strategic, results-driven regional sales manager – cross-border (x-border) to lead and scale our international sales operations for imported building materials with extended lead times. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:103" aria-hidden="true">B</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-brkz-5034690101">Regional Sales Manager - Cross Border Trading &amp; Imported Building Material</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-brkz-5034690101">مدير مبيعات إقليمي - التجارة عبر الحدود ومواد البناء المستوردة</a></h3><p class="job-card__orig" dir="auto">Regional Sales Manager - Cross Border Trading &amp; Imported Building Material</p>
       </div>
       
     </div>
@@ -310,7 +310,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-brkz-5034690101" data-save-title="Regional Sales Manager - Cross Border Trading &amp; Imported Building Material" data-save-co="BRKZ">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-brkz-5034690101" data-save-title="مدير مبيعات إقليمي - التجارة عبر الحدود ومواد البناء المستوردة" data-save-co="BRKZ">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير مبيعات sales manager matar al baqmi holding company الدمام the sales manager will be responsible for leading and managing sales operations for animal feed products, developing new business opportunities, strengthening customer relationships, and achieving sales and revenue targets. مبيعات">
@@ -336,11 +336,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-matar-al-baqmi-a645fc6a66" data-save-title="مدير مبيعات" data-save-co="Matar Al Baqmi Holding Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" sales representative matar al baqmi holding company الدمام we are looking for a sales executive with experience in the animal feed industry. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مندوب مبيعات sales representative matar al baqmi holding company الدمام we are looking for a sales executive with experience in the animal feed industry. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:328" aria-hidden="true">MA</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-matar-al-baqmi-3f9e60452e">Sales Representative</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-matar-al-baqmi-3f9e60452e">مندوب مبيعات</a></h3><p class="job-card__orig" dir="auto">Sales Representative</p>
       </div>
       
     </div>
@@ -356,14 +356,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-matar-al-baqmi-3f9e60452e" data-save-title="Sales Representative" data-save-co="Matar Al Baqmi Holding Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-matar-al-baqmi-3f9e60452e" data-save-title="مندوب مبيعات" data-save-co="Matar Al Baqmi Holding Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" senior director - delivery (g&amp;e) - 50012579ja qiddiya investment company الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير أول - التسليم (g&amp;e) senior director - delivery (g&amp;e) - 50012579ja qiddiya investment company الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-0af0e35745">Senior Director - Delivery (G&amp;E) - 50012579JA</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-0af0e35745">مدير أول - التسليم (G&amp;E)</a></h3><p class="job-card__orig" dir="auto">Senior Director - Delivery (G&amp;E) - 50012579JA</p>
       </div>
       
     </div>
@@ -379,14 +379,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-0af0e35745" data-save-title="Senior Director - Delivery (G&amp;E) - 50012579JA" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-0af0e35745" data-save-title="مدير أول - التسليم (G&amp;E)" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" senior forward deployed engineer (fde) foodics الرياض we are hiring a forward deployed engineer to sit between our customers and our product. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس أول للتنفيذ الميداني (fde) senior forward deployed engineer (fde) foodics الرياض we are hiring a forward deployed engineer to sit between our customers and our product. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:171" aria-hidden="true">F</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-foodics-a165f5c263">Senior Forward Deployed Engineer (FDE)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-foodics-a165f5c263">مهندس أول للتنفيذ الميداني (FDE)</a></h3><p class="job-card__orig" dir="auto">Senior Forward Deployed Engineer (FDE)</p>
       </div>
       
     </div>
@@ -402,14 +402,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-a165f5c263" data-save-title="Senior Forward Deployed Engineer (FDE)" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-a165f5c263" data-save-title="مهندس أول للتنفيذ الميداني (FDE)" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" senior program management lead tajhr الرياض we are seeking a hands-on senior program management lead with a strong background in electrical engineering, preferably within the energy, industrial, or project management sectors. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="قائد أول لإدارة البرامج senior program management lead tajhr الرياض we are seeking a hands-on senior program management lead with a strong background in electrical engineering, preferably within the energy, industrial, or project management sectors. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:175" aria-hidden="true">T</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-tajhr-5bb2a67dcd">Senior Program management Lead</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-tajhr-5bb2a67dcd">قائد أول لإدارة البرامج</a></h3><p class="job-card__orig" dir="auto">Senior Program management Lead</p>
       </div>
       
     </div>
@@ -425,14 +425,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-tajhr-5bb2a67dcd" data-save-title="Senior Program management Lead" data-save-co="Tajhr">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-tajhr-5bb2a67dcd" data-save-title="قائد أول لإدارة البرامج" data-save-co="Tajhr">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text=" administrator (petrochemical projects) - saudi arabia eram talent الجبيل eram talent is hiring on behalf of its leading petrochemical client for an administrator (petrochemical projects) to support engineering departments and major petrochemical projects. إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="مسؤول إداري (مشاريع بتروكيماوية) administrator (petrochemical projects) - saudi arabia eram talent الجبيل eram talent is hiring on behalf of its leading petrochemical client for an administrator (petrochemical projects) to support engineering departments and major petrochemical projects. إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" style="--h:347" aria-hidden="true">ET</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-1f66dfc2d8">Administrator (Petrochemical Projects) - Saudi Arabia</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-1f66dfc2d8">مسؤول إداري (مشاريع بتروكيماوية)</a></h3><p class="job-card__orig" dir="auto">Administrator (Petrochemical Projects) - Saudi Arabia</p>
       </div>
       
     </div>
@@ -448,14 +448,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-1f66dfc2d8" data-save-title="Administrator (Petrochemical Projects) - Saudi Arabia" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-1f66dfc2d8" data-save-title="مسؤول إداري (مشاريع بتروكيماوية)" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" business development manager electro voice &amp; dynacord keenfinity الرياض we are seeking a highly skilled and detail-oriented business development manager to to join our inspiring audio business and drive business growth by identifying new business opportunities, developing strategic partnerships, expanding customer relationships, and achieving revenue targets. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير تطوير الأعمال electro voice &amp; dynacord business development manager electro voice &amp; dynacord keenfinity الرياض we are seeking a highly skilled and detail-oriented business development manager to to join our inspiring audio business and drive business growth by identifying new business opportunities, developing strategic partnerships, expanding customer relationships, and achieving revenue targets. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:206" aria-hidden="true">K</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-keenfinity-744000161055575">Business Development Manager Electro Voice &amp; Dynacord</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-keenfinity-744000161055575">مدير تطوير الأعمال Electro Voice &amp; Dynacord</a></h3><p class="job-card__orig" dir="auto">Business Development Manager Electro Voice &amp; Dynacord</p>
       </div>
       
     </div>
@@ -471,14 +471,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-keenfinity-744000161055575" data-save-title="Business Development Manager Electro Voice &amp; Dynacord" data-save-co="Keenfinity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-keenfinity-744000161055575" data-save-title="مدير تطوير الأعمال Electro Voice &amp; Dynacord" data-save-co="Keenfinity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" construction manager ( saudi national ) hanmiglobal saudi مكة المكرمة the construction manager will oversee all construction activities across the project, ensuring timely, safe, and high-quality delivery of major building and infrastructure works. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدير إنشاءات (مواطن سعودي) construction manager ( saudi national ) hanmiglobal saudi مكة المكرمة the construction manager will oversee all construction activities across the project, ensuring timely, safe, and high-quality delivery of major building and infrastructure works. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:0" aria-hidden="true">HS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-63d048e389">Construction Manager ( Saudi National )</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-63d048e389">مدير إنشاءات (مواطن سعودي)</a></h3><p class="job-card__orig" dir="auto">Construction Manager ( Saudi National )</p>
       </div>
       
     </div>
@@ -494,14 +494,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-63d048e389" data-save-title="Construction Manager ( Saudi National )" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-63d048e389" data-save-title="مدير إنشاءات (مواطن سعودي)" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" crane training (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="تدريب الرافعات (smp) crane training (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-e7128ef2cd">Crane Training (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-e7128ef2cd">تدريب الرافعات (SMP)</a></h3><p class="job-card__orig" dir="auto">Crane Training (SMP)</p>
       </div>
       
     </div>
@@ -517,14 +517,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-e7128ef2cd" data-save-title="Crane Training (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-e7128ef2cd" data-save-title="تدريب الرافعات (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text=" database administrator infinitepl الرياض we are seeking an experienced database administrator (dba) with strong expertise in microsoft sql serverenvironments. إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="مسؤول قواعد بيانات database administrator infinitepl الرياض we are seeking an experienced database administrator (dba) with strong expertise in microsoft sql serverenvironments. إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" style="--h:24" aria-hidden="true">i</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/lever-infinitepl-8d6f8338-5e9e-4853-93a2-aa45e9ac2c26">Database Administrator</a></h3>
+        <h3><a dir="auto" href="../jobs/lever-infinitepl-8d6f8338-5e9e-4853-93a2-aa45e9ac2c26">مسؤول قواعد بيانات</a></h3><p class="job-card__orig" dir="auto">Database Administrator</p>
       </div>
       
     </div>
@@ -540,14 +540,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="lever-infinitepl-8d6f8338-5e9e-4853-93a2-aa45e9ac2c26" data-save-title="Database Administrator" data-save-co="infinitepl">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="lever-infinitepl-8d6f8338-5e9e-4853-93a2-aa45e9ac2c26" data-save-title="مسؤول قواعد بيانات" data-save-co="infinitepl">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" digital communication (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="الاتصالات الرقمية (smp) digital communication (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-545b6340b3">Digital Communication (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-545b6340b3">الاتصالات الرقمية (SMP)</a></h3><p class="job-card__orig" dir="auto">Digital Communication (SMP)</p>
       </div>
       
     </div>
@@ -563,14 +563,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-545b6340b3" data-save-title="Digital Communication (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-545b6340b3" data-save-title="الاتصالات الرقمية (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text=" document controller (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="مراقب مستندات (smp) document controller (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-be56d4e456">Document Controller (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-be56d4e456">مراقب مستندات (SMP)</a></h3><p class="job-card__orig" dir="auto">Document Controller (SMP)</p>
       </div>
       
     </div>
@@ -586,14 +586,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-be56d4e456" data-save-title="Document Controller (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-be56d4e456" data-save-title="مراقب مستندات (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text=" document controller s (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="مراقب مستندات s (smp) document controller s (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-8ca488dd51">Document Controller S (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-8ca488dd51">مراقب مستندات S (SMP)</a></h3><p class="job-card__orig" dir="auto">Document Controller S (SMP)</p>
       </div>
       
     </div>
@@ -609,14 +609,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-8ca488dd51" data-save-title="Document Controller S (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-8ca488dd51" data-save-title="مراقب مستندات S (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" drafting trainer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدرب رسم هندسي (smp) drafting trainer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-0da6b267a4">Drafting Trainer (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-0da6b267a4">مدرب رسم هندسي (SMP)</a></h3><p class="job-card__orig" dir="auto">Drafting Trainer (SMP)</p>
       </div>
       
     </div>
@@ -632,14 +632,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-0da6b267a4" data-save-title="Drafting Trainer (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-0da6b267a4" data-save-title="مدرب رسم هندسي (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" driving center (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="مركز القيادة (smp) driving center (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-18ba979f4d">Driving Center (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-18ba979f4d">مركز القيادة (SMP)</a></h3><p class="job-card__orig" dir="auto">Driving Center (SMP)</p>
       </div>
       
     </div>
@@ -655,14 +655,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-18ba979f4d" data-save-title="Driving Center (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-18ba979f4d" data-save-title="مركز القيادة (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" electrical (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="كهرباء (smp) electrical (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-b3fadb3a60">Electrical (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-b3fadb3a60">كهرباء (SMP)</a></h3><p class="job-card__orig" dir="auto">Electrical (SMP)</p>
       </div>
       
     </div>
@@ -678,14 +678,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-b3fadb3a60" data-save-title="Electrical (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-b3fadb3a60" data-save-title="كهرباء (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text=" enterprise data architect devoteam الرياض enterprise data architects are senior visionaries who translate business requirements into technology requirements and define data standards and principles. تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="مهندس معماري بيانات المؤسسات enterprise data architect devoteam الرياض enterprise data architects are senior visionaries who translate business requirements into technology requirements and define data standards and principles. تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" style="--h:191" aria-hidden="true">D</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-devoteam-744000161072840">Enterprise Data Architect</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-devoteam-744000161072840">مهندس معماري بيانات المؤسسات</a></h3><p class="job-card__orig" dir="auto">Enterprise Data Architect</p>
       </div>
       
     </div>
@@ -701,14 +701,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-devoteam-744000161072840" data-save-title="Enterprise Data Architect" data-save-co="Devoteam">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-devoteam-744000161072840" data-save-title="مهندس معماري بيانات المؤسسات" data-save-co="Devoteam">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" field sales representative foodics الرياض foodics is the leading restaurant management platform in the region, built around a pos core with modules and api integrations that run restaurants and cafes end to end. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مندوب مبيعات ميداني field sales representative foodics الرياض foodics is the leading restaurant management platform in the region, built around a pos core with modules and api integrations that run restaurants and cafes end to end. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:171" aria-hidden="true">F</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-foodics-d84b028e41">Field Sales Representative</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-foodics-d84b028e41">مندوب مبيعات ميداني</a></h3><p class="job-card__orig" dir="auto">Field Sales Representative</p>
       </div>
       
     </div>
@@ -724,14 +724,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-d84b028e41" data-save-title="Field Sales Representative" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-foodics-d84b028e41" data-save-title="مندوب مبيعات ميداني" data-save-co="Foodics">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text=" finance manager moomoo الرياض the finance manager will oversee the day-to-day finance activities of moomoo arabia capital, ensuring accurate accounting, timely financial reporting, effective financial controls, and compliance with applicable saudi financial and tax requirements. محاسبة ومالية">
+<article class="job-card" data-country="السعودية" data-cat="finance" data-type="دوام كامل" data-lang="en" data-text="مدير مالي finance manager moomoo الرياض the finance manager will oversee the day-to-day finance activities of moomoo arabia capital, ensuring accurate accounting, timely financial reporting, effective financial controls, and compliance with applicable saudi financial and tax requirements. محاسبة ومالية">
     <div class="job-card__head">
       <div class="avatar" style="--h:152" aria-hidden="true">m</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-moomoo-35a52ee5f1">Finance Manager</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-moomoo-35a52ee5f1">مدير مالي</a></h3><p class="job-card__orig" dir="auto">Finance Manager</p>
       </div>
       
     </div>
@@ -747,7 +747,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-moomoo-35a52ee5f1" data-save-title="Finance Manager" data-save-co="moomoo">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-moomoo-35a52ee5f1" data-save-title="مدير مالي" data-save-co="moomoo">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="hospitality" data-type="دوام كامل" data-lang="en" data-text="مشرف التدبير الفندقي housekeeping supervisor rotana hotels مكة المكرمة · prepare and delegate daily tasks to housekeeping attendants and provide houskeeping attendants with necessary resources such as keys and supplies to ensure efficient service on the floors. ضيافة وفنادق">
@@ -773,11 +773,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-rotana-hotels-5eb500aa8a" data-save-title="مشرف التدبير الفندقي" data-save-co="Rotana Hotels">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" industrial skills trainer - computer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="مدرب مهارات صناعية - حاسب آلي industrial skills trainer - computer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-6cf472ce81">Industrial Skills Trainer - Computer (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-6cf472ce81">مدرب مهارات صناعية - حاسب آلي</a></h3><p class="job-card__orig" dir="auto">Industrial Skills Trainer - Computer (SMP)</p>
       </div>
       
     </div>
@@ -793,14 +793,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-6cf472ce81" data-save-title="Industrial Skills Trainer - Computer (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-6cf472ce81" data-save-title="مدرب مهارات صناعية - حاسب آلي" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" investment and business development director- saudi national egis group الرياض as the investment and business development director, you will spearhead the company's efforts in identifying and capitalizing on investment opportunities for sustainable urban development projects. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مدير الاستثمار وتطوير الأعمال- سعودي investment and business development director- saudi national egis group الرياض as the investment and business development director, you will spearhead the company's efforts in identifying and capitalizing on investment opportunities for sustainable urban development projects. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:19" aria-hidden="true">EG</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000161074459">Investment and Business Development Director- Saudi National</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-egisgroup-744000161074459">مدير الاستثمار وتطوير الأعمال- سعودي</a></h3><p class="job-card__orig" dir="auto">Investment and Business Development Director- Saudi National</p>
       </div>
       
     </div>
@@ -816,14 +816,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000161074459" data-save-title="Investment and Business Development Director- Saudi National" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-egisgroup-744000161074459" data-save-title="مدير الاستثمار وتطوير الأعمال- سعودي" data-save-co="Egis Group">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" mechanical (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="ميكانيكا mechanical (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-bfd569659d">Mechanical (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-bfd569659d">ميكانيكا</a></h3><p class="job-card__orig" dir="auto">Mechanical (SMP)</p>
       </div>
       
     </div>
@@ -839,14 +839,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-bfd569659d" data-save-title="Mechanical (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-bfd569659d" data-save-title="ميكانيكا" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" metals (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="معادن metals (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-da21c31377">Metals (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-da21c31377">معادن</a></h3><p class="job-card__orig" dir="auto">Metals (SMP)</p>
       </div>
       
     </div>
@@ -862,14 +862,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-da21c31377" data-save-title="Metals (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-da21c31377" data-save-title="معادن" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" operation (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="عمليات operation (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-2df92a3adc">Operation (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-2df92a3adc">عمليات</a></h3><p class="job-card__orig" dir="auto">Operation (SMP)</p>
       </div>
       
     </div>
@@ -885,7 +885,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-2df92a3adc" data-save-title="Operation (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-2df92a3adc" data-save-title="عمليات" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" pcst (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
@@ -911,11 +911,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-8726e50e6e" data-save-title="PCST (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" powertrain quality mechanical engineer lucid motors  the powertrain quality mechanical engineer is responsible for mechanical powertrain. quality engineering activities at lucid. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس ميكانيكي لجودة مجموعة نقل الحركة powertrain quality mechanical engineer lucid motors  the powertrain quality mechanical engineer is responsible for mechanical powertrain. quality engineering activities at lucid. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:33" aria-hidden="true">LM</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5274890007">Powertrain Quality Mechanical Engineer</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5274890007">مهندس ميكانيكي لجودة مجموعة نقل الحركة</a></h3><p class="job-card__orig" dir="auto">Powertrain Quality Mechanical Engineer</p>
       </div>
       
     </div>
@@ -931,7 +931,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5274890007" data-save-title="Powertrain Quality Mechanical Engineer" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5274890007" data-save-title="مهندس ميكانيكي لجودة مجموعة نقل الحركة" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير منتجات product manager petro app الرياض petroapp runs fuel payments and fleet control for businesses across saudi arabia, egypt, nigeria, and thailand. لوجستيات وسلاسل إمداد">
@@ -957,11 +957,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-petroapp-7148a3c6b5" data-save-title="مدير منتجات" data-save-co="Petro App">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" safety trainer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مدرب سلامة safety trainer (smp) abis الظهران تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-75a7860ca1">Safety Trainer (SMP)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-75a7860ca1">مدرب سلامة</a></h3><p class="job-card__orig" dir="auto">Safety Trainer (SMP)</p>
       </div>
       
     </div>
@@ -977,14 +977,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-75a7860ca1" data-save-title="Safety Trainer (SMP)" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-75a7860ca1" data-save-title="مدرب سلامة" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" sales operations specialist lamdax الرياض lamdax builds scalable digital solutions and software that help organizations streamline business processes and turn data into actionable insights. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="أخصائي عمليات المبيعات sales operations specialist lamdax الرياض lamdax builds scalable digital solutions and software that help organizations streamline business processes and turn data into actionable insights. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:59" aria-hidden="true">L</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-lamdax-166c3a7bc5">Sales Operations Specialist</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-lamdax-166c3a7bc5">أخصائي عمليات المبيعات</a></h3><p class="job-card__orig" dir="auto">Sales Operations Specialist</p>
       </div>
       
     </div>
@@ -1000,14 +1000,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-lamdax-166c3a7bc5" data-save-title="Sales Operations Specialist" data-save-co="Lamdax">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-lamdax-166c3a7bc5" data-save-title="أخصائي عمليات المبيعات" data-save-co="Lamdax">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text=" sap einvoicing consultant (sap drc) müller`s solutions الرياض müller's solutions is looking for a certified sap einvoicing consultant to implement sap document and reporting compliance (drc) for saudi zatca e-invoicing in sap s/4hana public cloud. this is a remote role. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text="استشاري الفوترة الإلكترونية sap (sap drc) sap einvoicing consultant (sap drc) müller`s solutions الرياض müller's solutions is looking for a certified sap einvoicing consultant to implement sap document and reporting compliance (drc) for saudi zatca e-invoicing in sap s/4hana public cloud. this is a remote role. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:89" aria-hidden="true">MS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-87a15291a8">SAP eInvoicing Consultant (SAP DRC)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-87a15291a8">استشاري الفوترة الإلكترونية SAP (SAP DRC)</a></h3><p class="job-card__orig" dir="auto">SAP eInvoicing Consultant (SAP DRC)</p>
       </div>
       
     </div>
@@ -1023,7 +1023,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-87a15291a8" data-save-title="SAP eInvoicing Consultant (SAP DRC)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-87a15291a8" data-save-title="استشاري الفوترة الإلكترونية SAP (SAP DRC)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text="استشاري sap fico sap fico consultant müller`s solutions  müller's solutions is looking for a certified sap fico consultant to join our sap s/4hana public cloud implementation team on a remote basis. تخصصات أخرى">
@@ -1049,11 +1049,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-a136b0f186" data-save-title="استشاري SAP FICO" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text=" sap mirnah pos consultant müller`s solutions الرياض summary: müller's solutions is looking for an sap mirnah pos consultant to implement the mirnah point-of-sale solution and connect retail operations with sap s/4hana public cloud . this is a remote role. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text="استشاري sap mirnah pos sap mirnah pos consultant müller`s solutions الرياض summary: müller's solutions is looking for an sap mirnah pos consultant to implement the mirnah point-of-sale solution and connect retail operations with sap s/4hana public cloud . this is a remote role. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:89" aria-hidden="true">MS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-ea0eee18fc">SAP Mirnah POS Consultant</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-ea0eee18fc">استشاري SAP Mirnah POS</a></h3><p class="job-card__orig" dir="auto">SAP Mirnah POS Consultant</p>
       </div>
       
     </div>
@@ -1069,14 +1069,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-ea0eee18fc" data-save-title="SAP Mirnah POS Consultant" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-ea0eee18fc" data-save-title="استشاري SAP Mirnah POS" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text=" sap pm consultant (plant maintenance) müller`s solutions الرياض müller's solutions is looking for a certified sap pm consultant to implement plant / asset maintenance in sap s/4hana public cloud . this is a remote role. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="عن بعد" data-lang="en" data-text="استشاري sap pm (صيانة المصانع) sap pm consultant (plant maintenance) müller`s solutions الرياض müller's solutions is looking for a certified sap pm consultant to implement plant / asset maintenance in sap s/4hana public cloud . this is a remote role. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:89" aria-hidden="true">MS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-a0328e872c">SAP PM Consultant (Plant Maintenance)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-a0328e872c">استشاري SAP PM (صيانة المصانع)</a></h3><p class="job-card__orig" dir="auto">SAP PM Consultant (Plant Maintenance)</p>
       </div>
       
     </div>
@@ -1092,14 +1092,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-a0328e872c" data-save-title="SAP PM Consultant (Plant Maintenance)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-a0328e872c" data-save-title="استشاري SAP PM (صيانة المصانع)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="عن بعد" data-lang="en" data-text=" sap pp consultant (production planning) müller`s solutions الرياض müller's solutions is looking for a certified sap pp consultant to deliver production planning in an sap s/4hana public cloud implementation. this is a remote role covering the full cycle from design to go-live. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="عن بعد" data-lang="en" data-text="استشاري sap pp (تخطيط الإنتاج) sap pp consultant (production planning) müller`s solutions الرياض müller's solutions is looking for a certified sap pp consultant to deliver production planning in an sap s/4hana public cloud implementation. this is a remote role covering the full cycle from design to go-live. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:89" aria-hidden="true">MS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-5a1a8e0857">SAP PP Consultant (Production Planning)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-mullers-solutions-1-5a1a8e0857">استشاري SAP PP (تخطيط الإنتاج)</a></h3><p class="job-card__orig" dir="auto">SAP PP Consultant (Production Planning)</p>
       </div>
       
     </div>
@@ -1115,14 +1115,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-5a1a8e0857" data-save-title="SAP PP Consultant (Production Planning)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-mullers-solutions-1-5a1a8e0857" data-save-title="استشاري SAP PP (تخطيط الإنتاج)" data-save-co="Müller`s Solutions">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text=" senior data architect zaintech الرياض the senior data architect is responsible for designing data platforms and lakehouses for zaintech’s customers and getting the best performance and stability out of workloads running on cloudera. تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="مهندس بيانات أول senior data architect zaintech الرياض the senior data architect is responsible for designing data platforms and lakehouses for zaintech’s customers and getting the best performance and stability out of workloads running on cloudera. تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" style="--h:154" aria-hidden="true">Z</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-zaintech-b310088e44">Senior Data Architect</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-zaintech-b310088e44">مهندس بيانات أول</a></h3><p class="job-card__orig" dir="auto">Senior Data Architect</p>
       </div>
       
     </div>
@@ -1138,14 +1138,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-zaintech-b310088e44" data-save-title="Senior Data Architect" data-save-co="ZainTECH">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-zaintech-b310088e44" data-save-title="مهندس بيانات أول" data-save-co="ZainTECH">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" senior director - playing surfaces &amp; landscaping qiddiya investment company الرياض qiddiya investment company is seeking a highly experienced senior director – playing surfaces &amp; landscaping to lead the strategy, design, delivery and long-term management of world-class playing surfaces and landscaped environments across qiddiya’s growing sports portfolio. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="مدير أول - أسطح الملاعب وتنسيق الحدائق senior director - playing surfaces &amp; landscaping qiddiya investment company الرياض qiddiya investment company is seeking a highly experienced senior director – playing surfaces &amp; landscaping to lead the strategy, design, delivery and long-term management of world-class playing surfaces and landscaped environments across qiddiya’s growing sports portfolio. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-3b3276880c">Senior Director - Playing Surfaces &amp; landscaping</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-3b3276880c">مدير أول - أسطح الملاعب وتنسيق الحدائق</a></h3><p class="job-card__orig" dir="auto">Senior Director - Playing Surfaces &amp; landscaping</p>
       </div>
       
     </div>
@@ -1161,14 +1161,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-3b3276880c" data-save-title="Senior Director - Playing Surfaces &amp; landscaping" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-3b3276880c" data-save-title="مدير أول - أسطح الملاعب وتنسيق الحدائق" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" senior electrical engineer hanmiglobal saudi الرياض hanmiglobal is seeking a highly qualified senior electrical engineer to join our program management and pmcm team in saudi arabia. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس كهرباء أول senior electrical engineer hanmiglobal saudi الرياض hanmiglobal is seeking a highly qualified senior electrical engineer to join our program management and pmcm team in saudi arabia. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:0" aria-hidden="true">HS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-0b94490c41">Senior Electrical Engineer</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-0b94490c41">مهندس كهرباء أول</a></h3><p class="job-card__orig" dir="auto">Senior Electrical Engineer</p>
       </div>
       
     </div>
@@ -1184,14 +1184,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-0b94490c41" data-save-title="Senior Electrical Engineer" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-0b94490c41" data-save-title="مهندس كهرباء أول" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text=" senior engineer - business development jensen hughes  the senior engineer - business development will report to the al khobar team leader. this is a technical, client-facing engineering role. مبيعات">
+<article class="job-card" data-country="السعودية" data-cat="sales" data-type="دوام كامل" data-lang="en" data-text="مهندس أول - تطوير الأعمال senior engineer - business development jensen hughes  the senior engineer - business development will report to the al khobar team leader. this is a technical, client-facing engineering role. مبيعات">
     <div class="job-card__head">
       <div class="avatar" style="--h:355" aria-hidden="true">JH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-jensenhughes-5476606008">Senior Engineer - Business Development</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-jensenhughes-5476606008">مهندس أول - تطوير الأعمال</a></h3><p class="job-card__orig" dir="auto">Senior Engineer - Business Development</p>
       </div>
       
     </div>
@@ -1207,14 +1207,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-jensenhughes-5476606008" data-save-title="Senior Engineer - Business Development" data-save-co="Jensen Hughes">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-jensenhughes-5476606008" data-save-title="مهندس أول - تطوير الأعمال" data-save-co="Jensen Hughes">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" senior engineer - infrastructure &amp; utilities aecom الخفجي we are seeking a senior engineer - infrastructure &amp; utilities to join our organization in al khafji, saudi arabia. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس أول - البنية التحتية والمرافق senior engineer - infrastructure &amp; utilities aecom الخفجي we are seeking a senior engineer - infrastructure &amp; utilities to join our organization in al khafji, saudi arabia. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:237" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-aecom2-744000161040709">Senior Engineer - Infrastructure &amp; Utilities</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-aecom2-744000161040709">مهندس أول - البنية التحتية والمرافق</a></h3><p class="job-card__orig" dir="auto">Senior Engineer - Infrastructure &amp; Utilities</p>
       </div>
       
     </div>
@@ -1230,14 +1230,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-aecom2-744000161040709" data-save-title="Senior Engineer - Infrastructure &amp; Utilities" data-save-co="AECOM">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-aecom2-744000161040709" data-save-title="مهندس أول - البنية التحتية والمرافق" data-save-co="AECOM">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text=" senior infrastructure engineer - cloud &amp; nutanix ahv infinitepl الرياض we are looking for an experienced senior infrastructure engineer with strong expertise in microsoft azure and on-premises nutanix ahv hypervisor environments. تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text="مهندس أول للبنية التحتية - الحوسبة السحابية وnutanix ahv senior infrastructure engineer - cloud &amp; nutanix ahv infinitepl الرياض we are looking for an experienced senior infrastructure engineer with strong expertise in microsoft azure and on-premises nutanix ahv hypervisor environments. تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" style="--h:24" aria-hidden="true">i</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/lever-infinitepl-a4f66655-d012-4cdf-b7ec-001d879c5a40">Senior Infrastructure Engineer - Cloud &amp; Nutanix AHV</a></h3>
+        <h3><a dir="auto" href="../jobs/lever-infinitepl-a4f66655-d012-4cdf-b7ec-001d879c5a40">مهندس أول للبنية التحتية - الحوسبة السحابية وNutanix AHV</a></h3><p class="job-card__orig" dir="auto">Senior Infrastructure Engineer - Cloud &amp; Nutanix AHV</p>
       </div>
       
     </div>
@@ -1253,14 +1253,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="lever-infinitepl-a4f66655-d012-4cdf-b7ec-001d879c5a40" data-save-title="Senior Infrastructure Engineer - Cloud &amp; Nutanix AHV" data-save-co="infinitepl">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="lever-infinitepl-a4f66655-d012-4cdf-b7ec-001d879c5a40" data-save-title="مهندس أول للبنية التحتية - الحوسبة السحابية وNutanix AHV" data-save-co="infinitepl">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" senior site engineer - mechanical for shutdown / turnaround abis الجبيل evaluates mechanical and systems, products by conducting research programs; applying principles of mechanics, thermodynamics, hydraulics, heat transfer, and materials. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس موقع أول - ميكانيكا لأعمال الإيقاف والصيانة الشاملة senior site engineer - mechanical for shutdown / turnaround abis الجبيل evaluates mechanical and systems, products by conducting research programs; applying principles of mechanics, thermodynamics, hydraulics, heat transfer, and materials. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:323" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-abis-259b4a8328">SENIOR SITE ENGINEER - MECHANICAL for Shutdown / Turnaround</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-abis-259b4a8328">مهندس موقع أول - ميكانيكا لأعمال الإيقاف والصيانة الشاملة</a></h3><p class="job-card__orig" dir="auto">SENIOR SITE ENGINEER - MECHANICAL for Shutdown / Turnaround</p>
       </div>
       
     </div>
@@ -1276,14 +1276,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-259b4a8328" data-save-title="SENIOR SITE ENGINEER - MECHANICAL for Shutdown / Turnaround" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-abis-259b4a8328" data-save-title="مهندس موقع أول - ميكانيكا لأعمال الإيقاف والصيانة الشاملة" data-save-co="Abis">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-lang="en" data-text=" senior system analyst innovation team  we are seeking a high-caliber senior system analyst to join our team. you will bridge business stakeholders, project leadership, architects, and delivery teams for a large-scale digital integration program. تقنية المعلومات">
+<article class="job-card" data-country="السعودية" data-cat="tech" data-type="عن بعد" data-lang="en" data-text="محلل نظم أول senior system analyst innovation team  we are seeking a high-caliber senior system analyst to join our team. you will bridge business stakeholders, project leadership, architects, and delivery teams for a large-scale digital integration program. تقنية المعلومات">
     <div class="job-card__head">
       <div class="avatar" style="--h:104" aria-hidden="true">IT</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-innovationteam-d07d734ba1">Senior System Analyst</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-innovationteam-d07d734ba1">محلل نظم أول</a></h3><p class="job-card__orig" dir="auto">Senior System Analyst</p>
       </div>
       
     </div>
@@ -1299,14 +1299,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-innovationteam-d07d734ba1" data-save-title="Senior System Analyst" data-save-co="Innovation Team">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-innovationteam-d07d734ba1" data-save-title="محلل نظم أول" data-save-co="Innovation Team">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" transport engineer hanmiglobal saudi الرياض hanmiglobal saudi is looking for a dedicated transport engineer to plan, design, and manage transportation systems and infrastructure to ensure efficient and sustainable mobility solutions. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="مهندس نقل transport engineer hanmiglobal saudi الرياض hanmiglobal saudi is looking for a dedicated transport engineer to plan, design, and manage transportation systems and infrastructure to ensure efficient and sustainable mobility solutions. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:0" aria-hidden="true">HS</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-fd4bac61a4">Transport Engineer</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-hanmiglobal-saudi-fd4bac61a4">مهندس نقل</a></h3><p class="job-card__orig" dir="auto">Transport Engineer</p>
       </div>
       
     </div>
@@ -1322,14 +1322,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 33 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-fd4bac61a4" data-save-title="Transport Engineer" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-hanmiglobal-saudi-fd4bac61a4" data-save-title="مهندس نقل" data-save-co="HanmiGlobal Saudi">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" 3pl management specialist delivery hero الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3pl) 3pl management specialist delivery hero الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:126" aria-hidden="true">DH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-deliveryhero-744000160819099">3PL Management Specialist</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-deliveryhero-744000160819099">أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3PL)</a></h3><p class="job-card__orig" dir="auto">3PL Management Specialist</p>
       </div>
       
     </div>
@@ -1345,7 +1345,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-deliveryhero-744000160819099" data-save-title="3PL Management Specialist" data-save-co="Delivery Hero">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-deliveryhero-744000160819099" data-save-title="أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3PL)" data-save-co="Delivery Hero">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="ar" data-text=" بروموتر - مسوقه wethaq جدة تمثيل العلامة التجارية داخل نقاط البيع، شرح مزايا المنتجات للعملاء، تحقيق أهداف البيع الشهرية، إعداد تقارير المبيعات اليومية، والحرص على المظهر اللائق وتطبيق سياسات الشركة. تخصصات أخرى">
@@ -1371,11 +1371,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-wethaq-1-e30fb2920f" data-save-title="بروموتر - مسوقه" data-save-co="Wethaq">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" assistant manager - technology procurement qiddiya investment company الرياض lead end-to-end technology procurement across assigned portfolios, covering sourcing strategy, tendering, negotiations, contract award, supplier management, governance, risk mitigation, and value optimization. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مساعد مدير - المشتريات التقنية assistant manager - technology procurement qiddiya investment company الرياض lead end-to-end technology procurement across assigned portfolios, covering sourcing strategy, tendering, negotiations, contract award, supplier management, governance, risk mitigation, and value optimization. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-5438b9eb86">Assistant Manager - Technology Procurement</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-5438b9eb86">مساعد مدير - المشتريات التقنية</a></h3><p class="job-card__orig" dir="auto">Assistant Manager - Technology Procurement</p>
       </div>
       
     </div>
@@ -1391,14 +1391,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-5438b9eb86" data-save-title="Assistant Manager - Technology Procurement" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-5438b9eb86" data-save-title="مساعد مدير - المشتريات التقنية" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text=" associate document controller eram talent الظهران we are seeking an organized and detail-oriented document controller to provide document management and administrative support, ensuring the accurate handling, recording, distribution, and maintenance of company documents and correspondence. إداري وسكرتارية">
+<article class="job-card" data-country="السعودية" data-cat="admin" data-type="دوام كامل" data-lang="en" data-text="مراقب وثائق مشارك associate document controller eram talent الظهران we are seeking an organized and detail-oriented document controller to provide document management and administrative support, ensuring the accurate handling, recording, distribution, and maintenance of company documents and correspondence. إداري وسكرتارية">
     <div class="job-card__head">
       <div class="avatar" style="--h:347" aria-hidden="true">ET</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-536445f4d5">Associate Document Controller</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-536445f4d5">مراقب وثائق مشارك</a></h3><p class="job-card__orig" dir="auto">Associate Document Controller</p>
       </div>
       
     </div>
@@ -1414,14 +1414,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-536445f4d5" data-save-title="Associate Document Controller" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-536445f4d5" data-save-title="مراقب وثائق مشارك" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" associate, media, riyadh- saudi national wpp media الرياض the media executive supports the development and execution of media plans and campaigns, ensuring efficient implementation of media strategies to meet campaign objectives and client needs, ultimately contributing to the success of client campaigns and the growth of the agency. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="موظف مشارك، الإعلام، الرياض- مواطن سعودي associate, media, riyadh- saudi national wpp media الرياض the media executive supports the development and execution of media plans and campaigns, ensuring efficient implementation of media strategies to meet campaign objectives and client needs, ultimately contributing to the success of client campaigns and the growth of the agency. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:339" aria-hidden="true">WM</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-wppmedia-5477862008">Associate, Media, Riyadh- Saudi National</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-wppmedia-5477862008">موظف مشارك، الإعلام، الرياض- مواطن سعودي</a></h3><p class="job-card__orig" dir="auto">Associate, Media, Riyadh- Saudi National</p>
       </div>
       
     </div>
@@ -1437,14 +1437,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-wppmedia-5477862008" data-save-title="Associate, Media, Riyadh- Saudi National" data-save-co="WPP Media">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-wppmedia-5477862008" data-save-title="موظف مشارك، الإعلام، الرياض- مواطن سعودي" data-save-co="WPP Media">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text=" automotive mechanical repair technician lucid motors  تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
+<article class="job-card" data-country="السعودية" data-cat="engineering" data-type="دوام كامل" data-lang="en" data-text="فني إصلاح ميكانيكي للسيارات automotive mechanical repair technician lucid motors  تفاصيل الوظيفة على صفحة الإعلان الأصلي. هندسة">
     <div class="job-card__head">
       <div class="avatar" style="--h:33" aria-hidden="true">LM</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5285955007">Automotive Mechanical Repair Technician</a></h3>
+        <h3><a dir="auto" href="../jobs/gh-lucidmotors-5285955007">فني إصلاح ميكانيكي للسيارات</a></h3><p class="job-card__orig" dir="auto">Automotive Mechanical Repair Technician</p>
       </div>
       
     </div>
@@ -1460,14 +1460,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5285955007" data-save-title="Automotive Mechanical Repair Technician" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="gh-lucidmotors-5285955007" data-save-title="فني إصلاح ميكانيكي للسيارات" data-save-co="Lucid Motors">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" buyer /contract advisor eram talent جدة eram talent, a division of eram group, is seeking a skilled buyer to join our team in the oil &amp; energy industry. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مسؤول مشتريات / مستشار عقود buyer /contract advisor eram talent جدة eram talent, a division of eram group, is seeking a skilled buyer to join our team in the oil &amp; energy industry. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:347" aria-hidden="true">ET</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-c85a21e3e4">Buyer /Contract Advisor</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-c85a21e3e4">مسؤول مشتريات / مستشار عقود</a></h3><p class="job-card__orig" dir="auto">Buyer /Contract Advisor</p>
       </div>
       
     </div>
@@ -1483,14 +1483,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-c85a21e3e4" data-save-title="Buyer /Contract Advisor" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-c85a21e3e4" data-save-title="مسؤول مشتريات / مستشار عقود" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text=" client advisor (luxury) jobs for humanity الرياض kanz is partnering with lnksa to build an inclusive and just employment ecosystem. therefore, we prioritize individuals coming from all walks of life. تخصصات أخرى">
+<article class="job-card" data-country="السعودية" data-cat="other" data-type="دوام كامل" data-lang="en" data-text="مستشار عملاء (المنتجات الفاخرة) client advisor (luxury) jobs for humanity الرياض kanz is partnering with lnksa to build an inclusive and just employment ecosystem. therefore, we prioritize individuals coming from all walks of life. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:226" aria-hidden="true">Jf</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-jobsforhumanity-744000160819169">Client Advisor (Luxury)</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-jobsforhumanity-744000160819169">مستشار عملاء (المنتجات الفاخرة)</a></h3><p class="job-card__orig" dir="auto">Client Advisor (Luxury)</p>
       </div>
       
     </div>
@@ -1506,14 +1506,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-jobsforhumanity-744000160819169" data-save-title="Client Advisor (Luxury)" data-save-co="Jobs for Humanity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-jobsforhumanity-744000160819169" data-save-title="مستشار عملاء (المنتجات الفاخرة)" data-save-co="Jobs for Humanity">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="beauty" data-type="دوام كامل" data-lang="en" data-text=" construction project director - sports bu 50011700 (spa2) qiddiya investment company الرياض qiddiya investment company is transforming saudi arabia's entertainment, sports and cultural landscape through the development of qiddiya city, a world-class destination at the heart of saudi vision 2030. تجميل وعناية">
+<article class="job-card" data-country="السعودية" data-cat="beauty" data-type="دوام كامل" data-lang="en" data-text="مدير مشاريع إنشاءات - وحدة أعمال الرياضة 50011700 (spa2) construction project director - sports bu 50011700 (spa2) qiddiya investment company الرياض qiddiya investment company is transforming saudi arabia's entertainment, sports and cultural landscape through the development of qiddiya city, a world-class destination at the heart of saudi vision 2030. تجميل وعناية">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-2b1b0665f7">Construction Project Director - Sports BU 50011700 (SPA2)</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-2b1b0665f7">مدير مشاريع إنشاءات - وحدة أعمال الرياضة 50011700 (SPA2)</a></h3><p class="job-card__orig" dir="auto">Construction Project Director - Sports BU 50011700 (SPA2)</p>
       </div>
       
     </div>
@@ -1529,7 +1529,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-2b1b0665f7" data-save-title="Construction Project Director - Sports BU 50011700 (SPA2)" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-2b1b0665f7" data-save-title="مدير مشاريع إنشاءات - وحدة أعمال الرياضة 50011700 (SPA2)" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article></div>
     <nav class="pager" aria-label="صفحات الوظائف" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0"><a class="btn" href="saudi-p12">السابق</a><a class="btn" href="saudi">1</a><a class="btn" href="saudi-p2">2</a><a class="btn" href="saudi-p3">3</a><a class="btn" href="saudi-p4">4</a><a class="btn" href="saudi-p5">5</a><a class="btn" href="saudi-p6">6</a><a class="btn" href="saudi-p7">7</a><a class="btn" href="saudi-p8">8</a><a class="btn" href="saudi-p9">9</a><a class="btn" href="saudi-p10">10</a><a class="btn" href="saudi-p11">11</a><a class="btn" href="saudi-p12">12</a><b class="btn btn--primary" aria-current="page">13</b><a class="btn" href="saudi-p14">14</a><a class="btn" href="saudi-p15">15</a><a class="btn" href="saudi-p16">16</a><a class="btn" href="saudi-p17">17</a><a class="btn" href="saudi-p18">18</a><a class="btn" href="saudi-p19">19</a><a class="btn" href="saudi-p20">20</a><a class="btn" href="saudi-p21">21</a><a class="btn" href="saudi-p22">22</a><a class="btn" href="saudi-p23">23</a><a class="btn" href="saudi-p24">24</a><a class="btn" href="saudi-p14">التالي</a></nav>

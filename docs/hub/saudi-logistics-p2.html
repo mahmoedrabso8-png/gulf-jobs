@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -520,11 +520,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-1c631b847e" data-save-title="رئيس عمليات التغويز" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" senior director - delivery (g&amp;e) - 50012579ja qiddiya investment company الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير أول - التسليم (g&amp;e) senior director - delivery (g&amp;e) - 50012579ja qiddiya investment company الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-0af0e35745">Senior Director - Delivery (G&amp;E) - 50012579JA</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-0af0e35745">مدير أول - التسليم (G&amp;E)</a></h3><p class="job-card__orig" dir="auto">Senior Director - Delivery (G&amp;E) - 50012579JA</p>
       </div>
       
     </div>
@@ -540,7 +540,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 32 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-0af0e35745" data-save-title="Senior Director - Delivery (G&amp;E) - 50012579JA" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-0af0e35745" data-save-title="مدير أول - التسليم (G&amp;E)" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير منتجات product manager petro app الرياض petroapp runs fuel payments and fleet control for businesses across saudi arabia, egypt, nigeria, and thailand. لوجستيات وسلاسل إمداد">
@@ -566,11 +566,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-petroapp-7148a3c6b5" data-save-title="مدير منتجات" data-save-co="Petro App">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" 3pl management specialist delivery hero الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3pl) 3pl management specialist delivery hero الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:126" aria-hidden="true">DH</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/sr-deliveryhero-744000160819099">3PL Management Specialist</a></h3>
+        <h3><a dir="auto" href="../jobs/sr-deliveryhero-744000160819099">أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3PL)</a></h3><p class="job-card__orig" dir="auto">3PL Management Specialist</p>
       </div>
       
     </div>
@@ -586,14 +586,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-deliveryhero-744000160819099" data-save-title="3PL Management Specialist" data-save-co="Delivery Hero">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="sr-deliveryhero-744000160819099" data-save-title="أخصائي إدارة الخدمات اللوجستية للجهات الخارجية (3PL)" data-save-co="Delivery Hero">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" assistant manager - technology procurement qiddiya investment company الرياض lead end-to-end technology procurement across assigned portfolios, covering sourcing strategy, tendering, negotiations, contract award, supplier management, governance, risk mitigation, and value optimization. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مساعد مدير - المشتريات التقنية assistant manager - technology procurement qiddiya investment company الرياض lead end-to-end technology procurement across assigned portfolios, covering sourcing strategy, tendering, negotiations, contract award, supplier management, governance, risk mitigation, and value optimization. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-5438b9eb86">Assistant Manager - Technology Procurement</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-5438b9eb86">مساعد مدير - المشتريات التقنية</a></h3><p class="job-card__orig" dir="auto">Assistant Manager - Technology Procurement</p>
       </div>
       
     </div>
@@ -609,14 +609,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-5438b9eb86" data-save-title="Assistant Manager - Technology Procurement" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-5438b9eb86" data-save-title="مساعد مدير - المشتريات التقنية" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" buyer /contract advisor eram talent جدة eram talent, a division of eram group, is seeking a skilled buyer to join our team in the oil &amp; energy industry. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مسؤول مشتريات / مستشار عقود buyer /contract advisor eram talent جدة eram talent, a division of eram group, is seeking a skilled buyer to join our team in the oil &amp; energy industry. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:347" aria-hidden="true">ET</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-c85a21e3e4">Buyer /Contract Advisor</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-eramtalent-1-c85a21e3e4">مسؤول مشتريات / مستشار عقود</a></h3><p class="job-card__orig" dir="auto">Buyer /Contract Advisor</p>
       </div>
       
     </div>
@@ -632,14 +632,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-c85a21e3e4" data-save-title="Buyer /Contract Advisor" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-eramtalent-1-c85a21e3e4" data-save-title="مسؤول مشتريات / مستشار عقود" data-save-co="Eram Talent">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" founding fleet reliability engineer - middle east applied الرياض as a fleet reliability engineer at applied intuition, you will play a critical role in maintaining and enhancing the reliability of our vehicle fleets across multiple projects. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مهندس مؤسس لموثوقية الأسطول - الشرق الأوسط founding fleet reliability engineer - middle east applied الرياض as a fleet reliability engineer at applied intuition, you will play a critical role in maintaining and enhancing the reliability of our vehicle fleets across multiple projects. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:165" aria-hidden="true">a</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/ashby-applied-a85c0c7a-c5df-401c-ac24-a7900ed10f8b">Founding Fleet Reliability Engineer - Middle East</a></h3>
+        <h3><a dir="auto" href="../jobs/ashby-applied-a85c0c7a-c5df-401c-ac24-a7900ed10f8b">مهندس مؤسس لموثوقية الأسطول - الشرق الأوسط</a></h3><p class="job-card__orig" dir="auto">Founding Fleet Reliability Engineer - Middle East</p>
       </div>
       
     </div>
@@ -655,14 +655,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="ashby-applied-a85c0c7a-c5df-401c-ac24-a7900ed10f8b" data-save-title="Founding Fleet Reliability Engineer - Middle East" data-save-co="applied">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="ashby-applied-a85c0c7a-c5df-401c-ac24-a7900ed10f8b" data-save-title="مهندس مؤسس لموثوقية الأسطول - الشرق الأوسط" data-save-co="applied">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" senior manager - incident management qiddiya investment company  lead incident and crisis management for the city command unit (ccu). لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مدير أول - إدارة الحوادث senior manager - incident management qiddiya investment company  lead incident and crisis management for the city command unit (ccu). لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:319" aria-hidden="true">QI</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-18dd082e76">Senior Manager - Incident Management</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-qiddiya-investment-company-1-18dd082e76">مدير أول - إدارة الحوادث</a></h3><p class="job-card__orig" dir="auto">Senior Manager - Incident Management</p>
       </div>
       
     </div>
@@ -678,14 +678,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-18dd082e76" data-save-title="Senior Manager - Incident Management" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-qiddiya-investment-company-1-18dd082e76" data-save-title="مدير أول - إدارة الحوادث" data-save-co="Qiddiya Investment Company">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" mice senior specialist fly akeed الرياض we are currently looking for a mice lead to join our dynamic team. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="أخصائي أول في سياحة الاجتماعات والحوافز والمؤتمرات والمعارض (mice) mice senior specialist fly akeed الرياض we are currently looking for a mice lead to join our dynamic team. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:325" aria-hidden="true">FA</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-akeed-2b275ef87a">MICE Senior Specialist</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-akeed-2b275ef87a">أخصائي أول في سياحة الاجتماعات والحوافز والمؤتمرات والمعارض (MICE)</a></h3><p class="job-card__orig" dir="auto">MICE Senior Specialist</p>
       </div>
       
     </div>
@@ -701,14 +701,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-akeed-2b275ef87a" data-save-title="MICE Senior Specialist" data-save-co="Fly Akeed">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-akeed-2b275ef87a" data-save-title="أخصائي أول في سياحة الاجتماعات والحوافز والمؤتمرات والمعارض (MICE)" data-save-co="Fly Akeed">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" operations and security engineer arabicai الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
+<article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text="مهندس العمليات والأمن operations and security engineer arabicai الرياض تفاصيل الوظيفة على صفحة الإعلان الأصلي. لوجستيات وسلاسل إمداد">
     <div class="job-card__head">
       <div class="avatar" style="--h:180" aria-hidden="true">A</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-arabicai-c5718d1144">Operations and Security Engineer</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-arabicai-c5718d1144">مهندس العمليات والأمن</a></h3><p class="job-card__orig" dir="auto">Operations and Security Engineer</p>
       </div>
       
     </div>
@@ -724,7 +724,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 35 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-arabicai-c5718d1144" data-save-title="Operations and Security Engineer" data-save-co="Arabicai">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-arabicai-c5718d1144" data-save-title="مهندس العمليات والأمن" data-save-co="Arabicai">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="السعودية" data-cat="logistics" data-type="دوام كامل" data-lang="en" data-text=" transformation intern - digital workplace &amp; process improvement mirai arabian international company limited الرياض mirai is a riyadh-based video games studio where technology and creative talent combine with industry experts to learn, develop, and shape the future of games. لوجستيات وسلاسل إمداد">

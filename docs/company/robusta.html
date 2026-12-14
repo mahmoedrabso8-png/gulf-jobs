@@ -89,7 +89,7 @@ a.href='#';a.textContent=s.link;
 a.style.cssText='display:inline-block;margin:8px 0;font-size:12px;opacity:.75;text-decoration:underline;cursor:pointer';
 a.onclick=function(e){e.preventDefault();if(!document.querySelector('[role=dialog][data-ga-panel]')){var el=panel('settings');if(el)el.setAttribute('data-ga-panel','1');}};
 var f=document.querySelector('footer')||document.body;
-f.appendChild(a);
+if(f!==document.body&&f.lastElementChild){f.insertBefore(a,f.lastElementChild)}else{f.appendChild(a)}
 }
 function start(){
 var cur=readChoice();
@@ -198,11 +198,11 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-robusta-416ed0d8e3" data-save-title="مهندس بيانات أول - (GCP وبنية بحيرة البيانات) - في الموقع" data-save-co="Robusta">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-lang="en" data-text=" design team lead - 12 months contract - on-site - uae - octopus by rtg robusta دبي lead the enterprise design studio as a scalable design function, combining people leadership, designops, figma and dls governance, production-grade ai design, and strong executive stakeholder influence. تصميم">
+<article class="job-card" data-country="الإمارات" data-cat="design" data-type="دوام كامل" data-lang="en" data-text="قائد فريق التصميم - عقد لمدة 12 شهرًا - في الموقع - uae - octopus by rtg design team lead - 12 months contract - on-site - uae - octopus by rtg robusta دبي lead the enterprise design studio as a scalable design function, combining people leadership, designops, figma and dls governance, production-grade ai design, and strong executive stakeholder influence. تصميم">
     <div class="job-card__head">
       <div class="avatar" style="--h:16" aria-hidden="true">R</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-robusta-8c7f504817">Design Team Lead - 12 Months Contract - On-Site - UAE - Octopus by RTG</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-robusta-8c7f504817">قائد فريق التصميم - عقد لمدة 12 شهرًا - في الموقع - UAE - Octopus by RTG</a></h3><p class="job-card__orig" dir="auto">Design Team Lead - 12 Months Contract - On-Site - UAE - Octopus by RTG</p>
       </div>
       
     </div>
@@ -218,14 +218,14 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-robusta-8c7f504817" data-save-title="Design Team Lead - 12 Months Contract - On-Site - UAE - Octopus by RTG" data-save-co="Robusta">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-robusta-8c7f504817" data-save-title="قائد فريق التصميم - عقد لمدة 12 شهرًا - في الموقع - UAE - Octopus by RTG" data-save-co="Robusta">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
-<article class="job-card" data-country="الإمارات" data-cat="other" data-type="عن بعد" data-lang="en" data-text=" senior generative ai video specialist - remote - octopus by rtg robusta  a senior, hands-on expert who produces professional, brand-ready videos with generative ai. this person understands the science behind video generation, prepares assets carefully, plans every scene with intent. تخصصات أخرى">
+<article class="job-card" data-country="الإمارات" data-cat="other" data-type="عن بعد" data-lang="en" data-text="أخصائي أول فيديو بالذكاء الاصطناعي التوليدي - عن بُعد - octopus by rtg senior generative ai video specialist - remote - octopus by rtg robusta  a senior, hands-on expert who produces professional, brand-ready videos with generative ai. this person understands the science behind video generation, prepares assets carefully, plans every scene with intent. تخصصات أخرى">
     <div class="job-card__head">
       <div class="avatar" style="--h:16" aria-hidden="true">R</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="../jobs/wk-robusta-9f1f0c8029">Senior Generative AI Video Specialist - Remote - Octopus by RTG</a></h3>
+        <h3><a dir="auto" href="../jobs/wk-robusta-9f1f0c8029">أخصائي أول فيديو بالذكاء الاصطناعي التوليدي - عن بُعد - Octopus by RTG</a></h3><p class="job-card__orig" dir="auto">Senior Generative AI Video Specialist - Remote - Octopus by RTG</p>
       </div>
       
     </div>
@@ -241,7 +241,7 @@ if(document.body)start();else document.addEventListener('DOMContentLoaded',start
     </div>
     <div class="job-card__foot">
       <span class="posted">منذ 34 يومًا</span>
-      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-robusta-9f1f0c8029" data-save-title="Senior Generative AI Video Specialist - Remote - Octopus by RTG" data-save-co="Robusta">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
+      <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="wk-robusta-9f1f0c8029" data-save-title="أخصائي أول فيديو بالذكاء الاصطناعي التوليدي - عن بُعد - Octopus by RTG" data-save-co="Robusta">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>
 <article class="job-card" data-country="الإمارات" data-cat="tech" data-type="دوام كامل" data-lang="en" data-text=" salesforce architect - on-site - dubai - octopus by rtg robusta دبي we are seeking an experienced salesforce solution architect to lead the design and implementation of scalable, secure, and integrated salesforce solutions across multiple business domains. تقنية المعلومات">
