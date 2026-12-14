@@ -178,7 +178,9 @@ if (!closedState.items) closedState.items = {};
 const liveIds = new Set(jobs.map((j) => j.id));
 const dayNo = (d) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86400000);
 const NOW_ISO = new Date().toISOString();
-const MIN_MISS_MS = 3 * 3600000;
+// 14 ديسمبر، بعد التدقيق: 11 من 24 إعلانًا صنّفناها مغلقة ظلت تدخل وتخرج من البناء من تحديث لآخر. شرط تحديثين وثلاث ساعات لا يكفي مع هذا التذبذب، فرفعناه إلى ثلاثة تحديثات متتالية وست ساعات. التشديد مقبول لأنه يؤخر صفحة الإغلاق ولا يدّعي شيئًا على القارئ.
+const MIN_MISS_PASSES = 3;
+const MIN_MISS_MS = 6 * 3600000;
 // تحديث ناقص لا يحرّك شيئًا: نقص أكثر من 5% في المنشور يعني أن الاستيراد نفسه لم يكتمل.
 const incompleteBuild = prevIndex.length > 0 && jobs.length < prevIndex.length * 0.95;
 if (incompleteBuild) console.log(`NOTE: published ${jobs.length} vs ${prevIndex.length} last build; miss counting frozen for this pass`);
@@ -209,8 +211,8 @@ for (const [id, e] of Object.entries(closedState.items)) {
   if (liveIds.has(id)) { delete closedState.items[id]; continue; }
   if (!e.last_seen || dayNo(TODAY) - dayNo(e.last_seen) > TOMBSTONE_DAYS) delete closedState.items[id];
 }
-// «مغلق» = تحديثان متتاليان وأول غياب مضى عليه MIN_MISS_MS. ما دون ذلك «غير مؤكد».
-const isClosed = (e) => (e.missing_passes || 1) >= 2 && e.first_missing && (Date.parse(NOW_ISO) - Date.parse(e.first_missing)) >= MIN_MISS_MS;
+// «مغلق» = MIN_MISS_PASSES تحديثات متتالية وأول غياب مضى عليه MIN_MISS_MS. ما دون ذلك «غير مؤكد».
+const isClosed = (e) => (e.missing_passes || 1) >= MIN_MISS_PASSES && e.first_missing && (Date.parse(NOW_ISO) - Date.parse(e.first_missing)) >= MIN_MISS_MS;
 const initials = (s = '') => {
   const t = s.trim();
   if (!t) return 'و';
@@ -1068,7 +1070,7 @@ for (const [id, e] of Object.entries(closedState.items)) {
     noindex: true,
   }));
 }
-fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, min_miss_hours: MIN_MISS_MS / 3600000, items: closedState.items }, null, 1)}
+fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, min_miss_hours: MIN_MISS_MS / 3600000, min_miss_passes: MIN_MISS_PASSES, items: closedState.items }, null, 1)}
 `);
 
 fs.mkdirSync(path.join(OUT, 'country'), { recursive: true });
