@@ -153,6 +153,32 @@ const CEN = { uae: 'UAE', saudi: 'Saudi Arabia', kuwait: 'Kuwait', qatar: 'Qatar
 const TODAY = new Date().toISOString().slice(0, 10);
 const addDays = (iso, n) => new Date(new Date(iso + 'T00:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// ---------- الإعلانات المغلقة: صفحة إغلاق صريحة بدل إعلان يبدو حيًّا ----------
+// القاعدة: الإعلان الذي يخرج من المصدر لا يبقى صفحةً حيّة. نبني له صفحة إغلاق صريحة (مغلقة،
+// آخر ظهور، وبدائل) بلا JobPosting، ثم نحذف الصفحة بعد نافذة ثابتة ليصبح المسار 404 حقيقيًا.
+// النافذة 30 يومًا لأن إعلانات هذه المصادر تُعاد أو تُحدَّث داخل أسابيع قليلة: بعد شهر يكون
+// الإعلان باردًا، وتركه للأبد يبني مقبرة صفحات قديمة قابلة للفهرسة لا تفيد القارئ ولا محرك
+// البحث. سبب وجود الصفحة أصلاً: الطبقة المخبئية أمام النطاق تخدم نسخة قديمة من صفحة أُزيلت،
+// فيصل القارئ إلى إعلان مغلق يبدو حيًّا. صفحة الإغلاق تقول الحقيقة لمن يصل إليها.
+const TOMBSTONE_DAYS = 30;
+const CLOSED_STATE_FILE = path.join(DATA, 'closed-jobs.json');
+const readJsonOr = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fb; } };
+const prevIndex = readJsonOr(path.join(OUT, 'jobs-index.json'), []);
+const closedState = readJsonOr(CLOSED_STATE_FILE, { items: {} });
+if (!closedState.items) closedState.items = {};
+const liveIds = new Set(jobs.map((j) => j.id));
+const dayNo = (d) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86400000);
+// ما كان منشورًا في البناء السابق وغاب الآن = مغلق الآن. ما في unpublished.json إخفاء متعمّد منّا،
+// وليس إغلاقًا من المصدر، فلا نكتب عنه صفحة إغلاق.
+for (const p of prevIndex) {
+  if (!p || !p.i || liveIds.has(p.i) || UNPUB_IDS.has(p.i)) continue;
+  if (!closedState.items[p.i]) closedState.items[p.i] = { t: p.t || '', ta: p.ta || '', c: p.c || '', l: p.l || '', k: p.k || '', g: p.g || 'other', last_seen: TODAY };
+}
+for (const [id, e] of Object.entries(closedState.items)) {
+  if (liveIds.has(id)) { delete closedState.items[id]; continue; }
+  if (!e.last_seen || dayNo(TODAY) - dayNo(e.last_seen) > TOMBSTONE_DAYS) delete closedState.items[id];
+}
 const initials = (s = '') => {
   const t = s.trim();
   if (!t) return 'و';
@@ -960,6 +986,45 @@ for (const j of jobs) {
 
 
 // ---------- صفحات الدول والتخصصات ----------
+// ---------- صفحات الإغلاق ----------
+let tombstoned = 0;
+for (const [id, e] of Object.entries(closedState.items)) {
+  if (liveIds.has(id)) continue;
+  const tUrl = `${site.baseUrl}/jobs/${id}.html`;
+  const tBody = `
+<main>
+  <section class="job-hero">
+    <div class="container">
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../jobs/index.html">كل الوظائف</a> / إعلان مغلق</div>
+      <h1 dir="auto">الإعلان مغلق: ${esc(e.ta || e.t || 'وظيفة')}</h1>
+      ${e.ta && e.t ? `<p class="job-orig"><bdi>${esc(e.t)}</bdi></p>` : ''}
+      <div class="job-hero__meta">
+        ${e.c ? `<span>${esc(e.c)}</span>` : ''}
+        ${e.l || e.k ? `<span>·</span><span>${esc([e.l, e.k].filter(Boolean).join('، '))}</span>` : ''}
+      </div>
+    </div>
+  </section>
+  <div class="container">
+    <div class="panel">
+      <p><b>هذا الإعلان لم يعد منشورًا.</b> آخر مرة رأيناه على مصدره: ${esc(fmtDate(e.last_seen))}. توقّف الإعلان عن الظهور يعني عادةً أن الشركة أغلقته أو اكتمل التعيين. ليس لدينا الآن رابط تقديم صالح له، ولا نحوّلك إلى إعلان آخر ونقول إنه هو.</p>
+      <p>الوظائف المفتوحة اليوم بدلًا منه:</p>
+      <p class="hub-links"><a href="../category/${esc(e.g || 'other')}.html">كل وظائف ${esc(catName(e.g || 'other'))}</a> · <a href="../jobs/index.html">كل الوظائف المفتوحة</a> · <a href="../index.html">الصفحة الرئيسية</a></p>
+      <p class="muted-note">نُبقي هذه الصفحة ${TOMBSTONE_DAYS} يومًا من آخر ظهور للإعلان لمن وصل إليها من رابط قديم، ثم يعطي المسار 404.</p>
+    </div>
+  </div>
+</main>`;
+  fs.writeFileSync(path.join(OUT, 'jobs', `${id}.html`), page({
+    title: `إعلان مغلق: ${e.ta || e.t || 'وظيفة'}${e.c ? ' — ' + e.c : ''} | ${site.brand.nameAr}`,
+    desc: `هذا الإعلان لم يعد منشورًا. آخر ظهور له على المصدر: ${fmtDate(e.last_seen)}. تصفّح الوظائف المفتوحة اليوم.`,
+    body: tBody,
+    rel: '../',
+    canonical: tUrl,
+    noindex: true,
+  }));
+  tombstoned++;
+}
+fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, items: closedState.items }, null, 1)}\n`);
+
 fs.mkdirSync(path.join(OUT, 'country'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'category'), { recursive: true });
 const LAND_N = 120;
@@ -1896,7 +1961,7 @@ fs.writeFileSync(
 }
 fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n');
 
-console.log(`built ${jobs.length} jobs -> ${OUT}`);
+console.log(`built ${jobs.length} jobs -> ${OUT} (tombstones: ${tombstoned})`);
 
 // ---------- روابط نظيفة: Cloudflare Pages يحوّل x.html إلى /x بـ308، فنجعل canonical والـsitemap والروابط تشير للنسخة النظيفة ----------
 {
