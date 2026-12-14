@@ -1,7 +1,8 @@
 {
  "updated": "2026-12-14",
  "tombstone_days": 30,
- "min_miss_hours": 3,
+ "min_miss_hours": 6,
+ "min_miss_passes": 3,
  "items": {
   "gh-lucidmotors-5299477007": {
    "t": "Autonomous Maintenance Team Lead",
@@ -11,8 +12,8 @@
    "k": "السعودية",
    "g": "other",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-sentinellabs-7655636003": {
@@ -23,8 +24,8 @@
    "k": "الإمارات",
    "g": "sales",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-aecom2-744000158205699": {
@@ -35,8 +36,8 @@
    "k": "الإمارات",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "lever-kpler-ddd03a08-f4ad-43b1-9813-93c38ad30392": {
@@ -47,8 +48,8 @@
    "k": "الإمارات",
    "g": "sales",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166885929": {
@@ -59,8 +60,8 @@
    "k": "الإمارات",
    "g": "marketing",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5299609007": {
@@ -71,8 +72,8 @@
    "k": "السعودية",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5299838007": {
@@ -83,8 +84,8 @@
    "k": "السعودية",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-rhg-744000166884945": {
@@ -95,8 +96,8 @@
    "k": "الإمارات",
    "g": "logistics",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166882179": {
@@ -107,8 +108,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5300346007": {
@@ -119,8 +120,8 @@
    "k": "السعودية",
    "g": "logistics",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166821769": {
@@ -131,8 +132,8 @@
    "k": "قطر",
    "g": "finance",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-vamsystems-744000166823439": {
@@ -143,8 +144,8 @@
    "k": "الإمارات",
    "g": "admin",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-vamsystems-744000166822109": {
@@ -155,8 +156,8 @@
    "k": "الإمارات",
    "g": "tech",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166595600": {
@@ -167,8 +168,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5299669007": {
@@ -179,8 +180,8 @@
    "k": "السعودية",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166414821": {
@@ -191,8 +192,8 @@
    "k": "الإمارات",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5300094007": {
@@ -203,8 +204,8 @@
    "k": "السعودية",
    "g": "logistics",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166413684": {
@@ -215,8 +216,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "ashby-checkout-com-c8fae6ac-6784-4968-90ed-559dc91a1d89": {
@@ -227,8 +228,8 @@
    "k": "الإمارات",
    "g": "finance",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "wk-kaizenams-7b67ac13a9": {
@@ -239,8 +240,8 @@
    "k": "الإمارات",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-aecom2-744000165200469": {
@@ -251,8 +252,8 @@
    "k": "الإمارات",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-aecom2-744000165241105": {
@@ -263,8 +264,8 @@
    "k": "الإمارات",
    "g": "tech",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000164247787": {
@@ -275,8 +276,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "wk-visioneers-0d8925878d": {
@@ -287,8 +288,8 @@
    "k": "الإمارات",
    "g": "admin",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000163872669": {
@@ -299,8 +300,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000163446709": {
@@ -311,8 +312,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000163429659": {
@@ -323,8 +324,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000163446829": {
@@ -335,20 +336,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "first_missing": "2026-12-14T12:42:14.032Z"
-  },
-  "sr-aecom2-744000162702780": {
-   "t": "Assistant Resident Engineer",
-   "ta": "مهندس مقيم مساعد",
-   "c": "AECOM",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000162737825": {
@@ -359,8 +348,8 @@
    "k": "الإمارات",
    "g": "hospitality",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "gh-lucidmotors-5285947007": {
@@ -371,8 +360,8 @@
    "k": "السعودية",
    "g": "engineering",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "ashby-qlub-125573cf-38af-4b35-992d-4598dc934bbf": {
@@ -383,32 +372,8 @@
    "k": "الإمارات",
    "g": "tech",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "first_missing": "2026-12-14T12:42:14.032Z"
-  },
-  "sr-aecom2-744000159061529": {
-   "t": "Civil Inspector",
-   "ta": "مفتش مدني",
-   "c": "AECOM",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "first_missing": "2026-12-14T12:42:14.032Z"
-  },
-  "sr-aecom2-744000158018599": {
-   "t": "Senior Resident Engineer",
-   "ta": "مهندس مقيم أول",
-   "c": "AECOM",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-deliveryhero-744000155238609": {
@@ -419,8 +384,8 @@
    "k": "الكويت",
    "g": "sales",
    "last_seen": "2026-12-14",
-   "missing_passes": 2,
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "missing_passes": 3,
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "first_missing": "2026-12-14T12:42:14.032Z"
   },
   "sr-accorhotel-744000166906689": {
@@ -433,8 +398,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5299475007": {
    "t": "Autonomous Maintenance Team Lead",
@@ -446,8 +411,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5299824007": {
    "t": "Manufacturing Technician",
@@ -459,8 +424,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5300344007": {
    "t": "Sr. Material Planner",
@@ -472,8 +437,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-aecom2-744000166615127": {
    "t": "Coordinator - Risk",
@@ -485,8 +450,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-cssmerge-8621523002": {
    "t": "Sales Account Executive",
@@ -498,21 +463,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
-  },
-  "sr-aecom2-744000166644199": {
-   "t": "Senior GIS Specialist",
-   "ta": "أخصائي GIS أول",
-   "c": "AECOM",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "src": "",
-   "last_seen": "2026-12-14",
-   "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-luxarabia-1-4195c02861": {
    "t": "Investment Consultant (European)",
@@ -524,8 +476,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5300287007": {
    "t": "Material Planner",
@@ -537,8 +489,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-luxarabia-1-0549dfcc3f": {
    "t": "Real Estate Agent",
@@ -550,8 +502,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-luxarabia-1-9b6838abd4": {
    "t": "Senior Secondary Market",
@@ -563,8 +515,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5300302007": {
    "t": "Sr. Logistics Analyst",
@@ -576,8 +528,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-deliveroo-8202609": {
    "t": "Key Account Manager - Restaurants",
@@ -589,8 +541,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-hanmiglobal-saudi-e42dc3e9f9": {
    "t": "Project Manager",
@@ -602,8 +554,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5274904007": {
    "t": "NPI Quality Engineer",
@@ -615,8 +567,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-aecom2-744000165743049": {
    "t": "Traffic Safety Engineer – Work Zone Traffic Management",
@@ -628,8 +580,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-lucidmotors-5299781007": {
    "t": "Sr. Maintenance Technician",
@@ -641,8 +593,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-bybit-5026150101": {
    "t": "Principal Backend Development Engineer",
@@ -654,8 +606,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-bybit-4962936101": {
    "t": "Principal Backend Development Engineer(C++)",
@@ -667,8 +619,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-deliveroo-8358847": {
    "t": "Commercial Account Executive (UAE National)",
@@ -680,8 +632,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-control-risks-6-0d62b17227": {
    "t": "Office Coordinator",
@@ -693,8 +645,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-nasoft-eg-85efa39ae9": {
    "t": "Skin Care Specialist (أخصائية بشرة)",
@@ -706,8 +658,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000162518998": {
    "t": "Front Office Supervisor",
@@ -719,8 +671,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000162523227": {
    "t": "Guest Service Agent",
@@ -732,8 +684,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000162293709": {
    "t": "Food & Beverage Supervisor",
@@ -745,8 +697,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000162033019": {
    "t": "Commis II",
@@ -758,8 +710,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-rotana-hotels-552cf8a4b8": {
    "t": "Accounts Supervisor - Receivable",
@@ -771,8 +723,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000161230429": {
    "t": "Bar Waitress",
@@ -784,8 +736,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-egisgroup-744000161217449": {
    "t": "Project Manager – Water and Wastewater",
@@ -797,8 +749,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "gh-wppmedia-5456551008": {
    "t": "Associate Director, Strategy, MENA",
@@ -810,8 +762,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000160800879": {
    "t": "F&B Attendant (Waiter/Waitress)",
@@ -823,8 +775,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000160806499": {
    "t": "Mason",
@@ -836,8 +788,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-rotana-hotels-e2f81d4781": {
    "t": "Sales Manager",
@@ -849,8 +801,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000159883600": {
    "t": "Telephone Operator",
@@ -862,8 +814,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000159386540": {
    "t": "Bartender",
@@ -875,8 +827,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000158473782": {
    "t": "Bartender",
@@ -888,8 +840,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000158350494": {
    "t": "Plumber",
@@ -901,8 +853,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-egisgroup-744000158205549": {
    "t": "Senior Architect - Site",
@@ -914,8 +866,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000157971529": {
    "t": "Spa Therapist",
@@ -927,8 +879,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "ashby-sarjai-3c528d4d-d293-4841-a49a-f9a09d87dce5": {
    "t": "SIP/VoIP Engineer",
@@ -940,8 +892,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-accorhotel-744000155052729": {
    "t": "Lifeguard/Pool Attendant",
@@ -953,8 +905,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-ghobashgroup-744000153665209": {
    "t": "Project Manager, MEP Projects",
@@ -966,8 +918,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-qiddiya-investment-company-1-a0cbf2ef0c": {
    "t": "Senior Manager - Cost Planning - Master Development (SPA4- 50007562)",
@@ -979,8 +931,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "wk-meraki-global-31440d2573": {
    "t": "Quantity Surveyor - Facade",
@@ -992,8 +944,8 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
-   "missing_passes": 1
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
   },
   "sr-egisgroup-744000152894089": {
    "t": "Project Coordinator - UAE National",
@@ -1005,7 +957,72 @@
    "src": "",
    "last_seen": "2026-12-14",
    "first_missing": "2026-12-14T12:42:14.032Z",
-   "last_missing_at": "2026-12-14T12:42:14.032Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 2
+  },
+  "sr-accorhotel-744000166904729": {
+   "t": "F&B Attendant",
+   "ta": "مقدم خدمات الأطعمة والمشروبات",
+   "c": "Accor",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "src": "AccorHotel",
+   "last_seen": "2026-12-14",
+   "first_missing": "2026-12-14T12:52:34.720Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 1
+  },
+  "sr-aecom2-744000166126899": {
+   "t": "Assistant Resident Engineer",
+   "ta": "مهندس مقيم مساعد",
+   "c": "AECOM",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "src": "AECOM2",
+   "last_seen": "2026-12-14",
+   "first_missing": "2026-12-14T12:52:34.720Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 1
+  },
+  "sr-aecom2-744000166129965": {
+   "t": "Civil Inspector",
+   "ta": "مفتش مدني",
+   "c": "AECOM",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "src": "AECOM2",
+   "last_seen": "2026-12-14",
+   "first_missing": "2026-12-14T12:52:34.720Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 1
+  },
+  "sr-aecom2-744000166131359": {
+   "t": "Senior Resident Engineer",
+   "ta": "مهندس مقيم أول",
+   "c": "AECOM",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "src": "AECOM2",
+   "last_seen": "2026-12-14",
+   "first_missing": "2026-12-14T12:52:34.720Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
+   "missing_passes": 1
+  },
+  "sr-accorhotel-744000164478340": {
+   "t": "Graphic Designer",
+   "ta": "مصمم جرافيك",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "design",
+   "src": "AccorHotel",
+   "last_seen": "2026-12-14",
+   "first_missing": "2026-12-14T12:52:34.720Z",
+   "last_missing_at": "2026-12-14T12:52:34.720Z",
    "missing_passes": 1
   }
  }
