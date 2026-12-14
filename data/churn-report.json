@@ -10,6 +10,17 @@
     "not-returned-by-source": 1,
     "dup-role": 4
    }
+  },
+  {
+   "at": "2026-12-14T13:01:41.444Z",
+   "published": 4196,
+   "prev_published": 4198,
+   "dropped": 122,
+   "by_stage": {
+    "dup-role": 119,
+    "not-returned-by-source": 2,
+    "junk": 1
+   }
   }
  ]
 }
