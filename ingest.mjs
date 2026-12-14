@@ -631,22 +631,37 @@ for (const src of activeSources) {
       if (!j.applyUrl || !j.title) { drops[jid(j)] = 'parse'; continue; }
       const country = matchCountry(j.location || '');
       const langSample = (j.title + ' ' + (j.summary || '') + ' ' + (j.paragraphs || []).slice(0, 3).join(' ')).slice(0, 4000);
+      // 14 ديسمبر: فشل جلب التفاصيل ليس ذنب الإعلان. إذا كان نص الإعلان غير متوفر لدينا
+      // والمصدر يحتاج جلبًا خاصًّا، فالنص مجهول ولا حكم عليه: نتخطى كل فلتر يعتمد
+      // على النص ونبقي الإعلان. الفلاتر التي تعمل على معلومات موجودة فعلًا
+      // (المعرّف، الدولة، التاريخ، الرابط، التكرار) تبقى تعمل كما هي.
+      const payloadText = (j.paragraphs || []).join(' ').trim();
+      // العتبة 2000 لا 200: نص الإعلان يصل أحيانًا مقتطعًا من مصدره، فيتجاوز 200 حرف
+      // ويُحكم عليه بفلاتر النص في تحديث، وينجو في تحديث آخر يصل فيه أقصر. النتيجة كانت إعلانًا
+      // يختفي ويعود من دون أن يتغير شيء عند صاحب العمل. ما دون 2000 حرف يُعدّ نصًا غير موثوق للحكم.
+      // المصدر الذي يجلب التفاصيل بطلب منفصل (srRef) يرجع أحيانًا نصًا كاملًا وأحيانًا مقتطعًا،
+      // فيتغير حكم فلاتر النص بين تحديثين على الإعلان نفسه. لذلك لا نحكم على نص هذه المصادر
+      // إلا إذا جاء من جلب التفاصيل نفسه (كتلك الفلاتر تعمل بعده في الكتلة التالية). مصدر بلا srRef يحكم على نصه الموجود.
+      const textKnown = !j.srRef && payloadText.length > 2000;
+      // فلتر تعارض الدولة مع الوصف يقرأ النص كاملًا، فإذا وصل النص مقتطعًا مرة وكاملًا مرة
+      // تغير حكمه على الإعلان نفسه (وقع هذا مع sr-aecom2-744000166644199 في 14 ديسمبر). لا نطبّقه إلا على نص طويل كفاية.
+      const textReliable = payloadText.length > 4000;
       // فلتر اللغة للإعلانات بلا دولة خليجية فقط: إعلان داخل الخليج يبقى ولو كان بلغة أخرى
-      if (!country && !/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (textKnown && !country && !/[\u0600-\u06FF]/.test(langSample) && isNonTargetLang(langSample)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-language'; continue; } }
       const remote = j.remote || /remote|عن بعد/i.test(j.location || '');
       const globalOk = !!(j.allowGlobalRemote && remote && GLOBAL_REMOTE_OK.test(j.location || '') && !GLOBAL_REMOTE_BLOCK.test(j.location || ''));
       if (!country && !globalOk) { drops[jid(j)] = 'no-country'; continue; }
       if (j.posted && ageDays(j.posted) > MAX_AGE_DAYS) { line.old = (line.old || 0) + 1; { drops[jid(j)] = 'old'; continue; } }
-      if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (OTHER_REGION.test(j.title) && !GULF_WORD.test(j.title)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-title-region'; continue; } }
       const regionText = `${j.title} ${j.location || ''}`;
-      if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if ((NON_GULF_MARKET.test(regionText) || NON_GULF_MARKET_UC.test(regionText)) && !GULF_WORD.test(regionText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-market-region'; continue; } }
       // قاعدة الخليج فقط: إعلانات تدريب الذكاء الاصطناعي/مراجعة لغات عن بعد (Welo وأمثالها) خارج الخليج تُستبعد ما لم تكن للعربية
       if (!country && (/\b(AI Trainers? Network|Review Lead|language (specialist|trainer|annotator|expert)|linguist|annotator|rater)\b/i.test(j.title) || /^welo\b/i.test(j.company || '')) && !/arab|عرب|gulf|khaleej|\b(uae|ksa|saudi|dubai|qatar|kuwait|oman|bahrain)\b/i.test(`${j.title} ${j.location || ''}`)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
       const remoteText = `${j.title} ${j.summary || ''} ${(j.paragraphs || []).join(' ')}`.slice(0, 8000);
-      if (!country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
-      if (!country && remoteForeign(j.title, remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
-      if (!country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
-      if (country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 6000))) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk'; continue; } }
+      if (textKnown && !country && isUsOnly(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-us-only'; continue; } }
+      if (textKnown && !country && remoteForeign(j.title, remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-remote-foreign'; continue; } }
+      if (textKnown && !country && NON_GULF_LOC.test(remoteText)) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-nongulf-loc'; continue; } }
+      if (textKnown && country && descCountryMismatch(country, (j.paragraphs || []).join(' ').slice(0, 600))) { line.junk = (line.junk || 0) + 1; { drops[jid(j)] = 'junk-desc-mismatch'; continue; } }
       const key = j.applyUrl.split('?')[0];
       if (seen.has(key)) { line.dupUrl = (line.dupUrl || 0) + 1; { drops[jid(j)] = 'dup-url'; continue; } }
       seen.add(key);
@@ -667,6 +682,7 @@ for (const src of activeSources) {
           // فشل جلب التفاصيل يغيّر نتيجة الفلاتر التي تعتمد على الوصف،
           // فنعدّه بدل أن يبدو التذبذب كأنه تغيّر في الإعلان نفسه.
           report.detailFetchFailed = (report.detailFetchFailed || 0) + 1;
+          report.textUnknownKept = (report.textUnknownKept || 0) + 1;
         }
       }
       const cat = (() => { let c = matchCategory(j.title); if (c === 'other') c = matchCategory(j.department || ''); if (c === 'other') c = matchCategoryDesc(paragraphs.join(' ')); return c; })();
