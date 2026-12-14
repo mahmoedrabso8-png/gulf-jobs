@@ -154,13 +154,21 @@ const TODAY = new Date().toISOString().slice(0, 10);
 const addDays = (iso, n) => new Date(new Date(iso + 'T00:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
 const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-// ---------- الإعلانات المغلقة: صفحة إغلاق صريحة بدل إعلان يبدو حيًّا ----------
-// القاعدة: الإعلان الذي يخرج من المصدر لا يبقى صفحةً حيّة. نبني له صفحة إغلاق صريحة (مغلقة،
-// آخر ظهور، وبدائل) بلا JobPosting، ثم نحذف الصفحة بعد نافذة ثابتة ليصبح المسار 404 حقيقيًا.
-// النافذة 30 يومًا لأن إعلانات هذه المصادر تُعاد أو تُحدَّث داخل أسابيع قليلة: بعد شهر يكون
-// الإعلان باردًا، وتركه للأبد يبني مقبرة صفحات قديمة قابلة للفهرسة لا تفيد القارئ ولا محرك
-// البحث. سبب وجود الصفحة أصلاً: الطبقة المخبئية أمام النطاق تخدم نسخة قديمة من صفحة أُزيلت،
-// فيصل القارئ إلى إعلان مغلق يبدو حيًّا. صفحة الإغلاق تقول الحقيقة لمن يصل إليها.
+// ---------- الإعلانات المختفية: صفحة صادقة بدل إعلان يبدو حيًّا ----------
+// 14 ديسمبر: النسخة الأولى صنّفت الإعلان «مغلقًا» بعد غياب واحد، فصار 17 من 24 إعلانًا مختفًى
+// إعلانًا حيًّا في المصدر (Lucid وAECOM وAccor وBybit): مصادرها كانت سليمة وعدد ما جلبه
+// الاستيراد زاد، لكن حدّ الإبقاء لكل مصدر يدوّر القائمة بين تحديث وآخر. الغياب ليس إغلاقًا.
+// القواعد:
+// 1) الغياب في تحديث واحد = حالة غير مؤكدة. الصفحة تبقى، بلا رابط تقديم وبلا JobPosting، وتقول
+//    إننا لم نتحقق من أن الإعلان ما زال مفتوحًا. لا ندّعي إغلاقًا ولا تعيينًا.
+// 2) لا نصير «مغلقًا» إلا بغياب في تحديثين متتاليين مستقلين، وأول غياب مضى عليه 3 ساعات على
+//    الأقل (حماية إضافية من الدوران البطيء في القوائم، وهي أصرم من شرط التحديثين لا أرخى).
+//    وحتى حينها نقول إننا أزلناه من قوائمنا ولا نعرف السبب، لا أن الشركة أغلقته أو عيّنت.
+// 3) إغلاق صريح من المصدر (closed: true في البيانات) يُعرض بكلمة إغلاق واضحة، وهو المسار الحيّ.
+// 4) إذا نقص عدد المنشور كله نقصًا كبيرًا في هذا التحديث (استيراد ناقص أو فاشل) لا نعدّ أي غياب
+//    ولا نحرّك الحالة: التحديث نفسه غير موثوق.
+// النافذة 30 يومًا من آخر ظهور، ثم تُحذف الصفحة ليصبح المسار 404 حقيقيًا: بعد شهر يكون الإعلان
+// باردًا، وتركه للأبد يبني مقبرة صفحات قديمة قابلة للفهرسة لا تفيد القارئ ولا محرك البحث.
 const TOMBSTONE_DAYS = 30;
 const CLOSED_STATE_FILE = path.join(DATA, 'closed-jobs.json');
 const readJsonOr = (p, fb) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fb; } };
@@ -169,16 +177,40 @@ const closedState = readJsonOr(CLOSED_STATE_FILE, { items: {} });
 if (!closedState.items) closedState.items = {};
 const liveIds = new Set(jobs.map((j) => j.id));
 const dayNo = (d) => Math.floor(Date.parse(`${d}T00:00:00Z`) / 86400000);
-// ما كان منشورًا في البناء السابق وغاب الآن = مغلق الآن. ما في unpublished.json إخفاء متعمّد منّا،
-// وليس إغلاقًا من المصدر، فلا نكتب عنه صفحة إغلاق.
-for (const p of prevIndex) {
-  if (!p || !p.i || liveIds.has(p.i) || UNPUB_IDS.has(p.i)) continue;
-  if (!closedState.items[p.i]) closedState.items[p.i] = { t: p.t || '', ta: p.ta || '', c: p.c || '', l: p.l || '', k: p.k || '', g: p.g || 'other', last_seen: TODAY };
+const NOW_ISO = new Date().toISOString();
+const MIN_MISS_MS = 3 * 3600000;
+// تحديث ناقص لا يحرّك شيئًا: نقص أكثر من 5% في المنشور يعني أن الاستيراد نفسه لم يكتمل.
+const incompleteBuild = prevIndex.length > 0 && jobs.length < prevIndex.length * 0.95;
+if (incompleteBuild) console.log(`NOTE: published ${jobs.length} vs ${prevIndex.length} last build; miss counting frozen for this pass`);
+else {
+  const touched = new Set();
+  for (const p of prevIndex) {
+    if (!p || !p.i || liveIds.has(p.i) || UNPUB_IDS.has(p.i)) continue;
+    touched.add(p.i);
+    const e = closedState.items[p.i];
+    if (!e) {
+      closedState.items[p.i] = { t: p.t || '', ta: p.ta || '', c: p.c || '', l: p.l || '', k: p.k || '', g: p.g || 'other', src: p.src || '', last_seen: TODAY, first_missing: NOW_ISO, last_missing_at: NOW_ISO, missing_passes: 1 };
+    } else if (e.missing_passes === undefined) {
+      e.missing_passes = 1; e.first_missing = NOW_ISO; e.last_missing_at = NOW_ISO;
+    } else {
+      e.missing_passes += 1; e.last_missing_at = NOW_ISO;
+      if (!e.first_missing) e.first_missing = NOW_ISO;
+    }
+  }
+  // الإعلان الذي غاب في تحديث سابق يخرج من فهرس البناء السابق، فلا يمرّ بالحلقة أعلاه. كل بناء جديد تحديث مستقل، فنعدّ له غيابًا هنا. بدون هذا يبقى العدّ عند 1 ولا يصير الإعلان مغلقًا أبدًا.
+  for (const [id, e] of Object.entries(closedState.items)) {
+    if (liveIds.has(id) || touched.has(id) || UNPUB_IDS.has(id)) continue;
+    e.missing_passes = (e.missing_passes || 1) + 1;
+    e.last_missing_at = NOW_ISO;
+    if (!e.first_missing) e.first_missing = NOW_ISO;
+  }
 }
 for (const [id, e] of Object.entries(closedState.items)) {
   if (liveIds.has(id)) { delete closedState.items[id]; continue; }
   if (!e.last_seen || dayNo(TODAY) - dayNo(e.last_seen) > TOMBSTONE_DAYS) delete closedState.items[id];
 }
+// «مغلق» = تحديثان متتاليان وأول غياب مضى عليه MIN_MISS_MS. ما دون ذلك «غير مؤكد».
+const isClosed = (e) => (e.missing_passes || 1) >= 2 && e.first_missing && (Date.parse(NOW_ISO) - Date.parse(e.first_missing)) >= MIN_MISS_MS;
 const initials = (s = '') => {
   const t = s.trim();
   if (!t) return 'و';
@@ -986,17 +1018,29 @@ for (const j of jobs) {
 
 
 // ---------- صفحات الدول والتخصصات ----------
-// ---------- صفحات الإغلاق ----------
+// ---------- صفحات الإعلان المختفي ----------
+// حالتان فقط، ولكل منهما نصها: غير مؤكدة بعد غياب واحد، ومغلقة بعد تحديثين متتاليين. النص لا
+// يدّعي سببًا لا نعرفه: لا «الشركة أغلقته» ولا «اكتمل التعيين» إلا إذا قال المصدر ذلك.
 let tombstoned = 0;
+let uncertainPages = 0;
 for (const [id, e] of Object.entries(closedState.items)) {
   if (liveIds.has(id)) continue;
+  const closed = isClosed(e);
+  if (closed) tombstoned++; else uncertainPages++;
   const tUrl = `${site.baseUrl}/jobs/${id}.html`;
+  const cat = e.g || 'other';
+  const heroTitle = closed ? `الإعلان غير متاح: ${e.ta || e.t || 'وظيفة'}` : `لم نتحقق من أن الإعلان ما زال مفتوحًا: ${e.ta || e.t || 'وظيفة'}`;
+  const panel = closed
+    ? `<p><b>أزلنا هذا الإعلان من قوائمنا.</b> لم يعد ظاهرًا في مصدره في تحديثين متتاليين، وآخر مرة رأيناه كانت في ${esc(fmtDate(e.last_seen))}.</p>
+      <p>لا نعرف سبب الإزالة: قد يكون الطلب أُغلق أو اكتمل التعيين، وقد يكون الإعلان سُحب أو أُعيد نشره في مكان آخر. لا نملك تأكيدًا من الشركة، وليس لدينا رابط تقديم صالح له الآن، ولا نحوّلك إلى إعلان آخر ونقول إنه هو.</p>`
+    : `<p><b>لم نتحقق من حالة هذا الإعلان.</b> اختفى من مصدره في آخر تحديث لنا، وآخر مرة رأيناه كانت في ${esc(fmtDate(e.last_seen))}، ولم نتأكد بعد أن الشركة أغلقته.</p>
+      <p>قد يكون الإعلان ما زال مفتوحًا عند صاحب العمل. لا نعرض رابط تقديم هنا حتى نتحقق، ولا نستبدله بإعلان آخر. إن كنت تعرف الرابط الأصلي فافتحه مباشرة من موقع الشركة.</p>`;
   const tBody = `
 <main>
   <section class="job-hero">
     <div class="container">
-      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../jobs/index.html">كل الوظائف</a> / إعلان مغلق</div>
-      <h1 dir="auto">الإعلان مغلق: ${esc(e.ta || e.t || 'وظيفة')}</h1>
+      <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / <a href="../jobs/index.html">كل الوظائف</a> / ${closed ? 'إعلان غير متاح' : 'إعلان غير مؤكد'}</div>
+      <h1 dir="auto">${esc(heroTitle)}</h1>
       ${e.ta && e.t ? `<p class="job-orig"><bdi>${esc(e.t)}</bdi></p>` : ''}
       <div class="job-hero__meta">
         ${e.c ? `<span>${esc(e.c)}</span>` : ''}
@@ -1006,24 +1050,26 @@ for (const [id, e] of Object.entries(closedState.items)) {
   </section>
   <div class="container">
     <div class="panel">
-      <p><b>هذا الإعلان لم يعد منشورًا.</b> آخر مرة رأيناه على مصدره: ${esc(fmtDate(e.last_seen))}. توقّف الإعلان عن الظهور يعني عادةً أن الشركة أغلقته أو اكتمل التعيين. ليس لدينا الآن رابط تقديم صالح له، ولا نحوّلك إلى إعلان آخر ونقول إنه هو.</p>
+      ${panel}
       <p>الوظائف المفتوحة اليوم بدلًا منه:</p>
-      <p class="hub-links"><a href="../category/${esc(e.g || 'other')}.html">كل وظائف ${esc(catName(e.g || 'other'))}</a> · <a href="../jobs/index.html">كل الوظائف المفتوحة</a> · <a href="../index.html">الصفحة الرئيسية</a></p>
-      <p class="muted-note">نُبقي هذه الصفحة ${TOMBSTONE_DAYS} يومًا من آخر ظهور للإعلان لمن وصل إليها من رابط قديم، ثم يعطي المسار 404.</p>
+      <p class="hub-links"><a href="../category/${esc(cat)}.html">كل وظائف ${esc(catName(cat))}</a> · <a href="../jobs/index.html">كل الوظائف المفتوحة</a> · <a href="../index.html">الصفحة الرئيسية</a></p>
+      <p class="muted-note">${closed ? `نُبقي هذه الصفحة ${TOMBSTONE_DAYS} يومًا من آخر ظهور للإعلان لمن وصل إليها من رابط قديم، ثم يعطي المسار 404.` : 'هذه صفحة مؤقتة بينما نتحقق. إن عاد الإعلان إلى مصدره عادت صفحته الطبيعية برابط التقديم وبيانات الوظيفة.'}</p>
     </div>
   </div>
 </main>`;
   fs.writeFileSync(path.join(OUT, 'jobs', `${id}.html`), page({
-    title: `إعلان مغلق: ${e.ta || e.t || 'وظيفة'}${e.c ? ' — ' + e.c : ''} | ${site.brand.nameAr}`,
-    desc: `هذا الإعلان لم يعد منشورًا. آخر ظهور له على المصدر: ${fmtDate(e.last_seen)}. تصفّح الوظائف المفتوحة اليوم.`,
+    title: `${closed ? 'إعلان غير متاح' : 'لم نتحقق من حالة الإعلان'}: ${e.ta || e.t || 'وظيفة'}${e.c ? ' — ' + e.c : ''} | ${site.brand.nameAr}`,
+    desc: closed
+      ? `أزلنا هذا الإعلان من قوائمنا بعد غيابه في تحديثين متتاليين. آخر ظهور له: ${fmtDate(e.last_seen)}.`
+      : `اختفى هذا الإعلان من مصدرنا في آخر تحديث ولم نتحقق بعد أن الشركة أغلقته. آخر ظهور له: ${fmtDate(e.last_seen)}.`,
     body: tBody,
     rel: '../',
     canonical: tUrl,
     noindex: true,
   }));
-  tombstoned++;
 }
-fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, items: closedState.items }, null, 1)}\n`);
+fs.writeFileSync(CLOSED_STATE_FILE, `${JSON.stringify({ updated: TODAY, tombstone_days: TOMBSTONE_DAYS, min_miss_hours: MIN_MISS_MS / 3600000, items: closedState.items }, null, 1)}
+`);
 
 fs.mkdirSync(path.join(OUT, 'country'), { recursive: true });
 fs.mkdirSync(path.join(OUT, 'category'), { recursive: true });
@@ -1290,7 +1336,7 @@ for (const cid of presentCats) {
 // فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
 fs.writeFileSync(
   path.join(OUT, 'jobs-index.json'),
-  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, ta: j.titleAr || '', c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', s: ((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
+  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, ta: j.titleAr || '', c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', src: j.source || '', s: ((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
 );
 
 
@@ -1961,7 +2007,7 @@ fs.writeFileSync(
 }
 fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n');
 
-console.log(`built ${jobs.length} jobs -> ${OUT} (tombstones: ${tombstoned})`);
+console.log(`built ${jobs.length} jobs -> ${OUT} (closed pages: ${tombstoned}, unverified pages: ${uncertainPages})`);
 
 // ---------- روابط نظيفة: Cloudflare Pages يحوّل x.html إلى /x بـ308، فنجعل canonical والـsitemap والروابط تشير للنسخة النظيفة ----------
 {
