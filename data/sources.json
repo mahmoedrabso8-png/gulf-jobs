@@ -2116,5 +2116,29 @@
     "org": "remotebase",
     "name": "Remotebase",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "recordedfuture",
+    "name": "Recorded Future",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "coursera",
+    "name": "Coursera",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "IOTAGROUP",
+    "name": "IOTA GROUP",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Sobi",
+    "name": "Sobi",
+    "auto": true
   }
 ]
