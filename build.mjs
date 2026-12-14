@@ -191,7 +191,7 @@ else {
     touched.add(p.i);
     const e = closedState.items[p.i];
     if (!e) {
-      closedState.items[p.i] = { t: p.t || '', ta: p.ta || '', c: p.c || '', l: p.l || '', k: p.k || '', g: p.g || 'other', src: p.src || '', last_seen: TODAY, first_missing: NOW_ISO, last_missing_at: NOW_ISO, missing_passes: 1 };
+      closedState.items[p.i] = { t: p.t || '', ta: p.ta || '', c: p.c || '', l: p.l || '', k: p.k || '', g: p.g || 'other', src: p.src || '', u: p.u || '', last_seen: TODAY, first_missing: NOW_ISO, last_missing_at: NOW_ISO, missing_passes: 1 };
     } else if (e.missing_passes === undefined) {
       e.missing_passes = 1; e.first_missing = NOW_ISO; e.last_missing_at = NOW_ISO;
     } else {
@@ -1052,11 +1052,17 @@ for (const [id, e] of Object.entries(closedState.items)) {
   const tUrl = `${site.baseUrl}/jobs/${id}.html`;
   const cat = e.g || 'other';
   const heroTitle = closed ? `الإعلان غير متاح: ${e.ta || e.t || 'وظيفة'}` : `لم نتحقق من أن الإعلان ما زال مفتوحًا: ${e.ta || e.t || 'وظيفة'}`;
+  // 14 ديسمبر، بتوجيه من المالك: صفحة الحالة غير المؤكدة تعيد رابط التقديم لأن وظيفتها
+  // أن توصل الزائر إلى إعلان صاحب العمل نفسه، مع تنبيه صريح أننا لم نتحقق من أنه ما زال مفتوحًا.
+  // لا نستبدله بإعلان آخر، ولا نضع JobPosting. المغلق المؤكد يبقى بلا رابط.
+  const applyBlock = closed || !e.u
+    ? (closed ? '' : '<p class="muted-note">لم نحفظ رابط الإعلان لهذه الوظيفة، فلا نضع رابطًا لا نثق فيه.</p>')
+    : `<div class="apply-box"><a class="btn btn--block apply-btn" href="${esc(e.u)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><p class="apply-note">يفتح إعلان صاحب العمل نفسه في نافذة جديدة. لم نتحقق من أن هذا الإعلان ما زال مفتوحًا، فتأكد من حالته هناك.</p></div>`;
   const panel = closed
     ? `<p><b>أزلنا هذا الإعلان من قوائمنا.</b> لم يعد ظاهرًا في مصدره في تحديثين متتاليين، وآخر مرة رأيناه كانت في ${esc(fmtDate(e.last_seen))}.</p>
       <p>لا نعرف سبب الإزالة: قد يكون الطلب أُغلق أو اكتمل التعيين، وقد يكون الإعلان سُحب أو أُعيد نشره في مكان آخر. لا نملك تأكيدًا من الشركة، وليس لدينا رابط تقديم صالح له الآن، ولا نحوّلك إلى إعلان آخر ونقول إنه هو.</p>`
     : `<p><b>لم نتحقق من حالة هذا الإعلان.</b> اختفى من مصدره في آخر تحديث لنا، وآخر مرة رأيناه كانت في ${esc(fmtDate(e.last_seen))}، ولم نتأكد بعد أن الشركة أغلقته.</p>
-      <p>قد يكون الإعلان ما زال مفتوحًا عند صاحب العمل. لا نعرض رابط تقديم هنا حتى نتحقق، ولا نستبدله بإعلان آخر. إن كنت تعرف الرابط الأصلي فافتحه مباشرة من موقع الشركة.</p>`;
+      <p>قد يكون الإعلان ما زال مفتوحًا عند صاحب العمل، والرابط أدناه ينقلك إلى إعلانه نفسه لتتأكد من حالته هناك. لا نستبدله بإعلان آخر.</p>`;
   const tBody = `
 <main>
   <section class="job-hero">
@@ -1073,6 +1079,7 @@ for (const [id, e] of Object.entries(closedState.items)) {
   <div class="container">
     <div class="panel">
       ${panel}
+      ${applyBlock}
       <p>الوظائف المفتوحة اليوم بدلًا منه:</p>
       <p class="hub-links"><a href="../category/${esc(cat)}.html">كل وظائف ${esc(catName(cat))}</a> · <a href="../jobs/index.html">كل الوظائف المفتوحة</a> · <a href="../index.html">الصفحة الرئيسية</a></p>
       <p class="muted-note">${closed ? `نُبقي هذه الصفحة ${TOMBSTONE_DAYS} يومًا من آخر ظهور للإعلان لمن وصل إليها من رابط قديم، ثم يعطي المسار 404.` : 'هذه صفحة مؤقتة بينما نتحقق. إن عاد الإعلان إلى مصدره عادت صفحته الطبيعية برابط التقديم وبيانات الوظيفة.'}</p>
@@ -1361,7 +1368,7 @@ for (const cid of presentCats) {
 // فهرس البحث الخفيف (يُحمّل عند أول بحث أو فلتر)
 fs.writeFileSync(
   path.join(OUT, 'jobs-index.json'),
-  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, ta: j.titleAr || '', c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', src: j.source || '', s: ((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
+  JSON.stringify(jobs.map((j) => ({ i: j.id, t: j.title, ta: j.titleAr || '', c: j.company, l: j.city, k: j.country, g: j.category, y: j.type, a: j.lang || 'en', p: j.posted || '', src: j.source || '', u: j.applyUrl || '', s: ((j.titleAr || '') + ' ' + j.title + ' ' + j.company + ' ' + j.city + ' ' + catName(j.category)).toLowerCase() })))
 );
 
 
