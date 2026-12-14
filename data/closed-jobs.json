@@ -11,15 +11,6 @@
    "g": "other",
    "last_seen": "2026-12-14"
   },
-  "gh-lucidmotors-5299824007": {
-   "t": "Manufacturing Technician",
-   "ta": "فني تصنيع",
-   "c": "Lucid Motors",
-   "l": "",
-   "k": "السعودية",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
   "gh-cssmerge-8962983002": {
    "t": "Sales Account Executive",
    "ta": "تنفيذي حسابات المبيعات",
@@ -27,15 +18,6 @@
    "l": "الرياض",
    "k": "السعودية",
    "g": "sales",
-   "last_seen": "2026-12-14"
-  },
-  "sr-aecom2-744000166644199": {
-   "t": "Senior GIS Specialist",
-   "ta": "أخصائي GIS أول",
-   "c": "AECOM",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "engineering",
    "last_seen": "2026-12-14"
   },
   "gh-sentinellabs-7655636003": {
@@ -65,123 +47,6 @@
    "g": "logistics",
    "last_seen": "2026-12-14"
   },
-  "sr-aecom2-744000166126899": {
-   "t": "Assistant Resident Engineer",
-   "ta": "مهندس مقيم مساعد",
-   "c": "AECOM",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
-  "sr-aecom2-744000166129965": {
-   "t": "Civil Inspector",
-   "ta": "مفتش مدني",
-   "c": "AECOM",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
-  "sr-aecom2-744000166131359": {
-   "t": "Senior Resident Engineer",
-   "ta": "مهندس مقيم أول",
-   "c": "AECOM",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
-  "gh-lucidmotors-5274904007": {
-   "t": "NPI Quality Engineer",
-   "ta": "مهندس جودة NPI",
-   "c": "Lucid Motors",
-   "l": "",
-   "k": "السعودية",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
-  "sr-aecom2-744000165205480": {
-   "t": "Mechanical Inspector (Site)",
-   "ta": "مفتش ميكانيكي (موقع)",
-   "c": "AECOM",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "engineering",
-   "last_seen": "2026-12-14"
-  },
-  "gh-bybit-5026150101": {
-   "t": "Principal Backend Development Engineer",
-   "ta": "مهندس أول رئيسي لتطوير الأنظمة الخلفية",
-   "c": "Bybit",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "tech",
-   "last_seen": "2026-12-14"
-  },
-  "gh-bybit-4962936101": {
-   "t": "Principal Backend Development Engineer(C++)",
-   "ta": "مهندس أول رئيسي لتطوير الأنظمة الخلفية(C++)",
-   "c": "Bybit",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "tech",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000162518998": {
-   "t": "Front Office Supervisor",
-   "ta": "مشرف المكتب الأمامي",
-   "c": "Accor",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000162523227": {
-   "t": "Guest Service Agent",
-   "ta": "موظف خدمة النزلاء",
-   "c": "Accor",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000162293709": {
-   "t": "Food & Beverage Supervisor",
-   "ta": "مشرف الأغذية والمشروبات",
-   "c": "Accor",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000160800879": {
-   "t": "F&B Attendant (Waiter/Waitress)",
-   "ta": "مقدم أطعمة ومشروبات (نادل/نادلة)",
-   "c": "Accor",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000159386540": {
-   "t": "Bartender",
-   "ta": "معد مشروبات (بارتندر)",
-   "c": "Accor",
-   "l": "دبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
-  "sr-accorhotel-744000158473782": {
-   "t": "Bartender",
-   "ta": "معد مشروبات (بارتندر)",
-   "c": "Accor",
-   "l": "أبوظبي",
-   "k": "الإمارات",
-   "g": "hospitality",
-   "last_seen": "2026-12-14"
-  },
   "sr-aecom2-744000158205699": {
    "t": "Senior Resident Engineer – Infrastructure/Bridge",
    "ta": "",
@@ -200,7 +65,223 @@
    "g": "sales",
    "last_seen": "2026-12-14"
   },
-  "sr-accorhotel-744000156728350": {
+  "sr-accorhotel-744000166885929": {
+   "t": "Assistant Digital Marketing Manager",
+   "ta": "مساعد مدير التسويق الرقمي",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "marketing",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5299489007": {
+   "t": "Autonomous Maintenance Team Lead",
+   "ta": "قائد فريق الصيانة الذاتية",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "other",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5299609007": {
+   "t": "Maintenance Engineer",
+   "ta": "مهندس صيانة",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5299838007": {
+   "t": "Manufacturing Technician",
+   "ta": "فني تصنيع",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-rhg-744000166884945": {
+   "t": "Purchasing Buyer",
+   "ta": "مسؤول مشتريات",
+   "c": "Radisson Hotel Group",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "logistics",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000166882179": {
+   "t": "Reservation Agent",
+   "ta": "موظف حجوزات",
+   "c": "Accor",
+   "l": "رأس الخيمة",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5300346007": {
+   "t": "Sr. Material Planner",
+   "ta": "مخطط مواد أول",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "logistics",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000166821769": {
+   "t": "General Accountant",
+   "ta": "محاسب عام",
+   "c": "Accor",
+   "l": "الدوحة",
+   "k": "قطر",
+   "g": "finance",
+   "last_seen": "2026-12-14"
+  },
+  "sr-vamsystems-744000166823439": {
+   "t": "IT  Administrator - Intune",
+   "ta": "مسؤول IT - Intune",
+   "c": "VAM Systems",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "admin",
+   "last_seen": "2026-12-14"
+  },
+  "sr-vamsystems-744000166822109": {
+   "t": "IT End User Support - Intune",
+   "ta": "دعم المستخدم النهائي لتقنية المعلومات - Intune",
+   "c": "VAM Systems",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "tech",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000166595600": {
+   "t": "Housekeeping Attendant",
+   "ta": "عامل تدبير فندقي",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5299669007": {
+   "t": "Jr. Manufacturing Technician",
+   "ta": "فني تصنيع مبتدئ",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000166414821": {
+   "t": "Plumber",
+   "ta": "سبّاك",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5300094007": {
+   "t": "Specialist, Warehouse & Logistics",
+   "ta": "أخصائي المستودعات والخدمات اللوجستية",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "logistics",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000166413684": {
+   "t": "Waiter/Waitress - Lobby Lounge (5-months contract)",
+   "ta": "نادل/نادلة - صالة الردهة (عقد لمدة 5 أشهر)",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "ashby-checkout-com-c8fae6ac-6784-4968-90ed-559dc91a1d89": {
+   "t": "Senior Analyst, Compliance Advisory",
+   "ta": "محلل أول، استشارات الامتثال",
+   "c": "Checkout Com",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "finance",
+   "last_seen": "2026-12-14"
+  },
+  "wk-kaizenams-7b67ac13a9": {
+   "t": "Senior FM Engineer",
+   "ta": "مهندس FM أول",
+   "c": "Kaizen Asset Management Services",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000165738900": {
+   "t": "Bartender",
+   "ta": "معد مشروبات (بارتندر)",
+   "c": "Accor",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "gh-deliveroo-8395387": {
+   "t": "Commercial Account Executive (UAE National)",
+   "ta": "تنفيذي حسابات تجارية",
+   "c": "Deliveroo",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "sales",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5274901007": {
+   "t": "NPI Quality Engineer",
+   "ta": "مهندس جودة NPI",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "gh-bybit-5015081101": {
+   "t": "Principal Backend Development Engineer",
+   "ta": "مهندس أول رئيسي لتطوير الأنظمة الخلفية",
+   "c": "Bybit",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "tech",
+   "last_seen": "2026-12-14"
+  },
+  "sr-aecom2-744000165200469": {
+   "t": "Mechanical Inspector (Site)",
+   "ta": "مفتش ميكانيكي (موقع)",
+   "c": "AECOM",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "gh-bybit-4996350101": {
+   "t": "Principal Backend Development Engineer(C++)",
+   "ta": "مهندس أول رئيسي لتطوير الأنظمة الخلفية(C++)",
+   "c": "Bybit",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "tech",
+   "last_seen": "2026-12-14"
+  },
+  "sr-aecom2-744000165241105": {
+   "t": "Senior Architect (Site Supervision)",
+   "ta": "مهندس معماري أول (إشراف على الموقع)",
+   "c": "AECOM",
+   "l": "رأس الخيمة",
+   "k": "الإمارات",
+   "g": "tech",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000164247787": {
    "t": "Kitchen Technician",
    "ta": "فني مطبخ",
    "c": "Accor",
@@ -209,13 +290,121 @@
    "g": "hospitality",
    "last_seen": "2026-12-14"
   },
-  "sr-accorhotel-744000152338919": {
+  "wk-visioneers-0d8925878d": {
+   "t": "Administrative Coordinator",
+   "ta": "منسق إداري",
+   "c": "Visioneers",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "admin",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000163872669": {
+   "t": "Bartender",
+   "ta": "معد مشروبات (بارتندر)",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000163446709": {
+   "t": "Front Office Supervisor",
+   "ta": "مشرف المكتب الأمامي",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000163429659": {
    "t": "Guest Relations Agent",
    "ta": "موظف علاقات النزلاء",
    "c": "Accor",
    "l": "رأس الخيمة",
    "k": "الإمارات",
    "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000163446829": {
+   "t": "Guest Service Agent",
+   "ta": "موظف خدمة النزلاء",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000163210054": {
+   "t": "Food & Beverage Supervisor",
+   "ta": "مشرف الأغذية والمشروبات",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "sr-aecom2-744000162702780": {
+   "t": "Assistant Resident Engineer",
+   "ta": "مهندس مقيم مساعد",
+   "c": "AECOM",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-accorhotel-744000162737825": {
+   "t": "F&B Attendant (Waiter/Waitress)",
+   "ta": "مقدم أطعمة ومشروبات (نادل/نادلة)",
+   "c": "Accor",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "hospitality",
+   "last_seen": "2026-12-14"
+  },
+  "gh-lucidmotors-5285947007": {
+   "t": "Maintenance Electrical Technician",
+   "ta": "فني صيانة كهربائية",
+   "c": "Lucid Motors",
+   "l": "",
+   "k": "السعودية",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "ashby-qlub-125573cf-38af-4b35-992d-4598dc934bbf": {
+   "t": "Data Engineering Lead",
+   "ta": "قائد هندسة البيانات",
+   "c": "Qlub",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "tech",
+   "last_seen": "2026-12-14"
+  },
+  "sr-aecom2-744000159061529": {
+   "t": "Civil Inspector",
+   "ta": "مفتش مدني",
+   "c": "AECOM",
+   "l": "أبوظبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-aecom2-744000158018599": {
+   "t": "Senior Resident Engineer",
+   "ta": "مهندس مقيم أول",
+   "c": "AECOM",
+   "l": "دبي",
+   "k": "الإمارات",
+   "g": "engineering",
+   "last_seen": "2026-12-14"
+  },
+  "sr-deliveryhero-744000155238609": {
+   "t": "Sales Executive",
+   "ta": "مسؤول مبيعات",
+   "c": "Delivery Hero",
+   "l": "مدينة الكويت",
+   "k": "الكويت",
+   "g": "sales",
    "last_seen": "2026-12-14"
   }
  }
