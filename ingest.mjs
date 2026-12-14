@@ -603,6 +603,12 @@ const report = { runAt: new Date().toISOString(), sources: [], jobs: 0, byCountr
 // من 14 ديسمبر: لكل إعلان يسقط في هذا التشغيل نسجّل المرحلة التي أسقطته، لنعرف بالأسم ما يجعل الإعلان يختفي ويعود بين بناء وآخر.
 const drops = {};
 const jid = (j) => String(j.externalId || '').replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+// نحتاج مرحلة الإسقاط فقط للإعلانات التي كانت منشورة في البناء السابق؛ تسجيل
+// كل ما يُسقط يضخّم الملف إلى مليوني بايت بلا فائدة، فنقصره على ما يهم التشخيص.
+const prevPublishedIds = (() => {
+  try { return new Set((JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8')) || []).map((j) => j.id)); }
+  catch { return new Set(); }
+})();
 const seen = new Set();
 const seenRole = new Set();
 const jobs = [];
@@ -657,12 +663,18 @@ for (const src of activeSources) {
             const lateText = `${j.title} ${paragraphs.join(' ')}`.slice(0, 8000);
             if (isUsOnly(lateText) || NON_GULF_LOC.test(lateText)) { drops[jid(j)] = 'remote-region-late'; continue; }
           }
-        } catch {}
+        } catch {
+          // فشل جلب التفاصيل يغيّر نتيجة الفلاتر التي تعتمد على الوصف،
+          // فنعدّه بدل أن يبدو التذبذب كأنه تغيّر في الإعلان نفسه.
+          report.detailFetchFailed = (report.detailFetchFailed || 0) + 1;
+        }
       }
       const cat = (() => { let c = matchCategory(j.title); if (c === 'other') c = matchCategory(j.department || ''); if (c === 'other') c = matchCategoryDesc(paragraphs.join(' ')); return c; })();
       const roleKey = [j.company, j.title, (j.location || "").split(",")[0]].map((x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
-      if (seenRole.has(roleKey)) { line.dup = (line.dup || 0) + 1; { drops[jid(j)] = 'dup-role'; continue; } }
-      seenRole.add(roleKey);
+      // 14 ديسمبر: كان الفائز بين المتكررين هو أول من وصل في ترتيب الاستيراد،
+      // فكان يتغير بين بناء وآخر ويجعل الإعلان يختفي ويعود بلا أن يتغير شيء عند صاحب العمل.
+      // الآن نجمع كل المرشحين ونختار الفائز بمقارنة ثابتة بعد الحلقة
+      // (أقدم تاريخ نشر، ثم أصغر معرّف)، فلا يعتمد على ترتيب الوصول أبدًا.
       jobs.push({
         id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
         title: j.title.trim(),
@@ -687,6 +699,8 @@ for (const src of activeSources) {
         remote,
         lang: /[\u0600-\u06FF]/.test(j.title + ' ' + paragraphs.slice(0, 3).join(' ')) ? 'ar' : 'en',
       });
+      jobs[jobs.length - 1]._role = roleKey;
+      jobs[jobs.length - 1]._line = report.sources.length;
       line.kept++;
       if (country) report.byCountry[country.ar] = (report.byCountry[country.ar] || 0) + 1;
     }
@@ -698,6 +712,38 @@ for (const src of activeSources) {
   if (process.env.INGEST_VERBOSE) console.error(`[${report.sources.length}/${activeSources.length}] ${line.source} fetched=${line.fetched} kept=${line.kept} total=${line.totalFound ?? ''} details=${line.details ?? ''} ${((Date.now() - tSrc) / 1000).toFixed(1)}s`);
 }
 
+// ---------- اختيار الممثل المستقر لكل مجموعة متكررة ----------
+// مقارنة ثابتة: أقدم تاريخ نشر (ومن لا تاريخ له في الآخر)، ثم أصغر معرّف نصًّا. نفس المدخلات تعطي
+// نفس الناجي في كل بناء، مهما كان ترتيب المصادر أو ترتيب الصفوف في المصفوفة.
+{
+  const byRole = new Map();
+  for (const j of jobs) {
+    const k = j._role;
+    if (!byRole.has(k)) byRole.set(k, []);
+    byRole.get(k).push(j);
+  }
+  const keep = [];
+  let dupRoleDropped = 0;
+  for (const arr of byRole.values()) {
+    if (arr.length === 1) { keep.push(arr[0]); continue; }
+    arr.sort((a, b) => {
+      const pa = a.posted || '9999-99-99', pb = b.posted || '9999-99-99';
+      if (pa !== pb) return pa < pb ? -1 : 1;
+      return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+    });
+    keep.push(arr[0]);
+    for (const x of arr.slice(1)) {
+      drops[x.id] = 'dup-role';
+      dupRoleDropped++;
+      const line = report.sources[x._line];
+      if (line) line.dup = (line.dup || 0) + 1;
+    }
+  }
+  if (dupRoleDropped) report.dupRoleDropped = dupRoleDropped;
+  jobs.length = 0;
+  for (const j of keep) jobs.push(j);
+}
+for (const j of jobs) { delete j._role; delete j._line; }
 jobs.sort((a, b) => (b.posted || '').localeCompare(a.posted || '') || a.title.localeCompare(b.title, 'ar'));
 report.jobs = jobs.length;
 
@@ -710,5 +756,8 @@ fs.writeFileSync(path.join(DATA, 'jobs.json'), JSON.stringify(jobs, null, 2));
   for (const a of report.alerts) console.log(`::warning title=Source returned nothing::${a.source} ${a.note}`);
 }
 fs.writeFileSync(path.join(DATA, 'ingest-report.json'), JSON.stringify(report, null, 2));
-fs.writeFileSync(path.join(DATA, 'ingest-drops.json'), JSON.stringify({ runAt: report.runAt, drops }, null, 0));
+const trackedDrops = {};
+for (const [id, stage] of Object.entries(drops)) if (prevPublishedIds.has(id)) trackedDrops[id] = stage;
+report.trackedDrops = Object.keys(trackedDrops).length;
+fs.writeFileSync(path.join(DATA, 'ingest-drops.json'), JSON.stringify({ runAt: report.runAt, drops: trackedDrops }, null, 0));
 console.log(JSON.stringify(report, null, 2));
