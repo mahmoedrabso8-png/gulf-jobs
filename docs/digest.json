@@ -1,15 +1,15 @@
 {
   "date": "2026-12-14",
-  "generated_at": "2026-12-14T13:02:01.857Z",
+  "generated_at": "2026-12-14T13:09:50.349Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 143,
+  "total_new": 148,
   "counts_by_country": {
-    "السعودية": 63,
-    "الإمارات": 62,
-    "قطر": 9,
+    "السعودية": 64,
+    "الإمارات": 63,
+    "قطر": 11,
     "عن بعد": 6,
-    "الكويت": 1,
+    "الكويت": 2,
     "البحرين": 2
   },
   "arabic_count": 8,
@@ -319,6 +319,23 @@
     },
     {
       "fresh": true,
+      "title": "Business Development Manager- AI & Agents",
+      "title_ar": "",
+      "title_en": "Business Development Manager- AI & Agents",
+      "link": "https://jobs.maelumatii.com/jobs/wk-arabicai-3aa82f4be8.html",
+      "country_slug": "kuwait",
+      "company": "Arabicai",
+      "country": "kuwait",
+      "country_ar": "الكويت",
+      "countryCode": "KW",
+      "city": "Kuwait City, Kuwait",
+      "lang": "en",
+      "posted": "2026-12-08",
+      "url": "https://jobs.maelumatii.com/jobs/wk-arabicai-3aa82f4be8.html",
+      "original_url": "https://apply.workable.com/j/3AA82F4BE8"
+    },
+    {
+      "fresh": true,
       "title": "Country Manager, Bahrain",
       "title_ar": "",
       "title_en": "Country Manager, Bahrain",
@@ -333,23 +350,6 @@
       "posted": "2026-12-13",
       "url": "https://jobs.maelumatii.com/jobs/ashby-quartermaster-d71a24bf-d783-4ca0-9bd8-d707f9364374.html",
       "original_url": "https://jobs.ashbyhq.com/quartermaster/d71a24bf-d783-4ca0-9bd8-d707f9364374/application"
-    },
-    {
-      "fresh": true,
-      "title": "Accountant",
-      "title_ar": "",
-      "title_en": "Accountant",
-      "link": "https://jobs.maelumatii.com/jobs/wk-rentokil-initial-827846e6fb.html",
-      "country_slug": "saudi",
-      "company": "Rentokil Initial",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-14",
-      "url": "https://jobs.maelumatii.com/jobs/wk-rentokil-initial-827846e6fb.html",
-      "original_url": "https://apply.workable.com/j/827846E6FB"
     }
   ]
 }
