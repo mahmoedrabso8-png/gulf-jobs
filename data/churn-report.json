@@ -31,6 +31,16 @@
     "not-returned-by-source": 2,
     "junk-desc-mismatch": 2
    }
+  },
+  {
+   "at": "2026-12-14T15:12:39.392Z",
+   "published": 4228,
+   "prev_published": 4215,
+   "dropped": 16,
+   "by_stage": {
+    "not-returned-by-source": 15,
+    "dup-url": 1
+   }
   }
  ]
 }
