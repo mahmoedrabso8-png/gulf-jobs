@@ -10,7 +10,10 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: world-index
+  # Shared with refresh.yml on purpose: both workflows commit into this repo, and a world-index push
+  # landing inside a refresh build makes the publish guard refuse the deploy. One group, queued not
+  # cancelled, so the two can never write into each other's build.
+  group: gulf-jobs-main-writes
   cancel-in-progress: false
 jobs:
   build:

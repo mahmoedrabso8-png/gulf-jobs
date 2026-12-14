@@ -8,9 +8,11 @@ on:
 permissions:
   contents: write
 concurrency:
-  # One publish lock for every trigger: scheduled runs and workflow_dispatch share this group, so two
-  # publishes never overlap and an older queued run cannot overtake a newer one.
-  group: refresh-jobs
+  # One publish lock for the whole repo: refresh and world-index share this group, so a commit from
+  # one workflow cannot land in the middle of the other's build. Same group, no cancellation, so
+  # runs queue instead of overwriting each other. 14 Dec: a world-index push into data/sources.json
+  # landed mid-build twice and the publish guard refused the deploy both times.
+  group: gulf-jobs-main-writes
   cancel-in-progress: false
 jobs:
   refresh:
@@ -63,8 +65,35 @@ jobs:
             git push
           fi
       - name: Publish guard (refuse to ship a build whose source moved)
+        id: publishguard
         if: steps.chk.outputs.skip != 'true'
+        continue-on-error: true
         run: node scripts/publish-guard.mjs check
+      # The guard tripped because an input changed after this build started. The right answer is one
+      # rebuild from the new source, not waiting for the next scheduled run: a build is cheap and the
+      # guard has already told us these docs are stale. Exactly one retry; if the second check fails
+      # too, the job fails and nothing is deployed.
+      - name: Rebuild once and publish when the guard tripped on changed inputs
+        if: steps.chk.outputs.skip != 'true' && steps.publishguard.outcome == 'failure'
+        run: |
+          set -euo pipefail
+          echo "PUBLISH GUARD tripped; rebuilding once from the current sources."
+          git config user.name "jobs-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git fetch origin main
+          git rebase -X theirs origin/main
+          node ingest.mjs
+          node build.mjs
+          node digest.mjs
+          node scripts/publish-guard.mjs record
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: refresh jobs from sources (retry after input change)"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push
+          fi
+          node scripts/publish-guard.mjs check
       - name: Restore the world index (built daily by world.yml)
         if: steps.chk.outputs.skip != 'true'
         uses: actions/cache/restore@v4
