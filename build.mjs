@@ -639,7 +639,7 @@ const indexBody = `
   <section class="section section--tight" id="walk-in-guide">
     <div class="container">
       <div class="section-head"><div><h2>المقابلات المباشرة</h2><p>في الضيافة والتجزئة والخدمات تُعلن شركات كثيرة في الإمارات مقابلات مباشرة في مقرها دون موعد مسبق.</p></div></div>
-      <div class="panel google-anno-skip"><p>الدليل يشرح كيف تُعلن هذه المقابلات، وما تأخذه معك، وكيف تتأكد أن الإعلان ليس مقابل رسوم: <a href="/walk-in">المقابلات المباشرة في الإمارات: دليل عملي</a></p></div>
+      <div class="panel google-anno-skip"><p>الدليل يشرح كيف تُعلن هذه المقابلات، وما تأخذه معك، وكيف تتأكد أن الإعلان ليس مقابل رسوم: <a href="/walk-in/">المقابلات المباشرة في الإمارات: دليل عملي</a></p></div>
     </div>
   </section>
 
@@ -1903,7 +1903,7 @@ fs.mkdirSync(path.join(OUT, 'hiring'), { recursive: true });
 <div class="container"><div class="panel google-anno-skip" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
 <div class="panel google-anno-skip"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
 <div class="panel google-anno-skip"><h2>تصفح حسب</h2><p><a href="../remote/index.html">وظائف عن بعد من المنزل</a> · <a href="../fresh-graduates/index.html">وظائف حديثي التخرج</a><br>${countryLinks}<br>${catLinks}</p></div>
-<div class="panel google-anno-skip"><p>بعض الشركات في هذه القائمة تستقبل باحثين عن عمل في مقرها دون موعد مسبق. إذا كان الإعلان يذكر مقابلة مباشرة، فهذا الدليل يشرح ما تحتاجه قبل الذهاب: <a href="/walk-in">المقابلات المباشرة في الإمارات</a></p></div></div>
+<div class="panel google-anno-skip"><p>بعض الشركات في هذه القائمة تستقبل باحثين عن عمل في مقرها دون موعد مسبق. إذا كان الإعلان يذكر مقابلة مباشرة، فهذا الدليل يشرح ما تحتاجه قبل الذهاب: <a href="/walk-in/">المقابلات المباشرة في الإمارات</a></p></div></div>
 =======
 <div class="container"><div class="panel google-anno-skip" style="margin-top:20px"><p>الترتيب محسوب تلقائيًا من الوظائف المنشورة خلال آخر 7 أيام على صفحات التوظيف الرسمية للشركات التي نتابعها، ويتجدد مع كل تحديث للموقع. هو عدّ لإعلاناتنا فقط وليس إحصاءً رسميًا لسوق العمل، وتاريخ كل إعلان هو تاريخ نشره في مصدره.</p><p style="margin-top:12px"><button type="button" id="dlInfog" style="background:#0e7c66;color:#fff;border:0;border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">⬇ تحميل إنفوجرافيك أكثر الشركات توظيفاً (صورة)</button></p></div>
 <div class="panel google-anno-skip"><div style="overflow-x:auto"><table class="data-table" style="width:100%;border-collapse:collapse"><thead><tr><th>#</th><th>الشركة</th><th>وظائف الأسبوع</th><th>إجمالي المفتوح</th><th>أكثر مكان</th><th>أكثر مجال</th></tr></thead><tbody>${tr}</tbody></table></div></div>
@@ -1966,7 +1966,9 @@ document.getElementById('dlInfog').addEventListener('click',function(){
   fs.writeFileSync(path.join(OUT, 'walk-in', 'dubai.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/dubai`, eventsFor('dubai'), AR_CITY.dubai));
   fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'index.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/`, []));
   fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'dubai.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/dubai`, eventsFor('dubai'), EN_CITY.dubai));
-  extraSitemapPages.push([`${site.baseUrl}/walk-in`, TODAY], [`${site.baseUrl}/walk-in/dubai`, TODAY], [`${site.baseUrl}/en/walk-in`, TODAY], [`${site.baseUrl}/en/walk-in/dubai`, TODAY]);
+  // sitemap must carry the URL that answers 200: the hubs are directory indexes, so list them with the
+// trailing slash. The unslashed form 308s to it, and a sitemap entry that redirects wastes the entry.
+extraSitemapPages.push([`${site.baseUrl}/walk-in/`, TODAY], [`${site.baseUrl}/walk-in/dubai`, TODAY], [`${site.baseUrl}/en/walk-in/`, TODAY], [`${site.baseUrl}/en/walk-in/dubai`, TODAY]);
 }
 
 fs.mkdirSync(path.join(OUT, 'city'), { recursive: true });
@@ -1984,7 +1986,7 @@ for (const [city, sl] of CITY_SLUG) {
     list, cid: undefined, cc: ctry,
     intro: `الوظائف المعلنة حاليًا في ${city} (${ctry}) من صفحات التوظيف الرسمية للشركات. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: sl === 'dubai'
-      ? `${countryLinks}<br>${catLinks}<br><a href="../walk-in/dubai.html">المقابلات المباشرة في دبي: كيف تعمل وماذا تأخذ معك</a>`
+      ? `${countryLinks}<br>${catLinks}<br><a href="/walk-in/dubai">المقابلات المباشرة في دبي: كيف تعمل وماذا تأخذ معك</a>`
       : `${countryLinks}<br>${catLinks}`,
     crumbName: `وظائف ${city}`, crumbUrl: url,
   });

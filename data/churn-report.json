@@ -132,14 +132,11 @@
    "by_stage": {}
   },
   {
-   "at": "2026-12-15T08:11:35.142Z",
-   "published": 4240,
+   "at": "2026-12-15T08:15:59.297Z",
+   "published": 4235,
    "prev_published": 4235,
-   "dropped": 4,
-   "by_stage": {
-    "not-returned-by-source": 3,
-    "dup-url": 1
-   }
+   "dropped": 0,
+   "by_stage": {}
   }
  ]
 }
