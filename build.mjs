@@ -79,6 +79,19 @@ const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahr
 const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
 Object.assign(CITY_AR, { askar: 'عسكر', haradh: 'حرض', "ma'ameer": 'المعامير', hofuf: 'الهفوف' });
 const CITY_KEYS = Object.keys(CITY_AR).sort((a, b) => b.length - a.length);
+const CITY_EN = {
+  'دبي': 'Dubai', 'أبوظبي': 'Abu Dhabi', 'الشارقة': 'Sharjah', 'عجمان': 'Ajman',
+  'رأس الخيمة': 'Ras Al Khaimah', 'الفجيرة': 'Fujairah', 'العين': 'Al Ain',
+  'الرياض': 'Riyadh', 'جدة': 'Jeddah', 'الدمام': 'Dammam', 'الخبر': 'Al Khobar',
+  'الجبيل': 'Jubail', 'مكة المكرمة': 'Makkah', 'المدينة المنورة': 'Madinah',
+  'أبها': 'Abha', 'نيوم': 'NEOM', 'الظهران': 'Dhahran', 'الدوحة': 'Doha',
+  'المنامة': 'Manama', 'مسقط': 'Muscat', 'الكويت': 'Kuwait City', 'مدينة الكويت': 'Kuwait City',
+  'الأحمدي': 'Al Ahmadi', 'جازان': 'Jazan', 'رابغ': 'Rabigh', 'الهفوف': 'Al Hofuf',
+  'الخفجي': 'Khafji', 'ثول': 'Thuwal', 'الرفاع': 'Riffa', 'سترة': 'Sitra',
+  'الحد': 'Al Hidd', 'سلماباد': 'Salmabad', 'بدر': 'Badr', 'ينبع': 'Yanbu',
+  'جبل علي': 'Jebel Ali', 'الطائف': 'Taif', 'تبوك': 'Tabuk', 'بقيق': 'Abqaiq',
+  'السالمية': 'Salmiya', 'حولي': 'Hawalli', 'عسكر': 'Askar', 'حرض': 'Haradh', 'المعامير': "Ma'ameer",
+};
 // منطقة العنوان بالعربية: صفحة عربية تعني عنوانًا عربيًا بالكامل. ما لا نعرفه نحذفه بدل خلط لغتين.
 const REGION_AR = {
   dubai: 'دبي', 'abu dhabi': 'أبوظبي', 'abu dhabi emirate': 'أبوظبي', sharjah: 'الشارقة', ajman: 'عجمان',
@@ -891,15 +904,45 @@ for (const j of jobs) {
     })(),
     identifier: { '@type': 'PropertyValue', name: j.company, value: j.id },
     datePosted: j.posted || TODAY,
-    employmentType: j.type === 'دوام كامل' ? 'FULL_TIME' : j.type === 'دوام جزئي' ? 'PART_TIME' : j.type === 'عقد' ? 'CONTRACTOR' : j.type === 'تدريب' ? 'INTERN' : undefined,
+    employmentType: (() => {
+      if (j.type === 'دوام كامل') return 'FULL_TIME';
+      if (j.type === 'دوام جزئي') return 'PART_TIME';
+      if (j.type === 'عقد') return 'CONTRACTOR';
+      if (j.type === 'تدريب') return 'INTERN';
+      const hint = `${j.title || ''} ${plain.slice(0, 600)}`;
+      if (/\b(intern|internship|trainee)\b|تدريب/i.test(hint)) return 'INTERN';
+      if (/\b(part[\s-]?time)\b|دوام جزئي/i.test(hint)) return 'PART_TIME';
+      if (/\b(contract|contractor|freelance|temporary)\b|عقد مؤقت/i.test(hint)) return 'CONTRACTOR';
+      return 'FULL_TIME';
+    })(),
     hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.sourceUrl ? { sameAs: j.sourceUrl } : {}) },
-    jobLocation: {
-      '@type': 'Place',
-      address: { '@type': 'PostalAddress', addressLocality: j.city || undefined, addressCountry: j.countryCode || undefined, streetAddress: j.addr?.street, addressRegion: arRegion(j.addr?.region) || undefined, postalCode: j.addr?.postal },
-    },
     url: jobUrl,
     directApply: false,
   };
+  const schemaLocality = (() => {
+    if (j.city) return j.lang === 'ar' ? j.city : (CITY_EN[j.city] || j.city);
+    const rawR = String(j.addr?.region || '').trim();
+    if (rawR && !REGION_COUNTRY_ONLY.has(rawR.toLowerCase())) {
+      return j.lang === 'ar' ? (arRegion(rawR) || undefined) : rawR;
+    }
+    return undefined;
+  })();
+  const schemaRegion = (() => {
+    const rawR = String(j.addr?.region || '').trim();
+    if (!rawR || REGION_COUNTRY_ONLY.has(rawR.toLowerCase())) return undefined;
+    return j.lang === 'ar' ? (arRegion(rawR) || undefined) : rawR;
+  })();
+  const addrObj = {
+    '@type': 'PostalAddress',
+    addressLocality: schemaLocality || undefined,
+    addressCountry: j.countryCode || undefined,
+    streetAddress: j.addr?.street || undefined,
+    addressRegion: schemaRegion || undefined,
+    postalCode: j.addr?.postal || undefined,
+  };
+  if (addrObj.addressCountry || addrObj.addressLocality || addrObj.streetAddress || addrObj.addressRegion || addrObj.postalCode) {
+    posting.jobLocation = { '@type': 'Place', address: addrObj };
+  }
   // validThrough = تاريخ إزالة الإعلان من عندنا، لا موعد اختراعه.
   // ١) إن نشر صاحب العمل موعد إغلاق (Greenhouse application_deadline، Recruitee close_at) وكان في المستقبل، نستخدمه.
   // ٢) وإلا نستخدم قاعدتنا المعلنة: ٩٠ يومًا من تاريخ النشر، وهي نفسها التي يُسقط بها ingest.mjs الإعلان
@@ -964,7 +1007,7 @@ for (const j of jobs) {
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
         <div class="panel google-anno-skip">
           <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
-          ${j.lang === 'en' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad"><summary>عرض نص الإعلان الأصلي بالإنجليزية</summary>${bodyHtml}</details>` : ''}
+          ${j.lang === 'en' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad" open><summary>عرض نص الإعلان الأصلي بالإنجليزية</summary>${bodyHtml}</details>` : ''}
           ${!(j.lang === 'en' && j.arN >= 3 && bodyHtml) ? (bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}${j.city ? '، ' + esc(j.city) : ''}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`) : ''}
           <div class="apply-box">
             <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
@@ -2016,7 +2059,7 @@ const JOBS_PER_MAP = 1000;
   for (const j of jobs) if (nj < 250 && j.lang !== 'ar' && !NON_LATIN(j) && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
 }
-const sitemapJobs = jobs.filter((j) => !j.lowValue);
+const sitemapJobs = jobs.filter((j) => !j.lowValue).sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
 const jobMaps = [];
 for (let i = 0; i * JOBS_PER_MAP < sitemapJobs.length; i++) {
   const name = `sitemap-jobs-${i + 1}.xml`;

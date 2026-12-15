@@ -114,3 +114,15 @@ jobs:
       - name: Notify IndexNow
         if: steps.chk.outputs.skip != 'true'
         run: node scripts/indexnow.mjs || true
+      - name: Restore Google Indexing state
+        if: steps.chk.outputs.skip != 'true'
+        uses: actions/cache@v4
+        with:
+          path: data/google-indexing-state.json
+          key: google-indexing-${{ github.run_id }}
+          restore-keys: google-indexing-
+      - name: Notify Google Indexing API (JobPosting)
+        if: steps.chk.outputs.skip != 'true'
+        env:
+          GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
+        run: node scripts/google-indexing.mjs || true
