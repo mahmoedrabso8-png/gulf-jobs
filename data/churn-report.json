@@ -195,6 +195,15 @@
    "by_stage": {
     "not-returned-by-source": 1
    }
+  },
+  {
+   "at": "2026-12-15T17:41:37.908Z",
+   "published": 4165,
+   "prev_published": 4261,
+   "dropped": 96,
+   "by_stage": {
+    "not-returned-by-source": 96
+   }
   }
  ]
 }
