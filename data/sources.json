@@ -2140,5 +2140,17 @@
     "org": "Sobi",
     "name": "Sobi",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "rainmaking-innovation",
+    "name": "Rainmaking",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "thirdbridge",
+    "name": "Third Bridge",
+    "auto": true
   }
 ]
