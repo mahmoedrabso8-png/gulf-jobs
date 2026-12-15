@@ -76,6 +76,16 @@
    "by_stage": {
     "not-returned-by-source": 28
    }
+  },
+  {
+   "at": "2026-12-15T01:10:14.093Z",
+   "published": 4233,
+   "prev_published": 4252,
+   "dropped": 21,
+   "by_stage": {
+    "old": 20,
+    "no-country": 1
+   }
   }
  ]
 }
