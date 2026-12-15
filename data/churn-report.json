@@ -177,6 +177,15 @@
     "not-returned-by-source": 14,
     "no-country": 1
    }
+  },
+  {
+   "at": "2026-12-15T17:17:06.145Z",
+   "published": 4262,
+   "prev_published": 4262,
+   "dropped": 7,
+   "by_stage": {
+    "not-returned-by-source": 7
+   }
   }
  ]
 }

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-15",
-  "generated_at": "2026-12-15T14:44:35.588Z",
+  "generated_at": "2026-12-15T17:17:25.980Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 224,
+  "total_new": 214,
   "counts_by_country": {
-    "الإمارات": 138,
-    "السعودية": 65,
-    "قطر": 14,
+    "الإمارات": 129,
+    "السعودية": 63,
     "عن بعد": 2,
+    "قطر": 15,
     "البحرين": 2,
     "الكويت": 3
   },
@@ -187,6 +187,21 @@
     },
     {
       "fresh": true,
+      "title": "Astronomy/Astrophysics Expert",
+      "title_ar": "",
+      "title_en": "Astronomy/Astrophysics Expert",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-astronomy-astrophysics-expert.html",
+      "company": "micro1",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Worldwide",
+      "lang": "en",
+      "posted": "2026-12-15",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-astronomy-astrophysics-expert.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/astronomy-astrophysics-expert?utm_source=api"
+    },
+    {
+      "fresh": true,
       "title": "Azure Administrator – AI & Cloud",
       "title_ar": "",
       "title_en": "Azure Administrator – AI & Cloud",
@@ -201,21 +216,6 @@
       "posted": "2026-12-15",
       "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167177159.html",
       "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167177159"
-    },
-    {
-      "fresh": true,
-      "title": "Family Medicine Physician",
-      "title_ar": "",
-      "title_en": "Family Medicine Physician",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-family-medicine-physician.html",
-      "company": "micro1",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-15",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-family-medicine-physician.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/family-medicine-physician?utm_source=api"
     },
     {
       "fresh": true,
@@ -287,6 +287,21 @@
     },
     {
       "fresh": true,
+      "title": "Language Alignment & Resource Partner (Estonian) - Freelance AI Trainer Project",
+      "title_ar": "",
+      "title_en": "Language Alignment & Resource Partner (Estonian) - Freelance AI Trainer Project",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-inv-jobs-language-alignment-resource-partner-estonian-freelance-ai-trainer-project.html",
+      "company": "Invisible Technologies",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Worldwide",
+      "lang": "en",
+      "posted": "2026-12-15",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-inv-jobs-language-alignment-resource-partner-estonian-freelance-ai-trainer-project.html",
+      "original_url": "https://himalayas.app/companies/inv/jobs/language-alignment-resource-partner-estonian-freelance-ai-trainer-project?utm_source=api"
+    },
+    {
+      "fresh": true,
       "title": "Consultant / Specialist Implantologist - Qatar - Premium Healthcare Facility",
       "title_ar": "",
       "title_en": "Consultant / Specialist Implantologist - Qatar - Premium Healthcare Facility",
@@ -301,21 +316,6 @@
       "posted": "2026-12-15",
       "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-1e1eb0c0b6.html",
       "original_url": "https://apply.workable.com/j/1E1EB0C0B6"
-    },
-    {
-      "fresh": true,
-      "title": "Video Data Collector (Insta360 X5 or X6 series)",
-      "title_ar": "",
-      "title_en": "Video Data Collector (Insta360 X5 or X6 series)",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-video-data-collector-insta360-x5-or-x6-series.html",
-      "company": "micro1",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-15",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-video-data-collector-insta360-x5-or-x6-series.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/video-data-collector-insta360-x5-or-x6-series?utm_source=api"
     },
     {
       "fresh": true,
