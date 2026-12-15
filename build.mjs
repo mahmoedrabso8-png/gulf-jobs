@@ -371,6 +371,7 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}" />${noindex ? '\n<meta name="robots" content="noindex, follow" />' : ''}
+<meta name="google-site-verification" content="OtdPPxckbaYczk95WPlDMmXaSAeyShpoUTQnykp74Qc" />
 <meta name="theme-color" content="#0e7c66" />
 <link rel="manifest" href="${rel}manifest.json" />
 <link rel="icon" href="${rel}favicon.ico" sizes="any" />
