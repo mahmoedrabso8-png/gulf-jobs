@@ -214,6 +214,15 @@
     "not-returned-by-source": 3,
     "dup-url": 1
    }
+  },
+  {
+   "at": "2026-12-15T22:26:20.296Z",
+   "published": 4236,
+   "prev_published": 4166,
+   "dropped": 10,
+   "by_stage": {
+    "not-returned-by-source": 10
+   }
   }
  ]
 }

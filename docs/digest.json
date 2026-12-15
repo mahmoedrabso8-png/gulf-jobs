@@ -1,14 +1,13 @@
 {
-  "date": "2026-12-15",
-  "generated_at": "2026-12-15T19:47:27.534Z",
+  "date": "2026-12-16",
+  "generated_at": "2026-12-15T22:26:36.509Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 143,
+  "total_new": 157,
   "counts_by_country": {
-    "الإمارات": 79,
-    "السعودية": 44,
+    "الإمارات": 85,
+    "السعودية": 53,
     "قطر": 14,
-    "عن بعد": 1,
     "الكويت": 3,
     "البحرين": 2
   },
@@ -204,21 +203,6 @@
     },
     {
       "fresh": true,
-      "title": "Backend C#/.NET Developer",
-      "title_ar": "",
-      "title_en": "Backend C#/.NET Developer",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-backend-c-net-developer-8844757817.html",
-      "company": "micro1",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-15",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-backend-c-net-developer-8844757817.html",
-      "original_url": "https://himalayas.app/companies/micro1/jobs/backend-c-net-developer-8844757817?utm_source=api"
-    },
-    {
-      "fresh": true,
       "title": "Mid-Weight Designer - Kuwaiti National Only",
       "title_ar": "",
       "title_en": "Mid-Weight Designer - Kuwaiti National Only",
@@ -352,6 +336,23 @@
       "posted": "2026-12-15",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167099819.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167099819"
+    },
+    {
+      "fresh": true,
+      "title": "Associate Trust & Safety Investigator",
+      "title_ar": "",
+      "title_en": "Associate Trust & Safety Investigator",
+      "link": "https://jobs.maelumatii.com/jobs/gh-tamara-5060265101.html",
+      "country_slug": "saudi",
+      "company": "Tamara",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-15",
+      "url": "https://jobs.maelumatii.com/jobs/gh-tamara-5060265101.html",
+      "original_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/5060265101"
     }
   ]
 }
