@@ -95,6 +95,16 @@
    "by_stage": {
     "dup-url": 1
    }
+  },
+  {
+   "at": "2026-12-15T05:12:36.525Z",
+   "published": 4237,
+   "prev_published": 4233,
+   "dropped": 11,
+   "by_stage": {
+    "not-returned-by-source": 10,
+    "dup-url": 1
+   }
   }
  ]
 }
