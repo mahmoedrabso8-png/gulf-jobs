@@ -223,6 +223,13 @@
    "by_stage": {
     "not-returned-by-source": 10
    }
+  },
+  {
+   "at": "2026-12-15T22:30:34.219Z",
+   "published": 4245,
+   "prev_published": 4236,
+   "dropped": 0,
+   "by_stage": {}
   }
  ]
 }
