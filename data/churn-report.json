@@ -230,6 +230,16 @@
    "prev_published": 4236,
    "dropped": 0,
    "by_stage": {}
+  },
+  {
+   "at": "2026-12-16T00:49:39.661Z",
+   "published": 4222,
+   "prev_published": 4245,
+   "dropped": 29,
+   "by_stage": {
+    "no-country": 6,
+    "old": 23
+   }
   }
  ]
 }
