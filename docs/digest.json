@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-16",
-  "generated_at": "2026-12-16T21:49:53.982Z",
+  "date": "2026-12-17",
+  "generated_at": "2026-12-16T23:57:58.151Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 147,
+  "total_new": 142,
   "counts_by_country": {
-    "السعودية": 39,
-    "الإمارات": 98,
+    "السعودية": 38,
+    "الإمارات": 94,
     "عن بعد": 3,
     "قطر": 5,
     "عُمان": 1,
@@ -336,20 +336,20 @@
     },
     {
       "fresh": true,
-      "title": "Assistant Restaurant Manager - Ula",
+      "title": "Applied AI Engineer",
       "title_ar": "",
-      "title_en": "Assistant Restaurant Manager - Ula",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167418245.html",
+      "title_en": "Applied AI Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/ashby-mistral-ai-d428e0a4-6d59-480c-b217-3d7f65b041e1.html",
       "country_slug": "uae",
-      "company": "AccorHotel",
+      "company": "Mistral Ai",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Ras Al-Khaimah, United Arab Emirates",
+      "city": "Abu Dhabi",
       "lang": "en",
       "posted": "2026-12-16",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167418245.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167418245"
+      "url": "https://jobs.maelumatii.com/jobs/ashby-mistral-ai-d428e0a4-6d59-480c-b217-3d7f65b041e1.html",
+      "original_url": "https://jobs.ashbyhq.com/mistral.ai/d428e0a4-6d59-480c-b217-3d7f65b041e1/application"
     }
   ]
 }
