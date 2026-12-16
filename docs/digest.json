@@ -1,14 +1,14 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T14:55:20.371Z",
+  "generated_at": "2026-12-16T17:27:31.842Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 137,
+  "total_new": 136,
   "counts_by_country": {
-    "السعودية": 32,
+    "السعودية": 35,
     "الإمارات": 89,
-    "عن بعد": 4,
-    "قطر": 9,
+    "عن بعد": 3,
+    "قطر": 6,
     "عُمان": 1,
     "الكويت": 1,
     "البحرين": 1
@@ -337,20 +337,20 @@
     },
     {
       "fresh": true,
-      "title": "Assistant Director of Sales (Saudi National Only)",
+      "title": "Application Service Manager",
       "title_ar": "",
-      "title_en": "Assistant Director of Sales (Saudi National Only)",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167388779.html",
+      "title_en": "Application Service Manager",
+      "link": "https://jobs.maelumatii.com/jobs/sr-sapitbusinesssysteme-744000167471544.html",
       "country_slug": "saudi",
-      "company": "AccorHotel",
+      "company": "Sapitbusinesssysteme",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Red Sea, Saudi Arabia",
+      "city": "Riyadh, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-16",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167388779.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167388779"
+      "url": "https://jobs.maelumatii.com/jobs/sr-sapitbusinesssysteme-744000167471544.html",
+      "original_url": "https://jobs.smartrecruiters.com/sapitbusinesssysteme/744000167471544"
     }
   ]
 }
