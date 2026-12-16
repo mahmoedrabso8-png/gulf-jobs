@@ -1,16 +1,15 @@
 {
   "date": "2026-12-16",
-  "generated_at": "2026-12-16T17:27:31.842Z",
+  "generated_at": "2026-12-16T19:56:42.591Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 136,
+  "total_new": 146,
   "counts_by_country": {
-    "السعودية": 35,
-    "الإمارات": 89,
+    "السعودية": 39,
+    "الإمارات": 97,
     "عن بعد": 3,
-    "قطر": 6,
+    "قطر": 5,
     "عُمان": 1,
-    "الكويت": 1,
     "البحرين": 1
   },
   "arabic_count": 8,
@@ -237,23 +236,6 @@
     },
     {
       "fresh": true,
-      "title": "Mid-Weight Designer - Kuwaiti National Only",
-      "title_ar": "",
-      "title_en": "Mid-Weight Designer - Kuwaiti National Only",
-      "link": "https://jobs.maelumatii.com/jobs/gh-deliveroo-8206037.html",
-      "country_slug": "kuwait",
-      "company": "Deliveroo",
-      "country": "kuwait",
-      "country_ar": "الكويت",
-      "countryCode": "KW",
-      "city": "Kuwait, Kuwait",
-      "lang": "en",
-      "posted": "2026-12-16",
-      "url": "https://jobs.maelumatii.com/jobs/gh-deliveroo-8206037.html",
-      "original_url": "https://job-boards.greenhouse.io/deliveroo/jobs/8206037"
-    },
-    {
-      "fresh": true,
       "title": "People and Culture - Executive",
       "title_ar": "",
       "title_en": "People and Culture - Executive",
@@ -351,6 +333,23 @@
       "posted": "2026-12-16",
       "url": "https://jobs.maelumatii.com/jobs/sr-sapitbusinesssysteme-744000167471544.html",
       "original_url": "https://jobs.smartrecruiters.com/sapitbusinesssysteme/744000167471544"
+    },
+    {
+      "fresh": true,
+      "title": "Assistant Restaurant Manager - Ula",
+      "title_ar": "",
+      "title_en": "Assistant Restaurant Manager - Ula",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167418245.html",
+      "country_slug": "uae",
+      "company": "AccorHotel",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Ras Al-Khaimah, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-16",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167418245.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167418245"
     }
   ]
 }
