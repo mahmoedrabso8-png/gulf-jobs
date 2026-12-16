@@ -2152,5 +2152,11 @@
     "org": "thirdbridge",
     "name": "Third Bridge",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "ebury",
+    "name": "Ebury",
+    "auto": true
   }
 ]
