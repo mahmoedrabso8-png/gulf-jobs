@@ -488,9 +488,18 @@ def main():
     jobs, gulf, stats = [], Counter(), Counter()
     lock = threading.Lock()
 
+    # When a worker actually picks a board up. A board waiting in the queue is not slow, and the
+    # deadline below must never charge it for its wait (17 Dec: measuring from submission dropped
+    # 15,090 queued boards and cut the corpus from 329k jobs to 115k).
+    board_started = {}
+
     def run(kind, slug, name):
-        r = BOARDS[kind](slug, name)
-        return [x for x in (r or []) if x]
+        board_started[(kind, slug)] = time.time()
+        try:
+            r = BOARDS[kind](slug, name)
+            return [x for x in (r or []) if x]
+        finally:
+            board_started.pop((kind, slug), None)
 
     def collect(fut, kind, slug, name):
         try:
@@ -529,15 +538,20 @@ def main():
             timings.append((round(now - started[f], 1), kind, slug))
             collect(f, kind, slug, _)
             done_n += 1
-        for f in [x for x in pending if now - started[x] > BOARD_DEADLINE_S]:
-            kind, slug, _ = pending.pop(f)
-            dropped.append((kind, slug, int(now - started[f])))
-            print(f'SLOW {kind}/{slug} dropped after {int(now - started[f])}s', flush=True)
+        for f in list(pending):
+            kind, slug, _ = pending[f]
+            began = board_started.get((kind, slug))
+            if began is not None and now - began > BOARD_DEADLINE_S:
+                pending.pop(f)
+                dropped.append((kind, slug, int(now - began)))
+                print(f'SLOW {kind}/{slug} dropped after {int(now - began)}s', flush=True)
         if now > collect_end:
             for f in list(pending):
                 kind, slug, _ = pending.pop(f)
-                dropped.append((kind, slug, int(now - started[f])))
-                print(f'DEADLINE {kind}/{slug} dropped at {int(now - t0)}s', flush=True)
+                began = board_started.get((kind, slug))
+                ran = int(now - began) if began else 0
+                dropped.append((kind, slug, ran))
+                print(f'DEADLINE {kind}/{slug} dropped at {int(now - t0)}s after {ran}s running', flush=True)
             break
         if done_n % 500 < len(done):
             print(f'{done_n}/{len(futs)} {len(jobs)} jobs {int(now-t0)}s', flush=True)
@@ -545,7 +559,9 @@ def main():
     slowest = sorted(timings, reverse=True)[:10]
     for dur, kind, slug in slowest:
         print(f'SLOWEST {dur}s {kind}/{slug}', flush=True)
-    print('DROPPED ' + (', '.join(f'{k}/{s}' for k, s, _ in dropped) if dropped else 'none'), flush=True)
+    shown = ', '.join(f'{k}/{s}' for k, s, _ in dropped[:20])
+    more = f' (+{len(dropped) - 20} more)' if len(dropped) > 20 else ''
+    print('DROPPED ' + (shown + more if dropped else 'none'), flush=True)
     phase('feeds-start', feeds=len(feeds))
     feed_end = time.time() + FEED_DEADLINE_S
     for f in list(feeds):
