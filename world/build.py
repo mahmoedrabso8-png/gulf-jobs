@@ -42,7 +42,7 @@ MAX_AGE_DAYS = 75
 # stuck world build starves the jobs digest. So a board that exceeds its own wall-clock budget is
 # dropped and named in the log, and the collection phase as a whole has a hard deadline.
 BOARD_DEADLINE_S = 90        # one board may hold a worker this long, then it is skipped and logged
-COLLECT_DEADLINE_S = 1500    # whole collection phase; the healthy phase is ~16 min, so ~25 min is slack
+COLLECT_DEADLINE_S = 3600    # whole collection phase; a healthy phase is ~57 min, so 60 min collects it all and still kills a hang
 FEED_DEADLINE_S = 300        # the open feeds (remotive, jobicy, himalayas, ...) get their own budget
 DESC_MAX = 6000
 UA = 'FursaJobsIndex/1.0 (+https://jobs.maelumatii.com)'
