@@ -3,19 +3,19 @@
   "slug": "tech",
   "label": "تقنية المعلومات",
   "url": "https://jobs.maelumatii.com/category/tech.html",
-  "jobs": 365
+  "jobs": 370
  },
  {
   "slug": "engineering",
   "label": "هندسة",
   "url": "https://jobs.maelumatii.com/category/engineering.html",
-  "jobs": 972
+  "jobs": 968
  },
  {
   "slug": "sales",
   "label": "مبيعات",
   "url": "https://jobs.maelumatii.com/category/sales.html",
-  "jobs": 382
+  "jobs": 381
  },
  {
   "slug": "marketing",
@@ -33,7 +33,7 @@
   "slug": "design",
   "label": "تصميم",
   "url": "https://jobs.maelumatii.com/category/design.html",
-  "jobs": 82
+  "jobs": 81
  },
  {
   "slug": "healthcare",
@@ -45,31 +45,31 @@
   "slug": "logistics",
   "label": "لوجستيات وسلاسل إمداد",
   "url": "https://jobs.maelumatii.com/category/logistics.html",
-  "jobs": 256
+  "jobs": 254
  },
  {
   "slug": "education",
   "label": "تعليم",
   "url": "https://jobs.maelumatii.com/category/education.html",
-  "jobs": 18
+  "jobs": 19
  },
  {
   "slug": "hospitality",
   "label": "ضيافة وفنادق",
   "url": "https://jobs.maelumatii.com/category/hospitality.html",
-  "jobs": 734
+  "jobs": 732
  },
  {
   "slug": "admin",
   "label": "إداري وسكرتارية",
   "url": "https://jobs.maelumatii.com/category/admin.html",
-  "jobs": 83
+  "jobs": 84
  },
  {
   "slug": "hr",
   "label": "موارد بشرية",
   "url": "https://jobs.maelumatii.com/category/hr.html",
-  "jobs": 104
+  "jobs": 103
  },
  {
   "slug": "beauty",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 558
+  "jobs": 551
  }
 ]
