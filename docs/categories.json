@@ -9,7 +9,7 @@
   "slug": "engineering",
   "label": "هندسة",
   "url": "https://jobs.maelumatii.com/category/engineering.html",
-  "jobs": 978
+  "jobs": 980
  },
  {
   "slug": "sales",
@@ -63,7 +63,7 @@
   "slug": "admin",
   "label": "إداري وسكرتارية",
   "url": "https://jobs.maelumatii.com/category/admin.html",
-  "jobs": 86
+  "jobs": 87
  },
  {
   "slug": "hr",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 554
+  "jobs": 556
  }
 ]
