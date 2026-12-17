@@ -733,6 +733,20 @@ function expiryNote(j) {
 
 // Facts the employer published itself, shown as written. A field the ad does not state is omitted
 // rather than filled with a default. Rendered only on pages listed in data/enrich-cohort.json.
+// The pay an employer actually stated, as HTML: the structured range when the source gave one, else the
+// free-text salary, else empty (caller decides the fallback wording). Amount and currency sit in one
+// dir="ltr" run because inside Arabic text the bidi algorithm would otherwise reverse the min and the max.
+function payHtml(j) {
+  if (j.pay && j.pay.cur && j.pay.min) {
+    const amt = j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en');
+    const money = '<span dir="ltr">' + esc(amt) + ' ' + esc(j.pay.cur) + '</span>';
+    const unit = PAY_UNIT[j.pay.unit] || '';
+    return unit ? money + ' ' + esc(unit) : money;
+  }
+  if (j.salary) return '<span dir="ltr">' + esc(j.salary) + '</span>';
+  return '';
+}
+
 function employerFacts(j) {
   const rows = [];
   const apply = String(j.applyUrl || '').trim();
@@ -741,16 +755,8 @@ function employerFacts(j) {
     try { host = new URL(apply).host.replace(/^www\./, ''); } catch (e) { host = ''; }
     rows.push(['جهة التقديم', '<a href="' + esc(apply) + '" target="_blank" rel="noopener nofollow" dir="ltr">' + esc(host || apply) + '</a> - صفحة التقديم الرسمية لصاحب العمل']);
   }
-  if (j.pay && j.pay.cur && j.pay.min) {
-    // The range and currency go in one left-to-right run: inside Arabic text the bidi algorithm otherwise
-    // reorders "5,500 - 6,000" so the page reads "6,000 - 5,500", which reverses the min and the max.
-    const amt = j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en');
-    const money = '<span dir="ltr">' + esc(amt) + ' ' + esc(j.pay.cur) + '</span>';
-    const unit = PAY_UNIT[j.pay.unit] || '';
-    rows.push(['الراتب المعلن', unit ? money + ' ' + esc(unit) : money]);
-  } else if (j.salary) {
-    rows.push(['الراتب المعلن', '<span dir="ltr">' + esc(j.salary) + '</span>']);
-  }
+  const pay = payHtml(j);
+  if (pay) rows.push(['الراتب المعلن', pay]);
   const exp = /^\d{4}-\d{2}-\d{2}$/.test(j.expires || '') ? j.expires : '';
   if (exp && exp >= TODAY) rows.push(['آخر موعد للتقديم كما أعلنه صاحب العمل', esc(fmtDate(exp))]);
   if (!rows.length) return '';
@@ -1091,7 +1097,7 @@ for (const j of jobs) {
             <div><dt>الدولة</dt><dd>${esc(j.country)}</dd></div>
             <div><dt>نوع الدوام</dt><dd>${esc(j.type)}</dd></div>
             <div><dt>التخصص</dt><dd>${esc(catName(j.category))}</dd></div>
-            <div><dt>الراتب</dt><dd>${esc(j.salary || 'حسب الإعلان')}</dd></div>
+            <div><dt>الراتب</dt><dd>${payHtml(j) || 'حسب الإعلان'}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
             <div><dt>${j.closed ? 'حالة الإعلان' : 'مدة ظهور الإعلان'}</dt><dd>${esc(expiryNote(j))}</dd></div>
           </dl>
