@@ -2158,5 +2158,11 @@
     "org": "ebury",
     "name": "Ebury",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "volga-partners",
+    "name": "Volga Partners",
+    "auto": true
   }
 ]
