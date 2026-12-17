@@ -741,10 +741,20 @@ function payHtml(j) {
     const amt = j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en');
     const money = '<span dir="ltr">' + esc(amt) + ' ' + esc(j.pay.cur) + '</span>';
     const unit = PAY_UNIT[j.pay.unit] || '';
-    return unit ? money + ' ' + esc(unit) : money;
+    const range = unit ? money + ' ' + esc(unit) : money;
+    // The employer often states something next to the range ("Offers Equity", a shift allowance). That note
+    // is part of what they published, so it stays: the range first, then the note, and only when stated.
+    const note = payNote(j);
+    return note ? range + ' · <span dir="ltr">' + esc(note) + '</span>' : range;
   }
   if (j.salary) return '<span dir="ltr">' + esc(j.salary) + '</span>';
   return '';
+}
+
+// Whatever the employer wrote after the range in its own salary line, e.g. "SAR 180K - SAR 275K • Offers Equity".
+function payNote(j) {
+  const parts = String(j.salary || '').split(/[\u2022|]/);
+  return parts.length > 1 ? parts.slice(1).join(' ').replace(/\s+/g, ' ').trim() : '';
 }
 
 function employerFacts(j) {
