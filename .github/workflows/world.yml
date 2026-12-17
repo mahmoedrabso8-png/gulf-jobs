@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   # Shared with refresh.yml on purpose: both workflows commit into this repo, and a world-index push
   # landing inside a refresh build makes the publish guard refuse the deploy. One group, queued not
@@ -66,6 +67,28 @@ jobs:
             git commit -m "chore: add Gulf boards found by the world index"
             for i in 1 2 3; do git fetch origin main && git rebase -X theirs origin/main && git push && break; sleep 15; done
           fi
+      # The digest lock: refresh-jobs shares this concurrency group, so while a world-index run is
+      # in progress every refresh dispatch queues behind it and is cancelled as a "previously
+      # pending" run when the next one arrives. Handing the lock over here, as the last thing a
+      # successful run does, means the digest catches up the moment this run finishes instead of
+      # waiting for the guard's next look (17 Dec: world-index held the lock for over two hours and
+      # three refresh dispatches in a row were cancelled, leaving the digest stale).
+      # No loop: refresh.yml never dispatches world-index, and this step runs only when every step
+      # before it succeeded, so a world-index run that fails before its write step dispatches nothing.
+      - name: Hand the lock to a jobs refresh
+        if: success()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/refresh.yml/dispatches" \
+            -d '{"ref":"main"}')
+          echo "dispatched refresh-jobs: http $code"
+          test "$code" = "204"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
