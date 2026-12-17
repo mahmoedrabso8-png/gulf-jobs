@@ -1026,13 +1026,13 @@ for (const j of jobs) {
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
       <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button><a class="save-job-btn" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company + '\n' + jobUrl.replace(/\.html$/, ''))}" target="_blank" rel="noopener">💬 شارك واتساب</a><a class="save-job-btn" style="text-decoration:none" href="https://t.me/share/url?url=${encodeURIComponent(jobUrl.replace(/\.html$/, ''))}&text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company)}" target="_blank" rel="noopener">✈ شارك تيليجرام</a></div>
-      ${ENRICH_IDS.has(j.id) ? employerFacts(j) : ''}
     </div>
   </section>
 
   <div class="container">
     <div class="job-layout">
       <div>
+        ${ENRICH_IDS.has(j.id) ? employerFacts(j) : ''}
         ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
         ${roleGuide(j)}
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
