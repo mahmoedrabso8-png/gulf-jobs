@@ -13,6 +13,12 @@ const jobsAll = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8')
 // قائمة إخفاء النشر: الصفوف تبقى في data/jobs.json، وهذا الملف يمنع نشرها فقط (لا صفحة ولا sitemap
 // ولا قوائم). إزالة المعرّف من data/unpublished.json تعيد نشر الإعلان كما كان.
 const UNPUBLISHED = fs.existsSync(path.join(DATA, 'unpublished.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'unpublished.json'), 'utf8')) : { items: [] };
+// Enriched job pages: a small cohort where the employer itself published facts a copied ad does not
+// always carry (its own application page, a stated closing date, a stated salary). Opt-in by id, so the
+// cohort stays exactly what was reviewed and every other page renders as before.
+const ENRICH_IDS = new Set((() => {
+  try { return (JSON.parse(fs.readFileSync(path.join(DATA, 'enrich-cohort.json'), 'utf8')).ids) || []; } catch { return []; }
+})());
 const UNPUB_IDS = new Set((UNPUBLISHED.items || []).map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean));
 const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
 // ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
@@ -725,6 +731,29 @@ function expiryNote(j) {
     : 'صاحب العمل لم يحدد موعد إغلاق. نتحقق من الإعلان يوميًا على صفحة صاحب العمل، ويبقى ظاهرًا هنا ما دام منشورًا هناك.';
 }
 
+// Facts the employer published itself, shown as written. A field the ad does not state is omitted
+// rather than filled with a default. Rendered only on pages listed in data/enrich-cohort.json.
+function employerFacts(j) {
+  const rows = [];
+  const apply = String(j.applyUrl || '').trim();
+  if (/^https?:\/\//i.test(apply)) {
+    let host = '';
+    try { host = new URL(apply).host.replace(/^www\./, ''); } catch (e) { host = ''; }
+    rows.push(['جهة التقديم', '<a href="' + esc(apply) + '" target="_blank" rel="noopener nofollow" dir="ltr">' + esc(host || apply) + '</a> - صفحة التقديم الرسمية لصاحب العمل']);
+  }
+  if (j.pay && j.pay.cur && j.pay.min) {
+    const amt = j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en');
+    rows.push(['الراتب المعلن', (esc(amt) + ' ' + esc(j.pay.cur) + ' ' + esc(PAY_UNIT[j.pay.unit] || '')).trim()]);
+  } else if (j.salary) {
+    rows.push(['الراتب المعلن', '<span dir="ltr">' + esc(j.salary) + '</span>']);
+  }
+  const exp = /^\d{4}-\d{2}-\d{2}$/.test(j.expires || '') ? j.expires : '';
+  if (exp && exp >= TODAY) rows.push(['آخر موعد للتقديم كما أعلنه صاحب العمل', esc(fmtDate(exp))]);
+  if (!rows.length) return '';
+  const dl = rows.map(([k, v]) => '<div><dt>' + esc(k) + '</dt><dd>' + v + '</dd></div>').join('');
+  return '<div class="panel employer-facts" style="margin:18px 0;padding:16px 18px;border:1px solid #e6e8ec;border-radius:14px"><h2 style="margin:0 0 10px;font-size:1.05rem">حقائق معلنة من صاحب العمل</h2><dl class="facts" style="margin:0">' + dl + '</dl><p class="muted-note" style="margin:10px 0 0">هذه الحقول منقولة كما هي من إعلان صاحب العمل. ما لم يذكره الإعلان لا نكتبه هنا، والباقي في الإعلان الأصلي عبر الرابط أعلاه.</p></div>';
+}
+
 function arSummary(j) {
   const text = (j.paragraphs || []).join('\n');
   const out = [];
@@ -997,6 +1026,7 @@ for (const j of jobs) {
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
       <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button><a class="save-job-btn" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company + '\n' + jobUrl.replace(/\.html$/, ''))}" target="_blank" rel="noopener">💬 شارك واتساب</a><a class="save-job-btn" style="text-decoration:none" href="https://t.me/share/url?url=${encodeURIComponent(jobUrl.replace(/\.html$/, ''))}&text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company)}" target="_blank" rel="noopener">✈ شارك تيليجرام</a></div>
+      ${ENRICH_IDS.has(j.id) ? employerFacts(j) : ''}
     </div>
   </section>
 

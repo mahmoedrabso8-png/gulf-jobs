@@ -1,0 +1,4 @@
+{
+  "note": "Job ids whose page carries the employer-published facts panel. Reviewed cohort only; an empty list means no page is enriched.",
+  "ids": ["rc-unitedalsaqergroup-2872586", "wk-foodics-10bc1283ce"]
+}
