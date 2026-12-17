@@ -2164,5 +2164,11 @@
     "org": "volga-partners",
     "name": "Volga Partners",
     "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "testerwork",
+    "name": "Tester Work",
+    "auto": true
   }
 ]
