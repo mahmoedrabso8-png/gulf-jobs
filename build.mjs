@@ -742,8 +742,12 @@ function employerFacts(j) {
     rows.push(['جهة التقديم', '<a href="' + esc(apply) + '" target="_blank" rel="noopener nofollow" dir="ltr">' + esc(host || apply) + '</a> - صفحة التقديم الرسمية لصاحب العمل']);
   }
   if (j.pay && j.pay.cur && j.pay.min) {
+    // The range and currency go in one left-to-right run: inside Arabic text the bidi algorithm otherwise
+    // reorders "5,500 - 6,000" so the page reads "6,000 - 5,500", which reverses the min and the max.
     const amt = j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en');
-    rows.push(['الراتب المعلن', (esc(amt) + ' ' + esc(j.pay.cur) + ' ' + esc(PAY_UNIT[j.pay.unit] || '')).trim()]);
+    const money = '<span dir="ltr">' + esc(amt) + ' ' + esc(j.pay.cur) + '</span>';
+    const unit = PAY_UNIT[j.pay.unit] || '';
+    rows.push(['الراتب المعلن', unit ? money + ' ' + esc(unit) : money]);
   } else if (j.salary) {
     rows.push(['الراتب المعلن', '<span dir="ltr">' + esc(j.salary) + '</span>']);
   }
