@@ -1,15 +1,14 @@
 {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T08:14:07.434Z",
+  "generated_at": "2026-12-17T08:19:46.433Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 178,
+  "total_new": 153,
   "counts_by_country": {
-    "الإمارات": 111,
-    "السعودية": 53,
+    "الإمارات": 91,
+    "السعودية": 50,
     "عن بعد": 4,
-    "قطر": 8,
-    "عُمان": 1,
+    "قطر": 7,
     "البحرين": 1
   },
   "arabic_count": 8,
@@ -219,23 +218,6 @@
     },
     {
       "fresh": true,
-      "title": "Cloud Engineer",
-      "title_ar": "",
-      "title_en": "Cloud Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/wk-goodman-masson-muscat-c5ca6b8b5a.html",
-      "country_slug": "oman",
-      "company": "Goodman Masson Muscat",
-      "country": "oman",
-      "country_ar": "عُمان",
-      "countryCode": "OM",
-      "city": "Muscat, Oman",
-      "lang": "en",
-      "posted": "2026-12-16",
-      "url": "https://jobs.maelumatii.com/jobs/wk-goodman-masson-muscat-c5ca6b8b5a.html",
-      "original_url": "https://apply.workable.com/j/C5CA6B8B5A"
-    },
-    {
-      "fresh": true,
       "title": "People and Culture - Executive",
       "title_ar": "",
       "title_en": "People and Culture - Executive",
@@ -350,6 +332,21 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167605579.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167605579"
+    },
+    {
+      "fresh": true,
+      "title": "Group Financial Controller",
+      "title_ar": "",
+      "title_en": "Group Financial Controller",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-146021.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "EMEA,  UK",
+      "lang": "en",
+      "posted": "2026-12-17",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-146021.html",
+      "original_url": "https://jobicy.com/jobs/146021-group-financial-controller"
     }
   ]
 }
