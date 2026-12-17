@@ -19,7 +19,10 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    # The belt to the script's braces. A healthy run takes about 88 minutes end to end; this kills a
+    # hang at two hours instead of letting it hold the concurrency group (and the jobs digest behind
+    # it) for five. Raise it only if a real run gets close.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
