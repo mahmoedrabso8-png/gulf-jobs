@@ -779,7 +779,13 @@ function arSummary(j) {
   const out = [];
   const lv = LEVELS.find(([re]) => re.test(j.title));
   if (lv) out.push(['المستوى حسب العنوان', lv[1]]);
-  if (j.pay) out.push(['الراتب المعلن', `${j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en')} ${j.pay.cur} ${PAY_UNIT[j.pay.unit] || ''}`.trim()]);
+  if (j.pay) {
+    const range = `${j.pay.min === j.pay.max ? j.pay.min.toLocaleString('en') : j.pay.min.toLocaleString('en') + ' - ' + j.pay.max.toLocaleString('en')} ${j.pay.cur} ${PAY_UNIT[j.pay.unit] || ''}`.trim();
+    // Same rule as the sidebar: the range first, then whatever the employer wrote beside it, so the two
+    // panels on one page can never state the salary differently.
+    const note = payNote(j);
+    out.push(['الراتب المعلن', note ? `${range} · ${note}` : range]);
+  }
   else if (j.salary) out.push(['الراتب المعلن', j.salary]);
   let yrs = text.match(/(\d{1,2})\s*\+?\s*(?:years|yrs)\b[^.\n]{0,50}experience/i) || text.match(/experience[^.\n]{0,40}?(\d{1,2})\s*\+?\s*(?:years|yrs)/i) || text.match(/خبرة[^.\n]{0,30}?(\d{1,2})\s*(?:سنوات|سنة)/);
   if (yrs && +yrs[1] >= 1 && +yrs[1] <= 25) out.push(['الخبرة المذكورة', `${yrs[1]}${/\+/.test(yrs[0]) ? '+' : ''} سنوات، كما ورد في نص الإعلان`]);
