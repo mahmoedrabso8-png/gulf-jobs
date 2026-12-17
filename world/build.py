@@ -34,6 +34,16 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else 'world-out'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_AGE_DAYS = 75
+
+# Bounded collection (17 Dec 2026). Two runs in a row (world-index #11 and #12) sat in this build for
+# 90 and 134 minutes: the healthy run before them shows why, reaching 14,500 of 16,426 boards in 16
+# minutes and then spending 57 minutes on the last 1,426. A handful of slow or trickling board APIs can
+# therefore hold the whole run, and since refresh-jobs shares this workflow's concurrency group, a
+# stuck world build starves the jobs digest. So a board that exceeds its own wall-clock budget is
+# dropped and named in the log, and the collection phase as a whole has a hard deadline.
+BOARD_DEADLINE_S = 90        # one board may hold a worker this long, then it is skipped and logged
+COLLECT_DEADLINE_S = 1500    # whole collection phase; the healthy phase is ~16 min, so ~25 min is slack
+FEED_DEADLINE_S = 300        # the open feeds (remotive, jobicy, himalayas, ...) get their own budget
 DESC_MAX = 6000
 UA = 'FursaJobsIndex/1.0 (+https://jobs.maelumatii.com)'
 session_local = threading.local()
@@ -497,21 +507,52 @@ def main():
 
     slow = [(k, s, n) for (k, s), n in boards.items() if k == 'workable']
     fast = [(k, s, n) for (k, s), n in boards.items() if k != 'workable']
-    with cf.ThreadPoolExecutor(40) as ex, cf.ThreadPoolExecutor(3) as wex:
-        futs = {ex.submit(run, *t): t for t in fast}
-        futs.update({wex.submit(run, *t): t for t in slow})
-        feeds = {ex.submit(f): k for k, f in FEEDS.items()}
-        for i, f in enumerate(cf.as_completed(futs)):
-            collect(f, *futs[f])
-            if i % 500 == 0:
-                print(f'{i}/{len(futs)} {len(jobs)} jobs {int(time.time()-t0)}s', flush=True)
-        for f in cf.as_completed(feeds):
-            try:
-                r = [x for x in f.result() if x]
-                jobs.extend(r)
-                stats[feeds[f]] += len(r)
-            except Exception as e:
-                print('FEED FAIL', feeds[f], e, flush=True)
+    ex = cf.ThreadPoolExecutor(40)
+    wex = cf.ThreadPoolExecutor(3)
+    futs = {ex.submit(run, *t): t for t in fast}
+    futs.update({wex.submit(run, *t): t for t in slow})
+    feeds = {ex.submit(f): k for k, f in FEEDS.items()}
+    started = {f: time.time() for f in futs}
+    pending = dict(futs)
+    done_n, dropped = 0, []
+    collect_end = t0 + COLLECT_DEADLINE_S
+    while pending:
+        done, _ = cf.wait(list(pending), timeout=2, return_when=cf.FIRST_COMPLETED)
+        now = time.time()
+        for f in done:
+            collect(f, pending.pop(f))
+            done_n += 1
+        for f in [x for x in pending if now - started[x] > BOARD_DEADLINE_S]:
+            kind, slug, _ = pending.pop(f)
+            dropped.append((kind, slug, int(now - started[f])))
+            print(f'SLOW {kind}/{slug} dropped after {int(now - started[f])}s', flush=True)
+        if now > collect_end:
+            for f in list(pending):
+                kind, slug, _ = pending.pop(f)
+                dropped.append((kind, slug, int(now - started[f])))
+                print(f'DEADLINE {kind}/{slug} dropped at {int(now - t0)}s', flush=True)
+            break
+        if done_n % 500 < len(done):
+            print(f'{done_n}/{len(futs)} {len(jobs)} jobs {int(now-t0)}s', flush=True)
+    print(f'collected {done_n}/{len(futs)} boards, dropped {len(dropped)}', flush=True)
+    feed_end = time.time() + FEED_DEADLINE_S
+    for f in list(feeds):
+        left = feed_end - time.time()
+        if left <= 0:
+            print('FEED DEADLINE', feeds[f], 'dropped', flush=True)
+            continue
+        try:
+            r = [x for x in f.result(timeout=left) if x]
+            jobs.extend(r)
+            stats[feeds[f]] += len(r)
+        except cf.TimeoutError:
+            print('FEED DEADLINE', feeds[f], 'dropped', flush=True)
+        except Exception as e:
+            print('FEED FAIL', feeds[f], e, flush=True)
+    # Never join workers: a dropped board may still be blocked on a socket, and the run has its
+    # output to write. Threads are daemonic to the process, which exits once the files are written.
+    ex.shutdown(wait=False)
+    wex.shutdown(wait=False)
     site = site_jobs()
     stats['site'] = len(site)
     cutoff = (dt.date.today() - dt.timedelta(days=MAX_AGE_DAYS)).isoformat()
@@ -581,3 +622,7 @@ def main():
 
 if __name__ == '__main__':
     main()
+    # os._exit, not a normal return: a board dropped above may still own a blocked thread, and
+    # interpreter shutdown would wait for it. Everything the run produces is already on disk here.
+    sys.stdout.flush()
+    os._exit(0)
