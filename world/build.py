@@ -21,6 +21,7 @@ import html
 import json
 import math
 import os
+import random
 import re
 import sys
 import threading
@@ -516,6 +517,16 @@ def main():
 
     slow = [(k, s, n) for (k, s), n in boards.items() if k == 'workable']
     fast = [(k, s, n) for (k, s), n in boards.items() if k != 'workable']
+    # The Workable pool of 3 cannot finish all ~3,375 Workable boards inside a 60-minute deadline when
+    # Workable answers slowly, so the tail is dropped. In dict order that tail was the same boards every
+    # run - a permanent hole. Shuffle with a logged seed so a slow day costs a different set each time and
+    # every board's jobs reach the corpus within a few runs. Set WORLD_SEED to reproduce a run exactly.
+    try:
+        seed = int(os.environ.get('WORLD_SEED', '') or 0) or int(time.time())
+    except ValueError:
+        seed = int(time.time())
+    random.Random(seed).shuffle(slow)
+    print(f'PHASE workable-order shuffled seed={seed} boards={len(slow)} first={slow[0][1] if slow else "-"} last={slow[-1][1] if slow else "-"}', flush=True)
     def phase(name, **kw):
         extra = ' '.join(f'{k}={v}' for k, v in kw.items())
         print(f'PHASE {name} at {time.strftime("%H:%M:%S", time.gmtime())}Z elapsed={int(time.time()-t0)}s {extra}'.rstrip(), flush=True)
