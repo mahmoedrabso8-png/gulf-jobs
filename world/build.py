@@ -507,6 +507,11 @@ def main():
 
     slow = [(k, s, n) for (k, s), n in boards.items() if k == 'workable']
     fast = [(k, s, n) for (k, s), n in boards.items() if k != 'workable']
+    def phase(name, **kw):
+        extra = ' '.join(f'{k}={v}' for k, v in kw.items())
+        print(f'PHASE {name} at {time.strftime("%H:%M:%S", time.gmtime())}Z elapsed={int(time.time()-t0)}s {extra}'.rstrip(), flush=True)
+
+    phase('collect-start', boards=len(boards))
     ex = cf.ThreadPoolExecutor(40)
     wex = cf.ThreadPoolExecutor(3)
     futs = {ex.submit(run, *t): t for t in fast}
@@ -514,13 +519,15 @@ def main():
     feeds = {ex.submit(f): k for k, f in FEEDS.items()}
     started = {f: time.time() for f in futs}
     pending = dict(futs)
-    done_n, dropped = 0, []
+    done_n, dropped, timings = 0, [], []
     collect_end = t0 + COLLECT_DEADLINE_S
     while pending:
         done, _ = cf.wait(list(pending), timeout=2, return_when=cf.FIRST_COMPLETED)
         now = time.time()
         for f in done:
-            collect(f, pending.pop(f))
+            kind, slug, _ = pending.pop(f)
+            timings.append((round(now - started[f], 1), kind, slug))
+            collect(f, kind, slug, _)
             done_n += 1
         for f in [x for x in pending if now - started[x] > BOARD_DEADLINE_S]:
             kind, slug, _ = pending.pop(f)
@@ -534,7 +541,12 @@ def main():
             break
         if done_n % 500 < len(done):
             print(f'{done_n}/{len(futs)} {len(jobs)} jobs {int(now-t0)}s', flush=True)
-    print(f'collected {done_n}/{len(futs)} boards, dropped {len(dropped)}', flush=True)
+    phase('collect-end', collected=done_n, of=len(futs), dropped=len(dropped))
+    slowest = sorted(timings, reverse=True)[:10]
+    for dur, kind, slug in slowest:
+        print(f'SLOWEST {dur}s {kind}/{slug}', flush=True)
+    print('DROPPED ' + (', '.join(f'{k}/{s}' for k, s, _ in dropped) if dropped else 'none'), flush=True)
+    phase('feeds-start', feeds=len(feeds))
     feed_end = time.time() + FEED_DEADLINE_S
     for f in list(feeds):
         left = feed_end - time.time()
@@ -549,6 +561,7 @@ def main():
             print('FEED DEADLINE', feeds[f], 'dropped', flush=True)
         except Exception as e:
             print('FEED FAIL', feeds[f], e, flush=True)
+    phase('feeds-end', jobs=len(jobs))
     # Never join workers: a dropped board may still be blocked on a socket, and the run has its
     # output to write. Threads are daemonic to the process, which exits once the files are written.
     ex.shutdown(wait=False)
@@ -574,6 +587,7 @@ def main():
         by[j['k']].append(j)
         if j['r'] and j['k'] != 'REMOTE':
             by['REMOTE'].append(j)
+    phase('write-start', keep=len(keep))
     root = os.path.join(OUT, 'api', 'v1')
     os.makedirs(os.path.join(root, 'c'), exist_ok=True)
     counts, totals = {}, {}
@@ -618,6 +632,9 @@ def main():
     print('UNKNOWN locations:', Counter(j['l'] for j in by.get('XX', [])).most_common(50))
     print(json.dumps({k: v for k, v in meta.items() if k != 'totals'}, indent=1)[:2500])
     print(f'gulf boards: {len(gb)}; done in {int(time.time()-t0)}s')
+
+
+    phase('write-end', countries=len(counts))
 
 
 if __name__ == '__main__':
