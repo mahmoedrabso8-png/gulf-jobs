@@ -1,15 +1,14 @@
 {
   "date": "2026-12-17",
-  "generated_at": "2026-12-17T10:52:03.628Z",
+  "generated_at": "2026-12-17T11:01:14.233Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 198,
+  "total_new": 172,
   "counts_by_country": {
-    "السعودية": 64,
-    "الإمارات": 119,
+    "السعودية": 52,
+    "الإمارات": 107,
     "قطر": 9,
-    "عن بعد": 5,
-    "البحرين": 1
+    "عن بعد": 4
   },
   "arabic_count": 8,
   "arabic_new_count": 1,
@@ -218,23 +217,6 @@
     },
     {
       "fresh": true,
-      "title": "People and Culture - Executive",
-      "title_ar": "",
-      "title_en": "People and Culture - Executive",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167391399.html",
-      "country_slug": "bahrain",
-      "company": "AccorHotel",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Manama, Bahrain",
-      "lang": "en",
-      "posted": "2026-12-16",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167391399.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167391399"
-    },
-    {
-      "fresh": true,
       "title": "Assistant Spa Manager - Raffles & Fairmont The Red Sea",
       "title_ar": "",
       "title_en": "Assistant Spa Manager - Raffles & Fairmont The Red Sea",
@@ -349,6 +331,21 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167588749.html",
       "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167588749"
+    },
+    {
+      "fresh": true,
+      "title": "Group Financial Controller",
+      "title_ar": "",
+      "title_en": "Group Financial Controller",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-146021.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "EMEA,  UK",
+      "lang": "en",
+      "posted": "2026-12-17",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-146021.html",
+      "original_url": "https://jobicy.com/jobs/146021-group-financial-controller"
     }
   ]
 }
