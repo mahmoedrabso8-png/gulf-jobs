@@ -398,6 +398,13 @@
    "by_stage": {
     "not-returned-by-source": 5
    }
+  },
+  {
+   "at": "2026-12-17T08:13:46.449Z",
+   "published": 4247,
+   "prev_published": 4247,
+   "dropped": 0,
+   "by_stage": {}
   }
  ]
 }
