@@ -1,13 +1,13 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T03:22:08.208Z",
+  "generated_at": "2026-12-18T04:39:55.426Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 182,
+  "total_new": 176,
   "counts_by_country": {
-    "الإمارات": 118,
+    "الإمارات": 114,
     "السعودية": 52,
-    "قطر": 9,
+    "قطر": 7,
     "البحرين": 1,
     "الكويت": 1,
     "عُمان": 1
@@ -289,10 +289,10 @@
     },
     {
       "fresh": true,
-      "title": "IT Support",
+      "title": "Linux Administrator - Ansible automation",
       "title_ar": "",
-      "title_en": "IT Support",
-      "link": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167590059.html",
+      "title_en": "Linux Administrator - Ansible automation",
+      "link": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167595179.html",
       "country_slug": "qatar",
       "company": "VAM Systems",
       "country": "qatar",
@@ -301,25 +301,25 @@
       "city": "Doha, Qatar",
       "lang": "en",
       "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167590059.html",
-      "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167590059"
+      "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167595179.html",
+      "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167595179"
     },
     {
       "fresh": true,
-      "title": "Accountant - General ledger",
+      "title": "Professional Services Consultant",
       "title_ar": "",
-      "title_en": "Accountant - General ledger",
-      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
+      "title_en": "Professional Services Consultant",
+      "link": "https://jobs.maelumatii.com/jobs/sr-checkpointsoftwaretechnologies2-744000167801669.html",
       "country_slug": "uae",
-      "company": "EtihadAirways5",
+      "company": "Check Point Software Technologies",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Abu Dhabi, United Arab Emirates",
+      "city": "Dubai, United Arab Emirates",
       "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
-      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000167604349"
+      "posted": "2026-12-18",
+      "url": "https://jobs.maelumatii.com/jobs/sr-checkpointsoftwaretechnologies2-744000167801669.html",
+      "original_url": "https://jobs.smartrecruiters.com/CheckPointSoftwareTechnologies2/744000167801669"
     },
     {
       "fresh": true,
@@ -340,20 +340,20 @@
     },
     {
       "fresh": true,
-      "title": "Java -Spring Boot Developer - Banking",
+      "title": "Operator & License Owner, Doha",
       "title_ar": "",
-      "title_en": "Java -Spring Boot Developer - Banking",
-      "link": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167588749.html",
+      "title_en": "Operator & License Owner, Doha",
+      "link": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-93f9394ad8.html",
       "country_slug": "qatar",
-      "company": "VAM Systems",
+      "company": "Stranger Soccer",
       "country": "qatar",
       "country_ar": "قطر",
       "countryCode": "QA",
       "city": "Doha, Qatar",
       "lang": "en",
       "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167588749.html",
-      "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167588749"
+      "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-93f9394ad8.html",
+      "original_url": "https://apply.workable.com/j/93F9394AD8"
     }
   ]
 }
