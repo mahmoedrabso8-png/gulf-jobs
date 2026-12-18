@@ -568,6 +568,101 @@ const countryCards = [...countryOrder].sort((a, b) => (byCountry[b] || 0) - (byC
 const presentCats = [...new Set(jobs.map((j) => j.category))];
 const catChips = presentCats.map((c) => `<button class="chip" data-cat="${c}">${esc(catName(c))}</button>`).join('');
 
+
+// ---- الصفحة الرئيسية: كتلة تعريفية. كل رقم هنا محسوب من data/jobs.json، ولا رقم مكتوب بيد. ----
+const cairoDateStr = (d) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Cairo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+const TODAY_CAIRO = cairoDateStr(new Date());
+const openJobs = jobs.filter((j) => !j.closed);
+const jobsToday = openJobs.filter((j) => j.posted === TODAY_CAIRO).length;
+const employerCount = new Set(openJobs.map((j) => j.company)).size;
+// الإمارات السبع: نطابق أسماءها داخل حقل المنطقة أو المدينة، لأن الحقل نفسه نص حر بأشكال مختلفة
+const EMIRATES = [['أبوظبي', /abu ?dhabi/i], ['دبي', /dubai/i], ['الشارقة', /sharjah/i], ['عجمان', /ajman/i], ['رأس الخيمة', /ras al ?khaimah/i], ['الفجيرة', /fujairah/i], ['أم القيوين', /umm al ?quwain/i]];
+const emiratesCovered = new Map();
+for (const j of openJobs) {
+  if (j.countryCode !== 'AE') continue;
+  const hay = `${j.addr?.region || ''} ${j.city || ''}`;
+  for (const [ar, re] of EMIRATES) if (re.test(hay)) { emiratesCovered.set(ar, (emiratesCovered.get(ar) || 0) + 1); break; }
+}
+const catCounts = new Map();
+for (const j of openJobs) catCounts.set(j.category, (catCounts.get(j.category) || 0) + 1);
+const topCats = [...catCounts].sort((a, b) => b[1] - a[1]).slice(0, 6);
+const empCounts = new Map();
+for (const j of openJobs) empCounts.set(j.company, (empCounts.get(j.company) || 0) + 1);
+const topEmps = [...empCounts].sort((a, b) => b[1] - a[1]).slice(0, 6);
+// مدن الإمارات التي لها صفحة مركز فعلية: نفس شرط CITY_SLUG (٨ وظائف أو أكثر ومفتاح في CITY_AR)
+const aeCityCount = new Map();
+for (const j of openJobs) if (j.countryCode === 'AE' && j.city) aeCityCount.set(j.city, (aeCityCount.get(j.city) || 0) + 1);
+const emirateHubs = [...aeCityCount].filter(([c, n]) => n >= 8 && Object.keys(CITY_AR).some((e) => CITY_AR[e] === c))
+  .sort((a, b) => b[1] - a[1]).slice(0, 7)
+  .map(([c, n]) => { const k = Object.keys(CITY_AR).find((e) => CITY_AR[e] === c); return [c, k.replace(/\s+/g, '-'), n]; });
+const dataStamp = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' }).format(new Date());
+const homePitch = `
+  <section class="section section--tight" id="about-site">
+    <div class="container">
+      <style>#about-site .hero__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
+#about-site .hero__stats .stat{text-align:center;padding:10px 6px}
+#about-site .hub-links{line-height:2}
+@media(max-width:640px){#about-site .hero__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+      <div class="panel">
+        <h2>ما هذا الموقع، ومن أين تأتي الوظائف</h2>
+        <p>${esc(site.brand.nameAr)} يجمع إعلانات التوظيف التي تنشرها الشركات على صفحات التوظيف الرسمية لها في الخليج — من أنظمة إدارة التوظيف مثل <span dir="ltr">Greenhouse, Workable, Lever, Ashby, SmartRecruiters, Recruitee</span> — ويعيد عرضها هنا مع رابط التقديم الأصلي لدى الشركة. لا حساب ولا تسجيل: تقرأ الإعلان، وتقدّم على صفحة الشركة نفسها.</p>
+        <p class="muted-note" lang="en" dir="ltr"><b>In English:</b> ${esc(site.brand.nameEn)} collects job ads that employers publish on their own careers pages across the Gulf — from applicant tracking systems such as Greenhouse, Workable, Lever, Ashby, SmartRecruiters and Recruitee — and republishes them here with the original application link. No account needed; you always apply on the employer's page.</p>
+        <div class="hero__stats">
+          <div class="stat"><b>${jobsToday}</b><span>وظيفة نُشرت اليوم <span dir="ltr">(${TODAY_CAIRO})</span></span></div>
+          <div class="stat"><b>${employerCount}</b><span>شركة نتابع إعلاناتها</span></div>
+          <div class="stat"><b>${emiratesCovered.size}</b><span>من ${EMIRATES.length} إمارات مغطاة اليوم</span></div>
+          <div class="stat"><b>${catCounts.size}</b><span>تخصصًا وظيفيًا</span></div>
+        </div>
+        <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة. نعيد بناء الموقع كل ساعة من صفحات الشركات، فما يُنشر عند الشركة يظهر هنا في غضون ساعة تقريبًا، وما يُغلق لديها يختفي عند البناء التالي.</p>
+      </div>
+      <div class="panel">
+        <h2>ابدأ من الإمارة أو التخصص</h2>
+        <p class="hub-links"><b>الإمارات والمدن:</b> ${emirateHubs.map(([c, sl, n]) => `<a href="city/${sl}.html">وظائف ${esc(c)} (${n})</a>`).join(' · ')}</p>
+        <p class="hub-links"><b>التخصصات:</b> ${topCats.map(([c, n]) => `<a href="category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p>
+      </div>
+      <div class="panel">
+        <h2>أكثر ما يُطلب اليوم</h2>
+        <p>أكثر تخصص يُعلن عنه اليوم: <b>${esc(catName(topCats[0][0]))}</b> بـ${topCats[0][1]} وظيفة مفتوحة، ثم ${topCats.slice(1, 4).map(([c, n]) => `${esc(catName(c))} (${n})`).join('، ')}.</p>
+        <p class="hub-links"><b>أكثر الشركات إعلانًا:</b> ${topEmps.map(([c, n]) => `${esc(c)} (${n})`).join(' · ')}</p>
+        <p class="muted-note">الأرقام محسوبة من الإعلانات المفتوحة في بياناتنا وقت البناء، وليست تقديرات.</p>
+      </div>
+    </div>
+  </section>
+`;
+
+
+// كتلة تعريفية لصفحة الإمارات: نفس مبدأ الصفحة الرئيسية، بأرقام محسوبة من قائمة هذه الصفحة
+function countryPitch(list) {
+  const open = list.filter((j) => !j.closed);
+  const todays = open.filter((j) => j.posted === TODAY_CAIRO).length;
+  const emps = new Set(open.map((j) => j.company)).size;
+  const cov = new Map();
+  for (const j of open) {
+    const hay = `${j.addr?.region || ''} ${j.city || ''}`;
+    for (const [ar, re] of EMIRATES) if (re.test(hay)) { cov.set(ar, (cov.get(ar) || 0) + 1); break; }
+  }
+  const cityCnt = new Map();
+  for (const j of open) if (j.city) cityCnt.set(j.city, (cityCnt.get(j.city) || 0) + 1);
+  const hubs = [...cityCnt].filter(([c, n]) => n >= 8 && Object.keys(CITY_AR).some((e) => CITY_AR[e] === c))
+    .sort((a, b) => b[1] - a[1]).slice(0, 7)
+    .map(([c, n]) => { const k = Object.keys(CITY_AR).find((e) => CITY_AR[e] === c); return [c, k.replace(/\s+/g, '-'), n]; });
+  const top = [...new Set(open.map((j) => j.category))]
+    .map((c) => [c, open.filter((j) => j.category === c).length]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  return `<div class="panel google-anno-skip">
+      <h2>وظائف الإمارات اليوم: كيف تُجمع هذه القائمة</h2>
+      <p>نجمع هذه الإعلانات من صفحات التوظيف الرسمية للشركات ونعيد بناء الصفحة كل ساعة، مع رابط التقديم الأصلي لكل وظيفة. لا حساب ولا تسجيل، والتقديم دائمًا على صفحة الشركة.</p>
+      <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.</p>
+      <div class="hero__stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px">
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${open.length}</b><span>وظيفة مفتوحة في الإمارات</span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${todays}</b><span>نُشرت اليوم <span dir="ltr">(${TODAY_CAIRO})</span></span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${emps}</b><span>شركة</span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${cov.size}</b><span>من ${EMIRATES.length} إمارات</span></div>
+      </div>
+      <p class="hub-links"><b>حسب الإمارة والمدينة:</b> ${hubs.map(([c, sl, n]) => `<a href="../city/${sl}.html">${esc(c)} (${n})</a>`).join(' · ')}</p>
+      <p class="hub-links"><b>حسب التخصص:</b> ${top.map(([c, n]) => `<a href="../category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p>
+    </div>`;
+}
+
 const indexBody = `
 <main>
   <section class="hero">
@@ -583,6 +678,7 @@ const indexBody = `
       ${site.demoMode ? `<div class="notice"><b>تنبيه:</b> ${esc(site.demoNote)}</div>` : ''}
     </div>
   </section>
+${homePitch}
 
   <section class="section section--tight" id="countries">
     <div class="container">
@@ -1303,6 +1399,7 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     <div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(intro)}</p>
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
+    ${first && cc === 'الإمارات' ? countryPitch(list) : ''}
     ${first ? marketNotes(list) : ''}
     ${first ? extraHtml : ''}
     ${first && cc ? `<div class="panel google-anno-skip"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
