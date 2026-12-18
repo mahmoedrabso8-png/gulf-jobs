@@ -1,15 +1,16 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T00:42:56.816Z",
+  "generated_at": "2026-12-18T03:22:08.208Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 177,
+  "total_new": 182,
   "counts_by_country": {
-    "الإمارات": 115,
-    "السعودية": 51,
+    "الإمارات": 118,
+    "السعودية": 52,
     "قطر": 9,
     "البحرين": 1,
-    "الكويت": 1
+    "الكويت": 1,
+    "عُمان": 1
   },
   "arabic_count": 8,
   "arabic_new_count": 2,
@@ -237,20 +238,37 @@
     },
     {
       "fresh": true,
-      "title": "Accountant - General ledger",
+      "title": "Senior Application Engineer",
       "title_ar": "",
-      "title_en": "Accountant - General ledger",
-      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
+      "title_en": "Senior Application Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/gh-netcracker-5054962.html",
+      "country_slug": "oman",
+      "company": "Netcracker",
+      "country": "oman",
+      "country_ar": "عُمان",
+      "countryCode": "OM",
+      "city": "Muscat, Oman",
+      "lang": "en",
+      "posted": "2026-12-17",
+      "url": "https://jobs.maelumatii.com/jobs/gh-netcracker-5054962.html",
+      "original_url": "http://www.netcracker.com/careers/open-positions?gh_jid=5054962"
+    },
+    {
+      "fresh": true,
+      "title": "Arabic (Egypt) | Legal Subject Matter Expert (SME) - AI Evaluator",
+      "title_ar": "",
+      "title_en": "Arabic (Egypt) | Legal Subject Matter Expert (SME) - AI Evaluator",
+      "link": "https://jobs.maelumatii.com/jobs/wk-volga-partners-a0b15d652f.html",
       "country_slug": "uae",
-      "company": "EtihadAirways5",
+      "company": "Volga Partners",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Abu Dhabi, United Arab Emirates",
+      "city": "United Arab Emirates",
       "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
-      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000167604349"
+      "posted": "2026-12-18",
+      "url": "https://jobs.maelumatii.com/jobs/wk-volga-partners-a0b15d652f.html",
+      "original_url": "https://apply.workable.com/j/A0B15D652F"
     },
     {
       "fresh": true,
@@ -288,20 +306,20 @@
     },
     {
       "fresh": true,
-      "title": "AI Governance & Responsible AI Manager",
+      "title": "Accountant - General ledger",
       "title_ar": "",
-      "title_en": "AI Governance & Responsible AI Manager",
-      "link": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
+      "title_en": "Accountant - General ledger",
+      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
       "country_slug": "uae",
-      "company": "Jobgether",
+      "company": "EtihadAirways5",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "United Arab Emirates",
+      "city": "Abu Dhabi, United Arab Emirates",
       "lang": "en",
       "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
-      "original_url": "https://jobs.lever.co/jobgether/dd1bb4cd-743a-4a96-9663-bea1a6747116"
+      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
+      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000167604349"
     },
     {
       "fresh": true,
@@ -336,23 +354,6 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000167588749.html",
       "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000167588749"
-    },
-    {
-      "fresh": true,
-      "title": "Appointment Setter",
-      "title_ar": "",
-      "title_en": "Appointment Setter",
-      "link": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
-      "country_slug": "uae",
-      "company": "Pavago",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
-      "original_url": "https://apply.workable.com/j/9F598773E4"
     }
   ]
 }
