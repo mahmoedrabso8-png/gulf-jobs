@@ -2170,5 +2170,23 @@
     "org": "testerwork",
     "name": "Tester Work",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "netcracker",
+    "name": "Netcracker",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "databricks",
+    "name": "Databricks",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "telnyx54",
+    "name": "Telnyx",
+    "auto": true
   }
 ]
