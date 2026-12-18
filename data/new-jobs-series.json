@@ -135,6 +135,19 @@
    "max_batch_at": "2026-12-17T13:34",
    "snapshot_at": "2026-12-17T22:51:00.930Z",
    "partial": false
+  },
+  {
+   "date": "2026-12-18",
+   "first_seen": 175,
+   "first_seen_new16": 5,
+   "first_seen_old": 170,
+   "first_seen_auto": 50,
+   "first_seen_human": 125,
+   "posted_that_day": 179,
+   "max_batch": 42,
+   "max_batch_at": "2026-12-18T13:06",
+   "snapshot_at": "2026-12-18T22:51:43.447Z",
+   "partial": false
   }
  ]
 }
