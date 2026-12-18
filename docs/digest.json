@@ -1,15 +1,15 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-18T16:19:22.465Z",
+  "generated_at": "2026-12-18T18:49:54.234Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 174,
+  "total_new": 183,
   "counts_by_country": {
-    "الإمارات": 144,
-    "قطر": 7,
+    "الإمارات": 152,
+    "قطر": 9,
     "السعودية": 14,
     "عُمان": 7,
-    "عن بعد": 2
+    "عن بعد": 1
   },
   "arabic_count": 8,
   "arabic_new_count": 1,
@@ -303,21 +303,6 @@
     },
     {
       "fresh": true,
-      "title": "Volunteer position: Logos Circles Technical Steward",
-      "title_ar": "",
-      "title_en": "Volunteer position: Logos Circles Technical Steward",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-institute-of-free-technology-jobs-volunteer-position-logos-circles-technical-steward.html",
-      "company": "Institute of Free Technology",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-18",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-institute-of-free-technology-jobs-volunteer-position-logos-circles-technical-steward.html",
-      "original_url": "https://himalayas.app/companies/institute-of-free-technology/jobs/volunteer-position-logos-circles-technical-steward?utm_source=api"
-    },
-    {
-      "fresh": true,
       "title": "Accounts Supervisor - Payable",
       "title_ar": "",
       "title_en": "Accounts Supervisor - Payable",
@@ -349,6 +334,23 @@
       "posted": "2026-12-18",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167825080.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167825080"
+    },
+    {
+      "fresh": true,
+      "title": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "title_ar": "",
+      "title_en": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2884360.html",
+      "country_slug": "saudi",
+      "company": "EWOR GmbH",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Jeddah, Mecca Province, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-18",
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2884360.html",
+      "original_url": "https://ewor.com/o/b2b-co-founder-cto-100-remote-mfd-88"
     }
   ]
 }
