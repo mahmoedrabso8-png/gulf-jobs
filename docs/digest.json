@@ -1,12 +1,12 @@
 {
   "date": "2026-12-18",
-  "generated_at": "2026-12-17T23:38:52.424Z",
+  "generated_at": "2026-12-18T00:42:56.816Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 178,
+  "total_new": 177,
   "counts_by_country": {
+    "الإمارات": 115,
     "السعودية": 51,
-    "الإمارات": 116,
     "قطر": 9,
     "البحرين": 1,
     "الكويت": 1
@@ -152,6 +152,23 @@
     },
     {
       "fresh": true,
+      "title": "Arabic (Egypt) | Labor & Payroll HR Compliance Specialist (SME) - AI Evaluator",
+      "title_ar": "",
+      "title_en": "Arabic (Egypt) | Labor & Payroll HR Compliance Specialist (SME) - AI Evaluator",
+      "link": "https://jobs.maelumatii.com/jobs/wk-volga-partners-2a7cd889d2.html",
+      "country_slug": "uae",
+      "company": "Volga Partners",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-18",
+      "url": "https://jobs.maelumatii.com/jobs/wk-volga-partners-2a7cd889d2.html",
+      "original_url": "https://apply.workable.com/j/2A7CD889D2"
+    },
+    {
+      "fresh": true,
       "title": "Account Executive Expert KSA - Energy sector",
       "title_ar": "",
       "title_en": "Account Executive Expert KSA - Energy sector",
@@ -166,23 +183,6 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-sapitbusinesssysteme-744000167628389.html",
       "original_url": "https://jobs.smartrecruiters.com/sapitbusinesssysteme/744000167628389"
-    },
-    {
-      "fresh": true,
-      "title": "Accountant - General ledger",
-      "title_ar": "",
-      "title_en": "Accountant - General ledger",
-      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
-      "country_slug": "uae",
-      "company": "EtihadAirways5",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Abu Dhabi, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
-      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000167604349"
     },
     {
       "fresh": true,
@@ -237,6 +237,23 @@
     },
     {
       "fresh": true,
+      "title": "Accountant - General ledger",
+      "title_ar": "",
+      "title_en": "Accountant - General ledger",
+      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
+      "country_slug": "uae",
+      "company": "EtihadAirways5",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-17",
+      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000167604349.html",
+      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000167604349"
+    },
+    {
+      "fresh": true,
       "title": "Assistant Spa Manager - Raffles & Fairmont The Red Sea",
       "title_ar": "",
       "title_en": "Assistant Spa Manager - Raffles & Fairmont The Red Sea",
@@ -251,23 +268,6 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167602040.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167602040"
-    },
-    {
-      "fresh": true,
-      "title": "AI Governance & Responsible AI Manager",
-      "title_ar": "",
-      "title_en": "AI Governance & Responsible AI Manager",
-      "link": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
-      "country_slug": "uae",
-      "company": "Jobgether",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
-      "original_url": "https://jobs.lever.co/jobgether/dd1bb4cd-743a-4a96-9663-bea1a6747116"
     },
     {
       "fresh": true,
@@ -288,6 +288,23 @@
     },
     {
       "fresh": true,
+      "title": "AI Governance & Responsible AI Manager",
+      "title_ar": "",
+      "title_en": "AI Governance & Responsible AI Manager",
+      "link": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
+      "country_slug": "uae",
+      "company": "Jobgether",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-17",
+      "url": "https://jobs.maelumatii.com/jobs/lever-jobgether-dd1bb4cd-743a-4a96-9663-bea1a6747116.html",
+      "original_url": "https://jobs.lever.co/jobgether/dd1bb4cd-743a-4a96-9663-bea1a6747116"
+    },
+    {
+      "fresh": true,
       "title": "BellBoy",
       "title_ar": "",
       "title_en": "BellBoy",
@@ -302,23 +319,6 @@
       "posted": "2026-12-17",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167687129.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167687129"
-    },
-    {
-      "fresh": true,
-      "title": "Appointment Setter",
-      "title_ar": "",
-      "title_en": "Appointment Setter",
-      "link": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
-      "country_slug": "uae",
-      "company": "Pavago",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
-      "original_url": "https://apply.workable.com/j/9F598773E4"
     },
     {
       "fresh": true,
@@ -339,20 +339,20 @@
     },
     {
       "fresh": true,
-      "title": "Chef de Partie - Pastry",
+      "title": "Appointment Setter",
       "title_ar": "",
-      "title_en": "Chef de Partie - Pastry",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167679106.html",
-      "country_slug": "saudi",
-      "company": "AccorHotel",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Jeddah, Saudi Arabia",
+      "title_en": "Appointment Setter",
+      "link": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
+      "country_slug": "uae",
+      "company": "Pavago",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Dubai, United Arab Emirates",
       "lang": "en",
       "posted": "2026-12-17",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167679106.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167679106"
+      "url": "https://jobs.maelumatii.com/jobs/wk-pavago-9f598773e4.html",
+      "original_url": "https://apply.workable.com/j/9F598773E4"
     }
   ]
 }
