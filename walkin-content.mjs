@@ -3,12 +3,14 @@
 // يبقى في الإعلان. وحدة الأحداث في صفحة المدينة لا تُرسم إلا إذا كان في data/walk-ins.json حدث
 // مؤكد تاريخه اليوم أو بعده.
 
+const esc = (v = '') => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
 export const AR = {
   lang: 'ar',
   title: 'المقابلات المباشرة في الإمارات: كيف تعمل، وماذا تأخذ معك',
   desc: 'دليل عملي للمقابلات المباشرة (walk-in) في الإمارات: كيف تُعلن، وماذا تحمل معك، وكيف تلبس، وماذا يحدث في اليوم نفسه، وكيف تتجنب رسوم التوظيف المزيفة.',
   h1: 'المقابلات المباشرة في الإمارات: دليل عملي',
-  lede: 'المقابلة المباشرة ليست وظيفة، بل طريقة تقديم: تذهب في موعد معلن إلى مكان محدد، وتُقابل المسؤول هناك في اليوم نفسه بدل انتظار ردّ على سيرة ذاتية. هذا الدليل يشرح كيف تعمل فعلًا، وما تحمله معك، وكيف تفرّق بين إعلان حقيقي ورسوم مزيفة. هذه الصفحة دليل، وليست قائمة إعلانات.',
+  lede: 'المقابلة المباشرة ليست وظيفة، بل طريقة تقديم: تذهب في موعد معلن إلى مكان محدد، وتُقابل المسؤول هناك في اليوم نفسه بدل انتظار ردّ على سيرة ذاتية. هذا الدليل يشرح كيف تعمل فعلًا، وما تحمله معك، وكيف تفرّق بين إعلان حقيقي ورسوم مزيفة. هذه الصفحة تعرض المواعيد المعلنة أولًا، ثم تشرح ما تحتاجه إن لم يكن فيها ما يناسبك.',
   sections: [
     {
       h2: 'كيف تُعلن المقابلة المباشرة',
@@ -49,7 +51,7 @@ export const AR = {
     },
     {
       h2: 'ما لا تجده هنا',
-      html: `<p>هذه الصفحة دليل، وليست قائمة إعلانات. نحن نقرأ صفحات التوظيف الرسمية للشركات، وهي الصفحات التي لا تنشر مواعيد المقابلات المباشرة عادةً، ولهذا لا نعرض لك اليوم قائمة يومية بها. حين يتوفر لدينا حدث مؤكد بتاريخ ومكان ومصدر، يظهر أعلى صفحة المدينة، ويُوسم بتاريخ التحقق. وإن لم يظهر شيء، فمعناه أننا لا نملك حدثًا مؤكدًا اليوم، ولن نضع تاريخ اليوم على حدث قديم لنبدو محدَّثين.</p>
+      html: `<p>نجمع هذه المواعيد من إعلانات مؤرخة ينشرها أصحاب العمل، ونعرضها في أعلى الصفحة بتاريخها ووقتها ومكانها كما أُعلنت. إن لم يظهر شيء هذا الأسبوع فمعناه أننا لم نجد إعلانًا مؤرخًا، ولن نضع تاريخًا على حدث قديم لنبدو محدَّثين.</p>
 <p>لتصفح الوظائف المفتوحة الآن: <a href="{base}/jobs/">كل الوظائف</a> · <a href="{base}/city/dubai.html">وظائف دبي</a> · <a href="{base}/hiring/this-week.html">أكثر الشركات توظيفًا هذا الأسبوع</a>.</p>`,
     },
   ],
@@ -60,7 +62,7 @@ export const AR = {
     ['البوابة الرسمية — نصائح لتجنّب الاحتيال في العمل والتأشيرات', 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud'],
   ],
   updatedLabel: 'آخر تحديث',
-  notListingsNote: 'دليل، لا قائمة إعلانات',
+  notListingsNote: 'قائمة مواعيد معلنة، لا دليل إنشاء',
 };
 
 export const EN = {
@@ -120,20 +122,56 @@ export const EN = {
     ['UAE Government portal — tips to avoid labour and visa fraud', 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud'],
   ],
   updatedLabel: 'Last updated',
-  notListingsNote: 'A guide, not a listings page',
+  notListingsNote: 'Announced dates, not a general guide',
 };
 
 // وحدة الأحداث: تُرسم فقط عند وجود حدث مؤكد تاريخه اليوم أو بعده.
 export function eventsBlock(events, lang) {
-  const today = new Date().toISOString().slice(0, 10);
-  const live = (events || []).filter((e) => e && e.date >= today && e.verified_at);
-  if (!live.length) return '';
   const ar = lang === 'ar';
-  const rows = live
-    .sort((a, b) => a.date.localeCompare(b.date))
-    .map((e) => `<li><b>${e.date}</b>${e.time ? ` · ${e.time}` : ''} — ${e.employer ? `${e.employer} · ` : ''}${e.roles || ''}<br>${e.venue || ''}${e.source_url ? ` · <a href="${e.source_url}" rel="nofollow noopener">${ar ? 'الإعلان الأصلي' : 'source notice'}</a>` : ''}${e.verified_at ? `<br><small>${ar ? 'تم التحقق' : 'verified'} ${e.verified_at.slice(0, 16).replace('T', ' ')} UTC</small>` : ''}</li>`)
-    .join('');
-  return `<div class="panel" style="margin-top:20px"><h2>${ar ? 'مقابلات مباشرة مؤكدة' : 'Verified walk-in events'}</h2><ul>${rows}</ul></div>`;
+  const today = new Date().toISOString().slice(0, 10);
+  const week = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  const all = (events || []).filter((e) => e && e.date);
+  const upcoming = all.filter((e) => (e.date_end || e.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
+  const soon = upcoming.filter((e) => e.date <= week);
+  const walkins = soon.filter((e) => e.kind === 'walkin');
+  const regs = soon.filter((e) => e.kind !== 'walkin');
+  const nextUp = upcoming.slice(0, 6);
+  const fmt = (d) => {
+    if (!d) return '';
+    try {
+      return new Date(`${d}T12:00:00Z`).toLocaleDateString(ar ? 'ar-AE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' });
+    } catch { return d; }
+  };
+  const when = (e) => e.date_end && e.date_end !== e.date ? `${fmt(e.date)} – ${fmt(e.date_end)}` : fmt(e.date);
+  const row = (e) => {
+    const time = e.time ? esc(e.time) : `<i>${ar ? 'الوقت لم يُعلن' : 'time not announced'}</i>`;
+    const venue = e.venue ? esc(e.venue) : `<i>${e.kind === 'register' ? (ar ? 'المكان يُبلَّغ للمرشحين بعد التسجيل' : 'venue given to shortlisted candidates after registration') : (ar ? 'المكان لم يُعلن' : 'venue not announced')}</i>`;
+    const src = e.source_url
+      ? `<a href="${esc(e.source_url)}" rel="nofollow noopener">${ar ? 'إعلان صاحب العمل' : "employer's announcement"}</a>`
+      : (e.listed_at ? `<a href="${esc(e.listed_at)}" rel="nofollow noopener">${ar ? 'الإعلان المنشور' : 'published notice'}</a>` : '');
+    return `<li><b>${esc(e.employer || e.headline || '')}</b>${e.positions ? ` · ${esc(e.positions)}` : ''}<br>${when(e)} · ${time}<br>${venue}${src ? ` · ${src}` : ''}</li>`;
+  };
+  const head = `<h2>${ar ? 'مقابلات مباشرة بتواريخ معلنة' : 'Walk-in interviews with announced dates'}</h2>`;
+  const note = `<p class="muted-note">${ar
+    ? 'التواريخ والأوقات والأماكن كما أعلنها أصحاب العمل، ونربط الإعلان الأصلي حيث يذكره المصدر، فتتحقق قبل أن تسافر. لا نضيف موعدًا ولا مكانًا من عندنا.'
+    : 'Dates, times and venues are as the employers announced them, with a link to the original notice where the source names one, so you can check before you travel. We add no date and no place of our own.'}</p>`;
+  const block = (title, list, emptyLine) => `<h3>${title}</h3>${list.length
+    ? `<ul class="walkin-list">${list.map(row).join('')}</ul>`
+    : `<p>${emptyLine}</p>`}`;
+  if (!upcoming.length) {
+    return `<div class="panel" style="margin-top:20px">${head}<p>${ar
+      ? 'لا توجد مقابلات مباشرة بتواريخ معلنة الآن. نضيف الحدث فقط عندما ينشر صاحب العمل تاريخه، ولا نعرض حدثًا بلا تاريخ.'
+      : 'There are no walk-in interviews with announced dates right now. We add an event only when the employer publishes its date, and we never list an event without one.'}</p>${note}</div>`;
+  }
+  const soonCount = soon.length;
+  const intro = soonCount
+    ? (ar ? `هذا الأسبوع: ${walkins.length} ${walkins.length >= 3 && walkins.length <= 10 ? 'أحداث يمكن الحضور إليها بلا موعد' : 'حدثًا يمكن الحضور إليه بلا موعد'}، و${regs.length} ${regs.length >= 3 && regs.length <= 10 ? 'أحداث تشترط تسجيلًا أو ترشيحًا أولًا' : 'حدثًا يشترط تسجيلًا أو ترشيحًا أولًا'}.` : `This week: ${walkins.length} you can attend without an appointment and ${regs.length} that require registration or shortlisting first.`)
+    : (ar ? 'لا شيء هذا الأسبوع. هذه أقرب المواعيد المعلنة:' : 'Nothing this week. These are the next announced dates:');
+  const lists = soonCount
+    ? `${block(ar ? 'حضور بدون موعد' : 'No appointment needed', walkins, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.')}
+       ${block(ar ? 'بتسجيل أو ترشيح مسبق — لا تذهب قبل أن تُستدعى' : 'Registration or shortlisting first — do not travel before you are called', regs, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.')}`
+    : `${block(ar ? 'أقرب المواعيد' : 'Next announced dates', nextUp, '')}`;
+  return `<div class="panel" style="margin-top:20px">${head}<p>${intro}</p>${lists}${note}</div>`;
 }
 
 // أقسام خاصة بالمدينة تُضاف إلى نسخة المدينة وحدها، حتى لا تكون نسخة مطابقة للدليل العام.
@@ -142,7 +180,7 @@ export const AR_CITY = {
     title: 'المقابلات المباشرة في دبي: أين تُقام وماذا تأخذ معك',
     desc: 'دليل المقابلات المباشرة في دبي: أين تُقام عادةً، وما نافذة الوقت التي تعلنها الشركات، وماذا تحمل معك، وكيف تتجنب رسوم التوظيف المزيفة.',
     h1: 'المقابلات المباشرة في دبي',
-    lede: 'دليل عملي لمقابلات اليوم نفسه في دبي: أين تُقام، وكيف تصل، وماذا تحمل معك. هذه الصفحة دليل وليست قائمة إعلانات، وأي حدث مؤكد نتحقق منه يظهر أعلى الصفحة بتاريخ تحققه.',
+    lede: 'دليل عملي لمقابلات اليوم نفسه في دبي: أين تُقام، وكيف تصل، وماذا تحمل معك. المواعيد المعلنة في دبي تظهر أولًا بتاريخها ووقتها ومكانها، ومنها ما يُحضر بلا موعد ومنها ما يشترط تسجيلًا أو ترشيحًا أولًا.',
     sections: [
       {
         h2: 'أين تُقام عادةً في دبي',

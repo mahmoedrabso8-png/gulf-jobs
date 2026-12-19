@@ -2174,9 +2174,9 @@ document.getElementById('dlInfog').addEventListener('click',function(){
   };
   fs.mkdirSync(path.join(OUT, 'walk-in'), { recursive: true });
   fs.mkdirSync(path.join(OUT, 'en', 'walk-in'), { recursive: true });
-  fs.writeFileSync(path.join(OUT, 'walk-in', 'index.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/`, []));
+  fs.writeFileSync(path.join(OUT, 'walk-in', 'index.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/`, WALKIN.events || []));
   fs.writeFileSync(path.join(OUT, 'walk-in', 'dubai.html'), render(AR_WALKIN, '../', `${site.baseUrl}/walk-in/dubai`, eventsFor('dubai'), AR_CITY.dubai));
-  fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'index.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/`, []));
+  fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'index.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/`, WALKIN.events || []));
   fs.writeFileSync(path.join(OUT, 'en', 'walk-in', 'dubai.html'), render(EN_WALKIN, '../../', `${site.baseUrl}/en/walk-in/dubai`, eventsFor('dubai'), EN_CITY.dubai));
   // sitemap must carry the URL that answers 200: the hubs are directory indexes, so list them with the
 // trailing slash. The unslashed form 308s to it, and a sitemap entry that redirects wastes the entry.
