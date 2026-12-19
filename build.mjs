@@ -1653,7 +1653,7 @@ for (const a of articles) {
   <section class="job-hero"><div class="container">
     <div class="breadcrumb"><a href="${rel}index.html">${l === 'ar' ? 'الرئيسية' : 'Home'}</a> / <a href="index.html">${l === 'ar' ? 'المقالات' : 'Career guides'}</a></div>
     <h1>${esc(t.title)}</h1>
-    <p class="article-meta">${l === 'ar' ? 'آخر مراجعة' : 'Last reviewed'}: ${REVIEW_DATE}</p>
+    <p class="article-meta">${l === 'ar' ? 'آخر مراجعة' : 'Last reviewed'}: ${a.reviewed || REVIEW_DATE}</p>
   </div></section>
   <div class="container"><div class="panel prose">
     <p><b>${esc(t.intro)}</b></p>

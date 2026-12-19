@@ -1740,6 +1740,7 @@ export const articles = [
   },
   {
     slug: 'accor-careers',
+    reviewed: '2026-12-19',
     cat: 'other',
     country: 'uae',
     employer: 'accor',
@@ -1768,6 +1769,7 @@ export const articles = [
   },
   {
     slug: 'rotana-careers',
+    reviewed: '2026-12-19',
     cat: 'other',
     country: 'uae',
     employer: 'rotana',
@@ -1796,6 +1798,7 @@ export const articles = [
   },
   {
     slug: 'aecom-careers',
+    reviewed: '2026-12-19',
     cat: 'other',
     country: 'uae',
     employer: 'aecom',
