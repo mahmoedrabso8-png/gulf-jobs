@@ -1,15 +1,15 @@
 {
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T18:32:08.032Z",
+  "generated_at": "2026-12-19T20:41:24.207Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 48,
+  "total_new": 36,
   "counts_by_country": {
-    "الإمارات": 29,
+    "الإمارات": 19,
     "السعودية": 6,
     "عن بعد": 7,
     "البحرين": 1,
-    "قطر": 3,
+    "قطر": 1,
     "الكويت": 1,
     "عُمان": 1
   },
@@ -184,23 +184,6 @@
     },
     {
       "fresh": true,
-      "title": "Commissioning Manager - Data Center commissioning (Hyperscale)",
-      "title_ar": "",
-      "title_en": "Commissioning Manager - Data Center commissioning (Hyperscale)",
-      "link": "https://jobs.maelumatii.com/jobs/sr-sgs-744000167936743.html",
-      "country_slug": "qatar",
-      "company": "SGS",
-      "country": "qatar",
-      "country_ar": "قطر",
-      "countryCode": "QA",
-      "city": "Qatar, Qatar",
-      "lang": "en",
-      "posted": "2026-12-18",
-      "url": "https://jobs.maelumatii.com/jobs/sr-sgs-744000167936743.html",
-      "original_url": "https://jobs.smartrecruiters.com/SGS/744000167936743"
-    },
-    {
-      "fresh": true,
       "title": "Driver (Bus)",
       "title_ar": "",
       "title_en": "Driver (Bus)",
@@ -215,6 +198,23 @@
       "posted": "2026-12-19",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000167997529.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000167997529"
+    },
+    {
+      "fresh": true,
+      "title": "HR Operations Associate",
+      "title_ar": "",
+      "title_en": "HR Operations Associate",
+      "link": "https://jobs.maelumatii.com/jobs/lever-soum-0389193d-2f49-45d2-8c02-186911688e78.html",
+      "country_slug": "saudi",
+      "company": "Soum",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh",
+      "lang": "en",
+      "posted": "2026-12-19",
+      "url": "https://jobs.maelumatii.com/jobs/lever-soum-0389193d-2f49-45d2-8c02-186911688e78.html",
+      "original_url": "https://jobs.lever.co/soum/0389193d-2f49-45d2-8c02-186911688e78"
     }
   ]
 }
