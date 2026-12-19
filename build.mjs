@@ -21,6 +21,23 @@ const ENRICH_IDS = new Set((() => {
 })());
 const UNPUB_IDS = new Set((UNPUBLISHED.items || []).map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean));
 const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
+// لغة نص الإعلان: بعض إعلانات Wjib منشورة بالروسية، والكشف القديم كان يسأل «هل فيه عربي؟»
+// فقط، فيوسم كل ما ليس عربيًا إنجليزيًا وتظهر لوحة «نص الإعلان أدناه بالإنجليزية» على نص روسي.
+// نصحّح الوسم هنا أيضًا حتى تُصلح الإعلانات الموجودة أصلًا، لا الجديدة وحدها.
+function textLang(text) {
+  const s = String(text || '').slice(0, 6000);
+  if (/[\u0600-\u06FF]/.test(s)) return 'ar';
+  const cy = (s.match(/[\u0400-\u04FF]/g) || []).length;
+  const la = (s.match(/[A-Za-z]/g) || []).length;
+  // الحكم على كامل النص لا على أول فقرتين: إعلانات Wjb تبدأ بمعرّف تيليجرام وسطر قصير،
+  // فالنص الروسي يظهر في الفقرة الثالثة وما بعدها.
+  return cy > 100 && cy / ((cy + la) || 1) >= 0.4 ? 'ru' : 'en';
+}
+const LANG_LABEL = { en: 'بالإنجليزية', ru: 'بالروسية' };
+const LANG_TAG = { en: 'إنجليزي', ru: 'روسي', ar: 'عربي' };
+for (const j of jobs) {
+  if (j.lang !== 'ar') j.lang = textLang([j.title, j.summary || '', ...(j.paragraphs || [])].join(' '));
+}
 // ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
 // جملة كاملة، ونقطعه عند جملة إذا كانت الفقرة نفسها أطول من الحد. لا نقطع في منتصف جملة أبدًا.
 function sentenceCut(t, max = 220) {
@@ -530,7 +547,7 @@ function card(j, rel = '') {
     ${showSum ? `<p class="job-card__summary google-anno-skip" dir="auto">${esc(j.summary)}</p>` : ''}
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
-      <span class="tag" data-lang-tag>${j.lang === 'ar' ? 'عربي' : 'إنجليزي'}</span>
+      <span class="tag" data-lang-tag>${LANG_TAG[j.lang] || 'إنجليزي'}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
       ${j.country && j.country !== j.type ? `<span class="tag">${esc(j.country)}</span>` : ''}
       ${agency ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}
@@ -1158,13 +1175,13 @@ for (const j of jobs) {
     <div class="job-layout">
       <div>
         ${ENRICH_IDS.has(j.id) ? employerFacts(j) : ''}
-        ${j.lang === 'en' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه بالإنجليزية.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
+        ${j.lang !== 'ar' ? (() => { const sm = arSummary(j); return `<div class="panel summary-ar"><h2>ملخص سريع بالعربية</h2><p>${esc(j.titleAr || j.title)} لدى ${esc(j.company)} في ${esc(j.city)}${j.country && j.country !== 'عن بعد' && j.city !== j.country ? '، ' + esc(j.country) : ''}، ${esc(j.type)}. نص الإعلان أدناه ${LANG_LABEL[j.lang] || 'بالإنجليزية'}.</p>${sm.length ? `<ul class="facts-list">${sm.map(([k, v]) => `<li><b>${esc(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul>` : ''}<p class="muted-note">ملخص آلي لما ورد في الإعلان الأصلي فقط، ولا نضيف من عندنا شروطًا أو مهامًا. المرجع الوحيد هو الإعلان الأصلي لدى صاحب العمل.</p></div>`; })() : ''}
         ${roleGuide(j)}
         ${(() => { const el = eligibility(j); return el.length ? `<div class="panel elig-box"><h2>شروط ذكرها الإعلان (جنسية، تأشيرة، إقامة، تنقل)</h2><ul>${el.map((t) => `<li dir="auto">${esc(t)}</li>`).join('')}</ul><p class="muted-note">جمل منقولة حرفيًا من الإعلان الأصلي لتسهيل الانتباه لها. اقرأ الإعلان كاملًا قبل التقديم.</p></div>` : ''; })()}
         <div class="panel google-anno-skip">
-          <h2>تفاصيل الوظيفة ${j.lang === 'en' ? '<span class="lang-badge">الإعلان بالإنجليزية</span>' : ''}</h2>
-          ${j.lang === 'en' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad" open><summary>عرض نص الإعلان الأصلي بالإنجليزية</summary>${bodyHtml}</details>` : ''}
-          ${!(j.lang === 'en' && j.arN >= 3 && bodyHtml) ? (bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}${j.city ? '، ' + esc(j.city) : ''}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`) : ''}
+          <h2>تفاصيل الوظيفة ${j.lang !== 'ar' ? `<span class="lang-badge">الإعلان ${LANG_LABEL[j.lang] || 'بالإنجليزية'}</span>` : ''}</h2>
+          ${j.lang !== 'ar' && j.arN >= 3 && bodyHtml ? `<details class="orig-ad" open><summary>عرض نص الإعلان الأصلي ${LANG_LABEL[j.lang] || 'بالإنجليزية'}</summary>${bodyHtml}</details>` : ''}
+          ${!(j.lang !== 'ar' && j.arN >= 3 && bodyHtml) ? (bodyHtml || `<p dir="auto">${esc(j.title)} لدى ${esc(j.company)}${j.city ? '، ' + esc(j.city) : ''}. صاحب العمل لم ينشر وصفًا مفصلًا لهذه الوظيفة، والتفاصيل الكاملة والتقديم في الإعلان الأصلي.</p>`) : ''}
           <div class="apply-box">
             <a class="btn btn--block apply-btn" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي</a>
             <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
@@ -1323,7 +1340,8 @@ function marketNotes(list) {
   const remote = list.filter((j) => j.remote).length;
   if (remote) rows.push(`${remote} من ${list.length} إعلانًا (${Math.round((remote / list.length) * 100)}٪) يذكر العمل عن بعد.`);
   const en = list.filter((j) => j.lang === 'en').length;
-  rows.push(`${Math.round((en / list.length) * 100)}٪ من الإعلانات مكتوبة بالإنجليزية، فاحرص على سيرة ذاتية إنجليزية محدثة. ${list.filter((j) => /arabic[^.\n]{0,40}(fluen|native|proficien|speak)|(fluen|native|proficien|speak)[^.\n]{0,30}arabic/i.test((j.paragraphs || []).join(' '))).length} إعلانًا منها يذكر إتقان العربية.`);
+  const ru = list.filter((j) => j.lang === 'ru').length;
+  rows.push(`${Math.round((en / list.length) * 100)}٪ من الإعلانات مكتوبة بالإنجليزية، فاحرص على سيرة ذاتية إنجليزية محدثة. ${list.filter((j) => /arabic[^.\n]{0,40}(fluen|native|proficien|speak)|(fluen|native|proficien|speak)[^.\n]{0,30}arabic/i.test((j.paragraphs || []).join(' '))).length} إعلانًا منها يذكر إتقان العربية.${ru ? (ru === 1 ? ' وإعلان واحد منشور بالروسية.' : ` و${ru} إعلانًا منشورة بالروسية.`) : ''}`);
   const ys = []; list.forEach((j) => { const t = (j.paragraphs || []).join('\n'); const m = t.match(/(\d{1,2})\s*\+?\s*(?:years|yrs)\b[^.\n]{0,50}experience/i) || t.match(/experience[^.\n]{0,40}?(\d{1,2})\s*\+?\s*(?:years|yrs)/i); if (m && +m[1] >= 1 && +m[1] <= 25) ys.push(+m[1]); });
   if (ys.length >= 10) rows.push(`ذكر ${ys.length} إعلانًا عدد سنوات الخبرة المطلوبة، والرقم المتوسط بينها ${med(ys)} سنوات.`);
   const sk = {}; list.forEach((j) => { const t = (j.paragraphs || []).join('\n'); for (const k of SKILLS) if (skillRe(k).test(t)) sk[k] = (sk[k] || 0) + 1; });
@@ -2213,7 +2231,7 @@ const JOBS_PER_MAP = 1000;
 { // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)
   const todo = new Set(); let nj = 0;
   const NON_LATIN = (j) => { const t = (j.paragraphs || []).join(' '); const cy = (t.match(/[\u0400-\u04FF]/g) || []).length; const la = (t.match(/[A-Za-z]/g) || []).length; return cy > 0 && cy / ((cy + la) || 1) > 0.2; };
-  for (const j of jobs) if (nj < 250 && j.lang !== 'ar' && !NON_LATIN(j) && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
+  for (const j of jobs) if (nj < 250 && j.lang === 'en' && !NON_LATIN(j) && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
 }
 const sitemapJobs = jobs.filter((j) => !j.lowValue).sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));

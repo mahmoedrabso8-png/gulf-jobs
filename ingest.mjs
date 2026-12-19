@@ -582,6 +582,16 @@ function isNonTargetLang(text, min = 2) {
   return NON_TARGET_LANG.some((re) => (text.match(re) || []).length >= min);
 }
 
+// لغة نص الإعلان. الكشف القديم كان يسأل «هل فيه عربي؟» فقط، فيعود كل إعلان غير عربي
+// «إنجليزيًا» حتى لو كان منشورًا بالروسية. الآن نميّز الروسية عندما يغلب الحرف السيريلي.
+function langOf(text) {
+  const s = String(text || '').slice(0, 6000);
+  if (/[\u0600-\u06FF]/.test(s)) return 'ar';
+  const cy = (s.match(/[\u0400-\u04FF]/g) || []).length;
+  const la = (s.match(/[A-Za-z]/g) || []).length;
+  return cy > 100 && cy / ((cy + la) || 1) >= 0.4 ? 'ru' : 'en';
+}
+
 const GLOBAL_REMOTE_OK = /\b(worldwide|anywhere|global|mena|middle east|emea|international)\b/i;
 // A remote ad that names a US state, a US licence, US working hours or a non-Arabic language
 // skill is for another market: it stays off a Gulf site even when the feed calls it "worldwide".
@@ -723,7 +733,7 @@ for (const src of activeSources) {
         source: j.company,
         sourceUrl: boardUrlOf(src),
         remote,
-        lang: /[\u0600-\u06FF]/.test(j.title + ' ' + paragraphs.slice(0, 3).join(' ')) ? 'ar' : 'en',
+        lang: langOf(j.title + ' ' + paragraphs.join(' ')),
       });
       jobs[jobs.length - 1]._role = roleKey;
       jobs[jobs.length - 1]._line = report.sources.length;
