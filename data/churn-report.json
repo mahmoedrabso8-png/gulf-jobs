@@ -524,12 +524,12 @@
    }
   },
   {
-   "at": "2026-12-19T07:59:08.777Z",
-   "published": 4258,
+   "at": "2026-12-19T08:05:27.604Z",
+   "published": 4254,
    "prev_published": 4210,
-   "dropped": 2,
+   "dropped": 6,
    "by_stage": {
-    "not-returned-by-source": 2
+    "not-returned-by-source": 6
    }
   }
  ]
