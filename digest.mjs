@@ -23,13 +23,13 @@ if (!fresh.length) { // أول تشغيل أو يوم هادئ: أحدث الو�
 const counts = {};
 for (const j of fresh) counts[j.country] = (counts[j.country] || 0) + 1;
 // العربية أولًا: كل وظائف العربية الجديدة، ثم يُكمَّل حتى 8 بأحدث وظائف عربية متاحة (غير جديدة) إن لزم
+// The highlighted list is only jobs added in the last 24 hours, however few that is (Main, 19 Dec).
+// It used to top the Arabic block up with older listings when new Arabic jobs were scarce, which on a
+// quiet weekend made most of the digest yesterday's post again - the one thing this digest cannot
+// afford. A short block is the truth about a quiet day; the footer total already says how many exist.
 const freshIds = new Set(fresh.map((j) => j.id));
 const arFresh = fresh.filter((j) => j.lang === 'ar');
-let arPick = arFresh.slice(0, 12);
-if (arPick.length < 8) {
-  const extra = jobs.filter((j) => j.lang === 'ar' && !freshIds.has(j.id)).sort((x, y) => (y.posted || '').localeCompare(x.posted || '')).slice(0, 8 - arPick.length);
-  arPick = arPick.concat(extra);
-}
+const arPick = arFresh.slice(0, 12);
 const byC = {};
 for (const j of fresh.filter((x) => x.lang !== 'ar')) (byC[j.country] ||= []).push(j);
 const enPick = [];
