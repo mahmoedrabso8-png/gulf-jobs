@@ -7,9 +7,9 @@ const esc = (v = '') => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 export const AR = {
   lang: 'ar',
-  title: 'المقابلات المباشرة في الإمارات: كيف تعمل، وماذا تأخذ معك',
+  title: 'المقابلات المباشرة في الإمارات: المواعيد المعلنة وما تحتاج معرفته',
   desc: 'دليل عملي للمقابلات المباشرة (walk-in) في الإمارات: كيف تُعلن، وماذا تحمل معك، وكيف تلبس، وماذا يحدث في اليوم نفسه، وكيف تتجنب رسوم التوظيف المزيفة.',
-  h1: 'المقابلات المباشرة في الإمارات: دليل عملي',
+  h1: 'المقابلات المباشرة في الإمارات: المواعيد المعلنة',
   lede: 'المقابلة المباشرة ليست وظيفة، بل طريقة تقديم: تذهب في موعد معلن إلى مكان محدد، وتُقابل المسؤول هناك في اليوم نفسه بدل انتظار ردّ على سيرة ذاتية. هذا الدليل يشرح كيف تعمل فعلًا، وما تحمله معك، وكيف تفرّق بين إعلان حقيقي ورسوم مزيفة. هذه الصفحة تعرض المواعيد المعلنة أولًا، ثم تشرح ما تحتاجه إن لم يكن فيها ما يناسبك.',
   sections: [
     {
@@ -67,9 +67,9 @@ export const AR = {
 
 export const EN = {
   lang: 'en',
-  title: 'Walk-in interviews in the UAE: how they work and what to bring',
+  title: 'Walk-in interviews in the UAE: announced dates and what to know',
   desc: 'A practical guide to walk-in interviews in the UAE: how they are announced, what to carry, what to wear, how the day runs, and how to avoid fake recruitment fees.',
-  h1: 'Walk-in interviews in the UAE: a practical guide',
+  h1: 'Walk-in interviews in the UAE: announced dates',
   lede: 'A walk-in interview is not a job, it is a way of applying: you go to an announced place at an announced time and meet the hiring team that day instead of waiting for a reply to a CV. This guide explains how they actually run, what to carry, and how to tell a real notice from a fee scam. This is a guide, not a listings page.',
   sections: [
     {
