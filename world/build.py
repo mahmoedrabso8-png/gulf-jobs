@@ -494,14 +494,18 @@ def main():
     # 15,090 queued boards and cut the corpus from 329k jobs to 115k).
     board_started = {}
     board_yield = {}
+    board_time = {}
 
     def run(kind, slug, name):
-        board_started[(kind, slug)] = time.time()
+        t_start = time.time()
+        board_started[(kind, slug)] = t_start
         try:
             r = BOARDS[kind](slug, name)
             return [x for x in (r or []) if x]
         finally:
             board_started.pop((kind, slug), None)
+            with lock:
+                board_time[(kind, slug)] = round(time.time() - t_start, 2)
 
     def collect(fut, kind, slug, name):
         try:
@@ -537,10 +541,15 @@ def main():
         print(f'PHASE {name} at {time.strftime("%H:%M:%S", time.gmtime())}Z elapsed={int(time.time()-t0)}s {extra}'.rstrip(), flush=True)
 
     phase('collect-start', boards=len(boards))
+    # 19 Dec: the Workable pool was 3 workers against 3,389 boards, and only 1,272 got read inside the
+    # 60-minute deadline while the rest sat in the queue. Queue position was never the limit: the API
+    # answers 60-110 requests a second from a single client with no 429s when asked, so the pool is.
+    # Workable boards are submitted first and the pool is wide enough to clear the list in one run,
+    # which is what the three-read prune rule needs.
     ex = cf.ThreadPoolExecutor(40)
-    wex = cf.ThreadPoolExecutor(3)
-    futs = {ex.submit(run, *t): t for t in fast}
-    futs.update({wex.submit(run, *t): t for t in slow})
+    wex = cf.ThreadPoolExecutor(12)
+    futs = {wex.submit(run, *t): t for t in slow}
+    futs.update({ex.submit(run, *t): t for t in fast})
     feeds = {ex.submit(f): k for k, f in FEEDS.items()}
     started = {f: time.time() for f in futs}
     pending = dict(futs)
@@ -604,6 +613,9 @@ def main():
         print('BOARD-YIELD write failed', e, flush=True)
     zero = sum(1 for v in board_yield.values() if v[1] == 0)
     print(f'PHASE board-yield read={len(board_yield)} zero_gulf={zero} ledger={len(ledger["boards"])}', flush=True)
+    wk = sorted(v for k, v in board_time.items() if k[0] == 'workable')
+    if wk:
+        print(f'PHASE workable-time read={len(wk)} median={wk[len(wk)//2]}s p95={wk[int(len(wk)*0.95)]}s max={wk[-1]}s', flush=True)
     slowest = sorted(timings, reverse=True)[:10]
     for dur, kind, slug in slowest:
         print(f'SLOWEST {dur}s {kind}/{slug}', flush=True)
