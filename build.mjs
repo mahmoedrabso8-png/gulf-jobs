@@ -1609,6 +1609,25 @@ for (const a of articles) {
     const faqHtml = faq.length
       ? `<div class="panel prose" id="faq"><h2>${l === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2><div class="faq-list">${faq.map(([q, ans], idx) => `<details${idx === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div></div>`
       : '';
+    // Live openings for an employer article (19 Dec): the article answers "how do I apply", and this
+    // block carries the openings we actually hold, or says plainly that we hold none right now.
+    const employerBlock = (() => {
+      if (!a.employer) return '';
+      let re;
+      try { re = new RegExp(a.employer, 'i'); } catch { return ''; }
+      const open = jobs.filter((j) => re.test(j.company || '') && !j.closed);
+      const name = a.employerName || '';
+      if (l === 'ar') {
+        if (!open.length) return `<div class="panel"><h2>الشواغر الحالية</h2><p>لا نحمل حاليًا إعلانًا مفتوحًا لدى ${esc(name)}. التقديم يتم من الصفحة الرسمية للفرص الوظيفية، ورابطها في المصادر أسفل الصفحة، ونضيف الإعلانات هنا تلقائيًا حين تنشرها الشركة.</p></div>`;
+        const co = open[0].company;
+        const cs = COMP_SLUG.get(co);
+        return `<div class="panel"><h2>الشواغر الحالية لدى ${esc(name)} (${open.length})</h2><ul>${open.slice(0, 8).map((j) => `<li><a href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a>${j.city ? ` — ${esc(j.city)}` : ''}</li>`).join('')}</ul>${cs ? `<p><a href="${rel}company/${cs}.html">كل وظائف ${esc(co)}</a></p>` : ''}</div>`;
+      }
+      if (!open.length) return `<div class="panel"><h2>Current openings</h2><p>We hold no open ad for ${esc(name)} right now. Applications go through the company's official job opportunities page, linked in the sources below, and ads appear here automatically when the company publishes them.</p></div>`;
+      const co = open[0].company;
+      const cs = COMP_SLUG.get(co);
+      return `<div class="panel"><h2>Current openings at ${esc(name)} (${open.length})</h2><ul>${open.slice(0, 8).map((j) => `<li><a href="${rel}jobs/${j.id}.html">${esc(j.title)}</a>${j.city ? ` — ${esc(j.city)}` : ''}</li>`).join('')}</ul>${cs ? `<p><a href="${rel}company/${cs}.html">All ${esc(co)} jobs</a></p>` : ''}</div>`;
+    })();
     let body = `
 <main>
   <section class="job-hero"><div class="container">
@@ -1618,6 +1637,7 @@ for (const a of articles) {
   </div></section>
   <div class="container"><div class="panel prose">
     <p><b>${esc(t.intro)}</b></p>
+    ${employerBlock}
     ${tocHtml}
     ${allSections.map((sec, idx) => `<h2 id="sec-${idx + 1}">${esc(sec.h)}</h2>${(sec.p || []).map((p) => `<p>${esc(p)}</p>`).join('')}${sec.ul && sec.ul.length ? `<ul>${sec.ul.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}`).join('\n')}
     ${['salary-negotiation', 'uae-end-of-service-gratuity', 'saudi-end-of-service-and-transfer', 'qatar-end-of-service-gratuity', 'bahrain-end-of-service-gratuity-expats', 'oman-end-of-service-gratuity-labour-law-2023'].includes(a.slug) ? (l === 'ar' ? `<p>إذا كنت ستحوّل جزءًا من راتبك أو مكافأتك إلى بلدك، فقارن الطرق والرسوم في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس من الخليج</a> على معلوماتي.</p>` : `<p>If you plan to send part of your pay home, compare the options on the <a href="https://www.maelumatii.com/tahweel-folous/">money transfer page</a> (Arabic) on Maelumatii.</p>`) : ''}

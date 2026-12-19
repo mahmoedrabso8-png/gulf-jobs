@@ -850,11 +850,15 @@ export const articles = [
     slug: 'jarir-careers',
     cat: 'other',
     country: 'saudi',
+    // 19 Dec: the page ranks ~8.5 for جرير توظيف / وظائف جرير and gets no clicks, so it now answers
+    // "how do I apply" in its first sentence and carries the live openings we hold for this employer.
+    employer: 'jarir|مكتبة جرير',
+    employerName: 'مكتبة جرير',
     sources: [JARIR],
     ar: {
-      title: 'توظيف مكتبة جرير: رابط التقديم الرسمي، الشروط ووظائف الثانوية والدوام الجزئي',
-      desc: 'رابط التقديم المباشر على وظائف مكتبة جرير للرجال والنساء (دوام كامل وجزئي للطلاب وحملة الثانوية): خطوات التسجيل، نوع الوظائف في المعارض، ونصائح اجتياز المقابلة.',
-      intro: 'مكتبة جرير من أكبر شركات التجزئة في السعودية، و«وظائف جرير» و«وظائف مكتبة جرير» من عبارات البحث الشائعة. لدى الشركة صفحة رسمية للفرص الوظيفية على موقعها، وهذا الدليل يشرح كيف تصل إليها وتقدم.',
+      title: 'وظائف جرير: كيف تقدم على وظائف مكتبة جرير — الخطوات والرابط الرسمي',
+      desc: 'التقديم على وظائف مكتبة جرير يتم عبر صفحة الفرص الوظيفية الرسمية للشركة: الخطوات بالترتيب، أنواع الوظائف في المعارض، وما تحتاجه قبل التقديم. لا رسوم على التقديم.',
+      intro: 'للتقديم على وظائف مكتبة جرير: افتح صفحة الفرص الوظيفية على موقع الشركة، انتقل منها إلى بوابة التقديم، اختر الشاغر الذي يناسب مدينتك ومؤهلك، وأرفق سيرتك الذاتية. التقديم مجاني ويتم على موقع الشركة وحده، وهذا الدليل يشرح الخطوات وما تتوقعه في كل واحدة.',
       sections: [
         { h: 'صفحة الفرص الوظيفية', p: ['تخصص جرير صفحة للفرص الوظيفية على موقعها الرسمي تُنقل منها إلى بوابة التقديم الإلكترونية. تُنشر الوظائف بحسب احتياج المعارض والإدارات في مختلف المدن.'] },
         { h: 'أنواع الوظائف', p: ['تشمل وظائف جرير عادة وظائف مبيعات وخدمة عملاء في المعارض ووظائف إدارية وتقنية في المكاتب. بعض الوظائف تناسب حديثي التخرج، ويوضح كل إعلان المؤهل والخبرة المطلوبة ومدينة العمل.'] },
@@ -863,9 +867,9 @@ export const articles = [
       ],
     },
     en: {
-      title: 'Jarir Bookstore jobs: the official page and how to apply',
-      desc: 'A guide to Jarir jobs: the official job opportunities page of Jarir Bookstore, the types of roles available, and application steps. From the official source only.',
-      intro: 'Jarir Bookstore is one of the largest retailers in Saudi Arabia, and Jarir jobs are a common search. The company has an official job opportunities page on its site; this guide explains how to reach it and apply.',
+      title: 'Jarir jobs: how to apply to Jarir Bookstore, step by step',
+      desc: 'Applications go through the official Jarir Bookstore job opportunities page: the steps in order, the kinds of roles in its showrooms, and what you need before you apply. No fees at any stage.',
+      intro: 'To apply for a job at Jarir Bookstore: open the job opportunities page on the company site, follow it to the application portal, pick the opening that fits your city and qualifications, and attach your CV. Applying is free and only through the company site; this guide walks the steps and what to expect at each one.',
       sections: [
         { h: 'The job opportunities page', p: ['Jarir dedicates a job opportunities page on its official site that leads to its electronic application portal. Vacancies are posted according to showroom and department needs across cities.'] },
         { h: 'Types of roles', p: ['Jarir roles usually include sales and customer service in showrooms and administrative and technology roles in offices. Some suit fresh graduates; each ad states the required education, experience and work city.'] },
