@@ -977,12 +977,6 @@ function arLines(j) {
 }
 function roleGuide(j) {
   const sm = Object.fromEntries(arSummary(j));
-  const who = [];
-  if (sm['المستوى حسب العنوان']) who.push(`المستوى حسب العنوان: ${sm['المستوى حسب العنوان']}`);
-  if (sm['الخبرة المذكورة']) who.push(`خبرة: ${sm['الخبرة المذكورة']}`);
-  if (sm['المؤهل المذكور']) who.push(`مؤهل: ${sm['المؤهل المذكور']}`);
-  if (sm['اللغات المذكورة']) who.push(`لغات: ${sm['اللغات المذكورة']}`);
-  if (sm['أدوات ومهارات مذكورة']) who.push(`أدوات: ${sm['أدوات ومهارات مذكورة']}`);
   const tl = j.lang === 'ar' ? null : arLines(j);
   const duties = tl ? tl.d : keyDuties(j);
   const where = [...new Set([j.city, j.country && j.country !== 'عن بعد' ? j.country : ''].filter(Boolean))].join('، ');
@@ -996,7 +990,7 @@ function roleGuide(j) {
     ${duties.length ? `<h3>أبرز المهام${tl ? ' (ترجمة عربية لأسطر الإعلان)' : ' كما ذكرها الإعلان'}</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${tl && tl.r.length ? `<h3>أبرز المتطلبات (ترجمة عربية لأسطر الإعلان)</h3><ul>${tl.r.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${tl && tl.fb && tl.fb.length ? `<h3>مقتطفات مترجمة من نص الإعلان</h3><ul>${tl.fb.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul><p class="muted-note">الإعلان لا يفصل المهام والمتطلبات في عناوين، فهذه مقتطفات من وصفه ترجمناها كما هي. النص الأصلي أدناه.</p>` : ''}
-    ${who.length ? `<h3>ما الذي يذكره الإعلان عن المتقدم</h3><ul>${who.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : '<p>لم يحدد الإعلان خبرة أو مؤهلًا بشكل واضح، راجع النص الأصلي.</p>'}
+    ${!duties.length && !(tl && tl.r.length) && !(tl && tl.fb && tl.fb.length) ? '<p>المهام والمتطلبات التفصيلية في نص الإعلان الأصلي أدناه، منشورة كما كتبها صاحب العمل ولم نترجمها. اقرأها هناك قبل التقديم.</p>' : ''}
     <h3>خطوات التقديم</h3><ol>${steps.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
     <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
 }
