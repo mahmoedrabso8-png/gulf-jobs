@@ -78,6 +78,21 @@ jobs:
       # three refresh dispatches in a row were cancelled, leaving the digest stale).
       # No loop: refresh.yml never dispatches world-index, and this step runs only when every step
       # before it succeeded, so a world-index run that fails before its write step dispatches nothing.
+      # Board yield ledger (Main, 19 Dec): world/build.py records, for every board it actually read,
+      # how many reads it has had, how many Gulf jobs it has ever yielded, and how many reads in a
+      # row yielded nothing. Committed so the evidence survives the run. This changes nothing about
+      # what is collected; it is the basis for pruning the Workable list after three zero reads.
+      - name: Record board yield
+        if: success()
+        run: |
+          git config user.name "jobs-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/board-yield.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: board yield ledger"
+            for i in 1 2 3; do git fetch origin main && git rebase -X theirs origin/main && git push && break; sleep 15; done
+          fi
+
       - name: Hand the lock to a jobs refresh
         if: success()
         env:

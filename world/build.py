@@ -493,6 +493,7 @@ def main():
     # deadline below must never charge it for its wait (17 Dec: measuring from submission dropped
     # 15,090 queued boards and cut the corpus from 329k jobs to 115k).
     board_started = {}
+    board_yield = {}
 
     def run(kind, slug, name):
         board_started[(kind, slug)] = time.time()
@@ -512,6 +513,10 @@ def main():
             jobs.extend(r)
             stats[kind] += len(r)
             by_cc = Counter(x['k'] for x in r if x['k'] in GULF)
+            # Yield of this board on this run. A board that was dropped at the deadline is not a
+            # read and never reaches here, which is what the pruning rule needs: only boards we
+            # actually asked are counted, and only they can earn a zero streak.
+            board_yield[f'{kind}/{slug}'] = (len(r), sum(by_cc.values()))
             if by_cc and kind in BOARDS:
                 gulf[(kind, slug, name or (r[0]['c'] if r else slug))] = by_cc
 
@@ -567,6 +572,38 @@ def main():
         if done_n % 500 < len(done):
             print(f'{done_n}/{len(futs)} {len(jobs)} jobs {int(now-t0)}s', flush=True)
     phase('collect-end', collected=done_n, of=len(futs), dropped=len(dropped))
+    # Board yield ledger (Main, 19 Dec): one entry per board we actually read, carrying how many
+    # times it has been read, how many Gulf jobs it has ever yielded, and how many reads in a row
+    # yielded nothing. The Workable list gets pruned on three consecutive zero reads, from this
+    # file, not from an inference over the corpus. Nothing here changes what is collected.
+    ypath = os.path.join(ROOT, 'data', 'board-yield.json')
+    ledger = {'boards': {}}
+    try:
+        prev = json.load(open(ypath, encoding='utf-8'))
+        if isinstance(prev.get('boards'), dict):
+            ledger = prev
+    except Exception:
+        pass
+    now_iso = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    for key, (njobs, ngulf) in board_yield.items():
+        e = ledger['boards'].get(key) or {'r': 0, 'g': 0, 'z': 0}
+        e['r'] = int(e.get('r', 0)) + 1
+        e['g'] = int(e.get('g', 0)) + ngulf
+        e['z'] = 0 if ngulf > 0 else int(e.get('z', 0)) + 1
+        e['lr'] = now_iso
+        if ngulf > 0:
+            e['lg'] = now_iso
+        ledger['boards'][key] = e
+    ledger['updated_at'] = now_iso
+    ledger['last_run'] = {'seed': seed, 'read': len(board_yield), 'of': len(futs)}
+    try:
+        os.makedirs(os.path.dirname(ypath), exist_ok=True)
+        json.dump(ledger, open(ypath, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+        open(ypath, 'a').write('\n')
+    except Exception as e:
+        print('BOARD-YIELD write failed', e, flush=True)
+    zero = sum(1 for v in board_yield.values() if v[1] == 0)
+    print(f'PHASE board-yield read={len(board_yield)} zero_gulf={zero} ledger={len(ledger["boards"])}', flush=True)
     slowest = sorted(timings, reverse=True)[:10]
     for dur, kind, slug in slowest:
         print(f'SLOWEST {dur}s {kind}/{slug}', flush=True)
