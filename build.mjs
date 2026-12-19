@@ -616,6 +616,25 @@ const emirateHubs = [...aeCityCount].filter(([c, n]) => n >= 8 && Object.keys(CI
   .sort((a, b) => b[1] - a[1]).slice(0, 7)
   .map(([c, n]) => { const k = Object.keys(CITY_AR).find((e) => CITY_AR[e] === c); return [c, k.replace(/\s+/g, '-'), n]; });
 const dataStamp = new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' }).format(new Date());
+// عمر البيانات: «آخر تحديث» أعلاه هو وقت البناء، وهو لا يقول شيئًا عن عمر ما بُني عليه. لو توقّف
+// الجمع (تعطّل الجدول، أو نفدت حصة الإرسال) يُعاد البناء على بيانات قديمة ويظل الختم يبدو حديثًا.
+// الختم الصادق هو runAt في data/ingest-report.json: وقت آخر جمع فعلي من صفحات الشركات.
+// القاعدة: تحت أربع ساعات لا نقول شيئًا (السقف التصميمي نحو 2.6 ساعة، فما دونها عمل طبيعي)،
+// وفوقها نقولها بصراحة بدل أن تبدو الصفحة حالّة.
+const ingestRunAt = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, 'ingest-report.json'), 'utf8')).runAt || null; } catch { return null; }
+})();
+const ingestAgeH = ingestRunAt ? (Date.now() - new Date(ingestRunAt).getTime()) / 36e5 : null;
+// صيغة العدد بالعربية: ٣-١٠ «ساعات»، وما فوقها «ساعة»، والواحدة والمثنى لهما لفظهما.
+function ageWordsAr(h) {
+  const n = Math.round(h);
+  if (n <= 1) return 'ساعة واحدة';
+  if (n === 2) return 'ساعتين';
+  return n <= 10 ? `${n} ساعات` : `${n} ساعة`;
+}
+const dataStaleNote = ingestAgeH !== null && ingestAgeH > 4
+  ? ` <b>لكن آخر جمع للإعلانات من صفحات الشركات كان قبل ${ageWordsAr(ingestAgeH)} (${new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' }).format(new Date(ingestRunAt))} بتوقيت القاهرة)، فقد تكون بعض الإعلانات المغلقة ما زالت معروضة هنا.</b>`
+  : '';
 const homePitch = `
   <section class="section section--tight" id="about-site">
     <div class="container">
@@ -633,7 +652,7 @@ const homePitch = `
           <div class="stat"><b>${emiratesCovered.size}</b><span>من ${EMIRATES.length} إمارات مغطاة اليوم</span></div>
           <div class="stat"><b>${catCounts.size}</b><span>تخصصًا وظيفيًا</span></div>
         </div>
-        <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة. نعيد بناء الموقع كل ساعة من صفحات الشركات، فما يُنشر عند الشركة يظهر هنا في غضون ساعة تقريبًا، وما يُغلق لديها يختفي عند البناء التالي.</p>
+        <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.${dataStaleNote} نعيد بناء الموقع كل ساعة من صفحات الشركات، فما يُنشر عند الشركة يظهر هنا في غضون ساعة تقريبًا، وما يُغلق لديها يختفي عند البناء التالي.</p>
       </div>
       <div class="panel">
         <h2>ابدأ من الإمارة أو التخصص</h2>
@@ -671,7 +690,7 @@ function countryPitch(list) {
   return `<div class="panel google-anno-skip">
       <h2>وظائف الإمارات اليوم: كيف تُجمع هذه القائمة</h2>
       <p>نجمع هذه الإعلانات من صفحات التوظيف الرسمية للشركات ونعيد بناء الصفحة كل ساعة، مع رابط التقديم الأصلي لكل وظيفة. لا حساب ولا تسجيل، والتقديم دائمًا على صفحة الشركة.</p>
-      <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.</p>
+      <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.${dataStaleNote}</p>
       <div class="hero__stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px">
         <div class="stat" style="text-align:center;padding:10px 6px"><b>${open.length}</b><span>وظيفة مفتوحة في الإمارات</span></div>
         <div class="stat" style="text-align:center;padding:10px 6px"><b>${todays}</b><span>نُشرت اليوم <span dir="ltr">(${TODAY_CAIRO})</span></span></div>
