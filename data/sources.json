@@ -2188,5 +2188,11 @@
     "org": "telnyx54",
     "name": "Telnyx",
     "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "IFS1",
+    "name": "IFS",
+    "auto": true
   }
 ]
