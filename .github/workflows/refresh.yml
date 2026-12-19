@@ -1,9 +1,12 @@
 name: refresh-jobs
 on:
   schedule:
+    # Hourly, which is the cadence the digest promises. The eight-a-day fallback slots are gone (19 Dec
+    # 2026): they existed to cover dropped fires, and the slot tally for 18 Dec showed 13 of 32 scheduled
+    # fires for this workflow never happened at all - the extra fires were feeding the throttling they
+    # were meant to survive. A dropped hourly fire leaves the digest up to 2h old, which is exactly what
+    # the dispatch guard watches for and dispatches on.
     - cron: '17 * * * *'
-    # fallback slots: GitHub often delays or drops scheduled runs; these only refresh when the digest is older than 2h
-    - cron: '53 */3 * * *'
   workflow_dispatch:
 permissions:
   contents: write
@@ -22,30 +25,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Stale check (scheduled fallback slots refresh only if digest is older than 2h)
-        id: chk
-        run: |
-          skip=false
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "${{ github.event.schedule }}" = "53 */3 * * *" ]; then
-            skip=$(node -e "try{const t=Date.parse(JSON.parse(require('fs').readFileSync('docs/digest.json','utf8')).generated_at);console.log((Date.now()-t)<2*36e5?'true':'false')}catch{console.log('false')}")
-          fi
-          echo "skip=$skip" >> "$GITHUB_OUTPUT"
-      - if: steps.chk.outputs.skip != 'true'
-        run: node ingest.mjs
+      # The fallback-slot stale check is gone with the fallback slots it guarded: it could only ever
+      # match the '53 */3' cron, so leaving it here would be a step that can never run.
+      - run: node ingest.mjs
       - name: Arabic job titles (new titles only)
-        if: steps.chk.outputs.skip != 'true'
         timeout-minutes: 10
         run: node scripts/ar-titles.mjs || echo "ar-titles skipped"
       # Walk-in listings: the dated events behind /walk-in. Fetched at most every 6 hours, not every
       # run, because it reads a few hundred pages from one source. A failure here must not stop the
       # jobs refresh: the page keeps the last good data/walk-ins.json and says nothing new.
       - name: Walk-in supply (6h freshness)
-        if: steps.chk.outputs.skip != 'true'
         continue-on-error: true
         run: |
           fresh=$(node -e "try{const t=Date.parse(JSON.parse(require('fs').readFileSync('data/walk-ins.json','utf8')).generated_at);console.log((Date.now()-t)<6*36e5?'true':'false')}catch{console.log('false')}")
           if [ "$fresh" = "true" ]; then echo "walk-in supply fresh, skipping"; else node scripts/walkin-supply.mjs; fi
-      - if: steps.chk.outputs.skip != 'true'
+      - name: Build the site
         run: node build.mjs
       # Warning, never a block: an article built from data/articles.mjs plus an extra block in
       # data/enrichment/*.mjs can be corrected in one file and not the other, which leaves the Arabic
@@ -53,16 +47,13 @@ jobs:
       # data/article-parity-baseline.json; only a new one is printed. Refresh the baseline with
       # `node scripts/article-parity.mjs --update` after reviewing.
       - name: Article parity check (Arabic vs English structure, warning only)
-        if: steps.chk.outputs.skip != 'true'
         continue-on-error: true
         run: node scripts/article-parity.mjs
-      - if: steps.chk.outputs.skip != 'true'
+      - name: Write the digest
         run: node digest.mjs
       - name: Record what this build was built from
-        if: steps.chk.outputs.skip != 'true'
         run: node scripts/publish-guard.mjs record
       - name: Commit refreshed pages
-        if: steps.chk.outputs.skip != 'true'
         run: |
           git config user.name "jobs-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -75,7 +66,6 @@ jobs:
           fi
       - name: Publish guard (refuse to ship a build whose source moved)
         id: publishguard
-        if: steps.chk.outputs.skip != 'true'
         continue-on-error: true
         run: node scripts/publish-guard.mjs check
       # The guard tripped because an input changed after this build started. The right answer is one
@@ -83,7 +73,7 @@ jobs:
       # guard has already told us these docs are stale. Exactly one retry; if the second check fails
       # too, the job fails and nothing is deployed.
       - name: Rebuild once and publish when the guard tripped on changed inputs
-        if: steps.chk.outputs.skip != 'true' && steps.publishguard.outcome == 'failure'
+        if: steps.publishguard.outcome == 'failure'
         run: |
           set -euo pipefail
           echo "PUBLISH GUARD tripped; rebuilding once from the current sources."
@@ -104,34 +94,28 @@ jobs:
           fi
           node scripts/publish-guard.mjs check
       - name: Restore the world index (built daily by world.yml)
-        if: steps.chk.outputs.skip != 'true'
         uses: actions/cache/restore@v4
         with:
           path: world-out
           key: world-index-none
           restore-keys: world-index-
       - name: Add the world index to the site
-        if: steps.chk.outputs.skip != 'true'
         run: |
           if [ -f world-out/api/v1/meta.json ]; then rm -rf docs/api && cp -r world-out/api docs/api && echo "api: $(find docs/api -type f | wc -l) files"; else echo "no world index yet"; fi
       - name: Deploy to Cloudflare Pages
-        if: steps.chk.outputs.skip != 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 pages deploy docs --project-name gulf-jobs --branch main --commit-dirty=true
       - name: Notify IndexNow
-        if: steps.chk.outputs.skip != 'true'
         run: node scripts/indexnow.mjs || true
       - name: Restore Google Indexing state
-        if: steps.chk.outputs.skip != 'true'
         uses: actions/cache@v4
         with:
           path: data/google-indexing-state.json
           key: google-indexing-${{ github.run_id }}
           restore-keys: google-indexing-
       - name: Notify Google Indexing API (JobPosting)
-        if: steps.chk.outputs.skip != 'true'
         env:
           GOOGLE_INDEXING_SA_JSON: ${{ secrets.GOOGLE_INDEXING_SA_JSON }}
         run: node scripts/google-indexing.mjs || true
