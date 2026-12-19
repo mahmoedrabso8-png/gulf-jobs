@@ -128,50 +128,70 @@ export const EN = {
 // وحدة الأحداث: تُرسم فقط عند وجود حدث مؤكد تاريخه اليوم أو بعده.
 export function eventsBlock(events, lang) {
   const ar = lang === 'ar';
-  const today = new Date().toISOString().slice(0, 10);
-  const week = new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10);
+  const now = Date.now();
+  const today = new Date(now).toLocaleDateString('en-CA', { timeZone: 'Asia/Dubai' });
+  const week = new Date(now + 7 * 864e5).toISOString().slice(0, 10);
   const all = (events || []).filter((e) => e && e.date);
-  const upcoming = all.filter((e) => (e.date_end || e.date) >= today).sort((a, b) => a.date.localeCompare(b.date));
-  const soon = upcoming.filter((e) => e.date <= week);
+  // حدث انتهى وقته المعلن يخرج من قائمة الحضور فورًا ويبقى موسومًا «انتهت» بدل أن يُحذف.
+  const ended = (e) => {
+    if (e.ends_at) return Date.parse(e.ends_at) <= now;
+    const last = e.date_end || e.date;
+    if (last > today) return false;
+    return last < today;
+  };
+  const upcoming = all.filter((e) => (e.date_end || e.date) >= today);
+  const live = upcoming.filter((e) => !ended(e)).sort((a, b) => a.date.localeCompare(b.date));
+  const endedToday = upcoming.filter(ended).sort((a, b) => a.date.localeCompare(b.date));
+  const soon = live.filter((e) => e.date <= week);
   const walkins = soon.filter((e) => e.kind === 'walkin');
   const regs = soon.filter((e) => e.kind !== 'walkin');
-  const nextUp = upcoming.slice(0, 6);
+  const nextUp = live.slice(0, 6);
   const fmt = (d) => {
     if (!d) return '';
     try {
       return new Date(`${d}T12:00:00Z`).toLocaleDateString(ar ? 'ar-AE' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' });
     } catch { return d; }
   };
-  const when = (e) => e.date_end && e.date_end !== e.date ? `${fmt(e.date)} – ${fmt(e.date_end)}` : fmt(e.date);
-  const row = (e) => {
+  const when = (e) => (e.date_end && e.date_end !== e.date ? `${fmt(e.date)} – ${fmt(e.date_end)}` : fmt(e.date));
+  const label = (e) => {
+    const k = e.source_kind || (e.source_url ? 'repost' : 'none');
+    if (k === 'employer') return ar ? 'إعلان صاحب العمل' : "employer's announcement";
+    if (k === 'social') return ar ? 'منشور الشركة الرسمي' : "the company's own post";
+    if (k === 'repost') return ar ? 'إعادة نشر (المصدر: UAE Fresher)' : 'repost (source: UAE Fresher)';
+    if (k === 'map') return ar ? 'الموقع على الخريطة — وليس إعلانًا' : 'location on a map, not an announcement';
+    if (k === 'whatsapp') return ar ? 'قناة واتساب — غير رسمية' : 'WhatsApp channel, not official';
+    return ar ? 'لا نملك إعلانًا يمكن التحقق منه' : 'we hold no checkable announcement';
+  };
+  const row = (e, isEnded) => {
     const time = e.time ? esc(e.time) : `<i>${ar ? 'الوقت لم يُعلن' : 'time not announced'}</i>`;
     const venue = e.venue ? esc(e.venue) : `<i>${e.kind === 'register' ? (ar ? 'المكان يُبلَّغ للمرشحين بعد التسجيل' : 'venue given to shortlisted candidates after registration') : (ar ? 'المكان لم يُعلن' : 'venue not announced')}</i>`;
-    const src = e.source_url
-      ? `<a href="${esc(e.source_url)}" rel="nofollow noopener">${ar ? 'إعلان صاحب العمل' : "employer's announcement"}</a>`
-      : (e.listed_at ? `<a href="${esc(e.listed_at)}" rel="nofollow noopener">${ar ? 'الإعلان المنشور' : 'published notice'}</a>` : '');
-    return `<li><b>${esc(e.employer || e.headline || '')}</b>${e.positions ? ` · ${esc(e.positions)}` : ''}<br>${when(e)} · ${time}<br>${venue}${src ? ` · ${src}` : ''}</li>`;
+    const src = e.source_url ? `<a href="${esc(e.source_url)}" rel="nofollow noopener">${label(e)}</a>` : `<span class="muted-note">${label(e)}</span>`;
+    return `<li${isEnded ? ' class="is-ended" style="opacity:.6"' : ''}><b>${esc(e.employer || e.headline || '')}</b>${e.positions ? ` · ${esc(e.positions)}` : ''}${isEnded ? ` · <b>${ar ? 'انتهت' : 'ended'}</b>` : ''}<br>${when(e)} · ${time}<br>${venue} · ${src}</li>`;
   };
   const head = `<h2>${ar ? 'مقابلات مباشرة بتواريخ معلنة' : 'Walk-in interviews with announced dates'}</h2>`;
+  const rule = `<p class="muted-note">${ar
+    ? 'يخرج الحدث من قائمة الحضور في وقت انتهائه المعلن بتوقيت الإمارات، لا في نهاية اليوم. وإذا ذكر الإعلان وقت البدء وحده، نعدّه منتهيًا بعد أربع ساعات من البدء.'
+    : 'An event leaves the attendable list at its announced end time in UAE time, not at the end of the day. Where the notice gives only a start time, we treat it as ended four hours after that start.'}</p>`;
   const note = `<p class="muted-note">${ar
-    ? 'التواريخ والأوقات والأماكن كما أعلنها أصحاب العمل، ونربط الإعلان الأصلي حيث يذكره المصدر، فتتحقق قبل أن تسافر. لا نضيف موعدًا ولا مكانًا من عندنا.'
-    : 'Dates, times and venues are as the employers announced them, with a link to the original notice where the source names one, so you can check before you travel. We add no date and no place of our own.'}</p>`;
-  const block = (title, list, emptyLine) => `<h3>${title}</h3>${list.length
-    ? `<ul class="walkin-list">${list.map(row).join('')}</ul>`
+    ? 'التواريخ والأوقات والأماكن كما أعلنها أصحاب العمل. نسمّي نوع الرابط: إعلان صاحب العمل، أو منشور الشركة، أو إعادة نشر، أو خريطة، ونقول صراحةً حين لا نملك إعلانًا يمكن التحقق منه.'
+    : "Dates, times and venues are as the employers announced them. We name what each link is: the employer's announcement, the company's own post, a repost, or a map, and we say plainly when we hold no checkable announcement."}</p>`;
+  const block = (title, list, emptyLine, isEnded) => `<h3>${title}</h3>${list.length
+    ? `<ul class="walkin-list">${list.map((e) => row(e, isEnded)).join('')}</ul>`
     : `<p>${emptyLine}</p>`}`;
-  if (!upcoming.length) {
+  if (!live.length && !endedToday.length) {
     return `<div class="panel" style="margin-top:20px">${head}<p>${ar
       ? 'لا توجد مقابلات مباشرة بتواريخ معلنة الآن. نضيف الحدث فقط عندما ينشر صاحب العمل تاريخه، ولا نعرض حدثًا بلا تاريخ.'
       : 'There are no walk-in interviews with announced dates right now. We add an event only when the employer publishes its date, and we never list an event without one.'}</p>${note}</div>`;
   }
-  const soonCount = soon.length;
-  const intro = soonCount
+  const intro = soon.length
     ? (ar ? `هذا الأسبوع: ${walkins.length} ${walkins.length >= 3 && walkins.length <= 10 ? 'أحداث يمكن الحضور إليها بلا موعد' : 'حدثًا يمكن الحضور إليه بلا موعد'}، و${regs.length} ${regs.length >= 3 && regs.length <= 10 ? 'أحداث تشترط تسجيلًا أو ترشيحًا أولًا' : 'حدثًا يشترط تسجيلًا أو ترشيحًا أولًا'}.` : `This week: ${walkins.length} you can attend without an appointment and ${regs.length} that require registration or shortlisting first.`)
     : (ar ? 'لا شيء هذا الأسبوع. هذه أقرب المواعيد المعلنة:' : 'Nothing this week. These are the next announced dates:');
-  const lists = soonCount
-    ? `${block(ar ? 'حضور بدون موعد' : 'No appointment needed', walkins, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.')}
-       ${block(ar ? 'بتسجيل أو ترشيح مسبق — لا تذهب قبل أن تُستدعى' : 'Registration or shortlisting first — do not travel before you are called', regs, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.')}`
-    : `${block(ar ? 'أقرب المواعيد' : 'Next announced dates', nextUp, '')}`;
-  return `<div class="panel" style="margin-top:20px">${head}<p>${intro}</p>${lists}${note}</div>`;
+  const lists = soon.length
+    ? `${block(ar ? 'حضور بدون موعد' : 'No appointment needed', walkins, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.', false)}
+       ${block(ar ? 'بتسجيل أو ترشيح مسبق — لا تذهب قبل أن تُستدعى' : 'Registration or shortlisting first — do not travel before you are called', regs, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.', false)}`
+    : `${block(ar ? 'أقرب المواعيد' : 'Next announced dates', nextUp, '', false)}`;
+  const endedBlock = endedToday.length ? block(ar ? 'انتهت اليوم' : 'Ended today', endedToday, '', true) : '';
+  return `<div class="panel" style="margin-top:20px">${head}<p>${intro}</p>${lists}${endedBlock}${rule}${note}</div>`;
 }
 
 // أقسام خاصة بالمدينة تُضاف إلى نسخة المدينة وحدها، حتى لا تكون نسخة مطابقة للدليل العام.

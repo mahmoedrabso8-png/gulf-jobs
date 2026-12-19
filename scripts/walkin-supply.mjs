@@ -64,6 +64,41 @@ function parseDates(s) {
   return out.length ? { start: out[0], end: out[out.length - 1] } : null;
 }
 
+// وقت الانتهاء: الحدث ينتهي في وقته المعلن بتوقيت الإمارات (UTC+4)، لا في نهاية اليوم. من دفع
+// ثمن تجاهل هذا: قارئ الساعة الرابعة يرى أحداثًا انتهت في الثانية. إن ذُكر وقت البدء وحده،
+// نعدّه منتهيًا بعد أربع ساعات من البدء، والقاعدة مكتوبة على الصفحة (19 Dec, أحمد).
+function timesOf(s) {
+  const out = [];
+  const re = /(\d{1,2})(?::(\d{2}))?\s*([AaPp]\.?[Mm]\.?)/g;
+  let m;
+  while ((m = re.exec(s))) {
+    let h = Number(m[1]) % 12;
+    if (/p/i.test(m[3])) h += 12;
+    out.push(h * 60 + Number(m[2] || 0));
+  }
+  return out;
+}
+function endsAt(dateISO, timeText) {
+  if (!dateISO) return null;
+  const mins = timesOf(timeText || '');
+  const base = Date.parse(`${dateISO}T00:00:00+04:00`);
+  const endMin = mins.length ? Math.max(...mins) : null;
+  const startMin = mins.length ? Math.min(...mins) : null;
+  const end = endMin !== null ? endMin : (startMin !== null ? startMin + 240 : 18 * 60);
+  return new Date(base + end * 60000).toISOString();
+}
+
+// تصنيف الرابط: خريطة ليست إعلانًا، وقناة واتساب ليست تحققًا. ثلاث تسميات، وما لا نتحقق منه نقوله.
+function sourceKind(url) {
+  const u = String(url || '');
+  if (!u) return 'none';
+  if (/google\.[a-z.]+\/maps|maps\.app|goo\.gl\/maps|maps\.google/i.test(u)) return 'map';
+  if (/wa\.me|whatsapp|chat\.whatsapp/i.test(u)) return 'whatsapp';
+  if (/linkedin\.com|facebook\.com|instagram\.com|twitter\.com|x\.com/i.test(u)) return 'social';
+  if (u.includes(SOURCE_HOST)) return 'repost';
+  return 'employer';
+}
+
 const isMissing = (v) => !v || /^not available/i.test(v) || /^n\/?a$/i.test(v);
 
 function cityOf(h1, venue) {
@@ -116,9 +151,12 @@ function parseEvent(url, html, lastmod) {
   const type = /no appointment/.test(body) ? 'walkin'
     : /(shortlist|register|apply by|send your cv)/.test(body) ? 'register'
       : 'unknown';
+  const srcUrl = sourceLink(html);
   return {
     date: parsed.start,
     date_end: parsed.end,
+    ends_at: endsAt(parsed.end, timeRaw),
+    source_kind: sourceKind(srcUrl),
     date_text: dateRaw,
     time: isMissing(timeRaw) ? '' : timeRaw,
     venue: isMissing(venueRaw) ? '' : venueRaw,
@@ -128,7 +166,7 @@ function parseEvent(url, html, lastmod) {
     positions,
     kind: type,
     headline: h1,
-    source_url: sourceLink(html),
+    source_url: srcUrl,
     listed_at: url,
     seen_at: new Date().toISOString().slice(0, 10),
     source_lastmod: (lastmod || '').slice(0, 10),
