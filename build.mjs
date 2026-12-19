@@ -817,6 +817,12 @@ const slugify = (t) => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, '-')
 const compCount = new Map();
 for (const j of jobs) compCount.set(j.company, (compCount.get(j.company) || 0) + 1);
 const COMP_SLUG = new Map();
+// أسماء العرض: اسم الشركة يأتي أحيانًا من معرّف لوحة التوظيف (AECOM2, EtihadAirways5) فتبدو الصفحة
+// مولّدة. نعرض الاسم النظيف فقط حين نكون واثقين منه، وإلا يبقى كما هو (19 Dec, أحمد).
+const DISPLAY = new Map([['AECOM2', 'AECOM'], ['AccorHotel', 'Accor'], ['AccorCorpo', 'Accor'], ['EtihadAirways5', 'Etihad Airways']]);
+const coName = (c) => DISPLAY.get(c) || c;
+// شركات لها مقال «كيف أقدم» — يُربط صفحة الشركة بالمقال، والمقال يعود إلى صفحة الشركة.
+const CO_ARTICLE = new Map([['AECOM', 'aecom-careers'], ['Accor', 'accor-careers'], ['Rotana Hotels', 'rotana-careers']]);
 { const used = new Set();
   for (const [c, n] of compCount) { if (!slugify(c)) continue; let sl = slugify(c); while (used.has(sl)) sl += '-2'; used.add(sl); COMP_SLUG.set(c, sl); } }
 
@@ -1609,6 +1615,20 @@ for (const a of articles) {
     const faqHtml = faq.length
       ? `<div class="panel prose" id="faq"><h2>${l === 'ar' ? 'الأسئلة الشائعة' : 'Frequently Asked Questions'}</h2><div class="faq-list">${faq.map(([q, ans], idx) => `<details${idx === 0 ? ' open' : ''}><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div></div>`
       : '';
+    // سطر المسار: من أين يتم التقديم فعلًا، وأكثر المدن، محسوبًا من الإعلانات لا مكتوبًا.
+    const routeLine = (open) => {
+      const host = (open[0].applyUrl || '').replace(/^https?:\/\/([^/]+).*$/, '$1');
+      const route = /smartrecruiters/.test(host) ? (l === 'ar' ? 'بوابة SmartRecruiters الرسمية' : 'the official SmartRecruiters portal')
+        : /workable/.test(host) ? (l === 'ar' ? 'بوابة Workable الرسمية' : 'the official Workable portal')
+        : /greenhouse/.test(host) ? (l === 'ar' ? 'بوابة Greenhouse الرسمية' : 'the official Greenhouse portal')
+        : /lever/.test(host) ? (l === 'ar' ? 'بوابة Lever الرسمية' : 'the official Lever portal') : host;
+      const cc = new Map();
+      for (const j of open) { const cty = cityClean(j.city); if (cty) cc.set(cty, (cc.get(cty) || 0) + 1); }
+      const top = [...cc].sort((x, y) => y[1] - x[1]).slice(0, 4).map(([cty, n]) => `${esc(cty)} (${n})`).join(l === 'ar' ? '، ' : ', ');
+      return l === 'ar'
+        ? `التقديم عبر ${route}، وكل إعلان ننقله برابطه الأصلي.${top ? ` أكثر المدن: ${top}.` : ''}`
+        : `Applications go through ${route}, and every ad links to its original posting.${top ? ` Most openings are in ${top}.` : ''}`;
+    };
     // Live openings for an employer article (19 Dec): the article answers "how do I apply", and this
     // block carries the openings we actually hold, or says plainly that we hold none right now.
     const employerBlock = (() => {
@@ -1621,7 +1641,7 @@ for (const a of articles) {
         if (!open.length) return `<div class="panel"><h2>الشواغر الحالية</h2><p>لا نحمل حاليًا إعلانًا مفتوحًا لدى ${esc(name)}. التقديم يتم من الصفحة الرسمية للفرص الوظيفية، ورابطها في المصادر أسفل الصفحة، ونضيف الإعلانات هنا تلقائيًا حين تنشرها الشركة.</p></div>`;
         const co = open[0].company;
         const cs = COMP_SLUG.get(co);
-        return `<div class="panel"><h2>الشواغر الحالية لدى ${esc(name)} (${open.length})</h2><ul>${open.slice(0, 8).map((j) => `<li><a href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a>${j.city ? ` — ${esc(j.city)}` : ''}</li>`).join('')}</ul>${cs ? `<p><a href="${rel}company/${cs}.html">كل وظائف ${esc(co)}</a></p>` : ''}</div>`;
+        return `<div class="panel"><h2>الشواغر الحالية لدى ${esc(name)} (${open.length})</h2><p>${routeLine(open)}</p><ul>${open.slice(0, 8).map((j) => `<li><a href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a>${j.city ? ` — ${esc(j.city)}` : ''}</li>`).join('')}</ul>${cs ? `<p><a href="${rel}company/${cs}.html">كل وظائف ${esc(coName(co))}</a></p>` : ''}</div>`;
       }
       if (!open.length) return `<div class="panel"><h2>Current openings</h2><p>We hold no open ad for ${esc(name)} right now. Applications go through the company's official job opportunities page, linked in the sources below, and ads appear here automatically when the company publishes them.</p></div>`;
       const co = open[0].company;
@@ -2105,16 +2125,18 @@ for (const [c, sl] of COMP_SLUG) {
   const ring = coByCountry.get(coCountry) || [];
   const related = [];
   if (ring.length > 1) { const idx = ring.indexOf(c); for (let k = 1; k <= Math.min(8, ring.length - 1); k++) related.push(ring[(idx + k) % ring.length]); }
-  const relPanel = related.length ? `<div class="panel google-anno-skip"><h2>شركات أخرى توظّف${coCountry ? ` في ${esc(coCountry)}` : ''}</h2><p class="hub-links">${related.map((rc) => `<a href="../company/${COMP_SLUG.get(rc)}.html">وظائف ${esc(rc)}</a>`).join(' · ')}</p></div>` : '';
+  const relPanel = related.length ? `<div class="panel google-anno-skip"><h2>شركات أخرى توظّف${coCountry ? ` في ${esc(coCountry)}` : ''}</h2><p class="hub-links">${related.map((rc) => `<a href="../company/${COMP_SLUG.get(rc)}.html">وظائف ${esc(coName(rc))}</a>`).join(' · ')}</p></div>` : '';
+  const artSlug = CO_ARTICLE.get(c);
+  const artPanel = artSlug ? `<div class="panel google-anno-skip"><h2>كيف تقدم</h2><p>خطوات التقديم على وظائف ${esc(coName(c))} والوصول إلى البوابة الرسمية: <a href="../articles/${artSlug}.html">دليل التقديم على وظائف ${esc(coName(c))}</a></p></div>` : '';
   landingPage({
-    file: `company/${sl}.html`, noindex: thinCo, extraHtml: (thinCo ? '' : hubSnapshot(list, { co: true })) + relPanel,
-    h1: `وظائف ${c}`,
-    title: `وظائف ${c}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
-    desc: `${list.length} وظيفة لدى ${c} في ${cities}، ${isAgencyName(c) ? 'منقولة من صفحة وكالة التوظيف' : 'منقولة من صفحة التوظيف الرسمية للشركة'} مع رابط التقديم الأصلي.`,
+    file: `company/${sl}.html`, noindex: thinCo, extraHtml: (thinCo ? '' : hubSnapshot(list, { co: true })) + artPanel + relPanel,
+    h1: `وظائف ${coName(c)}`,
+    title: `وظائف ${coName(c)}: ${list.length} وظيفة مفتوحة | ${site.brand.nameAr}`,
+    desc: `${list.length} وظيفة لدى ${coName(c)} في ${cities}، ${isAgencyName(c) ? 'منقولة من صفحة وكالة التوظيف' : 'منقولة من صفحة التوظيف الرسمية للشركة'} مع رابط التقديم الأصلي.`,
     list,
-    intro: `الوظائف المعلنة حاليًا لدى ${c} في ${cities}، كما وردت في ${isAgencyName(c) ? 'صفحة وكالة التوظيف' : 'صفحة التوظيف الرسمية للشركة'}. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
+    intro: `الوظائف المعلنة حاليًا لدى ${coName(c)} في ${cities}، كما وردت في ${isAgencyName(c) ? 'صفحة وكالة التوظيف' : 'صفحة التوظيف الرسمية للشركة'}. كل وظيفة تنقلك إلى الإعلان الأصلي للتقديم.`,
     extraLinks: `${countryLinks}<br>${catLinks}`,
-    crumbName: `وظائف ${c}`,
+    crumbName: `وظائف ${coName(c)}`,
     crumbUrl: url,
   });
 }

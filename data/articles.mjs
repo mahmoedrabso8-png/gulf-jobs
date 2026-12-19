@@ -64,6 +64,10 @@ const MOURJAN_ALAIN_EN = { name: 'Mourjan: Job vacancies in Al Ain', url: 'https
 const UAE_FRAUD = { name: 'UAE Government portal: Tips to stay safe from labour and visa fraud', url: 'https://u.ae/en/information-and-services/visa-and-emirates-id/visa-information/tips-to-avoid-labour-and-visa-fraud' };
 
 export const REVIEW_DATE = REVIEWED;
+const ACCOR_CAREERS = { name: 'Accor: official careers site', url: 'https://careers.accor.com/' };
+const ROTANA_CAREERS = { name: 'Rotana Hotels: current openings (official Workable portal)', url: 'https://apply.workable.com/rotana-hotels/' };
+const AECOM_CAREERS = { name: 'AECOM: official careers site', url: 'https://aecom.jobs/' };
+
 export const articles = [
   {
     slug: 'how-to-write-a-cv',
@@ -1734,4 +1738,89 @@ export const articles = [
       ],
     },
   },
+  {
+    slug: 'accor-careers',
+    cat: 'other',
+    country: 'uae',
+    employer: 'accor',
+    employerName: 'Accor',
+    sources: [ACCOR_CAREERS],
+    ar: {
+      title: 'وظائف أكور: كيف تقدم على وظائف فنادق ومنتجعات أكور',
+      desc: 'التقديم على وظائف أكور (Accor) يتم عبر بوابة التوظيف الرسمية للمجموعة: الخطوات بالترتيب، وما تحتاجه قبل التقديم، ولا رسوم على التقديم.',
+      intro: 'للتقديم على وظائف أكور: افتح بوابة التوظيف الرسمية للمجموعة، وابحث بالمدينة أو المسمى، وقدّم على الشاغر الذي يناسبك مع سيرتك الذاتية. التقديم مجاني ويتم على موقع الشركة وحده.',
+      sections: [
+        { h: 'خطوات التقديم', p: ['الطريق واحد في كل مدن المجموعة:'], ul: ['افتح بوابة التوظيف الرسمية من المصادر أدناه.', 'ابحث بالمدينة (دبي، أبوظبي، الدوحة، رأس الخيمة) أو بالمسمى.', 'اقرأ شروط الشاغر كاملة قبل التقديم.', 'أرفق سيرتك الذاتية وأكمل البيانات.', 'احفظ رقم الطلب إن ظهر، وتابعه من البريد نفسه.'] },
+        { h: 'ما تحتاجه قبل أن تبدأ', p: ['الوظائف الفندقية تُعلن مؤهلها وخبرتها في الإعلان نفسه، فاقرأه قبل أن تكتب سيرتك: بعض الأدوار تطلب خبرة سابقة في الفنادق، وبعضها يقبل حديثي التخرج.'] },
+        { h: 'تنبيه', p: ['التقديم مجاني عبر موقع الشركة فقط، ولا تدفع لأي وسيط مقابل «ترشيح» أو «ضمان وظيفة».'] },
+      ],
+    },
+    en: {
+      title: 'Accor jobs: how to apply to Accor hotels and resorts',
+      desc: 'Applications for Accor jobs go through the group\'s official careers portal: the steps in order, what to prepare, and no fees at any stage.',
+      intro: 'To apply for a job at Accor: open the group\'s official careers portal, search by city or job title, and apply to the opening that fits you with your CV. Applying is free and only through the company site.',
+      sections: [
+        { h: 'How to apply', p: ['The route is the same across the group\'s cities:'], ul: ['Open the official careers portal from the sources below.', 'Search by city (Dubai, Abu Dhabi, Doha, Ras Al Khaimah) or by job title.', 'Read the full conditions of the opening.', 'Attach your CV and complete the form.', 'Keep the reference number if one is shown and track it from the same email.'] },
+        { h: 'What to have ready', p: ['Hotel roles state their own qualifications and experience in the ad, so read it before writing your CV: some roles require previous hotel experience, others accept fresh graduates.'] },
+        { h: 'Warning', p: ['Applying is free and only through the company site. Never pay an intermediary for a referral or a guaranteed job.'] },
+      ],
+    },
+  },
+  {
+    slug: 'rotana-careers',
+    cat: 'other',
+    country: 'uae',
+    employer: 'rotana',
+    employerName: 'Rotana Hotels',
+    sources: [ROTANA_CAREERS],
+    ar: {
+      title: 'وظائف روتانا: كيف تقدم على وظائف فنادق روتانا',
+      desc: 'التقديم على وظائف روتانا يتم عبر بوابة الشواغر الرسمية للمجموعة: الخطوات، وما تحتاجه قبل التقديم، ولا رسوم على التقديم.',
+      intro: 'للتقديم على وظائف روتانا: افتح بوابة الشواغر الرسمية للمجموعة، واختر المدينة أو المسمى، وقدّم على الشاغر الذي يناسبك مع سيرتك الذاتية. التقديم مجاني ويتم على موقع الشركة وحده.',
+      sections: [
+        { h: 'خطوات التقديم', p: ['البوابة تعرض الشواغر مفتوحة بالمدينة:'], ul: ['افتح بوابة الشواغر الرسمية من المصادر أدناه.', 'اختر المدينة أو القسم الذي يهمك.', 'اقرأ الشاغر كاملًا: المؤهل والخبرة واللغة المطلوبة.', 'أرسل الطلب مع سيرتك الذاتية من النموذج نفسه.', 'احفظ رقم الطلب وتابع بريدك.'] },
+        { h: 'ما تحتاجه قبل أن تبدأ', p: ['إعلانات روتانا تحدد في الغالب سنوات الخبرة واللغة المطلوبة، وبعض الأدوار تطلب شهادة أو رخصة. اقرأ الإعلان واكتب سيرتك على أساس ما يطلبه فعلًا.'] },
+        { h: 'تنبيه', p: ['التقديم مجاني عبر موقع الشركة فقط. لا تدفع رسومًا لأي وسيط، ولا ترسل صورة جوازك قبل عرض رسمي.'] },
+      ],
+    },
+    en: {
+      title: 'Rotana jobs: how to apply to Rotana hotels',
+      desc: 'Applications for Rotana jobs go through the group\'s official openings portal: the steps, what to prepare, and no fees at any stage.',
+      intro: 'To apply for a job at Rotana: open the group\'s official openings portal, pick your city or job title, and apply to the opening that fits you with your CV. Applying is free and only through the company site.',
+      sections: [
+        { h: 'How to apply', p: ['The portal lists openings by city:'], ul: ['Open the official openings portal from the sources below.', 'Pick the city or department you are interested in.', 'Read the full opening: qualification, experience and language.', 'Submit the form with your CV attached.', 'Keep the reference number and watch your email.'] },
+        { h: 'What to have ready', p: ['Rotana ads usually state the years of experience and the language required, and some roles ask for a certificate or licence. Read the ad and write your CV against what it actually asks for.'] },
+        { h: 'Warning', p: ['Applying is free and only through the company site. Never pay an intermediary, and never send a passport copy before a formal offer.'] },
+      ],
+    },
+  },
+  {
+    slug: 'aecom-careers',
+    cat: 'other',
+    country: 'uae',
+    employer: 'aecom',
+    employerName: 'AECOM',
+    sources: [AECOM_CAREERS],
+    ar: {
+      title: 'وظائف إيكوم: كيف تقدم على وظائف AECOM في الخليج',
+      desc: 'التقديم على وظائف إيكوم (AECOM) يتم عبر بوابة التوظيف الرسمية للشركة: الخطوات، وما تحتاجه قبل التقديم، ولا رسوم على التقديم.',
+      intro: 'للتقديم على وظائف إيكوم: افتح بوابة التوظيف الرسمية للشركة، وابحث بالمدينة أو التخصص، وقدّم على الشاغر الذي يناسبك مع سيرتك الذاتية. التقديم مجاني ويتم على موقع الشركة وحده.',
+      sections: [
+        { h: 'خطوات التقديم', p: ['الشواغر منشورة على بوابة الشركة نفسها:'], ul: ['افتح بوابة التوظيف الرسمية من المصادر أدناه.', 'ابحث بالمدينة (دبي، أبوظبي، الرياض) أو بالتخصص.', 'اقرأ الشاغر: سنوات الخبرة والمؤهل والموقع.', 'أرفق سيرتك الذاتية وقدّم من النموذج.', 'احفظ رقم الطلب لمتابعة الطلب.'] },
+        { h: 'ما تحتاجه قبل أن تبدأ', p: ['إعلانات إيكوم تذكر عادة سنوات الخبرة والمؤهل والشهادات المهنية المطلوبة، وبعضها يحدد المشروع أو المدينة. اقرأ الإعلان قبل أن تكتب سيرتك.'] },
+        { h: 'تنبيه', p: ['التقديم مجاني عبر موقع الشركة فقط، ولا تدفع لأي وسيط مقابل ترشيح.'] },
+      ],
+    },
+    en: {
+      title: 'AECOM jobs: how to apply to AECOM in the Gulf',
+      desc: 'Applications for AECOM jobs go through the company\'s official careers portal: the steps, what to prepare, and no fees at any stage.',
+      intro: 'To apply for a job at AECOM: open the company\'s official careers portal, search by city or discipline, and apply to the opening that fits you with your CV. Applying is free and only through the company site.',
+      sections: [
+        { h: 'How to apply', p: ['Openings are published on the company portal itself:'], ul: ['Open the official careers portal from the sources below.', 'Search by city (Dubai, Abu Dhabi, Riyadh) or by discipline.', 'Read the opening: years of experience, qualification, location.', 'Attach your CV and submit the form.', 'Keep the reference number to track the application.'] },
+        { h: 'What to have ready', p: ['AECOM ads usually state the years of experience, the qualification and any professional certificates, and some name the project or city. Read the ad before you write your CV.'] },
+        { h: 'Warning', p: ['Applying is free and only through the company site. Never pay an intermediary for a referral.'] },
+      ],
+    },
+  },
+
 ];
