@@ -594,8 +594,29 @@ def main():
     except Exception:
         pass
     now_iso = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+
+    def epoch(iso):
+        try:
+            return int(dt.datetime.strptime(iso, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=dt.timezone.utc).timestamp())
+        except Exception:
+            return None
+
+    now_epoch = epoch(now_iso)
+    # How often each board is actually read (Main, 20 Dec). The ledger is cumulative, but it used to
+    # overwrite the only read timestamp it kept, so the gap between two reads of the same board could
+    # not be measured at all - which is why the question "is the half-pool rotation costing us a day"
+    # could only be argued. Keep the previous read and the largest gap seen, and the same file answers
+    # it without one extra request. This records; it changes nothing about what is collected.
     for key, (njobs, ngulf) in board_yield.items():
         e = ledger['boards'].get(key) or {'r': 0, 'g': 0, 'z': 0}
+        prev_lr = e.get('lr')
+        if prev_lr:
+            e['plr'] = prev_lr
+            prev_epoch = epoch(prev_lr)
+            if prev_epoch and now_epoch and now_epoch > prev_epoch:
+                gap_h = round((now_epoch - prev_epoch) / 3600.0, 2)
+                e['glast'] = gap_h
+                e['gmax'] = max(float(e.get('gmax', 0)), gap_h)
         e['r'] = int(e.get('r', 0)) + 1
         e['g'] = int(e.get('g', 0)) + ngulf
         e['z'] = 0 if ngulf > 0 else int(e.get('z', 0)) + 1
@@ -613,6 +634,14 @@ def main():
         print('BOARD-YIELD write failed', e, flush=True)
     zero = sum(1 for v in board_yield.values() if v[1] == 0)
     print(f'PHASE board-yield read={len(board_yield)} zero_gulf={zero} ledger={len(ledger["boards"])}', flush=True)
+    # The reading Main asked for: how long a board actually goes between reads, per source family.
+    # p50 and max over the boards that have been read at least twice, which is when a gap exists.
+    for fam in ('workable', 'greenhouse', 'lever', 'ashby', 'smartrecruiters'):
+        gaps = sorted(e['glast'] for k, e in ledger['boards'].items()
+                      if k.startswith(fam + '/') and isinstance(e.get('glast'), (int, float)))
+        if len(gaps) >= 5:
+            print(f'PHASE board-gap {fam} n={len(gaps)} p50={gaps[len(gaps)//2]:.1f}h '
+                  f'p95={gaps[int(len(gaps)*0.95)]:.1f}h max={gaps[-1]:.1f}h', flush=True)
     wk = sorted(v for k, v in board_time.items() if k[0] == 'workable')
     if wk:
         print(f'PHASE workable-time read={len(wk)} median={wk[len(wk)//2]}s p95={wk[int(len(wk)*0.95)]}s max={wk[-1]}s', flush=True)
