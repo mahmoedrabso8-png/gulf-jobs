@@ -1,8 +1,14 @@
 [
- "Manage financial planning, budgeting, cash flow, and financial forecasting.",
- "Monitor revenue, operating expenses, profitability, and booking performance.",
- "Prepare monthly financial reports and management dashboards.",
- "5+ years of experience in financial management, marketing management, or a combined commercial management role.",
- "Strong knowledge of financial reporting, budgeting, and business analysis.",
- "Demonstrated experience developing and managing digital marketing campaigns."
+ "Prepare factory Key Users for Fit-to-Standard workshops on PP, QM, EWM/WM and inventory",
+ "Track design decisions, gaps and open points, and test designs against real factory operations",
+ "Own factory integrations: third-party WMS, RF handhelds and labels, and batch traceability",
+ "At least 2 full-cycle SAP implementations (S/4HANA preferred), with depth in PP, QM or EWM/WM",
+ "Experience with batch management, traceability, shelf life (FEFO) and quality release processes",
+ "Food, beverage or FMCG manufacturing experience",
+ "Own the data migration plan: objects, templates, owners and timelines",
+ "Lead extraction from legacy systems and data cleansing with each department, including materials, BOMs/recipes, inspection plans and warehouse data",
+ "Validate mock loads and cutover data, and reconcile migrated balances with Finance",
+ "At least 2 SAP data migration cycles (ECC or S/4HANA), including the S/4HANA Migration Cockpit or equivalent",
+ "Functional knowledge of SAP SD and/or MM",
+ "Experience on the business side of an SAP implementation, working with an external implementation partner"
 ]
