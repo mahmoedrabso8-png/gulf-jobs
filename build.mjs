@@ -42,6 +42,8 @@ function textLang(text) {
 const LANG_LABEL = { en: 'بالإنجليزية', ru: 'بالروسية', unk: 'بلغة غير مؤكدة' };
 const LANG_TAG = { en: 'إنجليزي', ru: 'روسي', ar: 'عربي', unk: 'لغة غير مؤكدة' };
 // وسم واحد يقرأه الزائر قبل النقر: يقول له بلغة أي وصف الوظيفة، لا لغة عنوانها.
+// ولا يظهر إلا حين يكون الوصف بلغة يقلّ احتمال توقّعها: الروسية، أو لغة لم نتأكد منها. الإعلان
+// الإنجليزي هو الوضع الطبيعي على موقع عربي، فيكفيه وسم «إنجليزي» القصير كما كان.
 const LANG_NOTE = { en: 'وصف الوظيفة بالإنجليزية', ru: 'وصف الوظيفة بالروسية', unk: 'لغة وصف الوظيفة غير مؤكدة' };
 for (const j of jobs) {
   if (j.lang !== 'ar') j.lang = textLang([j.title, j.summary || '', ...(j.paragraphs || [])].join(' '));
@@ -555,7 +557,7 @@ function card(j, rel = '') {
     ${showSum ? `<p class="job-card__summary google-anno-skip" dir="auto">${esc(j.summary)}</p>` : ''}
     <div class="job-card__tags">
       <span class="tag tag--brand">${esc(catName(j.category))}</span>
-      <span class="tag" data-lang-tag>${j.lang !== 'ar' ? (LANG_NOTE[j.lang] || LANG_NOTE.en) : (LANG_TAG[j.lang] || 'إنجليزي')}</span>
+      <span class="tag" data-lang-tag>${j.lang === 'ru' || j.lang === 'unk' ? LANG_NOTE[j.lang] : (LANG_TAG[j.lang] || 'إنجليزي')}</span>
       <span class="tag${j.type === 'عن بعد' ? ' tag--remote' : ''}">${esc(j.type)}</span>
       ${j.country && j.country !== j.type ? `<span class="tag">${esc(j.country)}</span>` : ''}
       ${agency ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}
@@ -1185,7 +1187,7 @@ for (const j of jobs) {
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${cslug ? `<a href="../country/${cslug}.html">وظائف ${esc(j.country)}</a> / ` : ''}<a href="../category/${j.category}.html">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
       <h1 dir="auto">${esc(j.titleAr || j.title)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig"><bdi>${esc(j.title)}</bdi></p>` : ''}
-      ${j.lang !== 'ar' ? `<div class="job-card__tags" style="margin-top:10px"><span class="tag tag--lang">${esc(LANG_NOTE[j.lang] || LANG_NOTE.en)}</span></div>` : ''}
+      ${j.lang === 'ru' || j.lang === 'unk' ? `<div class="job-card__tags" style="margin-top:10px"><span class="tag tag--lang">${esc(LANG_NOTE[j.lang])}</span></div>` : ''}
       <div class="job-hero__meta">
         <span>${esc(j.company)}</span>
         <span>·</span>
