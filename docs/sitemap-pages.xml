@@ -290,7 +290,6 @@
   <url><loc>https://jobs.maelumatii.com/company/turner-townsend</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/binance</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/nova-by-korn-ferry</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/company/ebury</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/etihad-airways</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/searchplus-hr</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/searchplus-hr-p2</loc><lastmod>2026-12-20</lastmod></url>
@@ -300,6 +299,7 @@
   <url><loc>https://jobs.maelumatii.com/company/goodman-masson-muscat</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/gecko-robotics</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/hudson-manpower</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/company/ebury</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/emaratech</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/fanatics-momentum</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/company/deliveroo</loc><lastmod>2026-12-20</lastmod></url>
@@ -585,6 +585,11 @@
   <url><loc>https://jobs.maelumatii.com/hub/uae-tech-p2</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-tech-p3</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/qatar-tech</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-other</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p2</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p3</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p4</loc><lastmod>2026-12-20</lastmod></url>
+  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p5</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-logistics</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-logistics-p2</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/saudi-logistics-p3</loc><lastmod>2026-12-20</lastmod></url>
@@ -604,11 +609,6 @@
   <url><loc>https://jobs.maelumatii.com/hub/bahrain-sales</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/qatar-sales</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/kuwait-sales</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-other</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p2</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p3</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p4</loc><lastmod>2026-12-20</lastmod></url>
-  <url><loc>https://jobs.maelumatii.com/hub/uae-other-p5</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-sales</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-sales-p2</loc><lastmod>2026-12-20</lastmod></url>
   <url><loc>https://jobs.maelumatii.com/hub/uae-sales-p3</loc><lastmod>2026-12-20</lastmod></url>
