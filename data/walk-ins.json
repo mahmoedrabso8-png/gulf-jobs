@@ -1,8 +1,8 @@
 {
  "note": "أحداث المقابلات المباشرة المؤرشفة من إعلانات مؤرخة. لا حدث بلا تاريخ، والحقل الناقص يبقى ناقصًا. kind=walkin يعني حضورًا بلا موعد، وkind=register يعني تسجيلًا أو ترشيحًا أولًا.",
- "generated_at": "2026-12-20T18:11:48.420Z",
+ "generated_at": "2026-12-21T00:43:11.471Z",
  "source": "https://uaefresher.com/",
- "scanned": 230,
+ "scanned": 224,
  "failed": 0,
  "events": [
   {
@@ -21,84 +21,8 @@
    "headline": "Chinese Palace Walk in Interview in Dubai – 7 Nov 2026",
    "source_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=TS13l6KEAEO53xz6PIE99Wvq6aXJpsVOvUzNNjJxCuhURUpVQk9HRDRKRFI1M0dONUdPUVNIOERNTi4u&amp;origin=QRCode",
    "listed_at": "https://uaefresher.com/walk-in-interview/chinese-palace-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-06"
-  },
-  {
-   "date": "2026-11-07",
-   "date_end": "2026-11-07",
-   "ends_at": "2026-11-07T11:00:00.000Z",
-   "source_kind": "social",
-   "date_text": "Saturday, 7th November 2026",
-   "time": "8:00 AM – 3:00 PM",
-   "venue": "Al Shalal Headquarters, 29th Street, Al Quoz Industrial Area 4, Dubai, UAE",
-   "venue_note": "",
-   "employer": "Al Shalal Pure Drinking Water",
-   "city": "dubai",
-   "positions": "",
-   "kind": "walkin",
-   "headline": "Al Shalal Walk in Interview in Dubai – 7 Nov 2026",
-   "source_url": "https://www.linkedin.com/posts/alshalal-werehiring-hiring-share-7523753134205128704-9Nm6/",
-   "listed_at": "https://uaefresher.com/walk-in-interview/al-shalal/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
-  },
-  {
-   "date": "2026-11-07",
-   "date_end": "2026-11-07",
-   "ends_at": "2026-11-07T08:00:00.000Z",
-   "source_kind": "map",
-   "date_text": "Saturday, 7th November 2026",
-   "time": "8:00 AM – 12:00 PM",
-   "venue": "Masafi Park, 8th Street, Al Quoz Industrial Area 3, Al Quoz, Dubai, UAE",
-   "venue_note": "",
-   "employer": "Masafi",
-   "city": "dubai",
-   "positions": "",
-   "kind": "walkin",
-   "headline": "Masafi Walk in Interview in Dubai – 7 Nov 2026",
-   "source_url": "https://maps.app.goo.gl/EtV7eYRDrGPop8dNA",
-   "listed_at": "https://uaefresher.com/walk-in-interview/masafi/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
-  },
-  {
-   "date": "2026-11-07",
-   "date_end": "2026-11-07",
-   "ends_at": "2026-11-07T14:00:00.000Z",
-   "source_kind": "whatsapp",
-   "date_text": "Saturday, 7th November 2026",
-   "time": "",
-   "venue": "Starway Trading, Al Qusais Industrial Area 3, Dubai, UAE",
-   "venue_note": "",
-   "employer": "Starway Trading",
-   "city": "dubai",
-   "positions": "",
-   "kind": "walkin",
-   "headline": "Starway Trading Walk in Interview in Dubai – 7 Nov 2026",
-   "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
-   "listed_at": "https://uaefresher.com/walk-in-interview/starway-trading/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
-  },
-  {
-   "date": "2026-11-07",
-   "date_end": "2026-11-07",
-   "ends_at": "2026-11-07T13:00:00.000Z",
-   "source_kind": "map",
-   "date_text": "Saturday, 7th November 2026",
-   "time": "9:00 AM – 5:00 PM",
-   "venue": "Marriott Hotel Downtown Abu Dhabi, Sheikh Rashid Bin Saeed Street, Al Manhal, Al Tibbiya, near Al Wahda Mall, Abu Dhabi, UAE",
-   "venue_note": "",
-   "employer": "Joud Coffee",
-   "city": "abu-dhabi",
-   "positions": "",
-   "kind": "register",
-   "headline": "Joud Coffee Walk in Interview in Abu Dhabi – 7 Nov 2026",
-   "source_url": "https://maps.app.goo.gl/EDnrrjDipYd9GxQK6",
-   "listed_at": "https://uaefresher.com/walk-in-interview/joud-coffee/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
   },
   {
    "date": "2026-11-08",
@@ -116,7 +40,7 @@
    "headline": "Right Way Walk in Interview in Dubai – 8 Nov 2026",
    "source_url": "https://maps.app.goo.gl/pmNeNg9c4ezuWmet8",
    "listed_at": "https://uaefresher.com/walk-in-interview/right-way-accounting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-06"
   },
   {
@@ -135,7 +59,7 @@
    "headline": "Quick Parking Walk in Interview in Dubai – 10 Nov 2026",
    "source_url": "https://maps.app.goo.gl/F3snN3Hhp4YFKAaL7",
    "listed_at": "https://uaefresher.com/walk-in-interview/quick-parking/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -154,7 +78,7 @@
    "headline": "CBD Walk in Interview in Dubai – 11 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/commercial-bank-of-dubai/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -173,7 +97,7 @@
    "headline": "Al Rawabi Walk in Interview in Dubai – 11 Nov 2026",
    "source_url": "https://maps.app.goo.gl/vnPFpGhLqtrTPuow8",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-rawabi-dairy/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -192,7 +116,7 @@
    "headline": "Al Mariah United Walk in Interview Abu Dhabi – 11 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-mariah-united-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -211,7 +135,7 @@
    "headline": "Innovations Walk in Interview in Dubai – 9–11 Nov 2026",
    "source_url": "https://maps.app.goo.gl/gHBcqkvd3jfCyPc9A",
    "listed_at": "https://uaefresher.com/walk-in-interview/innovations-global/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -230,7 +154,7 @@
    "headline": "Gardenian Walk in Interview in Abu Dhabi – 8–11 Nov 2026",
    "source_url": "https://maps.app.goo.gl/mskE7gpp3MS7fVZa6",
    "listed_at": "https://uaefresher.com/walk-in-interview/the-gardenian/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-07"
   },
   {
@@ -249,46 +173,8 @@
    "headline": "VB World Walk in Interview in Dubai – 10–11 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/vb-world/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-06"
-  },
-  {
-   "date": "2026-11-11",
-   "date_end": "2026-11-11",
-   "ends_at": "2026-11-11T10:00:00.000Z",
-   "source_kind": "map",
-   "date_text": "Wednesday, 11th November 2026",
-   "time": "9:00 AM – 2:00 PM",
-   "venue": "Budget Rent a Car, Rashidiya, Dubai, UAE",
-   "venue_note": "",
-   "employer": "A| AGMC | Budget Rent a Car",
-   "city": "dubai",
-   "positions": "",
-   "kind": "walkin",
-   "headline": "Budget Walk in Interview in Dubai – 11 Nov 2026",
-   "source_url": "https://maps.app.goo.gl/Wysn88g57JSFGrSm8",
-   "listed_at": "https://uaefresher.com/walk-in-interview/budget-rent-a-car/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
-  },
-  {
-   "date": "2026-11-11",
-   "date_end": "2026-11-11",
-   "ends_at": "2026-11-11T08:00:00.000Z",
-   "source_kind": "map",
-   "date_text": "Wednesday, 11th November 2026",
-   "time": "9:00 AM – 12:00 PM",
-   "venue": "Nesto Hypermarket, Al Muteena Street, Burj Nahar Mall, Near Fish Roundabout, Deira, Dubai, UAE",
-   "venue_note": "",
-   "employer": "NESTO Group (Nesto Hypermarket)",
-   "city": "dubai",
-   "positions": "",
-   "kind": "walkin",
-   "headline": "Nesto Walk in Interview in Dubai – 11 Nov 2026",
-   "source_url": "https://maps.app.goo.gl/RR96LstLk148MVGb6",
-   "listed_at": "https://uaefresher.com/walk-in-interview/nesto-group/",
-   "seen_at": "2026-12-20",
-   "source_lastmod": "2026-11-05"
   },
   {
    "date": "2026-11-12",
@@ -306,7 +192,7 @@
    "headline": "LALS Group Walk in Interview in Dubai – 12 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/mufallal-mohammad-78b520168_recruitment-open-day-lals-group-with-share-7526186139293196288-jJjD/",
    "listed_at": "https://uaefresher.com/walk-in-interview/lals-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-11"
   },
   {
@@ -325,7 +211,7 @@
    "headline": "Speedy Walk in Interview in Dubai – 12 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/speedytechnicalservices-dubaijobs-uaejobs-share-7525518586979696640-BIIt/",
    "listed_at": "https://uaefresher.com/walk-in-interview/speedy-technical-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -344,7 +230,7 @@
    "headline": "Binghatti Walk in Interview in Dubai – 11–12 Nov 2026",
    "source_url": "https://maps.app.goo.gl/UFkvFr4B64b9Gq1T8",
    "listed_at": "https://uaefresher.com/walk-in-interview/binghatti/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -363,7 +249,7 @@
    "headline": "Garden Oasis Walk in Interview in Dubai – 10–12 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/garden-oasis-landscaping-works-llc-dubai_dubaijobs-hiringdubai-landscapingjobs-share-7525117534853935105-utoy/",
    "listed_at": "https://uaefresher.com/walk-in-interview/garden-oasis-landscaping/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -382,7 +268,7 @@
    "headline": "Elite Group Walk in Interview in Dubai – 12 Nov 2026",
    "source_url": "https://maps.app.goo.gl/QkHz64qfmgJBxU2J9",
    "listed_at": "https://uaefresher.com/walk-in-interview/elite-group-holding/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-07"
   },
   {
@@ -401,7 +287,7 @@
    "headline": "Al Ansari Walk in Interview in Dubai – 13 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-alansarifinancialservices-opendayrecruitment-share-7524329734651052032-nrNR/",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-ansari-financial-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-12"
   },
   {
@@ -420,7 +306,7 @@
    "headline": "Fire 7 Walk in Interview in Dubai – 13 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-dubaijobs-share-7525601780152578048-kNXy/",
    "listed_at": "https://uaefresher.com/walk-in-interview/fire-7/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -439,7 +325,7 @@
    "headline": "Dr. Shiyas Dental Walk in Interview in Sharjah – 13 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/tijo-sam-278a1577_hiring-sharjahjobs-uaejobs-share-7525099478677307392-cNAw/",
    "listed_at": "https://uaefresher.com/walk-in-interview/dr-shiyas-dental-center/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-09"
   },
   {
@@ -458,7 +344,7 @@
    "headline": "British Orchard Walk in Interview in UAE – 13 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/britishorchardnursery-wearehiring-recruitmentuae-share-7524319281577385984-jeYH/",
    "listed_at": "https://uaefresher.com/walk-in-interview/british-orchard-nursery/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-06"
   },
   {
@@ -477,7 +363,7 @@
    "headline": "MBR1 Security Walk in Interview in Dubai – 13–14 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/we-are-hiring-mbri-group-is-holding-share-7526608651067973632-QiHZ/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mbr1-security-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -496,7 +382,7 @@
    "headline": "Tarrad Walk in Interview in Dubai – 14 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/aswathy-b-nair-989711161_sales-manager-walk-in-interview-tarrad-share-7526922292652847104-OcY6/",
    "listed_at": "https://uaefresher.com/walk-in-interview/tarrad-development/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -515,7 +401,7 @@
    "headline": "Designsmith Walk in Interview in Dubai – 14 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-civilengineer-projectengineer-share-7526888527868108800-KkP5/",
    "listed_at": "https://uaefresher.com/walk-in-interview/designsmith/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -534,7 +420,7 @@
    "headline": "Gajongas Walk in Interview in Dubai – 14 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/ram-karki-363a1476_job-vacancy-dubaijobs-share-7526993257474584576-eYHf/",
    "listed_at": "https://uaefresher.com/walk-in-interview/asian-restaurant-bar/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -553,7 +439,7 @@
    "headline": "Affordable Group Walk in Interview in Dubai – 9–14 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/we-are-hiring-lifeguards-affordable-share-7524068447442612225-Jngy/",
    "listed_at": "https://uaefresher.com/walk-in-interview/affordable-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-06"
   },
   {
@@ -572,7 +458,7 @@
    "headline": "Gulfco Walk in Interview in Dubai – 15 Nov 2026",
    "source_url": "https://maps.app.goo.gl/NiVNmKrKLVuwcwjP6",
    "listed_at": "https://uaefresher.com/walk-in-interview/gulfco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-14"
   },
   {
@@ -591,7 +477,7 @@
    "headline": "EMT Walk in Interview in Dubai – 15 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/emtdubai-hiring-walkininterview-share-7526195174373515265-ryir/",
    "listed_at": "https://uaefresher.com/walk-in-interview/emt-electromechanical/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-11"
   },
   {
@@ -610,7 +496,7 @@
    "headline": "KEMOS FM Walk in Interview in Dubai – 7–15 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/kemos-facilities/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-07"
   },
   {
@@ -629,7 +515,7 @@
    "headline": "National Store Walk in Interview in Dubai – 16 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-salesmerchandiser-share-7526990875986571265-9F-J/",
    "listed_at": "https://uaefresher.com/walk-in-interview/national-store/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-14"
   },
   {
@@ -648,7 +534,7 @@
    "headline": "Fakhruddin Walk in Interview in Dubai – 16 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/prakash-francis_wearehiring-facilitymanagement-dubaijobs-share-7526595008066371584-tFtL/",
    "listed_at": "https://uaefresher.com/walk-in-interview/fakhruddin-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-14"
   },
   {
@@ -667,7 +553,7 @@
    "headline": "FRH Walk in Interview in Abu Dhabi – 16 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/looking-for-your-next-career-move-in-abu-share-7526903703832961024-XYHc/",
    "listed_at": "https://uaefresher.com/walk-in-interview/first-response-healthcare/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -686,7 +572,7 @@
    "headline": "Ovington Walk in Interview in Dubai – 16 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/prakash-francis_were-hiring-walk-in-interviews-open-share-7526510541754753024-H8Xr/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ovington-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-12"
   },
   {
@@ -705,7 +591,7 @@
    "headline": "Wayback Burgers Walk in Interview in Abu Dhabi – 17 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/abudhabi-waiters-boh-share-7527974945369354240-hbGT/",
    "listed_at": "https://uaefresher.com/walk-in-interview/wayback-burgers/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -724,7 +610,7 @@
    "headline": "ICAT Walk in Interview in Dubai – 18 Nov 2026",
    "source_url": "https://maps.app.goo.gl/WP7rbgbqd4xFMyz66",
    "listed_at": "https://uaefresher.com/walk-in-interview/icat-innovative-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-17"
   },
   {
@@ -743,7 +629,7 @@
    "headline": "Go Talk Walk in Interview in Dubai – 18 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-dubaijobs-share-7528024503537364992-28zS/",
    "listed_at": "https://uaefresher.com/walk-in-interview/go-talk-general-trading/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -762,7 +648,7 @@
    "headline": "Ajman Coop Walk in Interview in Ajman – 18 Nov 2026",
    "source_url": "https://maps.app.goo.gl/6hQLZULhYwGFvxZc6",
    "listed_at": "https://uaefresher.com/walk-in-interview/ajman-coop/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -781,7 +667,7 @@
    "headline": "iMile Walk in Interview in Ras Al Khaimah – 18 Nov 2026",
    "source_url": "https://maps.app.goo.gl/ib3HGHCQy95D6SWV9",
    "listed_at": "https://uaefresher.com/walk-in-interview/imile-delivery/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -800,7 +686,7 @@
    "headline": "Americana Walk in Interview in Sharjah – 19 Nov 2026",
    "source_url": "https://forms.cloud.microsoft/pages/responsepage.aspx?id=YWnj4qjEj0C0f95R7nLjN-O4FBKtje5GpJE-JhN0G6hURUI2QzAxWlNMVlJLVkpSQk5XRjJDRlVRMC4u&amp;route=shorturl",
    "listed_at": "https://uaefresher.com/walk-in-interview/americana-restaurants/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -819,7 +705,7 @@
    "headline": "Kanz Jewels Walk in Interview in Dubai – 19 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/kanzjewels-wearehiring-walkininterview-share-7526628668614320128-Jih3/",
    "listed_at": "https://uaefresher.com/walk-in-interview/kanz-jewels/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -838,7 +724,7 @@
    "headline": "DLuxe Motorworks Walk in Interview in Dubai – 16–19 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/dubaijobs-automotivecareers-walkininterview-share-7526554989960540160-J3rM/",
    "listed_at": "https://uaefresher.com/walk-in-interview/dluxe-world-motorworks/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-13"
   },
   {
@@ -857,7 +743,7 @@
    "headline": "Oneroad Auto Service Walk in Interview Dubai – 20 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/oneroad-auto-service/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -876,7 +762,7 @@
    "headline": "Trellis Walk in Interview in Dubai – 19–20 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/trellishospital-werehiring-walkininterview-share-7526922722153697280-a1fT/",
    "listed_at": "https://uaefresher.com/walk-in-interview/trellis-hospital/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-12"
   },
   {
@@ -895,7 +781,7 @@
    "headline": "Barari Walk in Interview in Al Ain – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-uaejobs-alainjobs-share-7528912934144536576-nakY/",
    "listed_at": "https://uaefresher.com/walk-in-interview/barari-natural-resources/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -914,7 +800,7 @@
    "headline": "Falcon Group Walk in Interview in Dubai – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/falcon-laboratory-llc-198644159_falcongroup-walkininterview-dubaijobs-ugcPost-7528816366984781824-8FgN/",
    "listed_at": "https://uaefresher.com/walk-in-interview/falcon-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -933,7 +819,7 @@
    "headline": "ADCS Walk in Interview in Abu Dhabi – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/adcs-walkininterview-hiring-share-7529156334412308480-XBrN/",
    "listed_at": "https://uaefresher.com/walk-in-interview/abu-dhabi-catering-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -952,7 +838,7 @@
    "headline": "Woodlem Park School Walk in Interview in Ajman – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walk-in-interview-arabic-islamic-studies-share-7528764472023384064-5FX-/",
    "listed_at": "https://uaefresher.com/walk-in-interview/woodlem-park-school-ajman/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -971,7 +857,7 @@
    "headline": "Gulfa Water Walk in Interview in Dubai – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/gulfa-hiring-walkininterview-share-7528749901653045248-lv_d/",
    "listed_at": "https://uaefresher.com/walk-in-interview/gulfa-water/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -990,7 +876,7 @@
    "headline": "NCT&H Catering Walk in Interview in Abu Dhabi – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/fares-hanna-04486558_hiring-jobsinuae-abudhabijobs-share-7528399795137339392-vWUM/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ncth-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-18"
   },
   {
@@ -1009,7 +895,7 @@
    "headline": "Unitek Walk in Interview in Abu Dhabi – 21 Nov 2026",
    "source_url": "https://maps.app.goo.gl/oP3Mqezem8UWUxd18",
    "listed_at": "https://uaefresher.com/walk-in-interview/unitek-general-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-18"
   },
   {
@@ -1028,7 +914,7 @@
    "headline": "Ambassador School Walk in Interview in Sharjah – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walk-in-interview-join-our-team-ambassador-share-7528387339602202624-Ofrd/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ambassador-school-sharjah/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-18"
   },
   {
@@ -1047,7 +933,7 @@
    "headline": "Leen Group Walk in Interview in Abu Dhabi – 21 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/leen-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-18"
   },
   {
@@ -1066,7 +952,7 @@
    "headline": "Zener Walk in Interview in Abu Dhabi – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-hiringnow-urgenthiring-share-7528088414290702336-rMTC/",
    "listed_at": "https://uaefresher.com/walk-in-interview/zener-fire-security/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-17"
   },
   {
@@ -1085,7 +971,7 @@
    "headline": "Super Wheels Walk in Interview in Dubai – 21 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiringdubai-driverjobsdubai-walkininterview-share-7527986443919613952-cxnT/",
    "listed_at": "https://uaefresher.com/walk-in-interview/super-wheels-luxury-transport/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -1104,7 +990,7 @@
    "headline": "Belhasa Walk in Interview in Dubai – 21 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/belhasa-driving-center/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-14"
   },
   {
@@ -1123,7 +1009,7 @@
    "headline": "ASGC Auto Repair Walk in Interview in Dubai – 20–22 Nov 2026",
    "source_url": "https://maps.app.goo.gl/9aPn4Pg3K6z4TczY9",
    "listed_at": "https://uaefresher.com/walk-in-interview/asgc-auto-repair/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -1142,7 +1028,7 @@
    "headline": "Group Amana Walk in Interview in Dubai – 22 Nov 2026",
    "source_url": "https://maps.app.goo.gl/qc6KRGnoRL3AYhaQA",
    "listed_at": "https://uaefresher.com/walk-in-interview/group-amana/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -1161,7 +1047,7 @@
    "headline": "Royal School Walk in Interview in Fujairah – 22 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/royal-private-english-school/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -1180,7 +1066,7 @@
    "headline": "SAT Walk in Interview in Abu Dhabi – 22 Nov 2026",
    "source_url": "https://maps.app.goo.gl/aKmXsugb2pvuSPVNA",
    "listed_at": "https://uaefresher.com/walk-in-interview/sat-engineering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -1199,7 +1085,7 @@
    "headline": "Emirates Logistics Walk in Interview in Dubai – 22 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/emirates-logistics/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-16"
   },
   {
@@ -1218,7 +1104,7 @@
    "headline": "Cladsmart Walk in Interview in Dubai – 22 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/cladsmart-walkininterview-hiringuae-ugcPost-7525532507228938240-CyWZ/",
    "listed_at": "https://uaefresher.com/walk-in-interview/cladsmart-glass-aluminum/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -1237,7 +1123,7 @@
    "headline": "Centara Mirage Dubai Walk in Interview Dubai – 23 Nov 2026",
    "source_url": "https://maps.app.goo.gl/zUjcZzR77qyRuNW17",
    "listed_at": "https://uaefresher.com/walk-in-interview/centara-mirage-beach-resort-dubai/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -1256,7 +1142,7 @@
    "headline": "Hamda Real Estate Walk in Interview in Sharjah – 24 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hamdarealestate-realestate-actechnician-share-7528376982473142274--ZND/",
    "listed_at": "https://uaefresher.com/walk-in-interview/hamda-real-estate/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -1275,7 +1161,7 @@
    "headline": "Anantara Downtown Walk in Interview in Dubai – 24 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/career-open-day-elevate-your-hospitality-share-7527992166254534656-bEer/",
    "listed_at": "https://uaefresher.com/walk-in-interview/anantara-downtown-dubai/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-19"
   },
   {
@@ -1294,7 +1180,7 @@
    "headline": "Injaaz FM Walk in Interview in Ajman – 26 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/injaaz-facilities-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1313,7 +1199,7 @@
    "headline": "QE School Walk in Interview in Dubai – 27 Nov 2026",
    "source_url": "https://go.forms.app/jademurphy/qedubairecruitmentevent",
    "listed_at": "https://uaefresher.com/walk-in-interview/queen-elizabeths-school-dubai/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-12"
   },
   {
@@ -1332,7 +1218,7 @@
    "headline": "UNIKAI Walk in Interview in Dubai – 16–27 Nov 2026",
    "source_url": "https://maps.app.goo.gl/SBdUG11FR1rSgrzY8",
    "listed_at": "https://uaefresher.com/walk-in-interview/unikai-foods/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-10"
   },
   {
@@ -1351,7 +1237,7 @@
    "headline": "Snowline FM Walk in Interview in Abu Dhabi – 28 Nov 2026",
    "source_url": "https://maps.app.goo.gl/wbpEuXcF8KkaK8E66",
    "listed_at": "https://uaefresher.com/walk-in-interview/snowline-facility-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-27"
   },
   {
@@ -1370,7 +1256,7 @@
    "headline": "Jumbo Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/aparna-priyapriyadarsini-b165a91b0_walk-in-interview-dubai-position-share-7531687901659688961-8Kq9/",
    "listed_at": "https://uaefresher.com/walk-in-interview/jumbo-electronics/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-27"
   },
   {
@@ -1389,7 +1275,7 @@
    "headline": "Farnek Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/farnek-werehiring-walkininterview-share-7531341726334992384-JZOs/",
    "listed_at": "https://uaefresher.com/walk-in-interview/farnek/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-27"
   },
   {
@@ -1408,7 +1294,7 @@
    "headline": "Parker Premier Walk in Interview Abu Dhabi – 27–28 Nov 2026",
    "source_url": "https://forms.gle/m2eyouwugNPVthxY9",
    "listed_at": "https://uaefresher.com/walk-in-interview/parker-premier-real-estate/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1427,7 +1313,7 @@
    "headline": "Edgecraft Interiors Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/edgecraftinteriors-hiring-dubaijobs-share-7531229117221015552-D0Kc/",
    "listed_at": "https://uaefresher.com/walk-in-interview/edgecraft-interiors/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1446,7 +1332,7 @@
    "headline": "Expride Contracting Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/expridecontracting-walkininterviews-dubaihiring-share-7531251331852824576-ROXb/",
    "listed_at": "https://uaefresher.com/walk-in-interview/expride-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1465,7 +1351,7 @@
    "headline": "Aber Walk in Interview in Dubai – 26–28 Nov 2026",
    "source_url": "https://maps.app.goo.gl/i6REzLoP4RTRmwjr9",
    "listed_at": "https://uaefresher.com/walk-in-interview/aber-vehicle-testing/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1484,7 +1370,7 @@
    "headline": "Imdaad Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/imdaad-walkininterview-walkindrive-share-7530560022024609792-ju5U/",
    "listed_at": "https://uaefresher.com/walk-in-interview/imdaad/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1503,7 +1389,7 @@
    "headline": "We One Walk in Interview in Dubai – 28 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walk-in-interviews-nov-28-ugcPost-7530914134822129665-ffdu/",
    "listed_at": "https://uaefresher.com/walk-in-interview/we-one-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1522,7 +1408,7 @@
    "headline": "GISCO Walk in Interview in Abu Dhabi – 29 Nov 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/gisco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-28"
   },
   {
@@ -1541,7 +1427,7 @@
    "headline": "AYKA Walk in Interview in Dubai – 29 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/migholding-ayka-hiring-share-7532028218510368768-OLc0/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ayka/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-28"
   },
   {
@@ -1560,7 +1446,7 @@
    "headline": "Orient Irrigation Walk in Interview in Dubai – 29 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-hiringindubai-dubaijobs-share-7531249354553159681-6D27/",
    "listed_at": "https://uaefresher.com/walk-in-interview/orient-irrigation-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1579,7 +1465,7 @@
    "headline": "BKA FM Walk in Interview in Dubai – 29 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/experienced-residential-household-share-7531255303556984833-sLdq/",
    "listed_at": "https://uaefresher.com/walk-in-interview/bka-facilities-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1598,7 +1484,7 @@
    "headline": "Desert Group Walk in Interview in Dubai – 29 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/desert-group-is-expanding-its-workshop-and-share-7531313130921181184-zpx0/",
    "listed_at": "https://uaefresher.com/walk-in-interview/desert-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1617,7 +1503,7 @@
    "headline": "AER Walk in Interview in Dubai – 29 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-dubaijobs-share-7529133915475795969-GCjF/",
    "listed_at": "https://uaefresher.com/walk-in-interview/arabian-equipment-rental/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-20"
   },
   {
@@ -1636,7 +1522,7 @@
    "headline": "Orto Cafe Walk in Interview in Dubai – 30 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/ortocafe-walkininterview-abudhabijobs-share-7532341283537809411-498r/",
    "listed_at": "https://uaefresher.com/walk-in-interview/orto-cafe/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-28"
   },
   {
@@ -1655,7 +1541,7 @@
    "headline": "Legacy Homes Walk in Interview in Dubai – 29–30 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/anagha-prakash-022145260_hiringindubai-walkininterview-dubaijobs-ugcPost-7531993013590528000-34BF/",
    "listed_at": "https://uaefresher.com/walk-in-interview/the-legacy-homes/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-27"
   },
   {
@@ -1674,7 +1560,7 @@
    "headline": "MNC Interior Walk in Interview in Dubai – 16–30 Nov 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-alert-walk-in-interview-we-are-share-7527037584728956928-ng-e/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mnc-interior-design/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-14"
   },
   {
@@ -1693,7 +1579,7 @@
    "headline": "One FM Walk in Interview in Ras Al Khaimah – 1 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/one-facilities-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-30"
   },
   {
@@ -1712,7 +1598,7 @@
    "headline": "Asma Hotel Walk in Interview in Dubai – 1 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/asma-hotel/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-30"
   },
   {
@@ -1731,7 +1617,7 @@
    "headline": "BAIS Walk in Interview in Ras Al Khaimah – 1 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/bloom-american-private-school/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-28"
   },
   {
@@ -1750,7 +1636,7 @@
    "headline": "Excellence Walk in Interview in Dubai – 26 Nov – 1 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/limousinedriver-chauffeurjobs-walkininterview-share-7530518175814197249-RDo1/",
    "listed_at": "https://uaefresher.com/walk-in-interview/excellence-limousine/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-25"
   },
   {
@@ -1769,7 +1655,7 @@
    "headline": "Fab Crew Walk in Interview in Dubai – 2–3 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/fab-crew-technical-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -1788,7 +1674,7 @@
    "headline": "Ritzi Walk in Interview in Dubai – 1–3 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/ram-karki-363a1476_hiring-walkininterview-dubaijobs-share-7532321966230474752-Egww/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ritzi-italian-restaurant/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-29"
   },
   {
@@ -1807,7 +1693,7 @@
    "headline": "EFS Walk in Interview in Dubai – 4 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-hiringnow-jobopportunity-share-7533464396463824896-yFYP/",
    "listed_at": "https://uaefresher.com/walk-in-interview/efs-staffing/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-02"
   },
   {
@@ -1826,7 +1712,7 @@
    "headline": "Wendy's Walk in Interview in Dubai – 3–4 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/amna-gharib-858837360_hiring-wendysuae-walkininterview-share-7533144771515764737-l6Yr/",
    "listed_at": "https://uaefresher.com/walk-in-interview/wendys/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -1845,7 +1731,7 @@
    "headline": "Namaste Properties Walk in Interview in Dubai – 5 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/namasteproperties-wearehiring-dubairealestate-share-7533193748256546816-yxIa/",
    "listed_at": "https://uaefresher.com/walk-in-interview/namaste-properties/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -1864,7 +1750,7 @@
    "headline": "Response Plus Walk in Interview in Dubai – 5 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/response-plus-medical/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -1883,7 +1769,7 @@
    "headline": "Transguard Walk in Interview in Dubai – 5 Dec 2026",
    "source_url": "https://maps.app.goo.gl/cxZWmdCwNveT6CvB6",
    "listed_at": "https://uaefresher.com/walk-in-interview/transguard-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-02"
   },
   {
@@ -1902,7 +1788,7 @@
    "headline": "CAT Walk in Interview in Abu Dhabi – 5 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/muhammad-javed-khan-22826b125_catinternationalgroup-walkininterview-wearehiring-share-7533589243005313024-sAoK/",
    "listed_at": "https://uaefresher.com/walk-in-interview/cat-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-02"
   },
   {
@@ -1921,7 +1807,7 @@
    "headline": "DP Works Walk in Interview in Dubai – 6 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-jobvacancy-share-7534542698360430593-u7nJ/",
    "listed_at": "https://uaefresher.com/walk-in-interview/dp-works/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -1940,7 +1826,7 @@
    "headline": "PIVOT Walk in Interview in Dubai – 6 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/omar-abu-zgheab-963283104_walk-in-interview-2-jebel-ali-amr-camp-share-7533254844757749761-OTgu/",
    "listed_at": "https://uaefresher.com/walk-in-interview/pivot-engineering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -1959,7 +1845,7 @@
    "headline": "SIBCA Walk in Interview in Dubai – 6 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-firealarm-hiringnow-share-7531966201976172545-UGug/",
    "listed_at": "https://uaefresher.com/walk-in-interview/sibca/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-30"
   },
   {
@@ -1978,7 +1864,7 @@
    "headline": "Eram HR Walk in Interview in Abu Dhabi & Dubai – 7 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/eram-manpower-services-llc-188553231_hiring-uaejobs-walkininterview-share-7534623215311196160-x8J_/",
    "listed_at": "https://uaefresher.com/walk-in-interview/eram-hr-solutions/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-05"
   },
   {
@@ -1997,7 +1883,7 @@
    "headline": "Delivery Zone Walk in Interview in UAE – 7 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/delivery-zone/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -2016,7 +1902,7 @@
    "headline": "Pegasus Walk in Interview in Ras Al Khaimah – 8 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-dentalnursejobs-dentalnursevacancy-share-7535572042151223296-FvfP/",
    "listed_at": "https://uaefresher.com/walk-in-interview/pegasus-home-healthcare/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2035,7 +1921,7 @@
    "headline": "Mega Vision Walk in Interview in Dubai – 7–8 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-dubaijobs-share-7534581163965702145-cTiu/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mega-vision/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-05"
   },
   {
@@ -2054,7 +1940,7 @@
    "headline": "First Academy Walk in Interview in Ajman – 8 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/the-first-academy/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -2073,7 +1959,7 @@
    "headline": "Concordia Walk in Interview in Dubai – 8 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-call-mep-ugcPost-7534545612722245635-xwQ3/",
    "listed_at": "https://uaefresher.com/walk-in-interview/concordia/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -2092,7 +1978,7 @@
    "headline": "Wingstop Walk in Interview in Dubai – 9 Dec 2026",
    "source_url": "https://maps.app.goo.gl/CdFbS4SKhpFV67hH9",
    "listed_at": "https://uaefresher.com/walk-in-interview/wingstop/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2111,7 +1997,7 @@
    "headline": "Long Teng Walk in Interview in Dubai – 9 Dec 2026",
    "source_url": "https://maps.app.goo.gl/Mq9xYzAT18DRxRWM9",
    "listed_at": "https://uaefresher.com/walk-in-interview/long-teng-seafood/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2130,7 +2016,7 @@
    "headline": "CCECC Walk in Interview in Dubai – 9 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ccecc/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2149,7 +2035,7 @@
    "headline": "EFS Walk in Interview in Abu Dhabi – 10 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/efscareers-walkininterviews-uaejobs-ugcPost-7536055237162295296-A92t/",
    "listed_at": "https://uaefresher.com/walk-in-interview/efs-facilities-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2168,7 +2054,7 @@
    "headline": "Derby Group Walk in Interview in Dubai – 9–10 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/arezoo-sharafi-7900a969_derbygroup-wearehiring-uaejobs-share-7536066167749341184-SBAl/",
    "listed_at": "https://uaefresher.com/walk-in-interview/derby-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2187,7 +2073,7 @@
    "headline": "Quick Lease Walk in Interview in Dubai – 9–10 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/quicklease-hiring-walkininterview-share-7535683336778944514-4L7C/",
    "listed_at": "https://uaefresher.com/walk-in-interview/quick-lease/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2206,7 +2092,7 @@
    "headline": "Latinem Walk in Interview in Dubai – 10 Dec 2026",
    "source_url": "https://maps.app.goo.gl/2dbNVdByvpRJSzCt9",
    "listed_at": "https://uaefresher.com/walk-in-interview/latinem-fm/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2225,7 +2111,7 @@
    "headline": "J&T Express Walk in Interview in Abu Dhabi – 10 Dec 2026",
    "source_url": "https://maps.app.goo.gl/c9vz3PSDx2SrsUAz8",
    "listed_at": "https://uaefresher.com/walk-in-interview/jt-express/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -2244,7 +2130,7 @@
    "headline": "Dussmann Walk in Interview in Abu Dhabi – 11 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/dussmannae-joinourteam-recruitment-share-7536377869191507968-2bsA/",
    "listed_at": "https://uaefresher.com/walk-in-interview/dussmann/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2263,7 +2149,7 @@
    "headline": "MyPT Walk in Interview in Abu Dhabi – 10–11 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-personaltrainer-fitnessjobs-share-7536034209992335360-Zgbi/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mypt/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2282,7 +2168,7 @@
    "headline": "Facilico Walk in Interview in Dubai – 11 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/join-our-growing-team-were-looking-for-share-7536068837755133952-H3kA/",
    "listed_at": "https://uaefresher.com/walk-in-interview/facilico/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2301,7 +2187,7 @@
    "headline": "Capital Catering Walk in Interview Abu Dhabi – 11 Dec 2026",
    "source_url": "https://maps.app.goo.gl/HPMyjSJgCbDadTp8A",
    "listed_at": "https://uaefresher.com/walk-in-interview/capital-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2320,7 +2206,7 @@
    "headline": "Westzone Walk in Interview in Dubai – 11 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/westzone-supermarket/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2339,7 +2225,7 @@
    "headline": "ServeU Walk in Interview in Dubai – 9–11 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/serveu/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2358,7 +2244,7 @@
    "headline": "UBF Walk in Interview in Dubai – 10–12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/dubaicareers-uaehiring-administrationjobs-share-7536798021179756544-QmF9/",
    "listed_at": "https://uaefresher.com/walk-in-interview/united-business-formations/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2377,7 +2263,7 @@
    "headline": "Sariah FM Walk in Interview in Abu Dhabi – 11–12 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/sariah-facility-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2396,7 +2282,7 @@
    "headline": "GEIB Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-dubaijobs-share-7537080165311455244-JT-F/",
    "listed_at": "https://uaefresher.com/walk-in-interview/geib-loyalty/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2415,7 +2301,7 @@
    "headline": "Tesla Properties Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/dania-wattoo-6257921b0_teslaproperties-walkininterview-dubaijobs-share-7537040891476140032-CHxt/",
    "listed_at": "https://uaefresher.com/walk-in-interview/tesla-properties/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2434,7 +2320,7 @@
    "headline": "ZOAD Walk in Interview in Abu Dhabi – 11–12 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/zoad-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2453,7 +2339,7 @@
    "headline": "Trojan Walk in Interview in Abu Dhabi – 10–12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/iN1eoFf5sd2K14ut6",
    "listed_at": "https://uaefresher.com/walk-in-interview/trojan-construction/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2472,7 +2358,7 @@
    "headline": "ASTI Academy Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/astiacademy-wearehiring-walkininterview-share-7536380878806114304-FLy5/",
    "listed_at": "https://uaefresher.com/walk-in-interview/asti-academy/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2491,7 +2377,7 @@
    "headline": "MBK Security Walk in Interview in Dubai – 11–12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/glen-gulay-b70314102_nowhiring-abudhabijobs-securityjobs-share-7536681329179070464-gu8r/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mbk-security-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2510,7 +2396,7 @@
    "headline": "iFM Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ifm-interiors/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2529,7 +2415,7 @@
    "headline": "ADNH Walk in Interview in Abu Dhabi – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/Cz561gMDERbB6VQJ6",
    "listed_at": "https://uaefresher.com/walk-in-interview/adnh-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2548,7 +2434,7 @@
    "headline": "Star Security Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/starsecurityservices-walkininterview-securityguardjobs-share-7535679438479613952-8xR8/",
    "listed_at": "https://uaefresher.com/walk-in-interview/star-security-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2567,7 +2453,7 @@
    "headline": "MedX Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/1WkMztxjHobLTJHn6",
    "listed_at": "https://uaefresher.com/walk-in-interview/medx-pharmacy/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2586,7 +2472,7 @@
    "headline": "Procat Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walk-in-interview-open-positions-male-candidates-share-7536039028933181440-CpV7/",
    "listed_at": "https://uaefresher.com/walk-in-interview/procat-catering-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2605,7 +2491,7 @@
    "headline": "Brothers Gas Walk in Interview in Ajman – 11–12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/gXiaWjvfmeQtuH28A",
    "listed_at": "https://uaefresher.com/walk-in-interview/brothers-gas/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2624,7 +2510,7 @@
    "headline": "Magnum Security Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/were-hiring-join-magnum-security-for-share-7536067242585759745-Qsse/",
    "listed_at": "https://uaefresher.com/walk-in-interview/magnum-security/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2643,7 +2529,7 @@
    "headline": "Mark & Save Walk in Interview in Ajman – 11–12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/ibrahim-munashik-b1a118352_markandsave-wearehiring-walkininterview-share-7536314390153732096-i5M_/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mark-save/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2662,7 +2548,7 @@
    "headline": "Afnan Walk in Interview in Ajman – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/QapGP1jB4oAFtCRE9",
    "listed_at": "https://uaefresher.com/walk-in-interview/afnan-perfumes/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -2681,7 +2567,7 @@
    "headline": "Azizi Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/eU3GN9Prh68Hjedc9",
    "listed_at": "https://uaefresher.com/walk-in-interview/azizi-developments/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2700,7 +2586,7 @@
    "headline": "Power Group Walk in Interview in Dubai – 9–12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/powergroupholdings-walkininterview-dubaijobs-share-7535664482274926592-Q3yK/",
    "listed_at": "https://uaefresher.com/walk-in-interview/power-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2719,7 +2605,7 @@
    "headline": "ASAK Walk in Interview in Sharjah – 12 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/asak-construction/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2738,7 +2624,7 @@
    "headline": "GESCO Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/mRoyVRSgE9QPpBbK7",
    "listed_at": "https://uaefresher.com/walk-in-interview/gesco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-07"
   },
   {
@@ -2757,7 +2643,7 @@
    "headline": "USG Walk in Interview in Dubai & Abu Dhabi – 5–12 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/were-hiring-lady-security-guards-assd-share-7534483223901507584-583F/",
    "listed_at": "https://uaefresher.com/walk-in-interview/united-security-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -2776,7 +2662,7 @@
    "headline": "NAFFCO Walk in Interview in Dubai – 12 Dec 2026",
    "source_url": "https://maps.app.goo.gl/FS1d7YjHoLZCL3nNA",
    "listed_at": "https://uaefresher.com/walk-in-interview/naffco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -2795,7 +2681,7 @@
    "headline": "KTC Walk in Interview in Dubai – 13 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ktc-international/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -2814,7 +2700,7 @@
    "headline": "CMC Walk in Interview in Dubai – 13 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/cmc/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2833,7 +2719,7 @@
    "headline": "Red Chillies Walk in Interview in Dubai – 13 Dec 2026",
    "source_url": "https://maps.app.goo.gl/DYsGuEYFuWYbEKf29",
    "listed_at": "https://uaefresher.com/walk-in-interview/red-chillies-interiors/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -2852,7 +2738,7 @@
    "headline": "Juma Al Majid Walk in Interview in UAE – 13 Dec 2026",
    "source_url": "https://maps.app.goo.gl/uNViKxSwihrCR4sx7",
    "listed_at": "https://uaefresher.com/walk-in-interview/juma-al-majid/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -2871,7 +2757,7 @@
    "headline": "Technomak Walk in Interview in UAE – 12–13 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/technomak-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2890,7 +2776,7 @@
    "headline": "United Precast Walk in Interview in Sharjah – 13 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/unitedprecastconcrete-upc-wearehiring-share-7535943012481269760-j23P/",
    "listed_at": "https://uaefresher.com/walk-in-interview/united-precast/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2909,7 +2795,7 @@
    "headline": "Sobha Siniya Walk in Interview in Dubai – 13 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/were-hiring-walk-in-interview-sobha-share-7535704720175239169-YZ-t/",
    "listed_at": "https://uaefresher.com/walk-in-interview/sobha-uaq-properties/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-08"
   },
   {
@@ -2928,7 +2814,7 @@
    "headline": "GECO Walk in Interview in Sharjah – 14 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/geco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-13"
   },
   {
@@ -2947,7 +2833,7 @@
    "headline": "UST Walk in Interview in Abu Dhabi – 14 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/were-hiring-walk-in-interview-ready-share-7537136368947367940-o6MD/",
    "listed_at": "https://uaefresher.com/walk-in-interview/united-security-technology/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -2966,7 +2852,7 @@
    "headline": "Chocolala Walk in Interview in Abu Dhabi – 14 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/sahal-814073175_chocolala-walkininterview-hiringuae-share-7537355451466784768-LfOA/",
    "listed_at": "https://uaefresher.com/walk-in-interview/chocolala/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -2985,7 +2871,7 @@
    "headline": "You Smart Walk in Interview in Dubai – 14 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-dubaijobs-uaejobs-share-7537425128750723072-YFVR/",
    "listed_at": "https://uaefresher.com/walk-in-interview/you-smart/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -3004,7 +2890,7 @@
    "headline": "Nurture Nest Walk in Interview in Dubai – 14 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/nurture-nest-healthcare/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -3023,7 +2909,7 @@
    "headline": "Chubby Cheeks Walk in Interview in Dubai – 14 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/chubby-cheeks-nursery/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -3042,7 +2928,7 @@
    "headline": "Transcorp Walk in Interview in Dubai – 11–14 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hamza-tanveer-434672181_walk-in-interviews-were-hiring-share-7536667675394121728-vkMj/",
    "listed_at": "https://uaefresher.com/walk-in-interview/transcorp-international/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -3061,7 +2947,7 @@
    "headline": "Grand Mart Walk in Interview in Abu Dhabi – 15 Dec 2026",
    "source_url": "https://maps.app.goo.gl/w64WSsyVeojymWop9",
    "listed_at": "https://uaefresher.com/walk-in-interview/grand-mart/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-13"
   },
   {
@@ -3080,7 +2966,7 @@
    "headline": "Hunter Foods Walk in Interview in Dubai – 15 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/hunter-foods/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -3099,7 +2985,7 @@
    "headline": "Lago Water Walk in Interview in Ajman – 14–15 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/immediatehiring-walkin-uaejobs-share-7535924426282987520-NL6o/",
    "listed_at": "https://uaefresher.com/walk-in-interview/lago-water/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -3118,7 +3004,7 @@
    "headline": "GCC Contracting Walk in Interview in Dubai – 16 Dec 2026",
    "source_url": "https://maps.app.goo.gl/x9ckFFE4PBNfTrao8",
    "listed_at": "https://uaefresher.com/walk-in-interview/gcc-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3137,7 +3023,7 @@
    "headline": "Mohebi Logistics Walk in Interview in Dubai – 16 Dec 2026",
    "source_url": "https://goo.gl/maps/Uj4me6Jwupo",
    "listed_at": "https://uaefresher.com/walk-in-interview/mohebi-martin-brower/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-05"
   },
   {
@@ -3156,7 +3042,7 @@
    "headline": "Sobha Realty Walk in Interview in Dubai – 17 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/divya-philip-052658b4_sobharealty-wearehiring-walkininterview-share-7538480075340521472-Ccoq/",
    "listed_at": "https://uaefresher.com/walk-in-interview/sobha-realty/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3175,7 +3061,7 @@
    "headline": "NCC Catering Walk in Interview in Dubai – 17 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ncc-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -3194,7 +3080,7 @@
    "headline": "Al Ghazal Walk in Interview in Abu Dhabi – 12–17 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-joinourteam-careeropportunity-share-7536408078720655360-qv6e/",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-ghazal-transport/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -3213,7 +3099,7 @@
    "headline": "Minutes Walk in Interview in Dubai – 18 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/minutes-uae/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3232,7 +3118,7 @@
    "headline": "TU Holdings Walk in Interview in Abu Dhabi – 18 Dec 2026",
    "source_url": "https://maps.app.goo.gl/8yGdQkyyRiC9HNey5",
    "listed_at": "https://uaefresher.com/walk-in-interview/tu-holdings/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3251,7 +3137,7 @@
    "headline": "Eco Drive Walk in Interview in Dubai – 18 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/eco-drive/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3270,7 +3156,7 @@
    "headline": "Saddle Cafe Walk in Interview in Dubai – 18 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/saddle-house/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3289,7 +3175,7 @@
    "headline": "Mai Dubai Walk in Interview in Dubai – 18 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/chiragrao-recruiter_maidubai-hiring-walkininterview-share-7538236243982225408-TioU/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mai-dubai/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3308,7 +3194,7 @@
    "headline": "Whitespot Walk in Interview in Dubai – 14–18 Dec 2026",
    "source_url": "https://lnkd.in/dqaytr2U",
    "listed_at": "https://uaefresher.com/walk-in-interview/whitespot/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3327,7 +3213,7 @@
    "headline": "Galfar Walk in Interview in Abu Dhabi – 18 Dec 2026",
    "source_url": "https://maps.app.goo.gl/u8j3x6Hwh5Fnnsur8",
    "listed_at": "https://uaefresher.com/walk-in-interview/galfar-engineering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -3346,7 +3232,7 @@
    "headline": "Al Nasr Walk in Interview in Abu Dhabi – 18 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-nasr-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-09"
   },
   {
@@ -3365,7 +3251,7 @@
    "headline": "Al Basti & Muktha Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://maps.app.goo.gl/j1cPCndPNVHXHQoN9",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-basti-muktha/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3384,7 +3270,7 @@
    "headline": "Mifrah Properties Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/shawana-0246993b3_walkininterview-propertyconsultant-dubairealestatejobs-share-7538880989322813440-GjDF/",
    "listed_at": "https://uaefresher.com/walk-in-interview/mifrah-properties/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3403,7 +3289,7 @@
    "headline": "Ali & Sons Walk in Interview in Abu Dhabi – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterviews-hiringuae-abudhabijobs-share-7538860257934983168-wo2_/",
    "listed_at": "https://uaefresher.com/walk-in-interview/ali-sons-marine/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3422,7 +3308,7 @@
    "headline": "Life Pharmacy Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-warehousejobs-dubaijobs-share-7539223283062349824-PT9z/",
    "listed_at": "https://uaefresher.com/walk-in-interview/life-pharmacy/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3441,7 +3327,7 @@
    "headline": "Etlad Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/etlad-construction/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3460,7 +3346,7 @@
    "headline": "Little Lloyds Walk in Interview in Ajman – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-ajmanjobs-share-7538859308046848000-ycX7/",
    "listed_at": "https://uaefresher.com/walk-in-interview/little-lloyds-nursery/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3479,7 +3365,7 @@
    "headline": "Operon Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/we-are-hiring-walk-in-interviews-we-are-share-7538841482879950849-abDZ/",
    "listed_at": "https://uaefresher.com/walk-in-interview/operon-middle-east/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3498,7 +3384,7 @@
    "headline": "Bloom FM Walk in Interview in Abu Dhabi – 19 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/bloom-facility-management/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3517,7 +3403,7 @@
    "headline": "Sobha Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://maps.app.goo.gl/mcJq1MtvpFru4gxu9",
    "listed_at": "https://uaefresher.com/walk-in-interview/sobha-constructions/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3536,7 +3422,7 @@
    "headline": "Delta Centre Walk in Interview in Dubai – 18–19 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/delta-centre/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3555,7 +3441,7 @@
    "headline": "Hayatt Group Walk in Interview in Abu Dhabi – 19 Dec 2026",
    "source_url": "https://lnkd.in/dRZcPAXz",
    "listed_at": "https://uaefresher.com/walk-in-interview/hayatt-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3574,7 +3460,7 @@
    "headline": "Khidmah Walk in Interview in Abu Dhabi – 19 Dec 2026",
    "source_url": "https://lnkd.in/dQqdrvJQ",
    "listed_at": "https://uaefresher.com/walk-in-interview/khidmah/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3593,7 +3479,7 @@
    "headline": "ASGC Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walk-in-interviews-dubai-asgc-is-hiring-share-7538146289994264576-VbTT/",
    "listed_at": "https://uaefresher.com/walk-in-interview/asgc-construction/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3612,7 +3498,7 @@
    "headline": "Arabian Hospitality Walk in Interview Dubai – 18–19 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/we-are-hiring-join-our-team-share-7538191139414155264-aNWE/",
    "listed_at": "https://uaefresher.com/walk-in-interview/arabian-hospitality/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3631,7 +3517,7 @@
    "headline": "DNB Walk in Interview in Dubai – 19 Dec 2026",
    "source_url": "https://lnkd.in/dkKXiBSD",
    "listed_at": "https://uaefresher.com/walk-in-interview/dnb-construction/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3650,7 +3536,7 @@
    "headline": "Ejadah Walk in Interview in Dubai – 12–19 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ejadah/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-11"
   },
   {
@@ -3669,7 +3555,7 @@
    "headline": "Enova Walk in Interview in Abu Dhabi – 19 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/enova-by-veolia/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -3688,7 +3574,7 @@
    "headline": "Bin Shabib Group Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/CWYuutBuA1LiKJPRA",
    "listed_at": "https://uaefresher.com/walk-in-interview/abdulwahed-bin-shabib/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -3707,7 +3593,7 @@
    "headline": "Power On Contracting Walk in Interview Sharjah – 20 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/power-on-building-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -3726,7 +3612,7 @@
    "headline": "Exeed Precast Walk in Interview in Abu Dhabi – 20 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/exeed-precast/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -3745,7 +3631,7 @@
    "headline": "ECC Group Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/ecc-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3764,7 +3650,7 @@
    "headline": "Emrill Walk in Interview in Dubai – 19–20 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/emrill/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3783,7 +3669,7 @@
    "headline": "SEPCOIII Walk in Interview in Abu Dhabi – 20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/4n566nJDp9LoJyPa9",
    "listed_at": "https://uaefresher.com/walk-in-interview/sepcoiii/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3802,7 +3688,7 @@
    "headline": "Menasco Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/LUg4pGvk86Vbvaqr8",
    "listed_at": "https://uaefresher.com/walk-in-interview/menasco/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -3821,7 +3707,7 @@
    "headline": "PSE Contracting Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/psebuildingcontracting-theheartofeurope-walkininterview-ugcPost-7538878184142815234-ul65/",
    "listed_at": "https://uaefresher.com/walk-in-interview/pse-building-contracting/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-16"
   },
   {
@@ -3840,7 +3726,7 @@
    "headline": "TWMA Walk in Interview in Abu Dhabi – 19–20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/oMaBNzgxrWM3C7sXA",
    "listed_at": "https://uaefresher.com/walk-in-interview/twma-middle-east/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -3859,7 +3745,7 @@
    "headline": "DUPOD Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/TtisZx7oyJ97wBVv6",
    "listed_at": "https://uaefresher.com/walk-in-interview/dupod-industries/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-14"
   },
   {
@@ -3878,7 +3764,7 @@
    "headline": "Al Ghurair Walk in Interview in UAE – 19–20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/ZMUDwoT6soybzoft7",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-ghurair-infrastructure/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-13"
   },
   {
@@ -3897,7 +3783,7 @@
    "headline": "Fixperts Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/fixperts/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-13"
   },
   {
@@ -3916,7 +3802,7 @@
    "headline": "GMG Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://www.growith-us.com/GMG/job/Meat-Factory-Worker/1376435757/",
    "listed_at": "https://uaefresher.com/walk-in-interview/gmg-everyday-goods/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-12"
   },
   {
@@ -3935,7 +3821,7 @@
    "headline": "EIFM Walk in Interview in Dubai – 20 Dec 2026",
    "source_url": "https://maps.app.goo.gl/oCebNDo47pxFgL5F9",
    "listed_at": "https://uaefresher.com/walk-in-interview/eifm/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-04"
   },
   {
@@ -3954,7 +3840,7 @@
    "headline": "Orbit Global Walk in Interview in Dubai – 21 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/hiring-walkininterview-forexjobs-share-7538850088018915328-zI0a/",
    "listed_at": "https://uaefresher.com/walk-in-interview/orbit-global-markets/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -3973,7 +3859,7 @@
    "headline": "Dulsco Walk in Interview in Abu Dhabi – 21 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/admaofficial_wearehiring-walkininterview-abudhabijobs-share-7539692340484034560-M1vs/",
    "listed_at": "https://uaefresher.com/walk-in-interview/dulsco-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -3992,7 +3878,7 @@
    "headline": "Prime Group Walk in Interview in Abu Dhabi – 18–21 Dec 2026",
    "source_url": "https://lnkd.in/dv8a2ga3",
    "listed_at": "https://uaefresher.com/walk-in-interview/prime-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -4011,7 +3897,7 @@
    "headline": "Hemaya Security Walk in Interview in Ajman – 21 Dec 2026",
    "source_url": "https://lnkd.in/dzxqDZNw",
    "listed_at": "https://uaefresher.com/walk-in-interview/hemaya-security-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-16"
   },
   {
@@ -4030,7 +3916,7 @@
    "headline": "PACT Walk in Interview in Dubai – 22 Dec 2026",
    "source_url": "https://lnkd.in/d65s6kcY",
    "listed_at": "https://uaefresher.com/walk-in-interview/pact-employment-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4049,7 +3935,7 @@
    "headline": "Berkeley Walk in Interview in Dubai – 19–22 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/berkeley-services/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4068,7 +3954,7 @@
    "headline": "ORO24 Walk in Interview in Dubai – 22 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/oro24-developments/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4087,7 +3973,7 @@
    "headline": "ORO24 Walk in Interview in Dubai – 22 Dec 2026",
    "source_url": "https://lnkd.in/d-xtH9CJ",
    "listed_at": "https://uaefresher.com/walk-in-interview/oro24-facilities/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4106,7 +3992,7 @@
    "headline": "Al Ghurair FS Walk in Interview in Dubai – 22 Dec 2026",
    "source_url": "https://maps.app.goo.gl/YJdsjAssUfzT6WEv8",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-ghurair-facilities-solutions/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4125,7 +4011,7 @@
    "headline": "Kelvin Catering Walk in Interview in Abu Dhabi – 22 Dec 2026",
    "source_url": "https://maps.app.goo.gl/jwRiWQG2RnAtJgFF8",
    "listed_at": "https://uaefresher.com/walk-in-interview/kelvin-catering/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4144,7 +4030,7 @@
    "headline": "SNH Packing Walk in Interview in Dubai – 8–22 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/snhpacking-wearehiring-deliverydriver-share-7536415931531489282-hnJr/",
    "listed_at": "https://uaefresher.com/walk-in-interview/snh-packing/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -4163,7 +4049,7 @@
    "headline": "Al Najma Al Fareeda Walk in Interview in Dubai – 23 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/werehiring-dubaijobs-walkininterview-share-7539560473529040896-umdm/",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-najma-al-fareeda/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4182,7 +4068,7 @@
    "headline": "Thumbay Group Walk in Interview in Ajman – 23 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/walkininterview-wearehiring-housekeeperjobs-share-7539978611559145472-dsV6/",
    "listed_at": "https://uaefresher.com/walk-in-interview/thumbay-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4201,7 +4087,7 @@
    "headline": "Al Fajer FM Walk in Interview in Dubai – 7–24 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/wearehiring-malecleaners-cleanerjobs-share-7533439813702533120-Zv43/",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-fajer-facilities/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -4220,7 +4106,7 @@
    "headline": "Al Ahrar Group Walk in Interview in Ajman – 17–25 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/majeed-bannur-17a6a8105_we-are-hiring-urgently-required-share-7538697324521426945-TSrl/",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-ahrar-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   },
   {
@@ -4239,7 +4125,7 @@
    "headline": "Green Land Walk in Interview in Sharjah – 19–26 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/green-land-hypermarket/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4258,7 +4144,7 @@
    "headline": "Bright Plus Walk in Interview in Dubai – 21–26 Dec 2026",
    "source_url": "https://www.linkedin.com/posts/dubaijobs-uaejobs-walkininterview-ugcPost-7538518772543012864-eWZf/",
    "listed_at": "https://uaefresher.com/walk-in-interview/bright-plus-fitout/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-15"
   },
   {
@@ -4277,7 +4163,7 @@
    "headline": "Altrad Walk in Interview in UAE – 25–27 Dec 2026",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/altrad-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4296,7 +4182,7 @@
    "headline": "SOLV Walk in Interview in Abu Dhabi – 5–27 Dec 2026",
    "source_url": "https://maps.app.goo.gl/sMJmfvJ1mSa9KBwdA",
    "listed_at": "https://uaefresher.com/walk-in-interview/solv-group/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-01"
   },
   {
@@ -4315,7 +4201,7 @@
    "headline": "Al Masaood Walk in Interview in UAE – 29 Nov – 27 Dec 2026",
    "source_url": "https://maps.app.goo.gl/Zv2dcBzVfRYPPAFVA",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-masaood/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-11-27"
   },
   {
@@ -4334,7 +4220,7 @@
    "headline": "CUBE Walk in Interview in Dubai – 2–4 Jan 2027",
    "source_url": "https://whatsapp.com/channel/0029VbDozQiJpe8oYaXV8L3r",
    "listed_at": "https://uaefresher.com/walk-in-interview/cube-wooden/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-19"
   },
   {
@@ -4353,7 +4239,7 @@
    "headline": "Aldar Education Walk in Interview in Dubai – 15 Jan 2027",
    "source_url": "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=n6gbEIyVYEKl4dEBGaDrHtgi7n73YydJvSKyyq3RHI5UQ0RNWEo5VFhCTDJNRVZTQ0I4WjdWME9ZTy4u&amp;origin=QRCode",
    "listed_at": "https://uaefresher.com/walk-in-interview/aldar-education/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-10"
   },
   {
@@ -4372,7 +4258,7 @@
    "headline": "Al Riyadh School Walk in Interview Abu Dhabi – 29 Jan 2027",
    "source_url": "https://form.jotform.com/263421950226453",
    "listed_at": "https://uaefresher.com/walk-in-interview/al-riyadh-charter-school/",
-   "seen_at": "2026-12-20",
+   "seen_at": "2026-12-21",
    "source_lastmod": "2026-12-17"
   }
  ]
