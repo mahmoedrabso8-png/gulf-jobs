@@ -52,7 +52,11 @@ FEED_DEADLINE_S = 300        # the open feeds (remotive, jobicy, himalayas, ...)
 # same two hours, and it spends that hour on a pool where 147 of 3,089 boards have ever produced a Gulf
 # job. The pool is a hygiene problem, not a capacity one. Prune, then widen the Workable pool if a
 # measured run shows widening actually raises throughput.
-WORKABLE_WORKERS = int(os.environ.get('WORKABLE_WORKERS') or 12)  # Workable-only pool width; env override is for the measured experiment
+# 21 Dec, measured on the pruned list with the same seed: 16 workers read 1,895 of 2,627 and lost 735 at the
+# 3,600s deadline; 28 workers read all 2,627 and finished at 3,117s with nothing dropped. Throughput rose
+# 60% for a 75% wider pool, so it scales close to proportion, and 28 is the default from here. The env
+# override stays for the next experiment.
+WORKABLE_WORKERS = int(os.environ.get('WORKABLE_WORKERS') or 28)  # Workable-only pool width
 DESC_MAX = 6000
 UA = 'FursaJobsIndex/1.0 (+https://jobs.maelumatii.com)'
 session_local = threading.local()
