@@ -7,6 +7,20 @@ on:
   schedule:
     - cron: '41 1 * * *'
   workflow_dispatch:
+    inputs:
+      # Only for the 21 Dec throughput experiment: 16 and 28 workers on the same pruned list, to find
+      # out whether the Workable pool's throughput scales with width or is being paced by the API.
+      # The scheduled run never sets this, so its width stays at the WORKABLE_WORKERS default.
+      workers:
+        description: 'Workable worker count (experiment only)'
+        required: false
+        default: ''
+      # Same seed in both experiment runs so they read the same boards in the same order and the only
+      # variable is the pool width.
+      seed:
+        description: 'Shuffle seed (experiment only)'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: write
@@ -30,6 +44,9 @@ jobs:
           python-version: '3.12'
       - run: pip install requests pycountry geonamescache
       - name: Build world index
+        env:
+          WORKABLE_WORKERS: ${{ github.event.inputs.workers }}
+          WORLD_SEED: ${{ github.event.inputs.seed }}
         run: python world/build.py world-out 2>&1 | tee world-build.log
       - name: Check output
         run: |

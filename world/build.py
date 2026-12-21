@@ -45,6 +45,14 @@ MAX_AGE_DAYS = 75
 BOARD_DEADLINE_S = 90        # one board may hold a worker this long, then it is skipped and logged
 COLLECT_DEADLINE_S = 3600    # whole collection phase; a healthy phase is ~57 min, so 60 min collects it all and still kills a hang
 FEED_DEADLINE_S = 300        # the open feeds (remotive, jobicy, himalayas, ...) get their own budget
+
+# Written down so it is not proposed again: raising COLLECT_DEADLINE_S to 7200 to read the whole
+# Workable pool in one run was considered on 21 Dec 2026 and REJECTED. It buys the pool at the price of
+# a two-hour hold on gulf-jobs-main-writes, which starves refresh-jobs and the jobs digest for those
+# same two hours, and it spends that hour on a pool where 147 of 3,089 boards have ever produced a Gulf
+# job. The pool is a hygiene problem, not a capacity one. Prune, then widen the Workable pool if a
+# measured run shows widening actually raises throughput.
+WORKABLE_WORKERS = int(os.environ.get('WORKABLE_WORKERS') or 12)  # Workable-only pool width; env override is for the measured experiment
 DESC_MAX = 6000
 UA = 'FursaJobsIndex/1.0 (+https://jobs.maelumatii.com)'
 session_local = threading.local()
@@ -479,6 +487,19 @@ def boards_list():
                 rows.setdefault((s['type'], s['org']), s.get('name') or '')
     except Exception:
         pass
+    # The three-consecutive-zero-reads prune (rule Main approved 19 Dec, applied 21 Dec). The list is a
+    # file so it is reversible: deleting a slug from data/board-prune.json puts that board back on the
+    # next run. The yield ledger counts a zero streak only for boards a run actually read, so a board
+    # dropped at the deadline can never be pruned here - it has to be read three times first.
+    try:
+        prune = json.load(open(os.path.join(ROOT, 'data', 'board-prune.json'), encoding='utf-8'))
+        gone = set(prune.get('workable') or [])
+        kept = {k: v for k, v in rows.items() if not (k[0] == 'workable' and k[1] in gone)}
+        if len(kept) != len(rows):
+            print(f'PRUNE workable dropped={len(rows) - len(kept)} listed={len(gone)}', flush=True)
+        rows = kept
+    except FileNotFoundError:
+        pass
     return rows
 
 
@@ -547,7 +568,7 @@ def main():
     # Workable boards are submitted first and the pool is wide enough to clear the list in one run,
     # which is what the three-read prune rule needs.
     ex = cf.ThreadPoolExecutor(40)
-    wex = cf.ThreadPoolExecutor(12)
+    wex = cf.ThreadPoolExecutor(WORKABLE_WORKERS)
     futs = {wex.submit(run, *t): t for t in slow}
     futs.update({ex.submit(run, *t): t for t in fast})
     feeds = {ex.submit(f): k for k, f in FEEDS.items()}
