@@ -569,6 +569,9 @@ def main():
     # which is what the three-read prune rule needs.
     ex = cf.ThreadPoolExecutor(40)
     wex = cf.ThreadPoolExecutor(WORKABLE_WORKERS)
+    # Printed, not assumed: the width is an env override on the 21 Dec experiment, and a run whose log
+    # does not say its own width cannot be compared with another one.
+    print(f'PHASE workable-pool workers={WORKABLE_WORKERS} collect_deadline={COLLECT_DEADLINE_S}s', flush=True)
     futs = {wex.submit(run, *t): t for t in slow}
     futs.update({ex.submit(run, *t): t for t in fast})
     feeds = {ex.submit(f): k for k, f in FEEDS.items()}
