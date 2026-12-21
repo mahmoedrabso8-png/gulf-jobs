@@ -1,13 +1,13 @@
 {
   "date": "2026-12-21",
-  "generated_at": "2026-12-21T06:16:06.621Z",
+  "generated_at": "2026-12-21T06:21:33.122Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 70,
+  "total_new": 73,
   "counts_by_country": {
     "عن بعد": 3,
-    "الإمارات": 23,
-    "السعودية": 36,
+    "الإمارات": 25,
+    "السعودية": 37,
     "قطر": 7,
     "البحرين": 1
   },
@@ -48,20 +48,20 @@
     },
     {
       "fresh": true,
-      "title": "AML Team Lead",
+      "title": "Project Manager (Saudi National)",
       "title_ar": "",
-      "title_en": "AML Team Lead",
-      "link": "https://jobs.maelumatii.com/jobs/wk-moyasar-financial-company-1-7cffdbb8ba.html",
+      "title_en": "Project Manager (Saudi National)",
+      "link": "https://jobs.maelumatii.com/jobs/wk-hanmiglobal-saudi-693cb1faa9.html",
       "country_slug": "saudi",
-      "company": "Moyasar Financial Company",
+      "company": "HanmiGlobal Saudi",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
       "city": "Riyadh, Saudi Arabia",
       "lang": "en",
-      "posted": "2026-12-20",
-      "url": "https://jobs.maelumatii.com/jobs/wk-moyasar-financial-company-1-7cffdbb8ba.html",
-      "original_url": "https://apply.workable.com/j/7CFFDBB8BA"
+      "posted": "2026-12-21",
+      "url": "https://jobs.maelumatii.com/jobs/wk-hanmiglobal-saudi-693cb1faa9.html",
+      "original_url": "https://apply.workable.com/j/693CB1FAA9"
     },
     {
       "fresh": true,
@@ -131,20 +131,20 @@
     },
     {
       "fresh": true,
-      "title": "Application Support Specialist - Systematics (ALS)",
+      "title": "AML Team Lead",
       "title_ar": "",
-      "title_en": "Application Support Specialist - Systematics (ALS)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-tawantech-8ea409c265.html",
+      "title_en": "AML Team Lead",
+      "link": "https://jobs.maelumatii.com/jobs/wk-moyasar-financial-company-1-7cffdbb8ba.html",
       "country_slug": "saudi",
-      "company": "TAWANTECH",
+      "company": "Moyasar Financial Company",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
       "city": "Riyadh, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-20",
-      "url": "https://jobs.maelumatii.com/jobs/wk-tawantech-8ea409c265.html",
-      "original_url": "https://apply.workable.com/j/8EA409C265"
+      "url": "https://jobs.maelumatii.com/jobs/wk-moyasar-financial-company-1-7cffdbb8ba.html",
+      "original_url": "https://apply.workable.com/j/7CFFDBB8BA"
     },
     {
       "fresh": true,
@@ -197,20 +197,20 @@
     },
     {
       "fresh": true,
-      "title": "BI Developer - Incorta",
+      "title": "Application Support Specialist - Systematics (ALS)",
       "title_ar": "",
-      "title_en": "BI Developer - Incorta",
-      "link": "https://jobs.maelumatii.com/jobs/wk-alwatania-information-systems-7a7b85cf85.html",
+      "title_en": "Application Support Specialist - Systematics (ALS)",
+      "link": "https://jobs.maelumatii.com/jobs/wk-tawantech-8ea409c265.html",
       "country_slug": "saudi",
-      "company": "Al-Watania Information Systems",
+      "company": "TAWANTECH",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
       "city": "Riyadh, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-20",
-      "url": "https://jobs.maelumatii.com/jobs/wk-alwatania-information-systems-7a7b85cf85.html",
-      "original_url": "https://apply.workable.com/j/7A7B85CF85"
+      "url": "https://jobs.maelumatii.com/jobs/wk-tawantech-8ea409c265.html",
+      "original_url": "https://apply.workable.com/j/8EA409C265"
     }
   ]
 }
