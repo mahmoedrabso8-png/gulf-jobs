@@ -1,13 +1,13 @@
 {
   "date": "2026-12-21",
-  "generated_at": "2026-12-21T08:44:27.365Z",
+  "generated_at": "2026-12-21T08:56:08.816Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 98,
+  "total_new": 104,
   "counts_by_country": {
     "عن بعد": 3,
     "الإمارات": 45,
-    "السعودية": 41,
+    "السعودية": 47,
     "قطر": 8,
     "البحرين": 1
   },
@@ -48,20 +48,20 @@
     },
     {
       "fresh": true,
-      "title": "Butler (Arabic, German, Italian, Chinese Speakers) - Raffles The Red Sea",
+      "title": "Business Manager - Oil, Gas & Chemicals (OGC) - KSA & Bahrain",
       "title_ar": "",
-      "title_en": "Butler (Arabic, German, Italian, Chinese Speakers) - Raffles The Red Sea",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168167149.html",
+      "title_en": "Business Manager - Oil, Gas & Chemicals (OGC) - KSA & Bahrain",
+      "link": "https://jobs.maelumatii.com/jobs/sr-sgs-744000168180181.html",
       "country_slug": "saudi",
-      "company": "AccorHotel",
+      "company": "SGS",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Umluj, Saudi Arabia",
+      "city": "Saudi Arabia, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168167149.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168167149"
+      "url": "https://jobs.maelumatii.com/jobs/sr-sgs-744000168180181.html",
+      "original_url": "https://jobs.smartrecruiters.com/SGS/744000168180181"
     },
     {
       "fresh": true,
@@ -131,20 +131,20 @@
     },
     {
       "fresh": true,
-      "title": "Data Analyst",
+      "title": "Butler (Arabic, German, Italian, Chinese Speakers) - Raffles The Red Sea",
       "title_ar": "",
-      "title_en": "Data Analyst",
-      "link": "https://jobs.maelumatii.com/jobs/sr-egisgroup-744000168177749.html",
+      "title_en": "Butler (Arabic, German, Italian, Chinese Speakers) - Raffles The Red Sea",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168167149.html",
       "country_slug": "saudi",
-      "company": "EgisGroup",
+      "company": "AccorHotel",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
+      "city": "Umluj, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/sr-egisgroup-744000168177749.html",
-      "original_url": "https://jobs.smartrecruiters.com/EgisGroup/744000168177749"
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168167149.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168167149"
     },
     {
       "fresh": true,
@@ -197,20 +197,20 @@
     },
     {
       "fresh": true,
-      "title": "Electrical Safety & Compliance Engineer - High Voltage / Substations",
+      "title": "Data Analyst",
       "title_ar": "",
-      "title_en": "Electrical Safety & Compliance Engineer - High Voltage / Substations",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-03277c09b2.html",
+      "title_en": "Data Analyst",
+      "link": "https://jobs.maelumatii.com/jobs/sr-egisgroup-744000168177749.html",
       "country_slug": "saudi",
-      "company": "Eram Talent",
+      "company": "EgisGroup",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Dammam, Saudi Arabia",
+      "city": "Riyadh, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-03277c09b2.html",
-      "original_url": "https://apply.workable.com/j/03277C09B2"
+      "url": "https://jobs.maelumatii.com/jobs/sr-egisgroup-744000168177749.html",
+      "original_url": "https://jobs.smartrecruiters.com/EgisGroup/744000168177749"
     }
   ]
 }
