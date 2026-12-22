@@ -2318,5 +2318,754 @@
     "type": "zoho",
     "org": "stellastays",
     "name": "Stella Stays"
+  },
+  {
+    "type": "greenhouse",
+    "org": "esri",
+    "name": "Esri",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "quberesearchandtechnologies",
+    "name": "Qube Research & Technologies",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "axon",
+    "name": "Axon",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "icapitalnetwork",
+    "name": "iCapital",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "celonis",
+    "name": "Celonis",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "summittherapeutics",
+    "name": "Summit Therapeutics",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "sonymusicentertainment",
+    "name": "Sony Music",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "crunchyroll",
+    "name": "Crunchyroll",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "addepar1",
+    "name": "Addepar",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "planetlabs",
+    "name": "Planet",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "guidepoint",
+    "name": "Guidepoint",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "netskope",
+    "name": "Netskope",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "realchemistry",
+    "name": "Real Chemistry",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "intersystems",
+    "name": "InterSystems",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "justmarkets",
+    "name": "JustMarkets",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "onestream",
+    "name": "OneStream",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "secretariatadvisorsllc",
+    "name": "Secretariat",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "harnessinc",
+    "name": "Harness",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "sothebys",
+    "name": "Sotheby's",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "shinvestmentsllc",
+    "name": "Seneca Holdings",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "echodynecorp",
+    "name": "Echodyne Corp",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "geotab",
+    "name": "Geotab",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "soldejaneiro",
+    "name": "Sol de Janeiro",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "openfx",
+    "name": "OpenFX",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "rtbhouse",
+    "name": "RTB House",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "vtex",
+    "name": "VTEX",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "gallup",
+    "name": "Gallup",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "aift",
+    "name": "AIFT",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "nozominetworks",
+    "name": "Nozomi Networks",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "armada",
+    "name": "Armada",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "sayari",
+    "name": "Sayari",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "extrahopnetworks",
+    "name": "ExtraHop",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "straitsx",
+    "name": "StraitsX",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "torq",
+    "name": "Torq",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "prosek",
+    "name": "Prosek Partners",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "webbing",
+    "name": "Webbing",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "pmkconsult",
+    "name": "PMK International Consult LLC",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "catapultsports",
+    "name": "Catapult Sports",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "couchbaseinc",
+    "name": "Couchbase",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "fgsglobal",
+    "name": "FGS Global",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "horizontradingsolutions",
+    "name": "Horizon Trading Solutions",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "xntltd",
+    "name": "EXANTE",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "rondoenergy",
+    "name": "Rondo Energy",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "worldfish",
+    "name": "WorldFish",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "pharomanagement",
+    "name": "Pharo Management",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "brainrocketltd",
+    "name": "BrainRocket",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "alemnafora",
+    "name": "Naphora Games Group",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "snowflake",
+    "name": "Snowflake",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "trading212",
+    "name": "Trading 212",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "illumio",
+    "name": "Illumio",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "instructure",
+    "name": "Instructure",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "chainalysis-careers",
+    "name": "Chainalysis",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "sardine",
+    "name": "Sardine",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "ema",
+    "name": "Ema",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "vClusterLabs",
+    "name": "vCluster Labs",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "atlys",
+    "name": "Atlys",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "Redis",
+    "name": "Redis",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "PaveBank",
+    "name": "Pave Bank",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "sitecore",
+    "name": "Sitecore",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "hebbia-ai",
+    "name": "Hebbia",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "options-it",
+    "name": "Options Technology",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "universalagi",
+    "name": "UniversalAGI",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "lumaai",
+    "name": "Luma AI",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "sparta-commodities",
+    "name": "Sparta Commodities",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "nebuly",
+    "name": "Nebuly",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "hyde",
+    "name": "Hyde",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "Cambly",
+    "name": "Cambly",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "verto",
+    "name": "Verto",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "115ventures",
+    "name": "115 Ventures",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "audiomob",
+    "name": "Audiomob",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "xebiamea",
+    "name": "Xebia",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "parent",
+    "name": "Parent ApS",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Socotec",
+    "name": "SOCOTEC",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Konecranes",
+    "name": "Konecranes",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AFRY",
+    "name": "AFRY",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AristaNetworks",
+    "name": "Arista Networks",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Avaloq1",
+    "name": "Avaloq",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "NielsenIQ",
+    "name": "NielsenIQ",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "NEXTON",
+    "name": "NEXTON",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "somfygroup",
+    "name": "SOMFY Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "StandardBankGroup",
+    "name": "Standard Bank Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AudemarsPiguet",
+    "name": "Audemars Piguet",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "DeltaElectronics",
+    "name": "Delta Electronics",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "BSInternational",
+    "name": "B&S International",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Nexthink",
+    "name": "Nexthink",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "MountfitchetGroup",
+    "name": "Mountfitchet Group",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "wildbrain",
+    "name": "WildBrain",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Exinity",
+    "name": "Exinity",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "MicroStrategy1",
+    "name": "MicroStrategy",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "TurnitinLLC",
+    "name": "Turnitin",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Veremark",
+    "name": "Veremark",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "penumbrainc",
+    "name": "Penumbra",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "farfetch",
+    "name": "Farfetch",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "animocabrands",
+    "name": "Animoca Brands",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "crealogix",
+    "name": "CREALOGIX",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "IHSTowers",
+    "name": "IHS Towers",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "ITSecurityCT1",
+    "name": "IT-Security C&T",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "infomineo",
+    "name": "Infomineo",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "nobox-hr-outsourcing-solutions",
+    "name": "Nobox Aviation Recruitment",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "brixio",
+    "name": "Brixio",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "pepperstone",
+    "name": "Pepperstone",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "nawy-real-estate",
+    "name": "Nawy Real Estate",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "aurora-3",
+    "name": "AURORA",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "advantagemedicalstaffing",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "cartrackasiacareerpage",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "davidkennedyrecruitment",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "millenniumhotelsandresorts",
+    "name": "Millennium Hotels and Resorts",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "sacyr",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "gmg",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "itpmediagroup",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "issinternational",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "mooveafrica",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "teamlewis",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "hka",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "tribebuilders",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "crimsonacademy",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "toppansecurity",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "skyboundwealthmanagement",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "73strings",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "fgeinternationalbvfiveguysnetherla",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "statsperform",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "sanabilstudio-1742970956",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "rize-1730897254",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "fourprinciples",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "equiomgroup",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "praktika",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "reloadlogistics",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "emperor",
+    "auto": true
+  },
+  {
+    "type": "teamtailor",
+    "org": "cocacolaarena",
+    "auto": true
   }
 ]
