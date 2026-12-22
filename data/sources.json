@@ -3067,5 +3067,359 @@
     "type": "teamtailor",
     "org": "cocacolaarena",
     "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "meddy1",
+    "name": "HeliumDoc",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "genplusgroup",
+    "name": "GEN PLUS Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "teltonika",
+    "name": "Teltonika",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "ebanx",
+    "name": "EBANX",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "cobblestoneenergy1",
+    "name": "Cobblestone Energy.",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "infinitefield",
+    "name": "infinitefield",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "SQUIRCLEITCONSULTINGSERVICESPVTLTD",
+    "name": "SQUIRCLE IT CONSULTING SERVICES PVT. LTD",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "RhaegalSandbox",
+    "name": "Rhaegal - Arago Sandbox",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "InternationalSOSGovernmentMedicalServices",
+    "name": "International SOS Government Medical Services",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Jisr",
+    "name": "Jisr",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "wahed.com",
+    "name": "Wahed.Com",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "seosherpa",
+    "name": "SEO Sherpa",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "norbloc-se",
+    "name": "norbloc AB",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "tamatem",
+    "name": "Tamatem",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "caxton",
+    "name": "Caxton Associates",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "webook",
+    "name": "webook.com",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "pxgeo",
+    "name": "PxGeo",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "cxmdirect",
+    "name": "CXM Direct LLC",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "interweave",
+    "name": "Interweave",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "referralsuseonly",
+    "name": "Referral Board",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "impact",
+    "name": "impact.com",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "aspenviewtech",
+    "name": "Aspenview Technology Partners",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "dunnhumby",
+    "name": "dunnhumby",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "ultimagenomics",
+    "name": "Ultima Genomics",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "praetorianaeronautics",
+    "name": "Praetorian Aeronautics",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "cerebras",
+    "name": "cerebras",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "trm-labs",
+    "name": "trm-labs",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "everai",
+    "name": "everai",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "polene-paris",
+    "name": "polene-paris",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "toogeza",
+    "name": "toogeza",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "netgear",
+    "name": "netgear",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "TaptapSend",
+    "name": "TaptapSend",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "Nash",
+    "name": "Nash",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "plotlineso",
+    "name": "plotlineso",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "odewithanthropic",
+    "name": "odewithanthropic",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "epackpro",
+    "name": "epackpro",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "thrill-labs",
+    "name": "thrill-labs",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "asula",
+    "name": "asula",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "consultdss",
+    "name": "dss+",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "allshoretalent",
+    "name": "Allshore Talent",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "synapseanalytics",
+    "name": "Synapse Analytics",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "smartercorp",
+    "name": "Smarter Corp",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "legalfly",
+    "name": "LEGALFLY",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "HelloKindred",
+    "name": "HelloKindred",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "REPAGROUP",
+    "name": "REPA GROUP",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Smartkarma",
+    "name": "Smartkarma",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "TALENT2AFRICA",
+    "name": "TALENT2AFRICA",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "InfiniteQuant",
+    "name": "InfiniteQuant",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "AdgecoGroup",
+    "name": "Adgeco Group",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "xsolla",
+    "name": "Xsolla",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "lyrahealth",
+    "name": "Lyrahealth",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "sonarsource",
+    "name": "Sonarsource",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "getwingapp",
+    "name": "Getwingapp",
+    "auto": true
+  },
+  {
+    "type": "lever",
+    "org": "binance",
+    "name": "Binance",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "talentgratorjobs",
+    "name": "Talentgrator",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "c-serv",
+    "name": "C-Serv",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "focus-interpreting",
+    "name": "Focus Interpreting",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "genetec-inc",
+    "name": "Genetec",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "d-ploy",
+    "name": "D-ploy",
+    "auto": true
   }
 ]
