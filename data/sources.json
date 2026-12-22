@@ -63,12 +63,6 @@
   },
   {
     "type": "workable",
-    "org": "almajed-4-oud",
-    "name": "Almajed 4 Oud",
-    "arabicOnly": true
-  },
-  {
-    "type": "workable",
     "org": "rgheeb",
     "name": "Rgheeb",
     "arabicOnly": true
@@ -210,11 +204,6 @@
     "name": "Ahsproperties"
   },
   {
-    "type": "workable",
-    "org": "robusta",
-    "name": "Robusta"
-  },
-  {
     "type": "ashby",
     "org": "analog",
     "name": "Analog"
@@ -350,11 +339,6 @@
     "name": "Zeeco"
   },
   {
-    "type": "ashby",
-    "org": "mexdigital",
-    "name": "Mexdigital"
-  },
-  {
     "type": "smartrecruiters",
     "org": "AccorHotel",
     "name": "AccorHotel"
@@ -368,11 +352,6 @@
     "type": "workable",
     "org": "careers-imdad",
     "name": "Careers Imdad"
-  },
-  {
-    "type": "ashby",
-    "org": "lndmrk",
-    "name": "Lndmrk"
   },
   {
     "type": "ashby",
@@ -2206,5 +2185,138 @@
     "org": "Wonderful",
     "name": "Wonderful",
     "auto": true
+  },
+  {
+    "type": "oracle",
+    "org": "emiratesnbd",
+    "host": "fa-evlo-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "Emirates NBD"
+  },
+  {
+    "type": "oracle",
+    "org": "fab",
+    "host": "ehjd.fa.em2.oraclecloud.com",
+    "site": "fabCareers",
+    "name": "First Abu Dhabi Bank (FAB)"
+  },
+  {
+    "type": "oracle",
+    "org": "adports",
+    "host": "fa-ewzx-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "AD Ports Group"
+  },
+  {
+    "type": "oracle",
+    "org": "dpworld",
+    "host": "ehpv.fa.em2.oraclecloud.com",
+    "site": "CX_1",
+    "name": "DP World"
+  },
+  {
+    "type": "oracle",
+    "org": "dubaiairports",
+    "host": "hcrg.fa.em2.oraclecloud.com",
+    "site": "CX_1",
+    "name": "Dubai Airports"
+  },
+  {
+    "type": "oracle",
+    "org": "nmc",
+    "host": "eiby.fa.em2.oraclecloud.com",
+    "site": "CX_1",
+    "name": "NMC Healthcare"
+  },
+  {
+    "type": "oracle",
+    "org": "seha",
+    "host": "fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "SEHA"
+  },
+  {
+    "type": "oracle",
+    "org": "ssmc",
+    "host": "fa-eutv-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1001",
+    "name": "Sheikh Shakhbout Medical City (SSMC)"
+  },
+  {
+    "type": "oracle",
+    "org": "napco",
+    "host": "iaeegs.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "Napco"
+  },
+  {
+    "type": "oracle",
+    "org": "malomatia",
+    "host": "fa-eyhb-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "Malomatia"
+  },
+  {
+    "type": "oracle",
+    "org": "maaden",
+    "host": "fa-epod-saasfaprod1.fa.ocs.oraclecloud.com",
+    "site": "CX",
+    "name": "Ma'aden"
+  },
+  {
+    "type": "oracle",
+    "org": "bapco",
+    "host": "iadygs.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "Bapco Energies"
+  },
+  {
+    "type": "oracle",
+    "org": "albabtain",
+    "host": "ejwt.fa.em2.oraclecloud.com",
+    "site": "CX",
+    "name": "Al Babtain"
+  },
+  {
+    "type": "oracle",
+    "org": "asmo",
+    "host": "iaagkf.fa.ocs.oraclecloud.com",
+    "site": "CX_1",
+    "name": "ASMO"
+  },
+  {
+    "type": "teamtailor",
+    "org": "chalhoubgroup",
+    "name": "Chalhoub Group"
+  },
+  {
+    "type": "teamtailor",
+    "org": "naffco",
+    "name": "NAFFCO"
+  },
+  {
+    "type": "teamtailor",
+    "org": "qureosinc",
+    "name": "Qureos"
+  },
+  {
+    "type": "teamtailor",
+    "org": "supersub",
+    "name": "Supersub"
+  },
+  {
+    "type": "teamtailor",
+    "org": "doctify",
+    "name": "Doctify"
+  },
+  {
+    "type": "zoho",
+    "org": "galfar",
+    "name": "Galfar Engineering & Contracting"
+  },
+  {
+    "type": "zoho",
+    "org": "stellastays",
+    "name": "Stella Stays"
   }
 ]
