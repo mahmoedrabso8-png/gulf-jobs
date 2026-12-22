@@ -1,0 +1,32 @@
+// One-off (probe branch only): find which candidate boards really give Gulf jobs, and their real names.
+import fs from 'node:fs';
+import { extraAdapters } from '../adapters-extra.mjs';
+const S = JSON.parse(fs.readFileSync('data/sources.json', 'utf8'));
+const Y = JSON.parse(fs.readFileSync('data/board-yield.json', 'utf8')).boards;
+const have = new Set(S.map((s) => `${s.type}/${s.org}`.toLowerCase()));
+const UA = { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' };
+const get = async (u, json = true) => { const c = new AbortController(); const t = setTimeout(() => c.abort(), 30000); try { const r = await fetch(u, { headers: /workable/.test(u) ? {} : UA, signal: c.signal }); if (!r.ok) throw new Error(String(r.status)); return json ? await r.json() : await r.text(); } finally { clearTimeout(t); } };
+const pool = async (list, n, f) => { let i = 0; const out = []; await Promise.all(Array.from({ length: n }, async () => { while (i < list.length) { const x = list[i++]; try { out.push(await f(x)); } catch (e) { out.push({ x, err: String(e.message || e).slice(0, 60) }); } } })); return out; };
+const csv = fs.readFileSync('world/boards.csv', 'utf8').split('\n').slice(1).map((l) => l.split(',')).filter((x) => x.length > 3);
+const csvName = new Map(csv.map((x) => [`${x[0]}/${x[1]}`.toLowerCase(), x[2]]));
+const cand = Object.entries(Y).filter(([k, v]) => v.g > 0 && v.z === 0 && !have.has(k.toLowerCase()) && !/sandbox|referral|resumedrop|\bct1\b/i.test(k)).map(([k]) => { const i = k.indexOf('/'); return { type: k.slice(0, i), org: k.slice(i + 1) }; });
+const named = await pool(cand, 6, async (c) => {
+  let name = '';
+  if (c.type === 'greenhouse') name = (await get(`https://boards-api.greenhouse.io/v1/boards/${c.org}`)).name;
+  else if (c.type === 'workable') name = (await get(`https://apply.workable.com/api/v1/widget/accounts/${c.org}`)).name;
+  else if (c.type === 'smartrecruiters') name = (await get(`https://api.smartrecruiters.com/v1/companies/${c.org}/postings?limit=1`)).content?.[0]?.company?.name;
+  else if (c.type === 'recruitee') name = (await get(`https://${c.org}.recruitee.com/api/offers/`)).offers?.[0]?.company_name;
+  return { ...c, name: String(name || csvName.get(`${c.type}/${c.org}`.toLowerCase()) || c.org).trim(), auto: true };
+});
+const strip = (h) => String(h).replace(/<[^>]+>/g, ' ').split('\n');
+const A = extraAdapters({ toParagraphs: strip, unescapeHtml: (s) => String(s || '').replace(/&amp;/g, '&'), normType: () => '', cachedText: () => null, tooOld: (d) => !!d && Date.now() - Date.parse(d) > 90 * 864e5 });
+const RX = /\b(united arab emirates|uae|saudi arabia|kuwait|qatar|bahrain|oman|dubai|abu dhabi|riyadh|jeddah|doha)\b/i;
+const tts = csv.filter((x) => x[0] === 'teamtailor').map((x) => x[1]).filter((o) => !/demo/i.test(o) && !have.has('teamtailor/' + o));
+const tt = (await pool(tts, 12, async (org) => { const { rows } = await A.teamtailor({ org }); const g = rows.filter((r) => RX.test(r.location) && r.posted && Date.now() - Date.parse(r.posted) < 90 * 864e5); return { org, n: rows.length, g: g.length, name: g[0]?.company, ex: g.slice(0, 2).map((r) => r.title + ' | ' + r.location) }; }));
+const WD = 'ccf.wd1/ClevelandClinicCareers mastercard.wd1/CorporateCareers kbr.wd5/KBR_Careers bakerhughes.wd5/BakerHughes parsons.wd5/Search pfizer.wd1/PfizerCareers astrazeneca.wd3/Careers sanofi.wd3/SanofiCareers novartis.wd3/Novartis_Careers philips.wd3/jobs-and-careers gehc.wd5/GEHC_ExternalSite jll.wd1/jllcareers citi.wd5/2 salesforce.wd12/External_Career_Site nvidia.wd5/NVIDIAExternalCareerSite dell.wd1/External hpe.wd5/Jobsathpe hp.wd5/ExternalCareerSite autodesk.wd1/Ext workday.wd5/Workday otis.wd5/REC_Ext_Gateway carrier.wd5/jobs thales.wd3/Careers airbus.wd3/Airbus chevron.wd5/jobs shell.wd3/shellcareers stryker.wd1/StrykerCareers medtronic.wd1/MedtronicCareers abbott.wd5/abbottcareers 3m.wd1/Search chanel.wd3/ChanelCareers cisco.wd5/Cisco_Careers fluor.wd5/Fluor_Careers'.split(' ').map((x) => { const [h, site] = x.split('/'); return { type: 'workday', org: h.split('.')[0], host: `${h}.myworkdayjobs.com`, site, name: h.split('.')[0] }; });
+const wd = await pool(WD, 5, async (s) => { const robots = await get(`https://${s.host}/robots.txt`, false).catch(() => ''); const blocked = robots.split('\n').some((l) => { const m = l.match(/^Disallow:\s*(\/\S*)/i); return m && (`/${s.site}/job/`.startsWith(m[1]) || m[1] === '/'); }); if (blocked) return { ...s, blocked }; const { rows, meta } = await A.workday(s); return { ...s, g: rows.length, meta, ex: rows.slice(0, 2).map((r) => r.title + ' | ' + r.location) }; });
+fs.writeFileSync('probe-out.json', JSON.stringify({ named, tt: tt.filter((x) => x.g), ttErr: tt.filter((x) => x.err).length, ttTotal: tt.length, wd }, null, 1));
+const good = named.filter((x) => x.type).map(({ err, x, ...s }) => s);
+const ttGood = tt.filter((x) => x.g).map((x) => ({ type: 'teamtailor', org: x.org, name: x.name || x.org, auto: true }));
+fs.writeFileSync('data/sources.json', JSON.stringify([...S, ...good, ...ttGood], null, 2) + '\n');
+console.log('candidates', good.length, 'teamtailor', ttGood.length);

@@ -24,6 +24,7 @@ const STAMP = join(ROOT, '.publish-source.json');
 const INPUTS = [
   'build.mjs',
   'job-quality.mjs',
+  'adapters-extra.mjs',
   'ingest.mjs',
   'digest.mjs',
   'sections.mjs',
