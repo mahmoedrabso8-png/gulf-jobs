@@ -28,9 +28,11 @@ jobs:
       # The fallback-slot stale check is gone with the fallback slots it guarded: it could only ever
       # match the '53 */3' cron, so leaving it here would be a step that can never run.
       - run: node ingest.mjs
-      - name: Arabic job titles (new titles only)
+      - name: Arabic titles and ad lines (new ones only)
         timeout-minutes: 10
-        run: node scripts/ar-titles.mjs || echo "ar-titles skipped"
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/ar-titles.mjs || echo "arabic translation skipped"
       # Walk-in listings: the dated events behind /walk-in. Fetched at most every 6 hours, not every
       # run, because it reads a few hundred pages from one source. A failure here must not stop the
       # jobs refresh: the page keeps the last good data/walk-ins.json and says nothing new.
