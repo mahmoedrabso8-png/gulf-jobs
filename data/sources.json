@@ -2200,5 +2200,11 @@
     "org": "atheer-act",
     "name": "Atheer ACT",
     "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "Wonderful",
+    "name": "Wonderful",
+    "auto": true
   }
 ]
