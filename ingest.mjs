@@ -222,7 +222,7 @@ async function getJson(url, timeoutMs = 25000, plainUA = false) {
   const t = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     const res = await fetch(url, { signal: ctrl.signal, headers: plainUA ? {} : { 'user-agent': 'GulfJobsAggregator/1.0 (+https://github.com/mahmoedrabso8-png/gulf-jobs)' } });
-    if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+    if (!res.ok) throw Object.assign(new Error(`${res.status} ${res.statusText}`), { retryAfter: Number(res.headers.get('retry-after')) || 0 });
     return await res.json();
   } finally {
     clearTimeout(t);
@@ -440,6 +440,8 @@ const adapters = {
       }
     } catch (e) {
       meta.httpErr++;
+      // Nothing could be read: say so, instead of returning an empty board that looks like "no jobs".
+      if (!byId.size) throw e;
     }
 
     meta.ranks = Object.fromEntries(rankMap);
@@ -651,6 +653,48 @@ const jobs = [];
 const ONLY = (process.env.ONLY_SOURCES || '').split(',').map((x) => x.trim()).filter(Boolean);
 const activeSources = ONLY.length ? sources.filter((s) => ONLY.includes(`${s.type}:${s.org}`)) : sources;
 
+// A source that cannot be read this time has not closed its jobs. On 22 Dec Workable answered 429 to 138 boards in
+// one run and 1,460 open jobs left the site. The jobs of such a source are carried over from the last build, for at
+// most CARRY_HOURS; a board that is gone (404/410) is not carried.
+const CARRY_HOURS = 48;
+const prevFailing = (() => {
+  try { return new Map((JSON.parse(fs.readFileSync(path.join(DATA, 'ingest-report.json'), 'utf8')).sources || []).filter((x) => x.failingSince).map((x) => [x.source, x.failingSince])); } catch { return new Map(); }
+})();
+const prevBySource = new Map();
+for (const j of PREV.values()) { if (!j.sourceUrl) continue; if (!prevBySource.has(j.sourceUrl)) prevBySource.set(j.sourceUrl, []); prevBySource.get(j.sourceUrl).push(j); }
+const roleKeyOf = (company, title, location) => [company, title, (location || '').split(',')[0]].map((x) => String(x || '').toLowerCase().replace(/\s+/g, ' ').trim()).join('|');
+function carryOver(src, line) {
+  line.failingSince = prevFailing.get(line.source) || report.runAt;
+  if (/^(404|410)\b/.test(line.error) || Date.parse(report.runAt) - Date.parse(line.failingSince) > CARRY_HOURS * 36e5) return;
+  for (const j of prevBySource.get(boardUrlOf(src)) || []) {
+    const key = String(j.applyUrl || '').split('?')[0];
+    if (!key || seen.has(key) || (j.posted && ageDays(j.posted) > MAX_AGE_DAYS)) continue;
+    seen.add(key);
+    jobs.push({ ...j, _role: roleKeyOf(j.company, j.title, j.city), _line: report.sources.length });
+    line.kept++;
+    line.carried = (line.carried || 0) + 1;
+    if (j.countryCode) report.byCountry[j.country] = (report.byCountry[j.country] || 0) + 1;
+  }
+}
+// When a host says "too many requests" we wait and ask once more; after three boards in a row still refused we stop
+// asking that host until the next run.
+const refusedInARow = {};
+async function readSource(adapter, src) {
+  if ((refusedInARow[src.type] || 0) >= 3) throw new Error(`429 not asked again this run (${src.type} is refusing)`);
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const res = await adapter(src);
+      refusedInARow[src.type] = 0;
+      return res;
+    } catch (e) {
+      const refused = /^429\b/.test(String(e.message || ''));
+      if (refused && attempt < 2) { await sleep(Math.min(Math.max((e.retryAfter || 0) * 1000, 20000), 60000)); continue; }
+      if (refused) refusedInARow[src.type] = (refusedInARow[src.type] || 0) + 1;
+      throw e;
+    }
+  }
+}
+
 for (const src of activeSources) {
   const tSrc = Date.now();
   if (src.type === 'workable') await new Promise((r) => setTimeout(r, 600));
@@ -658,7 +702,7 @@ for (const src of activeSources) {
   const line = { source: `${src.type}:${src.org}`, ok: false, fetched: 0, kept: 0, error: '' };
   if (!adapter) { line.error = 'unknown adapter'; report.sources.push(line); continue; }
   try {
-    const res = await adapter(src);
+    const res = await readSource(adapter, src);
     const raw = Array.isArray(res) ? res : (res && res.rows) || [];
     if (res && !Array.isArray(res) && res.meta) Object.assign(line, res.meta);
     line.fetched = raw.length;
@@ -758,6 +802,7 @@ for (const src of activeSources) {
     line.ok = true;
   } catch (e) {
     line.error = String(e.message || e);
+    carryOver(src, line);
   }
   report.sources.push(line);
   if (process.env.INGEST_VERBOSE) console.error(`[${report.sources.length}/${activeSources.length}] ${line.source} fetched=${line.fetched} kept=${line.kept} total=${line.totalFound ?? ''} details=${line.details ?? ''} ${((Date.now() - tSrc) / 1000).toFixed(1)}s`);
