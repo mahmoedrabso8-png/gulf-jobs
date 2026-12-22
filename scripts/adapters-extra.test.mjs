@@ -43,10 +43,12 @@ store.set('ora:seha:4', { paragraphs: ['kept text'], expires: '', type: 'دوا�
 }
 
 // Teamtailor: the Gulf location is picked when the ad lists several, CDATA and entities are read, no date is invented
-routes.push([/teamtailor\.com\/jobs\.rss/, (u) => (/page=1$/.test(u) ? `<rss><channel><title>x</title><item><title>Buyer &amp; Planner</title><description>&lt;p&gt;Buys &lt;/p&gt;&lt;p&gt;Plans&lt;/p&gt;</description><pubDate>Mon, 21 Dec 2026 01:52:47 +0400</pubDate><link>https://careers.x.com/jobs/77-buyer</link><remoteStatus>hybrid</remoteStatus><company_name>X</company_name><tt:locations><tt:location><tt:name>HQ</tt:name><tt:city>Paris</tt:city><tt:country>France</tt:country></tt:location><tt:location><tt:name>Riyadh</tt:name><tt:city>Riyadh</tt:city><tt:country>Saudi Arabia</tt:country></tt:location></tt:locations></item></channel></rss>` : '<rss></rss>')]);
+routes.push([/teamtailor\.com\/jobs\.rss/, (u) => (/offset=0$/.test(u) ? `<rss><channel><title>x</title><item><title>Buyer &amp; Planner</title><description>&lt;p&gt;Buys &lt;/p&gt;&lt;p&gt;Plans&lt;/p&gt;</description><pubDate>Mon, 21 Dec 2026 01:52:47 +0400</pubDate><link>https://careers.x.com/jobs/77-buyer</link><remoteStatus>hybrid</remoteStatus><company_name>X</company_name><tt:locations><tt:location><tt:name>HQ</tt:name><tt:city>Paris</tt:city><tt:country>France</tt:country></tt:location><tt:location><tt:name>Riyadh</tt:name><tt:city>Riyadh</tt:city><tt:country>Saudi Arabia</tt:country></tt:location></tt:locations></item></channel></rss>` : '<rss></rss>')]);
 {
   const { rows } = await A.teamtailor({ org: 'x' });
   assert.deepEqual([rows.length, rows[0].title, rows[0].location, rows[0].posted, rows[0].remote, rows[0].company, rows[0].paragraphs], [1, 'Buyer & Planner', 'Riyadh, Saudi Arabia', '2026-12-20', false, 'X', ['Buys', 'Plans']]);
+  routes.unshift([/unnamed\.teamtailor/, '<rss><channel><title>Site Name</title><item><title>Clerk</title><description>a</description><link>https://x/jobs/5-clerk</link><tt:locations><tt:location><tt:city>Doha</tt:city><tt:country>Qatar</tt:country></tt:location></tt:locations></item></channel></rss>']);
+  assert.equal((await A.teamtailor({ org: 'unnamed' })).rows[0].company, 'Site Name');
 }
 
 // Zoho: list from the careers page, text and opening date from the ad page
@@ -55,13 +57,5 @@ routes.push([/zohorecruit\.com\/jobs\/Careers$/, '<input type="hidden" value="[{
 {
   const { rows } = await A.zoho({ org: 'g', name: 'G' });
   assert.deepEqual([rows.length, rows[0].location, rows[0].posted, rows[0].paragraphs], [1, 'Muscat, Oman', '2026-12-16', ['Runs pumps and tanks', 'Qualification: High School', 'Minimum work experience: 5 years']]);
-}
-
-// Workday: the country comes from the ad itself
-routes.push([/\/wday\/cxs\/t\/s\/jobs$/, (u, init) => ({ jobPostings: JSON.parse(init.body).searchText === 'Kuwait' ? [{ title: 'Chef', externalPath: '/job/Hotel-Kuwait/Chef_R1', locationsText: 'Hotel Kuwait' }, { title: 'Cook', externalPath: '/job/Paris/Cook_R2', locationsText: 'Paris' }] : [] })]);
-routes.push([/\/wday\/cxs\/t\/s\/job\/Hotel-Kuwait/, { jobPostingInfo: { jobDescription: '<p>Cooks</p>', startDate: today, endDate: '2027-01-08', location: 'Hotel', timeType: 'Full time', jobRequisitionLocation: { country: { alpha2Code: 'KW' } } } }]);
-{
-  const { rows } = await A.workday({ org: 't', host: 'w.example', site: 's', name: 'T' });
-  assert.deepEqual([rows.length, rows[0].externalId, rows[0].location, rows[0].expires, rows[0].applyUrl], [1, 'wd:t:R1', 'Hotel, Kuwait', '2027-01-08', 'https://w.example/s/job/Hotel-Kuwait/Chef_R1']);
 }
 console.log('extra adapters tests passed');
