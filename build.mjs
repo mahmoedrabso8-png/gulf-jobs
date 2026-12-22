@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import { AR as AR_WALKIN, EN as EN_WALKIN, AR_CITY, EN_CITY, eventsBlock } from './walkin-content.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
@@ -20,7 +21,18 @@ const ENRICH_IDS = new Set((() => {
   try { return (JSON.parse(fs.readFileSync(path.join(DATA, 'enrich-cohort.json'), 'utf8')).ids) || []; } catch { return []; }
 })());
 const UNPUB_IDS = new Set((UNPUBLISHED.items || []).map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean));
+// Ads filed under a Gulf city whose text is about a property elsewhere, and employers' test postings. The list is written to data/ so the
+// sites that read this pipeline can leave the same ads out.
+const WITHHELD = jobsAll.map((j) => ({ id: j.id, why: testPosting(j) ? 'test posting' : placeConflict(j) })).filter((x) => x.why);
+fs.writeFileSync(path.join(DATA, 'withheld.json'), JSON.stringify({ items: WITHHELD, notRemote: jobsAll.filter((j) => j.remote && officeRequired(j)).map((j) => j.id) }, null, 1) + '\n');
+for (const x of WITHHELD) UNPUB_IDS.add(x.id);
+if (WITHHELD.length) console.log(`withheld: ${WITHHELD.length} -> ${WITHHELD.map((x) => `${x.id} ${x.why}`).join(', ')}`);
 const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
+for (const j of jobs) {
+  // The board said remote, the ad asks for office days: the page must not call it remote.
+  if (j.remote && officeRequired(j)) { j.remote = false; if (j.type === 'عن بعد') j.type = 'دوام كامل'; }
+  j.category = fixCategory(j.title, j.category);
+}
 // لغة نص الإعلان: بعض إعلانات Wjib منشورة بالروسية، والكشف القديم كان يسأل «هل فيه عربي؟»
 // فقط، فيوسم كل ما ليس عربيًا إنجليزيًا وتظهر لوحة «نص الإعلان أدناه بالإنجليزية» على نص روسي.
 // نصحّح الوسم هنا أيضًا حتى تُصلح الإعلانات الموجودة أصلًا، لا الجديدة وحدها.
@@ -106,7 +118,11 @@ const AR_TITLES = { ...readTitles('ar-titles.json'), ...readTitles('ar-titles-ma
 for (const j of jobs) { j.titleAr = AR_TITLES[j.title] || ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
 const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
-const cleanCompany = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO_FIX[c]; c = c.replace(/\s+\d+$/, ''); if (/^[A-Za-z]+$/.test(c) && /[a-z][A-Z]/.test(c) && !/^[A-Z]+[a-z]*[A-Z]+$/.test(c)) c = c.replace(/([a-z])([A-Z])/g, '$1 $2'); return c; };
+// What the company was called before its name was corrected; only used to redirect the old company page.
+const formerName = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO_FIX[c]; c = c.replace(/\s+\d+$/, ''); if (/^[A-Za-z]+$/.test(c) && /[a-z][A-Z]/.test(c) && !/^[A-Z]+[a-z]*[A-Z]+$/.test(c)) c = c.replace(/([a-z])([A-Z])/g, '$1 $2'); return c; };
+// Two joined words are split only when the second is a plain word (DeliveryHero, EgisGroup). Names such as
+// AbbVie, GitLab and EnerMech are written joined by the companies themselves.
+const cleanCompany = (c) => { c = String(c || '').trim(); if (COMPANY_NAMES[c]) return COMPANY_NAMES[c]; if (CO_FIX[c]) return CO_FIX[c]; return c.replace(/\s+\d+$/, '').replace(/([a-z])(Group|Holdings?|Hotels?|Properties|Hero|Hospitality|Consulting|Recruitment)$/, '$1 $2'); };
 const CITY_AR = { 'dubai': 'دبي', 'abu dhabi': 'أبوظبي', 'sharjah': 'الشارقة', 'ajman': 'عجمان', 'ras al khaimah': 'رأس الخيمة', 'fujairah': 'الفجيرة', 'al ain': 'العين', 'riyadh': 'الرياض', 'jeddah': 'جدة', 'dammam': 'الدمام', 'khobar': 'الخبر', 'al khobar': 'الخبر', 'jubail': 'الجبيل', 'al jubail': 'الجبيل', 'makkah': 'مكة المكرمة', 'mecca': 'مكة المكرمة', 'madinah': 'المدينة المنورة', 'al madinah': 'المدينة المنورة', 'medina': 'المدينة المنورة', 'abha': 'أبها', 'neom': 'نيوم', 'dhahran': 'الظهران', 'doha': 'الدوحة', 'manama': 'المنامة', 'muscat': 'مسقط', 'kuwait': 'الكويت', 'kuwait city': 'مدينة الكويت', 'al ahmadi': 'الأحمدي', 'al ahmadi governorate of kuwait': 'الأحمدي', 'jazan': 'جازان', 'rabigh': 'رابغ', 'al hofuf': 'الهفوف', 'khafji': 'الخفجي', 'thuwal': 'ثول', 'riffa': 'الرفاع', 'sitra': 'سترة', 'al hidd': 'الحد', 'salmabad': 'سلماباد', 'badr': 'بدر', 'yanbu': 'ينبع', 'jebel ali': 'جبل علي', 'taif': 'الطائف', 'tabuk': 'تبوك', 'abqaiq': 'بقيق', 'salmiya': 'السالمية', 'hawalli': 'حولي' };
 const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahrain|oman|gcc|remote)$/i;
 const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
@@ -163,11 +179,18 @@ const cleanCity = (raw, country) => {
   }
   return '';
 };
+const COMPANY_RENAMED = new Map();
+const CLEAN_NAMES = {};
 for (const j of jobs) {
+  const rawCompany = j.company;
   j.company = cleanCompany(j.company);
+  if (rawCompany !== j.company) CLEAN_NAMES[rawCompany] = j.company;
+  if (formerName(rawCompany) !== j.company) COMPANY_RENAMED.set(formerName(rawCompany), j.company);
   j.city = cleanCity(j.city, j.country === 'عن بعد' ? '' : j.country);
   j.thin = (j.paragraphs || []).join(' ').length < 200;
 }
+// The same names for the sites that read this pipeline.
+fs.writeFileSync(path.join(DATA, 'company-names.json'), JSON.stringify(Object.fromEntries(Object.entries(CLEAN_NAMES).sort(([a], [b]) => (a < b ? -1 : 1))), null, 1) + '\n');
 // بريد التواصل: يُركَّب بالجافاسكربت لتقليل الجمع الآلي، مع بديل نصي مُشوَّش
 const mailWidget = (label = '') => `<span class="mail-js" data-u="zza570310" data-d="gmail.com" data-l="${esc(label)}"><noscript>zza570310 [at] gmail [dot] com</noscript></span>`;
 const CATS = site.categories;
@@ -1050,11 +1073,12 @@ for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
   const paras = (j.paragraphs || []).filter((p) => p && p.length > 1);
   const cleanEmoji = (t) => t.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '').trim();
+  const adLang = j.lang === 'en' || j.lang === 'ru' ? ` lang="${j.lang}"` : '';
   let bodyHtml = '';
   let listItems = [];
   const flushList = () => {
     if (listItems.length) {
-      bodyHtml += `<ul>${listItems.map((b) => `<li dir="auto">${esc(b)}</li>`).join('')}</ul>`;
+      bodyHtml += `<ul${adLang}>${listItems.map((b) => `<li dir="auto">${esc(b)}</li>`).join('')}</ul>`;
       listItems = [];
     }
   };
@@ -1062,7 +1086,7 @@ for (const j of jobs) {
     const p = raw.trim();
     if (/^[•\-*]\s/.test(p)) { listItems.push(cleanEmoji(p.replace(/^[•\-*]\s+/, ''))); continue; }
     flushList();
-    bodyHtml += `<p dir="auto">${esc(cleanEmoji(p))}</p>`;
+    bodyHtml += `<p dir="auto"${adLang}>${esc(cleanEmoji(p))}</p>`;
   }
   flushList();
 
@@ -1072,33 +1096,11 @@ for (const j of jobs) {
   const posting = {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
-    title: j.title,
+    title: schemaTitle(j.title),
     description: (() => {
       const e = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      const LIMIT = 5000;
-      // نقطع عند نهاية جملة أو فقرة، لا في منتصف كلمة أو جملة
-      const cutAtSentence = (t, room) => {
-        const s = String(t);
-        if (s.length <= room) return s;
-        const head = s.slice(0, Math.max(0, room));
-        const marks = ['. ', '! ', '? ', '؟ ', '۔ ', '\n'];
-        let at = -1;
-        for (const m of marks) at = Math.max(at, head.lastIndexOf(m));
-        return (at > 200 ? head.slice(0, at + 1) : head).trim();
-      };
-      const blocks = [];
-      let used = 0;
-      for (const raw of paras) {
-        const t = String(raw).trim();
-        if (!t) continue;
-        if (used + t.length + 8 > LIMIT) {
-          const room = LIMIT - used - 8;
-          if (room > 200) blocks.push(cutAtSentence(t, room));
-          break;
-        }
-        blocks.push(t);
-        used += t.length + 8;
-      }
+      // The whole ad: Google asks for the full description, and the page shows it in full.
+      const blocks = paras.map((x) => String(x).trim()).filter(Boolean);
       let html = blocks.map((x) => '<p>' + e(x) + '</p>').join('');
       if (html.replace(/<[^>]+>/g, '').length < 120) html += '<p>' + e(`${j.title} - ${j.company}${j.city ? '، ' + j.city : ''}${j.country ? '، ' + j.country : ''}. ${j.summary || ''} للتفاصيل الكاملة والتقديم راجع الإعلان الأصلي لدى صاحب العمل.`) + '</p>';
       return html;
@@ -1116,7 +1118,7 @@ for (const j of jobs) {
       if (/\b(contract|contractor|freelance|temporary)\b|عقد مؤقت/i.test(hint)) return 'CONTRACTOR';
       return 'FULL_TIME';
     })(),
-    hiringOrganization: { '@type': 'Organization', name: j.company, ...(j.sourceUrl ? { sameAs: j.sourceUrl } : {}) },
+    hiringOrganization: { '@type': 'Organization', name: j.company, ...(COMPANY_SITES[j.company] ? { sameAs: COMPANY_SITES[j.company] } : {}) },
     url: jobUrl,
     directApply: false,
   };
@@ -1144,23 +1146,11 @@ for (const j of jobs) {
   if (addrObj.addressCountry || addrObj.addressLocality || addrObj.streetAddress || addrObj.addressRegion || addrObj.postalCode) {
     posting.jobLocation = { '@type': 'Place', address: addrObj };
   }
-  // validThrough = تاريخ إزالة الإعلان من عندنا، لا موعد اختراعه.
-  // ١) إن نشر صاحب العمل موعد إغلاق (Greenhouse application_deadline، Recruitee close_at) وكان في المستقبل، نستخدمه.
-  // ٢) وإلا نستخدم قاعدتنا المعلنة: ٩٠ يومًا من تاريخ النشر، وهي نفسها التي يُسقط بها ingest.mjs الإعلان
-  //    (MAX_AGE_DAYS = 90)، فتختفي الصفحة في اليوم الذي ينتهي فيه الحقل.
-  // ٣) لا نكتب تاريخًا في الماضي على صفحة حيّة، وإن لم يتوفر تاريخ صحيح نحذف الحقل بدل أن نكذب.
-  const validUntil = (() => {
-    const exp = /^\d{4}-\d{2}-\d{2}$/.test(j.expires || '') ? j.expires : '';
-    if (exp && exp >= TODAY) return exp;
-    if (/^\d{4}-\d{2}-\d{2}$/.test(j.posted || '')) {
-      const own = addDays(j.posted, 90);
-      if (own >= TODAY) return own;
-    }
-    return '';
-  })();
-  if (validUntil) posting.validThrough = validUntil + 'T23:59:59+00:00';
+  // validThrough = موعد إغلاق أعلنه صاحب العمل فقط. بلا موعد معلن نحذف الحقل، كما تطلب جوجل؛
+  // والإعلان الذي يختفي من مصدره تُزال كتلة JobPosting من صفحته في أول تحديث (صفحات الإعلان المختفي).
+  if (/^\d{4}-\d{2}-\d{2}$/.test(j.expires || '') && j.expires >= TODAY) posting.validThrough = j.expires + 'T23:59:59+00:00';
   if (j.pay) posting.baseSalary = { '@type': 'MonetaryAmount', currency: j.pay.cur, value: j.pay.min === j.pay.max ? { '@type': 'QuantitativeValue', value: j.pay.min, unitText: j.pay.unit } : { '@type': 'QuantitativeValue', minValue: j.pay.min, maxValue: j.pay.max, unitText: j.pay.unit } };
-  if (j.remote) {
+  if (fullyRemote(j)) {
     posting.jobLocationType = 'TELECOMMUTE';
     posting.applicantLocationRequirements = j.countryCode
       ? { '@type': 'Country', name: j.countryCode }
@@ -1179,7 +1169,9 @@ for (const j of jobs) {
   // عتبة من عندنا لا من الإعلان، فمنعت الكتلة عن صفحات تحمل نص صاحب العمل فعلاً. الشرط الآن
   // وجود نص للإعلان أصلاً (40 حرفًا بعد التنظيف)؛ الصفحة التي لا نص لها لا تدّعي وظيفة.
   const realDesc = paras.join(' ').replace(/\s+/g, ' ').trim().length >= 40;
-  const jsonld = (realDesc && !j.closed) ? [posting, crumbs] : [crumbs];
+  // بلا دولة وبلا تصريح بالعمل عن بعد لا يكتمل الحقل الإلزامي للموقع، فلا نُصدر الكتلة.
+  const placed = !!(posting.jobLocation?.address?.addressCountry || posting.jobLocationType);
+  const jsonld = (realDesc && placed && !j.closed) ? [posting, crumbs] : [crumbs];
 
   const body = `
 <main>
@@ -1273,7 +1265,7 @@ for (const j of jobs) {
   fs.writeFileSync(
     path.join(OUT, 'jobs', `${j.id}.html`),
     page({
-      title: `${j.titleAr || j.title}${j.titleSuffix || ''} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
+      title: `${j.titleAr && j.titleAr !== j.title && j.titleAr.length + j.title.length <= 70 ? `${j.titleAr} | ${j.title}` : (j.titleAr || j.title)}${j.titleSuffix || ''} — ${j.company}، ${j.city || j.country} | ${site.brand.nameAr}`,
       desc: `وظيفة ${j.title} لدى ${j.company} في ${j.city || ''}${j.country ? '، ' + j.country : ''}. ${j.summary}`.replace(/\s+/g, ' ').slice(0, 158),
       ogType: 'article',
       body,
@@ -2323,7 +2315,10 @@ fs.writeFileSync(
   }).join('\n')}\n</channel>\n</rss>\n`;
   fs.writeFileSync(path.join(OUT, 'feed.xml'), rss);
 }
-fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n');
+fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!\n'
+  // Company pages follow the company's name, so a corrected name leaves a redirect behind.
+  + [...COMPANY_RENAMED].map(([was, now]) => [slugify(was), COMP_SLUG.get(now)]).filter(([a, b]) => a && b && a !== b && ![...COMP_SLUG.values()].includes(a))
+    .map(([a, b]) => `/company/${a} /company/${b} 301\n/company/${a}.html /company/${b} 301\n`).join(''));
 
 console.log(`built ${jobs.length} jobs -> ${OUT} (closed pages: ${tombstoned}, unverified pages: ${uncertainPages})`);
 
