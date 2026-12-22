@@ -1014,9 +1014,11 @@ const keyDuties = (j) => sectionLines(j, DUTY_RE, REQ_RE);
 const keyReqs = (j) => sectionLines(j, REQ_RE, /benefit|what we offer|about us|why join|apply|المزايا/i);
 const AR_TR = fs.existsSync(path.join(DATA, 'ar-translations.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-translations.json'), 'utf8')) : {};
 // ترجمة سطر إعلان إنجليزي: نستخدم الترجمة المخزنة فقط إذا كان النص الإنجليزي مطابقًا تمامًا
-const trLine = (en) => AR_TR[en] || '';
+// data/ar-lines.json: ترجمة آلية يفحصها scripts/ar-titles.mjs سطرًا سطرًا؛ الترجمة اليدوية تسبقها دائمًا.
+const AR_AUTO = fs.existsSync(path.join(DATA, 'ar-lines.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-lines.json'), 'utf8')) : {};
+const trLine = (en) => AR_TR[en] || AR_AUTO[en] || '';
 const AR_FB = fs.existsSync(path.join(DATA, 'ar-fallback.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-fallback.json'), 'utf8')) : {};
-const fbLine = (en) => AR_FB[en] || '';
+const fbLine = (en) => AR_FB[en] || AR_AUTO[en] || '';
 // مقتطفات مترجمة: بعض الإعلانات لا تفصل المهام والمتطلبات في عناوين نتعرف عليها، فلا يجد المستخرج
 // شيئًا. لهذه الصفحات نترجم أول ثلاث فقرات جوهرية من الإعلان. الترجمات تُحفظ في
 // data/ar-fallback.json منفصلة عن data/ar-translations.json حتى يبقى واضحًا أي ملخص مبني على أسطر
@@ -1031,7 +1033,8 @@ function arLines(j) {
   const d = keyDuties(j).map(trLine).filter(Boolean);
   const r = keyReqs(j).map(trLine).filter(Boolean);
   const fb = d.length + r.length === 0 ? fbLines(j).map(fbLine).filter(Boolean) : [];
-  return { d, r, fb, n: d.length + r.length };
+  const auto = [...keyDuties(j), ...keyReqs(j)].some((l) => !AR_TR[l] && AR_AUTO[l]) || (fb.length > 0 && fbLines(j).some((l) => !AR_FB[l] && AR_AUTO[l]));
+  return { d, r, fb, auto, n: d.length + r.length };
 }
 function roleGuide(j) {
   const sm = Object.fromEntries(arSummary(j));
@@ -1048,6 +1051,7 @@ function roleGuide(j) {
     ${duties.length ? `<h3>أبرز المهام${tl ? ' (ترجمة عربية لأسطر الإعلان)' : ' كما ذكرها الإعلان'}</h3><ul>${duties.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${tl && tl.r.length ? `<h3>أبرز المتطلبات (ترجمة عربية لأسطر الإعلان)</h3><ul>${tl.r.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul>` : ''}
     ${tl && tl.fb && tl.fb.length ? `<h3>مقتطفات مترجمة من نص الإعلان</h3><ul>${tl.fb.map((d) => `<li dir="auto">${esc(d)}</li>`).join('')}</ul><p class="muted-note">الإعلان لا يفصل المهام والمتطلبات في عناوين، فهذه مقتطفات من وصفه ترجمناها كما هي. النص الأصلي أدناه.</p>` : ''}
+    ${tl && tl.auto ? '<p class="muted-note">الترجمة آلية وقد لا تكون دقيقة، والمرجع هو نص الإعلان الأصلي أدناه.</p>' : ''}
     ${!duties.length && !(tl && tl.r.length) && !(tl && tl.fb && tl.fb.length) ? '<p>المهام والمتطلبات التفصيلية في نص الإعلان الأصلي أدناه، منشورة كما كتبها صاحب العمل ولم نترجمها. اقرأها هناك قبل التقديم.</p>' : ''}
     <h3>خطوات التقديم</h3><ol>${steps.map((d) => `<li>${esc(d)}</li>`).join('')}</ol>
     <p class="muted-note">هذا الدليل مبني على بيانات الإعلان فقط. وقد تساعدك <a href="${'../'}articles/how-to-write-a-cv.html">كتابة السيرة الذاتية</a> و<a href="${'../'}articles/interview-preparation.html">التحضير للمقابلة</a>.</p></div>`;
@@ -2287,9 +2291,15 @@ const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/privacy.html', 
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
 { // قائمة الأسطر التي تنتظر الترجمة (للمرشحين للفهرسة)
-  const todo = new Set(); let nj = 0;
+  const todo = new Set();
   const NON_LATIN = (j) => { const t = (j.paragraphs || []).join(' '); const cy = (t.match(/[\u0400-\u04FF]/g) || []).length; const la = (t.match(/[A-Za-z]/g) || []).length; return cy > 0 && cy / ((cy + la) || 1) > 0.2; };
-  for (const j of jobs) if (nj < 250 && j.lang === 'en' && !NON_LATIN(j) && !j.thin && j.facts >= 4 && (j.paragraphs || []).join(' ').length >= 1500 && (keyDuties(j).length || keyReqs(j).length) && ++nj) for (const l of [...keyDuties(j), ...keyReqs(j)]) if (!(l in AR_TR)) todo.add(l);
+  // كل إعلان إنجليزي، الأحدث أولًا: أسطر المهام والمتطلبات، وإن لم توجد فالمقتطفات التي تعرضها الصفحة.
+  for (const j of [...jobs].sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')))) {
+    if (j.lang !== 'en' || NON_LATIN(j)) continue;
+    const ls = [...keyDuties(j), ...keyReqs(j)];
+    for (const l of ls) if (!trLine(l)) todo.add(l);
+    if (!ls.length) for (const l of fbLines(j)) if (!fbLine(l)) todo.add(l);
+  }
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
 }
 const sitemapJobs = jobs.filter((j) => !j.lowValue).sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
