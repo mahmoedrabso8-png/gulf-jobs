@@ -177,15 +177,15 @@
   },
   {
    "date": "2026-12-21",
-   "first_seen": 31,
-   "first_seen_new16": 0,
-   "first_seen_old": 31,
-   "first_seen_auto": 5,
-   "first_seen_human": 26,
-   "posted_that_day": 31,
-   "max_batch": 18,
-   "max_batch_at": "2026-12-21T07:29",
-   "snapshot_at": "2026-12-21T22:17:49.503Z",
+   "first_seen": 140,
+   "first_seen_new16": 2,
+   "first_seen_old": 138,
+   "first_seen_auto": 34,
+   "first_seen_human": 106,
+   "posted_that_day": 165,
+   "max_batch": 32,
+   "max_batch_at": "2026-12-21T13:48",
+   "snapshot_at": "2026-12-22T04:55:50.715Z",
    "partial": false
   }
  ]
