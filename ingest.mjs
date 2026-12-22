@@ -3,6 +3,7 @@
 // التشغيل: node ingest.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { extraAdapters } from './adapters-extra.mjs';
 
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const DATA = path.join(ROOT, 'data');
@@ -18,6 +19,15 @@ const PREV = (() => {
     return new Map();
   }
 })();
+// Ads used to be stored with at most 40 paragraphs, which cut the end off one ad in three. A stored text of
+// exactly that length may be a cut one, so it is read again from the source instead of being reused.
+const OLD_CUT = 40;
+const MAX_PARAGRAPHS = 400;
+const cachedText = (externalId) => {
+  const c = PREV.get(jobIdOf(externalId));
+  if (!c || !Array.isArray(c.paragraphs) || !c.paragraphs.length || c.paragraphs.length === OLD_CUT) return null;
+  return c.expires && c.expires < new Date().toISOString().slice(0, 10) ? null : c;
+};
 const jobIdOf = (externalId) => String(externalId).replace(/[^a-z0-9]+/gi, '-').toLowerCase();
 
 const COUNTRY_RULES = [
@@ -459,8 +469,8 @@ const adapters = {
     const roleSeen = new Set();
     let work = [];
     for (const r of rows) {
-      const cached = PREV.get(jobIdOf(r.externalId));
-      if (cached && Array.isArray(cached.paragraphs) && cached.paragraphs.length) {
+      const cached = cachedText(r.externalId);
+      if (cached) {
         r.paragraphs = cached.paragraphs;
         r.srRef = null;
         continue;
@@ -563,6 +573,8 @@ const adapters = {
   },
 };
 
+Object.assign(adapters, extraAdapters({ toParagraphs, unescapeHtml, normType, cachedText, tooOld: (d) => !!d && ageDays(d) > MAX_AGE_DAYS }));
+
 const NON_TARGET_LANG = [
   // Portuguese
   /[\u00e3\u00f5\u00e7]|\b(voc\u00ea|nossa|nosso|equipe|experi\u00eancia|atua\u00e7\u00e3o|vagas?|requisitos|benef\u00edcios|est\u00e1|tamb\u00e9m|s\u00eanior|pleno|desenvolvedor|engenheiro|trabalho|empresa|sal\u00e1rio|jornada)\b/gi,
@@ -614,6 +626,10 @@ const boardUrlOf = (src) => {
     case 'workable': return `https://apply.workable.com/${org}/`;
     case 'recruitee': return `https://${org}.recruitee.com/`;
     case 'smartrecruiters': return `https://jobs.smartrecruiters.com/${org}`;
+    case 'oracle': return `https://${src.host}/hcmUI/CandidateExperience/en/sites/${src.site}/jobs`;
+    case 'teamtailor': return `https://${org}.teamtailor.com/jobs`;
+    case 'zoho': return `https://${org}.zohorecruit.com/jobs/Careers`;
+    case 'workday': return `https://${src.host}/${src.site}`;
     default: return '';
   }
 };
@@ -728,7 +744,7 @@ for (const src of activeSources) {
         expires: j.expires || '',
         reviewUntil: reviewUntilOf(j.posted),
         summary: pickSummary(paragraphs) || 'تفاصيل الوظيفة على صفحة الإعلان الأصلي.',
-        paragraphs: paragraphs.slice(0, 40),
+        paragraphs: paragraphs.slice(0, MAX_PARAGRAPHS),
         applyUrl: j.applyUrl,
         source: j.company,
         sourceUrl: boardUrlOf(src),
