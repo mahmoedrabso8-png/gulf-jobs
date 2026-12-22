@@ -1,4 +1,5 @@
-// Employer career sites on Oracle Recruiting, Teamtailor, Zoho Recruit and Workday.
+// Employer career sites on Oracle Recruiting, Teamtailor and Zoho Recruit. (Workday was tried on 22 Dec 2026: it
+// answers 429 to this server on the first request, so it is not used.)
 // Each adapter returns rows in the shape ingest.mjs expects, or { rows, meta }. The public endpoints are the ones
 // the employers' own career pages call; only sites whose robots.txt allows the pages we link to are listed in
 // data/sources.json. Tested with canned responses in scripts/adapters-extra.test.mjs.
@@ -103,8 +104,9 @@ export function extraAdapters({ toParagraphs: splitParagraphs, unescapeHtml, nor
       const rows = [];
       const seen = new Set();
       const tag = (s, t) => { const m = s.match(new RegExp(`<${t}>([\\s\\S]*?)</${t}>`)); return m ? unescapeHtml(m[1].replace(/^\s*<!\[CDATA\[|\]\]>\s*$/g, '')).trim() : ''; };
-      for (let page = 1; page <= 10; page++) {
-        const xml = await request(`https://${src.org}.teamtailor.com/jobs.rss?per_page=200&page=${page}`, { json: false, timeoutMs: 40000 });
+      for (let off = 0; off < 2000; off += 200) {
+        const xml = await request(`https://${src.org}.teamtailor.com/jobs.rss?per_page=200&offset=${off}`, { json: false, timeoutMs: 40000 });
+        const site = tag(xml.split('<item>')[0], 'title');
         const items = xml.match(/<item>[\s\S]*?<\/item>/g) || [];
         let fresh = 0;
         for (const it of items) {
@@ -119,7 +121,7 @@ export function extraAdapters({ toParagraphs: splitParagraphs, unescapeHtml, nor
           const when = new Date(tag(head, 'pubDate'));
           rows.push({
             externalId: `tt:${src.org}:${id}`,
-            title: tag(head, 'title'), company: src.name || tag(head, 'company_name'),
+            title: tag(head, 'title'), company: src.name || tag(head, 'company_name') || site,
             location: [...new Set(gulf.length ? gulf : spots.slice(0, 1))].join(' / '),
             department: tag(head, 'tt:department'), type: normType('', remote), remote,
             posted: Number.isNaN(+when) ? '' : when.toISOString().slice(0, 10),
@@ -162,46 +164,6 @@ export function extraAdapters({ toParagraphs: splitParagraphs, unescapeHtml, nor
         };
       });
       return { meta, rows: ready };
-    },
-
-    // src: { org: tenant, host, site, name }
-    async workday(src) {
-      const meta = newMeta();
-      const api = `https://${src.host}/wday/cxs/${src.org}/${src.site}`;
-      const found = new Map();
-      for (const term of ['Dubai', 'Abu Dhabi', 'United Arab Emirates', 'Riyadh', 'Jeddah', 'Saudi Arabia', 'Doha', 'Qatar', 'Kuwait', 'Bahrain', 'Oman']) {
-        for (let off = 0; off < 200; off += 20) {
-          const d = await request(`${api}/jobs`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ appliedFacets: {}, limit: 20, offset: off, searchText: term }) });
-          const got = d.jobPostings || [];
-          let hits = 0;
-          for (const j of got) {
-            const where = `${j.locationsText || ''} ${decodeURIComponent((j.externalPath || '').split('/')[2] || '').replace(/-/g, ' ')}`;
-            if (GULF_NAME.test(where) || /\b(dubai|abu dhabi|sharjah|riyadh|jeddah|khobar|dammam|doha|manama|muscat)\b/i.test(where)) { hits++; found.set(j.externalPath, j); }
-          }
-          if (got.length < 20 || !hits) break;
-        }
-      }
-      const rows = [...found.values()].map((j) => ({
-        externalId: `wd:${src.org}:${String(j.externalPath).split('_').pop()}`, ref: j.externalPath,
-        title: j.title, company: src.name, location: '', department: '', type: '', remote: false, posted: '', expires: '',
-        applyUrl: `https://${src.host}/${src.site}${j.externalPath}`, paragraphs: [], salary: '',
-      }));
-      meta.totalFound = rows.length;
-      // The country and the dates are only on the ad itself, so nothing here is reused from the last build.
-      const out = [];
-      for (const r of rows) {
-        try {
-          const x = (await request(api + r.ref)).jobPostingInfo || {};
-          meta.details++;
-          const cc = x.jobRequisitionLocation?.country?.alpha2Code || '';
-          const where = place(x.location, GULF[cc] || x.country?.descriptor);
-          if (!GULF_NAME.test(where) || tooOld(x.startDate)) continue;
-          const { ref, ...row } = r;
-          out.push({ ...row, location: where, type: normType(x.timeType, x.remoteType === 'Remote'), remote: x.remoteType === 'Remote', posted: x.startDate || '', expires: x.endDate || '', paragraphs: toParagraphs(x.jobDescription || '') });
-        } catch { meta.httpErr++; }
-      }
-      meta.gulfFound = out.length;
-      return { rows: out, meta };
     },
   };
 }

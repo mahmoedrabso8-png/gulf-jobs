@@ -629,7 +629,6 @@ const boardUrlOf = (src) => {
     case 'oracle': return `https://${src.host}/hcmUI/CandidateExperience/en/sites/${src.site}/jobs`;
     case 'teamtailor': return `https://${org}.teamtailor.com/jobs`;
     case 'zoho': return `https://${org}.zohorecruit.com/jobs/Careers`;
-    case 'workday': return `https://${src.host}/${src.site}`;
     default: return '';
   }
 };
