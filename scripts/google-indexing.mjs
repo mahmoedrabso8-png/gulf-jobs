@@ -1,6 +1,6 @@
 // scripts/google-indexing.mjs — إرسال إشعارات فورية لـ Google Indexing API لصفحات JobPosting
 // يعمل فقط عند توفر GOOGLE_INDEXING_SA_JSON (مفتاح Service Account بصلاحية Owner في Search Console).
-// بلا أي حزم خارجية (Node.js crypto + fetch). يلتزم بحد 180 طلبًا يوميًا (أقل من سقف جوجل الافتراضي 200/يوم).
+// بلا أي حزم خارجية (Node.js crypto + fetch). يلتزم بحد 185 طلبًا يوميًا (أقل من سقف جوجل الافتراضي 200/يوم).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,7 +9,10 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA, 'google-indexing-state.json');
-const MAX_PER_DAY = Number(process.env.GOOGLE_INDEXING_DAILY_CAP || 180);
+// The project's quota is 200 a day and uaejobs keeps 10 of it for its own hand-written roles.
+const MAX_PER_DAY = Number(process.env.GOOGLE_INDEXING_DAILY_CAP || 185);
+// Google counts the quota day in Pacific time; counting it in UTC reset our counter eight hours early.
+const quotaDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
 const rawSa = process.env.GOOGLE_INDEXING_SA_JSON || '';
 if (!rawSa.trim()) {
@@ -65,7 +68,8 @@ async function main() {
   if (fs.existsSync(STATE_FILE)) {
     try { state = { ...state, ...JSON.parse(fs.readFileSync(STATE_FILE, 'utf8')) }; } catch {}
   }
-  if (state.day !== today) { state.day = today; state.sentToday = 0; }
+  const day = quotaDay();
+  if (state.day !== day) { state.day = day; state.sentToday = 0; }
 
   const remaining = Math.max(0, MAX_PER_DAY - state.sentToday);
   if (remaining === 0) {
@@ -83,8 +87,12 @@ async function main() {
     }
   }
   // 2) أحدث الوظائف الحية غير المُبلّغ عنها بعد (مرتبة بالأحدث)
+  // ما لا ننشره (بقرار يدوي أو لأن الإعلان محجوب) لا نرسله.
+  const hidden = new Set(['unpublished.json', 'withheld.json'].flatMap((f) => {
+    try { return (JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')).items || []).map((x) => x.id || x); } catch { return []; }
+  }));
   const sortedJobs = [...jobs]
-    .filter((j) => (j.paragraphs || []).join(' ').trim().length >= 40)
+    .filter((j) => !hidden.has(j.id) && (j.paragraphs || []).join(' ').trim().length >= 40)
     .sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
   for (const j of sortedJobs) {
     if (queue.length >= remaining) break;
@@ -114,7 +122,8 @@ async function main() {
       fail++;
       const txt = await res.text();
       console.error(`google-indexing: ${item.type} ${item.url} -> ${res.status} ${txt.slice(0, 160)}`);
-      if (res.status === 429) break;
+      // The day's quota is gone (another repo shares it): record that, so the next hourly run waits.
+      if (res.status === 429) { if (/per day/i.test(txt)) state.sentToday = MAX_PER_DAY; break; }
     }
   }
   // تقليم السجلات الأقدم من 120 يومًا لإبقاء ملف الحالة خفيفًا

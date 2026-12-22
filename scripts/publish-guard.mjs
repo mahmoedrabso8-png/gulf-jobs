@@ -23,6 +23,7 @@ const STAMP = join(ROOT, '.publish-source.json');
 // means the docs in this workspace were built from different source.
 const INPUTS = [
   'build.mjs',
+  'job-quality.mjs',
   'ingest.mjs',
   'digest.mjs',
   'sections.mjs',
