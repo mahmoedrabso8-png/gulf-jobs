@@ -3,6 +3,26 @@
 // التشغيل: node scripts/new-jobs-series.mjs [YYYY-MM-DD ...]   (بلا وسائط = يوم القاهرة الحالي)
 import fs from 'node:fs';
 
+// حارس (Main، 22 Dec 2026): لا تُكتب أي صف إلا إذا كان هذا المستودع على origin/main فعلًا.
+// في 21 Dec حُسب الصف مقابل نسخة قديمة لأن git pull فشل بسبب تعديلات غير محفوظة والتخطيط واصل،
+// فسجّلنا 31 إعلانًا جديدًا بدل 140. الفشل هنا صاخب ولا يكتب شيئًا، لأن صفًا خاطئًا أسوأ من صف ناقص.
+import { execFileSync } from 'node:child_process';
+const gitOut = (args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+let HEAD, ORIGIN;
+try {
+  gitOut(['fetch', '-q', 'origin', 'main']);
+  HEAD = gitOut(['rev-parse', 'HEAD']);
+  ORIGIN = gitOut(['rev-parse', 'origin/main']);
+} catch (e) {
+  console.error(`FAILED: git fetch failed (${e.message}). No row written.`);
+  process.exit(1);
+}
+if (HEAD !== ORIGIN) {
+  console.error(`FAILED: HEAD ${HEAD.slice(0, 10)} is not origin/main ${ORIGIN.slice(0, 10)}. Pull first. No row written.`);
+  process.exit(1);
+}
+console.log(`computing against origin/main ${ORIGIN} (${gitOut(['log', '-1', '--format=%cI', ORIGIN])})`);
+
 const SEEN = JSON.parse(fs.readFileSync('data/seen.json', 'utf8'));
 const JOBS = JSON.parse(fs.readFileSync('data/jobs.json', 'utf8'));
 const SERIES_PATH = 'data/new-jobs-series.json';
