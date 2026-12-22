@@ -1,15 +1,15 @@
 {
   "date": "2026-12-22",
-  "generated_at": "2026-12-22T05:57:39.598Z",
+  "generated_at": "2026-12-22T06:37:20.508Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
   "total_new": 150,
   "counts_by_country": {
-    "عن بعد": 8,
+    "عن بعد": 10,
+    "قطر": 4,
     "السعودية": 39,
-    "الإمارات": 97,
-    "البحرين": 3,
-    "قطر": 3
+    "الإمارات": 94,
+    "البحرين": 3
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -28,6 +28,23 @@
       "posted": "2026-12-22",
       "url": "https://jobs.maelumatii.com/jobs/jcy-151015.html",
       "original_url": "https://jobicy.com/jobs/151015-alliances-channels-leader-2"
+    },
+    {
+      "fresh": true,
+      "title": "Customer Success Intern – Fintech",
+      "title_ar": "",
+      "title_en": "Customer Success Intern – Fintech",
+      "link": "https://jobs.maelumatii.com/jobs/ashby-qlub-ebb42193-7a03-4dc0-a675-75e7593c3bf2.html",
+      "country_slug": "qatar",
+      "company": "Qlub",
+      "country": "qatar",
+      "country_ar": "قطر",
+      "countryCode": "QA",
+      "city": "Doha, Qatar",
+      "lang": "en",
+      "posted": "2026-12-22",
+      "url": "https://jobs.maelumatii.com/jobs/ashby-qlub-ebb42193-7a03-4dc0-a675-75e7593c3bf2.html",
+      "original_url": "https://jobs.ashbyhq.com/qlub/ebb42193-7a03-4dc0-a675-75e7593c3bf2/application"
     },
     {
       "fresh": true,
@@ -82,6 +99,21 @@
     },
     {
       "fresh": true,
+      "title": "Associate Linux Support Engineer",
+      "title_ar": "",
+      "title_en": "Associate Linux Support Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-151014.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Anywhere",
+      "lang": "en",
+      "posted": "2026-12-22",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-151014.html",
+      "original_url": "https://jobicy.com/jobs/151014-associate-linux-support-engineer"
+    },
+    {
+      "fresh": true,
       "title": "System Administrator",
       "title_ar": "",
       "title_en": "System Administrator",
@@ -99,35 +131,20 @@
     },
     {
       "fresh": true,
-      "title": "Associate Linux Support Engineer",
+      "title": "Housekeeping Manager",
       "title_ar": "",
-      "title_en": "Associate Linux Support Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-151014.html",
-      "company": "Canonical",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-22",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-151014.html",
-      "original_url": "https://jobicy.com/jobs/151014-associate-linux-support-engineer"
-    },
-    {
-      "fresh": true,
-      "title": "Associate Product Designer - Builders Program",
-      "title_ar": "",
-      "title_en": "Associate Product Designer - Builders Program",
-      "link": "https://jobs.maelumatii.com/jobs/gh-tamara-5027483101.html",
+      "title_en": "Housekeeping Manager",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168455369.html",
       "country_slug": "saudi",
-      "company": "Tamara",
+      "company": "AccorHotel",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
       "city": "Riyadh, Saudi Arabia",
       "lang": "en",
-      "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/gh-tamara-5027483101.html",
-      "original_url": "https://job-boards.eu.greenhouse.io/tamara/jobs/5027483101"
+      "posted": "2026-12-22",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168455369.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168455369"
     },
     {
       "fresh": true,
@@ -165,6 +182,21 @@
     },
     {
       "fresh": true,
+      "title": "Backend Engineer",
+      "title_ar": "",
+      "title_en": "Backend Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-backend-engineer-6781189251.html",
+      "company": "micro1",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Worldwide",
+      "lang": "en",
+      "posted": "2026-12-22",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-micro1-jobs-backend-engineer-6781189251.html",
+      "original_url": "https://himalayas.app/companies/micro1/jobs/backend-engineer-6781189251?utm_source=api"
+    },
+    {
+      "fresh": true,
       "title": "HVAC Supervisor",
       "title_ar": "",
       "title_en": "HVAC Supervisor",
@@ -179,38 +211,6 @@
       "posted": "2026-12-21",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168197161.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168197161"
-    },
-    {
-      "fresh": true,
-      "title": "Distributed Systems Testing Software Engineer, Python / Go",
-      "title_ar": "",
-      "title_en": "Distributed Systems Testing Software Engineer, Python / Go",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-151013.html",
-      "company": "Canonical",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-22",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-151013.html",
-      "original_url": "https://jobicy.com/jobs/151013-distributed-systems-testing-software-engineer-python-go"
-    },
-    {
-      "fresh": true,
-      "title": "Business Manager - Oil, Gas & Chemicals (OGC) - KSA & Bahrain",
-      "title_ar": "",
-      "title_en": "Business Manager - Oil, Gas & Chemicals (OGC) - KSA & Bahrain",
-      "link": "https://jobs.maelumatii.com/jobs/sr-sgs-744000168180181.html",
-      "country_slug": "saudi",
-      "company": "SGS",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Saudi Arabia, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/sr-sgs-744000168180181.html",
-      "original_url": "https://jobs.smartrecruiters.com/SGS/744000168180181"
     }
   ]
 }
