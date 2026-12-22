@@ -1,12 +1,12 @@
 {
   "date": "2026-12-22",
-  "generated_at": "2026-12-21T23:50:23.718Z",
+  "generated_at": "2026-12-22T01:31:14.885Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 138,
+  "total_new": 135,
   "counts_by_country": {
     "عن بعد": 3,
-    "الإمارات": 93,
+    "الإمارات": 90,
     "البحرين": 2,
     "السعودية": 38,
     "قطر": 2
@@ -114,20 +114,20 @@
     },
     {
       "fresh": true,
-      "title": "AI Research Scientist - Fully Remote | Up to $200/hr",
+      "title": "Anesthesiologist",
       "title_ar": "",
-      "title_en": "AI Research Scientist - Fully Remote | Up to $200/hr",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mercor-jobs-ai-research-scientist-fully-remote-up-to-200-hr.html",
+      "title_en": "Anesthesiologist",
+      "link": "https://jobs.maelumatii.com/jobs/wk-talentspoc-llc-f55a4b38b8.html",
       "country_slug": "uae",
-      "company": "Mercor",
+      "company": "Talentspoc Llc",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Australia, Austria, Bahrain, Bangladesh, Belgium, Benin, Bolivia, Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Canada, Chile, Colombia, Costa Rica, Croatia, Cyprus, Czechia, Côte d'Ivoire, Denmark, Dominican Republic, Ecuador, Egypt, El Salvador, Estonia, Finland, France, Gabon, Gambia, Germany, Ghana, Greece, Guatemala, Guyana, Hungary, Iceland, India, Indonesia, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kuwait, Lao People's Democratic Republic, Latvia, Lithuania, Luxembourg, Madagascar, Malaysia, Malta, Mauritius, Mexico, Monaco, Mongolia, Morocco, Mozambique, Namibia, Nepal, Netherlands, New Zealand, Nigeria, North Macedonia, Norway, Oman, Panama, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Romania, Rwanda, Saint Lucia, San Marino, Saudi Arabia, Senegal, Serbia, Singapore, Slovakia, Slovenia, South Africa, South Korea, Spain, Sri Lanka, Sweden, Switzerland, Taiwan, Tanzania, Thailand, Trinidad and Tobago, Tunisia, Turkey, United Arab Emirates, United Kingdom, United States, Uruguay, Uzbekistan, Vietnam",
+      "city": "Dubai, United Arab Emirates",
       "lang": "en",
       "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mercor-jobs-ai-research-scientist-fully-remote-up-to-200-hr.html",
-      "original_url": "https://himalayas.app/companies/mercor/jobs/ai-research-scientist-fully-remote-up-to-200-hr?utm_source=api"
+      "url": "https://jobs.maelumatii.com/jobs/wk-talentspoc-llc-f55a4b38b8.html",
+      "original_url": "https://apply.workable.com/j/F55A4B38B8"
     },
     {
       "fresh": true,
@@ -197,20 +197,20 @@
     },
     {
       "fresh": true,
-      "title": "Anesthesiologist",
+      "title": "Anti-Bribery & Corruption (ABC) Specialist",
       "title_ar": "",
-      "title_en": "Anesthesiologist",
-      "link": "https://jobs.maelumatii.com/jobs/wk-talentspoc-llc-f55a4b38b8.html",
+      "title_en": "Anti-Bribery & Corruption (ABC) Specialist",
+      "link": "https://jobs.maelumatii.com/jobs/gh-binance-5078042101.html",
       "country_slug": "uae",
-      "company": "Talentspoc Llc",
+      "company": "Binance",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
+      "city": "Singapore; United Arab Emirates; United Kingdom",
       "lang": "en",
       "posted": "2026-12-21",
-      "url": "https://jobs.maelumatii.com/jobs/wk-talentspoc-llc-f55a4b38b8.html",
-      "original_url": "https://apply.workable.com/j/F55A4B38B8"
+      "url": "https://jobs.maelumatii.com/jobs/gh-binance-5078042101.html",
+      "original_url": "https://job-boards.eu.greenhouse.io/binance/jobs/5078042101"
     }
   ]
 }
