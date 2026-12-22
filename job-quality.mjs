@@ -56,7 +56,7 @@ export function schemaTitle(title) {
 // ── place ────────────────────────────────────────────────────────────────────────────────────────────
 // A role whose ad is about a property in another country, and never names a Gulf place, was filed under the
 // wrong city by its source (Le Vendôme Beirut, listed in Doha). It is withheld, not republished as Gulf work.
-const ELSEWHERE = /\b(Beirut|Lebanon|Cairo|Alexandria|Giza|Sharm El[ -]Sheikh|Hurghada|Amman|Aqaba|Casablanca|Rabat|Marrakech|Marrakesh|Tangier|Algiers|Oran|Tunis|Baghdad|Erbil|Istanbul|Ankara|Karachi|Lahore|Islamabad|Mumbai|Bangalore|Bengaluru|Manila)\b/;
+const ELSEWHERE = /\b(Beirut|Lebanon|Cairo|Alexandria|Giza|Sharm El[ -]Sheikh|Hurghada|Amman|Aqaba|Casablanca|Rabat|Marrakech|Marrakesh|Tangier|Algiers|Oran|Tunis|Baghdad|Erbil|Istanbul|Ankara|Karachi|Lahore|Islamabad|Mumbai|Bangalore|Bengaluru|Manila|Armenia|Yerevan|Cyprus|Malta)\b/;
 const GULF_NAMED = /\b(UAE|U\.A\.E|Emirates|Emirati|Dubai|Abu ?Dhabi|Sharjah|Ajman|Khaimah|Fujairah|Al ?Ain|Saudi|KSA|Kingdom|Riyadh|Jeddah|Makkah|Mecca|Madinah|Medina|Dammam|Khobar|Dhahran|Jubail|Yanbu|NEOM|Qiddiya|Diriyah|Red Sea|Qatar|Qatari|Doha|Lusail|Kuwait|Bahrain|Manama|Oman|Omani|Muscat|GCC|Gulf|Middle East|MENA|KAUST)\b/i;
 export function placeConflict(j) {
   if (j.remote) return '';
@@ -103,5 +103,7 @@ export const COMPANY_SITES = {
   Careem: 'https://www.careem.com', Deliveroo: 'https://deliveroo.co.uk', Foodics: 'https://www.foodics.com', Salla: 'https://salla.com',
   Databricks: 'https://www.databricks.com', ElevenLabs: 'https://elevenlabs.io', GitLab: 'https://about.gitlab.com',
   SentinelOne: 'https://www.sentinelone.com', Canonical: 'https://canonical.com', Supabase: 'https://supabase.com',
+  'Emirates NBD': 'https://www.emiratesnbd.com', 'First Abu Dhabi Bank (FAB)': 'https://www.bankfab.com', 'DP World': 'https://www.dpworld.com',
+  'AD Ports Group': 'https://www.adportsgroup.com', 'Chalhoub Group': 'https://www.chalhoubgroup.com', NAFFCO: 'https://www.naffco.com',
   Lenskart: 'https://www.lenskart.com', AbbVie: 'https://www.abbvie.com',
 };

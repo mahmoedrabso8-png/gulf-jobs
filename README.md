@@ -2,7 +2,7 @@
 
 موقع وظائف ثابت (HTML/CSS/JS) يسحب إعلانات الوظائف من صفحات التوظيف الرسمية للشركات في الخليج.
 
-- `ingest.mjs` — يسحب الوظائف من المصادر في `data/sources.json` (Greenhouse / Ashby / Lever / Workable / Recruitee / SmartRecruiters) ويكتب `data/jobs.json`.
+- `ingest.mjs` — يسحب الوظائف من المصادر في `data/sources.json` (Greenhouse / Ashby / Lever / Workable / Recruitee / SmartRecruiters، ومن `adapters-extra.mjs`: Oracle / Teamtailor / Zoho Recruit) ويكتب `data/jobs.json`.
 - `build.mjs` — يبني الصفحات إلى `docs/`.
 - `.github/workflows/refresh.yml` — يحدّث الوظائف كل ساعة، ثم ينشر `docs/` إلى Cloudflare Pages.
 - **النشر:** الموقع يُخدم من Cloudflare Pages (المشروع `gulf-jobs`)، وليس من GitHub Pages. الدفع إلى `main` وحده لا ينشر شيئًا: بناء GitHub Pages يظهر ناجحًا بينما يبقى الموقع الحقيقي على النسخة القديمة. النشر يحدث فقط في خطوة `wrangler pages deploy` داخل `refresh.yml`، فبعد أي دفع شغّل الوركفلو يدويًا (workflow_dispatch) وتحقق من `jobs.maelumatii.com` نفسه بعد دقيقتين.
