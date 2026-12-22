@@ -1,12 +1,14 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/git-lab /company/gitlab 301
+/company/git-lab.html /company/gitlab 301
 /company/purestorage /company/everpure 301
 /company/purestorage.html /company/everpure 301
 /company/abb-vie /company/abbvie 301
 /company/abb-vie.html /company/abbvie 301
+/company/sapitbusinesssysteme /company/sap 301
+/company/sapitbusinesssysteme.html /company/sap 301
 /company/extra-hop /company/extrahop 301
 /company/extra-hop.html /company/extrahop 301
-/company/git-lab /company/gitlab 301
-/company/git-lab.html /company/gitlab 301
 /company/unitedalsaqergroup /company/united-al-saqer-group 301
 /company/unitedalsaqergroup.html /company/united-al-saqer-group 301
 /company/masterworksco /company/master-works 301
@@ -19,8 +21,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/max-accelerate.html /company/maxaccelerate 301
 /company/micro-strategy /company/microstrategy 301
 /company/micro-strategy.html /company/microstrategy 301
-/company/sapitbusinesssysteme /company/sap 301
-/company/sapitbusinesssysteme.html /company/sap 301
 /company/ener-mech /company/enermech 301
 /company/ener-mech.html /company/enermech 301
 /company/code-ninja /company/codeninja 301
