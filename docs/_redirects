@@ -1,6 +1,8 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/git-lab /company/gitlab 301
 /company/git-lab.html /company/gitlab 301
+/company/applied /company/applied-intuition 301
+/company/applied.html /company/applied-intuition 301
 /company/purestorage /company/everpure 301
 /company/purestorage.html /company/everpure 301
 /company/abb-vie /company/abbvie 301
@@ -73,8 +75,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/infinitepl.html /company/infinite-pl 301
 /company/petro-app /company/petroapp 301
 /company/petro-app.html /company/petroapp 301
-/company/applied /company/applied-intuition 301
-/company/applied.html /company/applied-intuition 301
 /company/progress-soft /company/progresssoft 301
 /company/progress-soft.html /company/progresssoft 301
 /company/advansys /company/advansys-esc 301
