@@ -1,20 +1,20 @@
 {
   "date": "2026-12-23",
-  "generated_at": "2026-12-22T22:04:42.837Z",
+  "generated_at": "2026-12-23T02:29:14.344Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 403,
+  "total_new": 362,
   "counts_by_country": {
-    "الإمارات": 257,
+    "الإمارات": 223,
     "عن بعد": 5,
-    "السعودية": 67,
-    "قطر": 47,
+    "السعودية": 63,
+    "قطر": 45,
     "عُمان": 20,
-    "البحرين": 3,
+    "البحرين": 2,
     "الكويت": 4
   },
-  "arabic_count": 3,
-  "arabic_new_count": 3,
+  "arabic_count": 2,
+  "arabic_new_count": 2,
   "items": [
     {
       "fresh": true,
@@ -49,23 +49,6 @@
       "posted": "2026-12-16",
       "url": "https://jobs.maelumatii.com/jobs/tt-chalhoubgroup-8892578.html",
       "original_url": "https://careers.chalhoubgroup.com/jobs/8892578-"
-    },
-    {
-      "fresh": true,
-      "title": "IMPORT & EXPORT SENIOR OFFICER",
-      "title_ar": "",
-      "title_en": "",
-      "link": "https://jobs.maelumatii.com/jobs/ora-napco-1874.html",
-      "country_slug": "saudi",
-      "company": "Napco",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Dammam, Eastern province, Saudi Arabia",
-      "lang": "ar",
-      "posted": "2026-12-15",
-      "url": "https://jobs.maelumatii.com/jobs/ora-napco-1874.html",
-      "original_url": "https://iaeegs.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1874"
     },
     {
       "fresh": true,
