@@ -4,13 +4,20 @@ import { AR as AR_WALKIN, EN as EN_WALKIN, AR_CITY, EN_CITY, eventsBlock } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
+import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
 const OUT = path.join(ROOT, 'docs');
 
 const site = JSON.parse(fs.readFileSync(path.join(DATA, 'site.json'), 'utf8'));
-const jobsAll = JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'));
+// Ads summarised by hand from the employer's page. No source keeps them alive, so each leaves at its closing date
+// or 30 days after a person last saw it open. They lead the lists of their city and field.
+const OWN_JOBS = (() => {
+  const today = new Date().toISOString().slice(0, 10), oldest = new Date(Date.now() - 30 * 86400000).toISOString().slice(0, 10);
+  try { return JSON.parse(fs.readFileSync(path.join(DATA, 'own-jobs.json'), 'utf8')).items.filter((j) => j.checked >= oldest && (!j.expires || j.expires >= today)).map((j) => ({ ...j, own: true })); } catch { return []; }
+})();
+const jobsAll = [...OWN_JOBS, ...JSON.parse(fs.readFileSync(path.join(DATA, 'jobs.json'), 'utf8'))];
 // قائمة إخفاء النشر: الصفوف تبقى في data/jobs.json، وهذا الملف يمنع نشرها فقط (لا صفحة ولا sitemap
 // ولا قوائم). إزالة المعرّف من data/unpublished.json تعيد نشر الإعلان كما كان.
 const UNPUBLISHED = fs.existsSync(path.join(DATA, 'unpublished.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'unpublished.json'), 'utf8')) : { items: [] };
@@ -31,7 +38,7 @@ const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
 for (const j of jobs) {
   // The board said remote, the ad asks for office days: the page must not call it remote.
   if (j.remote && officeRequired(j)) { j.remote = false; if (j.type === 'عن بعد') j.type = 'دوام كامل'; }
-  j.category = fixCategory(j.title, j.category);
+  if (!j.own) j.category = fixCategory(j.title, j.category);
 }
 // لغة نص الإعلان: بعض إعلانات Wjib منشورة بالروسية، والكشف القديم كان يسأل «هل فيه عربي؟»
 // فقط، فيوسم كل ما ليس عربيًا إنجليزيًا وتظهر لوحة «نص الإعلان أدناه بالإنجليزية» على نص روسي.
@@ -115,7 +122,7 @@ function summaryFrom(paras, max = 220) {
 // the employer's original title right under the Arabic one, so a reader can check it.
 const readTitles = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')) : {});
 const AR_TITLES = { ...readTitles('ar-titles.json'), ...readTitles('ar-titles-manual.json') };
-for (const j of jobs) { j.titleAr = AR_TITLES[j.title] || ''; }
+for (const j of jobs) { j.titleAr = (j.own && j.titleAr) || AR_TITLES[j.title] || ''; }
 // ---- تنظيف أسماء الشركات والمدن ----
 const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
 // What the company was called before its name was corrected; only used to redirect the old company page.
@@ -123,14 +130,14 @@ const formerName = (c) => { c = String(c || '').trim(); if (CO_FIX[c]) return CO
 // Two joined words are split only when the second is a plain word (DeliveryHero, EgisGroup). Names such as
 // AbbVie, GitLab and EnerMech are written joined by the companies themselves.
 const cleanCompany = (c) => { c = String(c || '').trim(); if (COMPANY_NAMES[c]) return COMPANY_NAMES[c]; if (CO_FIX[c]) return CO_FIX[c]; return c.replace(/\s+\d+$/, '').replace(/([a-z])(Group|Holdings?|Hotels?|Properties|Hero|Hospitality|Consulting|Recruitment)$/, '$1 $2'); };
-const CITY_AR = { 'dubai': 'دبي', 'abu dhabi': 'أبوظبي', 'sharjah': 'الشارقة', 'ajman': 'عجمان', 'ras al khaimah': 'رأس الخيمة', 'fujairah': 'الفجيرة', 'al ain': 'العين', 'riyadh': 'الرياض', 'jeddah': 'جدة', 'dammam': 'الدمام', 'khobar': 'الخبر', 'al khobar': 'الخبر', 'jubail': 'الجبيل', 'al jubail': 'الجبيل', 'makkah': 'مكة المكرمة', 'mecca': 'مكة المكرمة', 'madinah': 'المدينة المنورة', 'al madinah': 'المدينة المنورة', 'medina': 'المدينة المنورة', 'abha': 'أبها', 'neom': 'نيوم', 'dhahran': 'الظهران', 'doha': 'الدوحة', 'manama': 'المنامة', 'muscat': 'مسقط', 'kuwait': 'الكويت', 'kuwait city': 'مدينة الكويت', 'al ahmadi': 'الأحمدي', 'al ahmadi governorate of kuwait': 'الأحمدي', 'jazan': 'جازان', 'rabigh': 'رابغ', 'al hofuf': 'الهفوف', 'khafji': 'الخفجي', 'thuwal': 'ثول', 'riffa': 'الرفاع', 'sitra': 'سترة', 'al hidd': 'الحد', 'salmabad': 'سلماباد', 'badr': 'بدر', 'yanbu': 'ينبع', 'jebel ali': 'جبل علي', 'taif': 'الطائف', 'tabuk': 'تبوك', 'abqaiq': 'بقيق', 'salmiya': 'السالمية', 'hawalli': 'حولي' };
+const CITY_AR = { 'dubai': 'دبي', 'abu dhabi': 'أبوظبي', 'sharjah': 'الشارقة', 'ajman': 'عجمان', 'ras al khaimah': 'رأس الخيمة', 'fujairah': 'الفجيرة', 'umm al quwain': 'أم القيوين', 'al ain': 'العين', 'riyadh': 'الرياض', 'jeddah': 'جدة', 'dammam': 'الدمام', 'khobar': 'الخبر', 'al khobar': 'الخبر', 'jubail': 'الجبيل', 'al jubail': 'الجبيل', 'makkah': 'مكة المكرمة', 'mecca': 'مكة المكرمة', 'madinah': 'المدينة المنورة', 'al madinah': 'المدينة المنورة', 'medina': 'المدينة المنورة', 'abha': 'أبها', 'neom': 'نيوم', 'dhahran': 'الظهران', 'doha': 'الدوحة', 'manama': 'المنامة', 'muscat': 'مسقط', 'kuwait': 'الكويت', 'kuwait city': 'مدينة الكويت', 'al ahmadi': 'الأحمدي', 'al ahmadi governorate of kuwait': 'الأحمدي', 'jazan': 'جازان', 'rabigh': 'رابغ', 'al hofuf': 'الهفوف', 'khafji': 'الخفجي', 'thuwal': 'ثول', 'riffa': 'الرفاع', 'sitra': 'سترة', 'al hidd': 'الحد', 'salmabad': 'سلماباد', 'badr': 'بدر', 'yanbu': 'ينبع', 'jebel ali': 'جبل علي', 'taif': 'الطائف', 'tabuk': 'تبوك', 'abqaiq': 'بقيق', 'salmiya': 'السالمية', 'hawalli': 'حولي' };
 const CTRY_WORD = /^(uae|united arab emirates|saudi arabia|ksa|qatar|kuwait|bahrain|oman|gcc|remote)$/i;
 const CODE_AR = { ae: 'الإمارات', sa: 'السعودية', kw: 'الكويت', qa: 'قطر', bh: 'البحرين', om: 'عُمان' };
 Object.assign(CITY_AR, { askar: 'عسكر', haradh: 'حرض', "ma'ameer": 'المعامير', hofuf: 'الهفوف' });
 const CITY_KEYS = Object.keys(CITY_AR).sort((a, b) => b.length - a.length);
 const CITY_EN = {
   'دبي': 'Dubai', 'أبوظبي': 'Abu Dhabi', 'الشارقة': 'Sharjah', 'عجمان': 'Ajman',
-  'رأس الخيمة': 'Ras Al Khaimah', 'الفجيرة': 'Fujairah', 'العين': 'Al Ain',
+  'رأس الخيمة': 'Ras Al Khaimah', 'الفجيرة': 'Fujairah', 'أم القيوين': 'Umm Al Quwain', 'العين': 'Al Ain',
   'الرياض': 'Riyadh', 'جدة': 'Jeddah', 'الدمام': 'Dammam', 'الخبر': 'Al Khobar',
   'الجبيل': 'Jubail', 'مكة المكرمة': 'Makkah', 'المدينة المنورة': 'Madinah',
   'أبها': 'Abha', 'نيوم': 'NEOM', 'الظهران': 'Dhahran', 'الدوحة': 'Doha',
@@ -311,7 +318,7 @@ const initials = (s = '') => {
 
 const HDR_COUNTRIES = ['الإمارات', 'السعودية', 'الكويت', 'قطر', 'البحرين', 'عُمان'];
 const nav = (rel, lang = 'ar') => lang === 'en' ? `
-<header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}index.html#jobs">Jobs (Arabic site)</a><a href="${rel}remote/index.html">Remote jobs (Arabic)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
+<header class="site-header"><div class="container header-inner"><a class="logo" href="${rel}index.html"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg></span><span>${site.brand.nameEn}<small>Gulf jobs</small></span></a><button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">☰</button><nav class="nav" id="nav"><a href="${rel}en/uae/index.html">UAE jobs</a><a href="${rel}index.html#jobs">Gulf jobs (Arabic)</a><a href="${rel}en/articles/index.html">Career guides</a><a href="${rel}cv.html">CV builder</a></nav></div></header>` : `
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="${rel}index.html" aria-label="${site.brand.nameAr} — الصفحة الرئيسية">
@@ -363,6 +370,7 @@ const footer = (rel, lang = 'ar') => lang === 'en' ? `<footer class="site-footer
         <a href="${rel}index.html#countries">وظائف حسب الدولة</a>
         <a href="${rel}scholarships/index.html">منح دراسية</a>
         <a href="${rel}hiring/this-week.html">الأكثر توظيفًا</a>
+        <a href="${rel}en/uae/index.html" lang="en" dir="ltr">UAE jobs in English</a>
         <a href="${rel}visas/index.html">تأشيرات وهجرة</a>
         <a href="${rel}articles/index.html">مقالات التوظيف</a>
         <a href="${rel}cv.html">منشئ السيرة الذاتية</a>
@@ -587,7 +595,7 @@ function card(j, rel = '') {
       ${ctags.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('\n      ')}
     </div>
     <div class="job-card__foot">
-      <span class="posted">${esc(daysAgo(j.posted))}</span>
+      <span class="posted">${esc(j.own ? `روجع ${fmtDate(j.checked)}` : daysAgo(j.posted))}</span>
       <span style="display:flex;gap:8px;align-items:center"><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ</button><span class="cta-link">عرض ←</span></span>
     </div>
   </article>`;
@@ -886,6 +894,7 @@ const CITY_SLUG = new Map();
 const COMBO = new Map();
 { const cnt = new Map(); for (const j of jobs) { const k = j.country + '|' + j.category; cnt.set(k, (cnt.get(k) || 0) + 1); }
   for (const [k, n] of cnt) { if (n < 5) continue; const [c, cat] = k.split('|'); if (CSLUG[c]) COMBO.set(k, `${CSLUG[c]}-${cat}`); } }
+const UAE_EN = uaeEnglish({ jobs, CITY_SLUG, COMBO });
 const titleGroups = new Map();
 for (const j of jobs) { const k = `${j.titleAr || j.title}|${j.company}|${j.city}`.toLowerCase(); (titleGroups.get(k) || titleGroups.set(k, []).get(k)).push(j); }
 for (const g of titleGroups.values()) if (g.length > 1) g.forEach((j) => { j.titleSuffix = ` (رقم ${j.id.slice(-5)})`; });
@@ -898,6 +907,7 @@ const PAY_UNIT = { YEAR: 'سنويًا', MONTH: 'شهريًا', HOUR: 'بالس�
 // مدة ظهور الإعلان: صاحب العمل لا يعلن موعد إغلاق، فنقول ذلك بصراحة بدل أن نقدّم نافذتنا كأنها موعده.
 function expiryNote(j) {
   if (j.closed) return 'أغلقت الجهة المعلنة التقديم على هذه الوظيفة. الصفحة باقية للاطلاع، لكن التقديم مغلق.';
+  if (j.own) return `${j.expires ? `آخر موعد للتقديم ذكره صاحب العمل: ${fmtDate(j.expires)}. ` : ''}لخصنا الإعلان من صفحة صاحب العمل، وكان مفتوحًا عند آخر مراجعة يوم ${fmtDate(j.checked)}.`;
   if (j.expires && /^\d{4}-\d{2}-\d{2}$/.test(j.expires)) return `صاحب العمل حدد موعد إغلاق التقديم: ${j.expires}.`;
   const declared = j.reviewUntil || addDays(j.posted || TODAY, 60);
   return declared > TODAY
@@ -1175,7 +1185,8 @@ for (const j of jobs) {
   const realDesc = paras.join(' ').replace(/\s+/g, ' ').trim().length >= 40;
   // بلا دولة وبلا تصريح بالعمل عن بعد لا يكتمل الحقل الإلزامي للموقع، فلا نُصدر الكتلة.
   const placed = !!(posting.jobLocation?.address?.addressCountry || posting.jobLocationType);
-  const jsonld = (realDesc && placed && !j.closed) ? [posting, crumbs] : [crumbs];
+  // An ad we summarised ourselves has no posting date from the employer; a made-up one would be worse than none.
+  const jsonld = (realDesc && placed && !j.closed && !j.own) ? [posting, crumbs] : [crumbs];
 
   const body = `
 <main>
@@ -1193,7 +1204,7 @@ for (const j of jobs) {
         ${j.posted ? `<span>·</span><span>${esc(fmtDate(j.posted))}</span>` : ''}
       </div>
       ${(() => { const ct = condTags(j); const ag = isAgency(j); return (ag || ct.length) ? `<div class="job-card__tags" style="margin-top:12px">${ag ? '<span class="tag tag--agency">عبر وكالة توظيف</span>' : ''}${ct.map((t) => `<span class="tag tag--cond">${esc(t)}</span>`).join('')}</div>` : ''; })()}
-      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a><button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button><a class="save-job-btn" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company + '\n' + jobUrl.replace(/\.html$/, ''))}" target="_blank" rel="noopener">💬 شارك واتساب</a><a class="save-job-btn" style="text-decoration:none" href="https://t.me/share/url?url=${encodeURIComponent(jobUrl.replace(/\.html$/, ''))}&text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company)}" target="_blank" rel="noopener">✈ شارك تيليجرام</a></div>
+      <div class="job-hero__actions" style="margin-top:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center"><a class="btn apply-btn-top" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي${j.lang === 'en' ? ' · <span lang="en" dir="ltr">Apply</span>' : ''} ↗</a>${j.country === 'الإمارات' && j.lang === 'en' ? '<a lang="en" dir="ltr" style="color:#fff;text-decoration:underline;font-weight:600;padding:8px 4px" href="../en/uae/index.html">UAE jobs in English</a>' : ''}<button type="button" class="save-job-btn" data-save-job="${esc(j.id)}" data-save-title="${esc(j.titleAr || j.title)}" data-save-co="${esc(j.company)}">☆ حفظ الوظيفة</button><a class="save-job-btn" style="text-decoration:none" href="https://wa.me/?text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company + '\n' + jobUrl.replace(/\.html$/, ''))}" target="_blank" rel="noopener">💬 شارك واتساب</a><a class="save-job-btn" style="text-decoration:none" href="https://t.me/share/url?url=${encodeURIComponent(jobUrl.replace(/\.html$/, ''))}&text=${encodeURIComponent((j.titleAr || j.title) + ' — ' + j.company)}" target="_blank" rel="noopener">✈ شارك تيليجرام</a></div>
     </div>
   </section>
 
@@ -1439,7 +1450,7 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${esc(crumbName)}</div>
       <h1>${esc(h1)}</h1>
-      <div class="job-hero__meta"><span>${list.length} وظيفة</span><span>·</span><span>${new Set(list.map((j) => j.company)).size} شركة</span></div>
+      <div class="job-hero__meta"><span>${list.length} وظيفة</span><span>·</span><span>${new Set(list.map((j) => j.company)).size} شركة</span>${first && UAE_EN.pairs.has(file) ? `<span>·</span><a href="../${UAE_EN.pairs.get(file)}" lang="en" dir="ltr" style="color:#fff;text-decoration:underline">English</a>` : ''}</div>
     </div>
   </section>
   <div class="container">
@@ -1475,7 +1486,9 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     '@type': 'ItemList',
     itemListElement: pageList.slice(0, 20).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
   };
-  fs.writeFileSync(path.join(OUT, fileP), page({ title, desc, body, rel: '../', canonical: urlP, jsonld: [crumbs, itemList], noindex }));
+  const enFile = first && UAE_EN.pairs.get(file);
+  const alternates = enFile ? [{ hreflang: 'ar', href: urlP }, { hreflang: 'en', href: `${site.baseUrl}/${enFile}` }, { hreflang: 'x-default', href: `${site.baseUrl}/${enFile}` }] : [];
+  fs.writeFileSync(path.join(OUT, fileP), page({ title, desc, body, rel: '../', canonical: urlP, jsonld: [crumbs, itemList], noindex, alternates }));
 }
 const countryLinks = countryOrder.filter((c) => byCountry[c]).map((c) => `<a href="../country/${CSLUG[c]}.html">وظائف ${esc(c)}</a>`).join(' · ');
 const catLinks = presentCats.map((c) => `<a href="../category/${c}.html">${esc(catName(c))}</a>`).join(' · ');
@@ -2287,6 +2300,7 @@ for (const [k, sl] of COMBO) {
     crumbName: `${catName(cat)} في ${c}`, crumbUrl: url,
   });
 }
+landingUrls.push(...buildUaeEnglish({ uae: UAE_EN, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials }));
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;

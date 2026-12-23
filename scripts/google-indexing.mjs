@@ -1,6 +1,6 @@
 // scripts/google-indexing.mjs — إرسال إشعارات فورية لـ Google Indexing API لصفحات JobPosting
 // يعمل فقط عند توفر GOOGLE_INDEXING_SA_JSON (مفتاح Service Account بصلاحية Owner في Search Console).
-// بلا أي حزم خارجية (Node.js crypto + fetch). يلتزم بحد 185 طلبًا يوميًا (أقل من سقف جوجل الافتراضي 200/يوم).
+// بلا أي حزم خارجية (Node.js crypto + fetch). يلتزم بحد 195 طلبًا يوميًا (أقل من سقف جوجل الافتراضي 200/يوم).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = path.join(ROOT, 'data');
 const STATE_FILE = path.join(DATA, 'google-indexing-state.json');
-// The project's quota is 200 a day and uaejobs keeps 10 of it for its own hand-written roles.
-const MAX_PER_DAY = Number(process.env.GOOGLE_INDEXING_DAILY_CAP || 185);
+// The project's quota is 200 a day; uaejobs, which used 10 of it, now redirects here.
+const MAX_PER_DAY = Number(process.env.GOOGLE_INDEXING_DAILY_CAP || 195);
 // Google counts the quota day in Pacific time; counting it in UTC reset our counter eight hours early.
 const quotaDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 
