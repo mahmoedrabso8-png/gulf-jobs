@@ -3421,5 +3421,101 @@
     "org": "d-ploy",
     "name": "D-ploy",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "rightangled",
+    "name": "Rightangled",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "heliumdoc",
+    "name": "HeliumDoc",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "innovaccer-analytics",
+    "name": "Innovaccer Analytics",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "remofirst",
+    "name": "RemoFirst",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "alpheya",
+    "name": "Alpheya",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "alphasightsresumedrop",
+    "name": "AlphaSights Campus Recruiting",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "Boskalis",
+    "name": "Boskalis",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "flexxon-1",
+    "name": "X-PHY",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "alkaffary-group",
+    "name": "Alkaffary Group",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "ai-acquisition",
+    "name": "AI Acquisition",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "crossbordertalents",
+    "name": "Cross Border Talents",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "re7-capital",
+    "name": "Re7 Capital",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "emerging-travel-group",
+    "name": "Emerging Travel Group",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "axicorpfinancialservicesptyltd",
+    "name": "Axi",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "planradar",
+    "name": "PlanRadar GmbH",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "mrsool-3",
+    "name": "Mrsool",
+    "auto": true
   }
 ]
