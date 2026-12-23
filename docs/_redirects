@@ -1,6 +1,12 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/extra-hop /company/extrahop 301
+/company/extra-hop.html /company/extrahop 301
+/company/accor-corpo /company/accor 301
+/company/accor-corpo.html /company/accor 301
 /company/code-ninja /company/codeninja 301
 /company/code-ninja.html /company/codeninja 301
+/company/jasarapmc /company/jasara-pmc 301
+/company/jasarapmc.html /company/jasara-pmc 301
 /company/git-lab /company/gitlab 301
 /company/git-lab.html /company/gitlab 301
 /company/applied /company/applied-intuition 301
@@ -11,14 +17,10 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/abb-vie.html /company/abbvie 301
 /company/sapitbusinesssysteme /company/sap 301
 /company/sapitbusinesssysteme.html /company/sap 301
-/company/extra-hop /company/extrahop 301
-/company/extra-hop.html /company/extrahop 301
 /company/unitedalsaqergroup /company/united-al-saqer-group 301
 /company/unitedalsaqergroup.html /company/united-al-saqer-group 301
 /company/masterworksco /company/master-works 301
 /company/masterworksco.html /company/master-works 301
-/company/accor-corpo /company/accor 301
-/company/accor-corpo.html /company/accor 301
 /company/first-principles /company/firstprinciples 301
 /company/first-principles.html /company/firstprinciples 301
 /company/max-accelerate /company/maxaccelerate 301
@@ -29,8 +31,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/ener-mech.html /company/enermech 301
 /company/inter-systems /company/intersystems 301
 /company/inter-systems.html /company/intersystems 301
-/company/jasarapmc /company/jasara-pmc 301
-/company/jasarapmc.html /company/jasara-pmc 301
 /company/clear /company/clear-engineering-consultants 301
 /company/clear.html /company/clear-engineering-consultants 301
 /company/innovation-team /company/innovationteam 301
