@@ -28,6 +28,8 @@ const INPUTS = [
   'ingest.mjs',
   'digest.mjs',
   'sections.mjs',
+  'uae-en.mjs',
+  'data/own-jobs.json',
   'package.json',
   'src',
   'scripts',
