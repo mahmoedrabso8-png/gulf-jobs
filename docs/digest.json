@@ -1,16 +1,16 @@
 {
-  "date": "2026-12-23",
-  "generated_at": "2026-12-23T17:27:26.358Z",
+  "date": "2026-12-24",
+  "generated_at": "2026-12-23T23:04:12.853Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 174,
+  "total_new": 171,
   "counts_by_country": {
-    "السعودية": 52,
-    "الإمارات": 106,
+    "عن بعد": 2,
+    "السعودية": 47,
+    "الإمارات": 107,
     "قطر": 12,
     "البحرين": 2,
-    "عُمان": 1,
-    "عن بعد": 1
+    "عُمان": 1
   },
   "arabic_count": 1,
   "arabic_new_count": 1,
@@ -31,6 +31,21 @@
       "posted": "2026-12-23",
       "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168680629.html",
       "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168680629"
+    },
+    {
+      "fresh": true,
+      "title": "206840 - Data Architect-Snr",
+      "title_ar": "",
+      "title_en": "206840 - Data Architect-Snr",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
+      "company": "Orion Innovation",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Anywhere",
+      "lang": "en",
+      "posted": "2026-12-23",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
+      "original_url": "https://jobicy.com/jobs/170902-206840-data-architect-snr"
     },
     {
       "fresh": true,
@@ -134,20 +149,20 @@
     },
     {
       "fresh": true,
-      "title": "Automation Maintenance Technician",
+      "title": "AI Engineer",
       "title_ar": "",
-      "title_en": "Automation Maintenance Technician",
-      "link": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299903007.html",
+      "title_en": "AI Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/lever-jobgether-bea5c250-407e-4e04-8ecd-c70dc3712ba7.html",
       "country_slug": "saudi",
-      "company": "Lucid Motors",
+      "company": "Jobgether",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
       "city": "Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-23",
-      "url": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299903007.html",
-      "original_url": "https://lucidmotors.com/careers/search/5299903007?gh_jid=5299903007"
+      "url": "https://jobs.maelumatii.com/jobs/lever-jobgether-bea5c250-407e-4e04-8ecd-c70dc3712ba7.html",
+      "original_url": "https://jobs.lever.co/jobgether/bea5c250-407e-4e04-8ecd-c70dc3712ba7"
     },
     {
       "fresh": true,
@@ -202,37 +217,20 @@
     },
     {
       "fresh": true,
-      "title": "BPMS Application Support",
+      "title": "Automation Maintenance Technician",
       "title_ar": "",
-      "title_en": "BPMS Application Support",
-      "link": "https://jobs.maelumatii.com/jobs/wk-tawantech-a957102b45.html",
+      "title_en": "Automation Maintenance Technician",
+      "link": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299903007.html",
       "country_slug": "saudi",
-      "company": "TAWANTECH",
+      "company": "Lucid Motors",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
+      "city": "Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-23",
-      "url": "https://jobs.maelumatii.com/jobs/wk-tawantech-a957102b45.html",
-      "original_url": "https://apply.workable.com/j/A957102B45"
-    },
-    {
-      "fresh": true,
-      "title": "Assistant Restaurant Manager",
-      "title_ar": "",
-      "title_en": "Assistant Restaurant Manager",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168706559.html",
-      "country_slug": "uae",
-      "company": "AccorHotel",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-23",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000168706559.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000168706559"
+      "url": "https://jobs.maelumatii.com/jobs/gh-lucidmotors-5299903007.html",
+      "original_url": "https://lucidmotors.com/careers/search/5299903007?gh_jid=5299903007"
     }
   ]
 }
