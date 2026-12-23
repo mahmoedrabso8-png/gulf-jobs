@@ -1,4 +1,6 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/code-ninja /company/codeninja 301
+/company/code-ninja.html /company/codeninja 301
 /company/git-lab /company/gitlab 301
 /company/git-lab.html /company/gitlab 301
 /company/applied /company/applied-intuition 301
@@ -25,8 +27,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/micro-strategy.html /company/microstrategy 301
 /company/ener-mech /company/enermech 301
 /company/ener-mech.html /company/enermech 301
-/company/code-ninja /company/codeninja 301
-/company/code-ninja.html /company/codeninja 301
 /company/inter-systems /company/intersystems 301
 /company/inter-systems.html /company/intersystems 301
 /company/jasarapmc /company/jasara-pmc 301
