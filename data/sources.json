@@ -3517,5 +3517,71 @@
     "org": "mrsool-3",
     "name": "Mrsool",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "matific",
+    "name": "Matific",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "optimiza-4",
+    "name": "Optimiza",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "d2b-1",
+    "name": "D2B",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "wheely",
+    "name": "Wheely",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "Amplitude",
+    "name": "Amplitude",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "onhires",
+    "name": "onhires",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "petlab-co",
+    "name": "PetLabCo.",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "showforce-uk",
+    "name": "Showforce",
+    "auto": true
+  },
+  {
+    "type": "smartrecruiters",
+    "org": "IQEQ",
+    "name": "IQ-EQ",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "valsoft-corp",
+    "name": "Valsoft Corporation",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "peoplecert",
+    "name": "PEOPLECERT",
+    "auto": true
   }
 ]
