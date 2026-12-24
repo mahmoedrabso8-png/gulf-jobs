@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-24",
-  "generated_at": "2026-12-24T17:54:42.435Z",
+  "date": "2026-12-25",
+  "generated_at": "2026-12-24T23:01:44.736Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 121,
+  "total_new": 127,
   "counts_by_country": {
-    "الإمارات": 73,
+    "الإمارات": 76,
     "السعودية": 33,
     "البحرين": 4,
-    "قطر": 7,
+    "قطر": 9,
+    "عن بعد": 2,
     "عُمان": 1,
-    "الكويت": 2,
-    "عن بعد": 1
+    "الكويت": 2
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -86,6 +86,21 @@
     },
     {
       "fresh": true,
+      "title": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
+      "title_ar": "",
+      "title_en": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-171269.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "APAC,  EMEA",
+      "lang": "en",
+      "posted": "2026-12-24",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-171269.html",
+      "original_url": "https://jobicy.com/jobs/171269-c-rust-graphics-and-windowing-system-software-engineer-mir-2"
+    },
+    {
+      "fresh": true,
       "title": "HR Coordinator (Omani National Only)",
       "title_ar": "",
       "title_en": "HR Coordinator (Omani National Only)",
@@ -117,21 +132,6 @@
       "posted": "2026-12-24",
       "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-006f5afd5f.html",
       "original_url": "https://apply.workable.com/j/006F5AFD5F"
-    },
-    {
-      "fresh": true,
-      "title": "206840 - Data Architect-Snr",
-      "title_ar": "",
-      "title_en": "206840 - Data Architect-Snr",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
-      "company": "Orion Innovation",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-23",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
-      "original_url": "https://jobicy.com/jobs/170902-206840-data-architect-snr"
     },
     {
       "fresh": true,
@@ -203,20 +203,18 @@
     },
     {
       "fresh": true,
-      "title": "Software Quality Control (QC) Engineer",
+      "title": "206840 - Data Architect-Snr",
       "title_ar": "",
-      "title_en": "Software Quality Control (QC) Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/sr-liftedanupworkcompany-3743990017617456.html",
-      "country_slug": "kuwait",
-      "company": "Lifted, an Upwork Company™",
-      "country": "kuwait",
-      "country_ar": "الكويت",
-      "countryCode": "KW",
-      "city": "Kuwait City, Kuwait",
+      "title_en": "206840 - Data Architect-Snr",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
+      "company": "Orion Innovation",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Anywhere",
       "lang": "en",
-      "posted": "2026-12-24",
-      "url": "https://jobs.maelumatii.com/jobs/sr-liftedanupworkcompany-3743990017617456.html",
-      "original_url": "https://jobs.smartrecruiters.com/LiftedanUpworkCompany/3743990017617456"
+      "posted": "2026-12-23",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
+      "original_url": "https://jobicy.com/jobs/170902-206840-data-architect-snr"
     }
   ]
 }
