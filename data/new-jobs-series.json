@@ -189,6 +189,32 @@
    "partial": false
   },
   {
+   "date": "2026-12-22",
+   "first_seen": 1435,
+   "first_seen_new16": 2,
+   "first_seen_old": 1433,
+   "first_seen_auto": 264,
+   "first_seen_human": 1171,
+   "posted_that_day": 178,
+   "max_batch": 1266,
+   "max_batch_at": "2026-12-22T07:39",
+   "snapshot_at": "2026-12-22T22:37:37.640Z",
+   "partial": false
+  },
+  {
+   "date": "2026-12-24",
+   "first_seen": 128,
+   "first_seen_new16": 5,
+   "first_seen_old": 123,
+   "first_seen_auto": 46,
+   "first_seen_human": 82,
+   "posted_that_day": 110,
+   "max_batch": 52,
+   "max_batch_at": "2026-12-24T08:50",
+   "snapshot_at": "2026-12-24T22:39:43.998Z",
+   "partial": false
+  },
+  {
    "date": "2026-12-25",
    "first_seen": 141,
    "first_seen_new16": 3,
