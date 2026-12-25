@@ -1,15 +1,15 @@
 {
   "date": "2026-12-25",
-  "generated_at": "2026-12-24T23:01:44.736Z",
+  "generated_at": "2026-12-25T03:17:51.469Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 127,
+  "total_new": 117,
   "counts_by_country": {
-    "الإمارات": 76,
-    "السعودية": 33,
+    "الإمارات": 69,
+    "السعودية": 30,
     "البحرين": 4,
-    "قطر": 9,
-    "عن بعد": 2,
+    "قطر": 8,
+    "عن بعد": 3,
     "عُمان": 1,
     "الكويت": 2
   },
@@ -203,18 +203,18 @@
     },
     {
       "fresh": true,
-      "title": "206840 - Data Architect-Snr",
+      "title": "Engineering Director - Business Data",
       "title_ar": "",
-      "title_en": "206840 - Data Architect-Snr",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
-      "company": "Orion Innovation",
+      "title_en": "Engineering Director - Business Data",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-171301.html",
+      "company": "Canonical",
       "country_ar": "عن بعد",
       "countryCode": "",
-      "city": "Anywhere",
+      "city": "EMEA",
       "lang": "en",
-      "posted": "2026-12-23",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-170902.html",
-      "original_url": "https://jobicy.com/jobs/170902-206840-data-architect-snr"
+      "posted": "2026-12-24",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-171301.html",
+      "original_url": "https://jobicy.com/jobs/171301-engineering-director-business-data-2"
     }
   ]
 }
