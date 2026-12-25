@@ -1,16 +1,15 @@
 {
-  "date": "2026-12-25",
-  "generated_at": "2026-12-25T17:54:10.588Z",
+  "date": "2026-12-26",
+  "generated_at": "2026-12-25T23:03:37.379Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 178,
+  "total_new": 127,
   "counts_by_country": {
-    "الإمارات": 127,
-    "البحرين": 5,
-    "السعودية": 30,
-    "قطر": 11,
-    "عن بعد": 4,
-    "الكويت": 1
+    "الإمارات": 103,
+    "البحرين": 2,
+    "السعودية": 15,
+    "قطر": 5,
+    "عن بعد": 2
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -100,23 +99,6 @@
     },
     {
       "fresh": true,
-      "title": "License Owner / Operator, Kuwait City",
-      "title_ar": "",
-      "title_en": "License Owner / Operator, Kuwait City",
-      "link": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-006f5afd5f.html",
-      "country_slug": "kuwait",
-      "company": "Stranger Soccer",
-      "country": "kuwait",
-      "country_ar": "الكويت",
-      "countryCode": "KW",
-      "city": "Kuwait City, Kuwait",
-      "lang": "en",
-      "posted": "2026-12-24",
-      "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-006f5afd5f.html",
-      "original_url": "https://apply.workable.com/j/006F5AFD5F"
-    },
-    {
-      "fresh": true,
       "title": "ACUTE MEDICINE PHYSICIAN - Government & Private Healthcare Facilities UAE",
       "title_ar": "",
       "title_en": "ACUTE MEDICINE PHYSICIAN - Government & Private Healthcare Facilities UAE",
@@ -185,18 +167,18 @@
     },
     {
       "fresh": true,
-      "title": "Engineering Manager, Commercial Systems",
+      "title": "Staff Software Engineer",
       "title_ar": "",
-      "title_en": "Engineering Manager, Commercial Systems",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-171454.html",
-      "company": "Canonical",
+      "title_en": "Staff Software Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-171527.html",
+      "company": "saas.group",
       "country_ar": "عن بعد",
       "countryCode": "",
       "city": "EMEA",
       "lang": "en",
       "posted": "2026-12-25",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-171454.html",
-      "original_url": "https://jobicy.com/jobs/171454-engineering-manager-commercial-systems-2"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-171527.html",
+      "original_url": "https://jobicy.com/jobs/171527-staff-software-engineer-25"
     },
     {
       "fresh": true,
@@ -214,6 +196,23 @@
       "posted": "2026-12-25",
       "url": "https://jobs.maelumatii.com/jobs/wk-experts-plus-cd08911e5c.html",
       "original_url": "https://apply.workable.com/j/CD08911E5C"
+    },
+    {
+      "fresh": true,
+      "title": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "title_ar": "",
+      "title_en": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2890204.html",
+      "country_slug": "saudi",
+      "company": "EWOR GmbH",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Jeddah, Mecca Province, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-25",
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2890204.html",
+      "original_url": "https://ewor.com/o/b2b-co-founder-cto-100-remote-mfd-94"
     }
   ]
 }
