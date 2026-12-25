@@ -214,5 +214,15 @@
    "snapshot_at": "2026-12-24T22:39:43.998Z",
    "partial": false
   }
+ ],
+ "gaps": [
+  {
+   "date": "2026-12-23",
+   "reason": "no row: the guard could not compute one at the time. The 23 Dec snapshot was taken against an origin/main that has since moved, and the run was not committed, so the series was left with a visible gap rather than a row reconstructed later against a different baseline.",
+   "numbers_preserved_at": ".state/pending-first-seen-2026-12-23.json",
+   "numbers_promoted": false,
+   "noted_at": "2026-12-25",
+   "note": "Preserved and unpromoted on purpose (Main, 25 Dec). A row computed against an older origin/main would look like a measurement while being a reconstruction. A gap with an explanation is honest; a quietly different kind of number is not."
+  }
  ]
 }
