@@ -3583,5 +3583,59 @@
     "org": "peoplecert",
     "name": "PEOPLECERT",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "tgp-international-3",
+    "name": "TGP International",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "applus",
+    "name": "Applus+",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "aikidosecurity",
+    "name": "Aikido Security",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "conares",
+    "name": "Conares",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "zignaly",
+    "name": "ZIGChain",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "stakefish",
+    "name": "stakefish",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "iglooinsure",
+    "name": "Igloo",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "italconsult",
+    "name": "ITALCONSULT",
+    "auto": true
+  },
+  {
+    "type": "recruitee",
+    "org": "zira",
+    "name": "ZIRA",
+    "auto": true
   }
 ]
