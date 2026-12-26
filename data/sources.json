@@ -3637,5 +3637,47 @@
     "org": "zira",
     "name": "ZIRA",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "cobblestoneenergy4",
+    "name": "Cobblestone Energy",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "cobblestoneenergy",
+    "name": "Cobblestone Energy`",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "symphony-solutions",
+    "name": "Symphony Solutions",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "obrela-security-industries-sa",
+    "name": "OBRELA",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "beyondtrust",
+    "name": "BeyondTrust",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "novisto78",
+    "name": "Novisto",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "trivium",
+    "name": "Trivium",
+    "auto": true
   }
 ]
