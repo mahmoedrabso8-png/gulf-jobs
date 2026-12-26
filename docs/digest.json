@@ -1,19 +1,34 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-25T23:03:37.379Z",
+  "generated_at": "2026-12-26T03:07:11.868Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 127,
+  "total_new": 126,
   "counts_by_country": {
-    "الإمارات": 103,
+    "عن بعد": 3,
+    "الإمارات": 101,
     "البحرين": 2,
     "السعودية": 15,
-    "قطر": 5,
-    "عن بعد": 2
+    "قطر": 5
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
   "items": [
+    {
+      "fresh": true,
+      "title": "Data analyst",
+      "title_ar": "",
+      "title_en": "Data analyst",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-searadar-jobs-data-analyst.html",
+      "company": "SEARADAR",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Worldwide",
+      "lang": "en",
+      "posted": "2026-12-26",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-searadar-jobs-data-analyst.html",
+      "original_url": "https://himalayas.app/companies/searadar/jobs/data-analyst?utm_source=api"
+    },
     {
       "fresh": true,
       "title": "Accounts Payable",
@@ -196,23 +211,6 @@
       "posted": "2026-12-25",
       "url": "https://jobs.maelumatii.com/jobs/wk-experts-plus-cd08911e5c.html",
       "original_url": "https://apply.workable.com/j/CD08911E5C"
-    },
-    {
-      "fresh": true,
-      "title": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
-      "title_ar": "",
-      "title_en": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2890204.html",
-      "country_slug": "saudi",
-      "company": "EWOR GmbH",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Jeddah, Mecca Province, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-25",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2890204.html",
-      "original_url": "https://ewor.com/o/b2b-co-founder-cto-100-remote-mfd-94"
     }
   ]
 }
