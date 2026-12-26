@@ -28,12 +28,27 @@ for (const j of fresh) counts[j.country] = (counts[j.country] || 0) + 1;
 // quiet weekend made most of the digest yesterday's post again - the one thing this digest cannot
 // afford. A short block is the truth about a quiet day; the footer total already says how many exist.
 const freshIds = new Set(fresh.map((j) => j.id));
-const arFresh = fresh.filter((j) => j.lang === 'ar');
-const arPick = arFresh.slice(0, 12);
+// Main, 26 Dec: newest first, then at most two per source in the twelve. File order alone let one
+// employer take seven of twelve slots on 26 Dec (EWOR GmbH, 17 records of 14 co-founder ads), and on a
+// quiet day it could lead the digest with a week-old listing. The sort fixes the first problem, the cap
+// the second. The cap counts across the whole pick, so one source cannot take two Arabic and two English.
+const byPosted = (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
+const SOURCE_CAP = 2;
+const usedSrc = new Map();
+const take = (j) => {
+  const s = j.source || j.company || j.id;
+  const n = usedSrc.get(s) || 0;
+  if (n >= SOURCE_CAP) return false;
+  usedSrc.set(s, n + 1);
+  return true;
+};
+const arFresh = fresh.filter((j) => j.lang === 'ar').sort(byPosted);
+const arPick = [];
+for (const j of arFresh) { if (arPick.length >= 12) break; if (take(j)) arPick.push(j); }
 const byC = {};
-for (const j of fresh.filter((x) => x.lang !== 'ar')) (byC[j.country] ||= []).push(j);
+for (const j of fresh.filter((x) => x.lang !== 'ar').sort(byPosted)) (byC[j.country] ||= []).push(j);
 const enPick = [];
-for (let r = 0; enPick.length < 12 && r < 5; r++) for (const c of Object.keys(byC)) if (byC[c][r] && enPick.length < 12) enPick.push(byC[c][r]);
+for (let r = 0; enPick.length < 12 && r < 20; r++) for (const c of Object.keys(byC)) { if (enPick.length >= 12) break; const j = byC[c][r]; if (j && take(j)) enPick.push(j); }
 const picked = [...arPick, ...enPick];
 const slug = (c) => ({ AE: 'uae', SA: 'saudi', QA: 'qatar', BH: 'bahrain', KW: 'kuwait', OM: 'oman' })[c];
 const out = {

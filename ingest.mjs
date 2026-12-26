@@ -10,6 +10,17 @@ const DATA = path.join(ROOT, 'data');
 const sources = JSON.parse(fs.readFileSync(path.join(DATA, 'sources.json'), 'utf8'));
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// Recruitee returns careers_url on the employer's own custom domain, and for EWOR that domain does not
+// serve /o/ paths at all: every one of its 17 records linked to a 404 (checked 26 Dec 2026, three URLs,
+// all 404, while https://eworgmbh.recruitee.com/o/<slug> answered 200). The recruitee subdomain always
+// serves the same slug, so keep the slug and force the host. Verified on the EWOR board; for a board
+// already on its subdomain this is a no-op.
+const rcApply = (o, org) => {
+  const raw = String(o.careers_url || o.careers_apply_url || '');
+  const m = raw.match(/\/o\/([^/?#]+)/);
+  return m && org ? `https://${org}.recruitee.com/o/${m[1]}` : raw;
+};
 // آخر بناء منشور: نعيد استخدام الأوصاف التي عندنا بدل إعادة تنزيلها كل ساعة
 const PREV = (() => {
   try {
@@ -346,7 +357,7 @@ const adapters = {
       posted: (j.created_at || '').slice(0, 10),
       closed: !!j.status && String(j.status).toLowerCase() !== 'published',
       expires: String(j.close_at || '').slice(0, 10),
-      applyUrl: j.careers_url || j.careers_apply_url,
+      applyUrl: rcApply(j, src.org),
       paragraphs: toParagraphs([j.description, ...(Array.isArray(j.requirements) ? j.requirements : [])].join('\n')),
       salary: '',
       addr: addrOf('', j.state_name, j.postal_code),
