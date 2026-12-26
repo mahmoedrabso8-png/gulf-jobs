@@ -191,7 +191,13 @@ export function eventsBlock(events, lang) {
        ${block(ar ? 'بتسجيل أو ترشيح مسبق — لا تذهب قبل أن تُستدعى' : 'Registration or shortlisting first — do not travel before you are called', regs, ar ? 'لا شيء هذا الأسبوع.' : 'None this week.', false)}`
     : `${block(ar ? 'أقرب المواعيد' : 'Next announced dates', nextUp, '', false)}`;
   const endedBlock = endedToday.length ? block(ar ? 'انتهت اليوم' : 'Ended today', endedToday, '', true) : '';
-  return `<div class="panel" style="margin-top:20px">${head}<p>${intro}</p>${lists}${endedBlock}${rule}${note}</div>`;
+  // Main, 26 Dec: the page showed 46 of the 50 announced dates because `soon` stops at seven days, and
+  // the four later ones (3 Jan, 4 Jan, 15 Jan, 29 Jan) simply vanished. Widening `soon` would have put
+  // 29 January under a heading that says "this week", so the window stays and the rest gets its own
+  // block. Every announced date is now on the page and every heading is still true.
+  const later = live.filter((e) => e.date > week);
+  const laterBlock = later.length ? block(ar ? 'مواعيد لاحقة بعد هذا الأسبوع' : 'Later dates, beyond this week', later, '', false) : '';
+  return `<div class="panel" style="margin-top:20px">${head}<p>${intro}</p>${lists}${laterBlock}${endedBlock}${rule}${note}</div>`;
 }
 
 // أقسام خاصة بالمدينة تُضاف إلى نسخة المدينة وحدها، حتى لا تكون نسخة مطابقة للدليل العام.
