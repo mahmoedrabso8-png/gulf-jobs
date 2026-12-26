@@ -19,10 +19,10 @@ export function uaeEnglish({ jobs, CITY_SLUG, COMBO }) {
     .map(([k, sl]) => { const id = k.split('|')[1]; return { slug: id, ar: `hub/${sl}.html`, list: list.filter((j) => j.category === id) }; }).filter((x) => x.list.length >= 5);
   const by = (a, b) => b.list.length - a.list.length;
   const pairs = new Map([['country/uae.html', 'en/uae/index.html'], ...[...cities, ...fields].map((x) => [x.ar, `en/uae/${x.slug}.html`])]);
-  return { list, cities: cities.sort(by), fields: fields.sort(by), pairs };
+  return { list, fullCount: jobs.filter((j) => j.country === AE && !j.closed).length, cities: cities.sort(by), fields: fields.sort(by), pairs };
 }
 
-export function buildUaeEnglish({ uae, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials }) {
+export function buildUaeEnglish({ uae, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, provenance = '' }) {
   const urls = [];
   if (!uae.list.length) return urls;
   fs.mkdirSync(path.join(OUT, 'en', 'uae'), { recursive: true });
@@ -50,7 +50,7 @@ f.addEventListener('submit',function(){var w=q.value.toLowerCase().trim().split(
 m.textContent=a.length?(a.length+' UAE jobs found'+(a.length>60?', showing the first 60':'')):'No UAE jobs match. Try a shorter word.';
 a.slice(0,60).forEach(function(j){var c=el('article','job-card'),h=el('h3'),l=el('a','',j.t);l.href='/jobs/'+j.i;h.appendChild(l);c.appendChild(h);c.appendChild(el('p','job-card__meta',j.c+(CITY[j.l]?' · '+CITY[j.l]:'')));r.appendChild(c)})}).catch(function(){idx=null;m.textContent='Search is not available right now. Please try again.'})})})();</script>`;
 
-  const build = ({ slug, list, h1, title, desc, intro, arUrl, crumb }) => {
+  const build = ({ slug, list, h1, title, desc, intro, arUrl, crumb, label, arabicLabel }) => {
     const all = order(list), shown = all.slice(0, PER_PAGE * MAX_PAGES), np = Math.max(1, Math.ceil(shown.length / PER_PAGE));
     const name = (n) => (n === 1 ? `${slug}.html` : `${slug}-p${n}.html`), url = `${site.baseUrl}/en/uae/${name(1)}`;
     const comps = Object.entries(list.reduce((m, j) => { m[j.company] = (m[j.company] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
@@ -58,8 +58,8 @@ a.slice(0,60).forEach(function(j){var c=el('article','job-card'),h=el('h3'),l=el
       const first = pg === 1, part = shown.slice((pg - 1) * PER_PAGE, pg * PER_PAGE);
       const pager = np > 1 ? `<nav class="pager" aria-label="Pages" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0">${Array.from({ length: np }, (_, i) => i + 1).map((n) => (n === pg ? `<b class="btn btn--primary" aria-current="page">${n}</b>` : `<a class="btn" href="${name(n)}">${n}</a>`)).join('')}</nav>` : '';
       const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb">${crumb ? `<a href="index.html">UAE jobs</a> / ${esc(crumb)}` : 'UAE jobs'}</div><h1>${esc(h1)}${first ? '' : ` – page ${pg}`}</h1>
-<div class="job-hero__meta"><span>${list.length} openings</span><span>·</span><span>${comps.length} employers</span><span>·</span><span>Updated ${enDate(TODAY)}</span><span>·</span><a href="${arUrl}" lang="ar" dir="rtl" style="color:#fff;text-decoration:underline">العربية</a></div></div></section>
-<div class="container">${first && !crumb ? search : ''}${first ? `<div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(intro)}</p><p><b>Hiring most:</b> ${comps.slice(0, 8).map(([c, n]) => `${esc(c)} (${n})`).join(', ')}</p></div>` : ''}${first && !crumb ? browse : ''}
+<div class="job-hero__meta"><span>${label || `${list.length} openings`}</span><span>·</span><span>${comps.length} employers</span><span>·</span><span>Updated ${enDate(TODAY)}</span><span>·</span><a href="${arUrl}" lang="ar" dir="rtl" style="color:#fff;text-decoration:underline">${arabicLabel || 'العربية'}</a></div></div></section>
+<div class="container">${first && !crumb ? search : ''}${first ? `<div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(intro)}</p><p><b>Hiring most:</b> ${comps.slice(0, 8).map(([c, n]) => `${esc(c)} (${n})`).join(', ')}</p></div>` : ''}${first && !crumb ? browse : ''}${first && !crumb ? provenance : ''}
 <div class="jobs-grid" style="margin-top:20px">${part.map(card).join('\n')}</div>${pager}${pg === np && all.length > shown.length ? `<p class="muted-note" style="text-align:center">These are the newest ${shown.length} of ${all.length}. <a href="${arUrl}">See all of them on the Arabic page</a>.</p>` : ''}
 ${first && !crumb ? '' : browse}${guides}</div></main>${first && !crumb ? script : ''}`;
       const crumbs = [{ '@type': 'ListItem', position: 1, name: 'UAE jobs', item: `${site.baseUrl}/en/uae/index.html` }, ...(crumb ? [{ '@type': 'ListItem', position: 2, name: crumb, item: url }] : [])];
@@ -71,6 +71,7 @@ ${first && !crumb ? '' : browse}${guides}</div></main>${first && !crumb ? script
   };
   const ar = (f) => `${site.baseUrl}/${f}`;
   build({ slug: 'index', list: uae.list, arUrl: ar('country/uae.html'), h1: 'Jobs in the UAE Today',
+    label: `${uae.list.length} openings written in English`, arabicLabel: `العربية — all ${(uae.fullCount || uae.list.length).toLocaleString('en')}`,
     title: `Jobs in UAE Today: ${uae.list.length} Openings in Dubai & Abu Dhabi | ${site.brand.nameEn}`,
     desc: `${uae.list.length} jobs in the UAE from employers' own career pages: Dubai, Abu Dhabi, Sharjah and more. Refreshed through the day, with a direct link to apply.`,
     intro: 'Openings published on employers\' and recruiters\' own career pages, collected through the day. Every card links to the employer\'s page, where you apply.' });

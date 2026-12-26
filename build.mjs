@@ -673,75 +673,122 @@ function ageWordsAr(h) {
   if (n === 2) return 'ساعتين';
   return n <= 10 ? `${n} ساعات` : `${n} ساعة`;
 }
+const ingestStampAr = ingestRunAt ? new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' }).format(new Date(ingestRunAt)) : 'وقت غير مسجل';
 const dataStaleNote = ingestAgeH !== null && ingestAgeH > 4
-  ? ` <b>لكن آخر جمع للإعلانات من صفحات الشركات كان قبل ${ageWordsAr(ingestAgeH)} (${new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' }).format(new Date(ingestRunAt))} بتوقيت القاهرة)، فقد تكون بعض الإعلانات المغلقة ما زالت معروضة هنا.</b>`
+  ? ` <b>لكن آخر جمع للإعلانات من صفحات الشركات كان قبل ${ageWordsAr(ingestAgeH)} (${ingestStampAr} بتوقيت القاهرة)، فقد تكون بعض الإعلانات المغلقة ما زالت معروضة هنا.</b>`
   : '';
+const arDay = (iso) => new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', numberingSystem: 'latn' }).format(new Date(iso + 'T00:00:00Z'));
+const arDayYear = (iso) => new Intl.DateTimeFormat('ar-EG', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric', numberingSystem: 'latn' }).format(new Date(iso + 'T00:00:00Z'));
+// Seven days ending on the build day (Cairo). The anchor and the filter read the same two variables, so the
+// printed window is always the window that was counted, and it moves only because the day moves.
+const postedMax = TODAY_CAIRO;
+const WEEK_AGO = new Date(Date.parse(postedMax) - 6 * 86400000).toISOString().slice(0, 10);
+const postedLast7 = openJobs.filter((j) => j.posted && j.posted >= WEEK_AGO && j.posted <= postedMax).length;
+const countryRows = countryOrder.filter((c) => byCountry[c]).map((c) => [`<a href="country/${CSLUG[c]}.html">${esc(c)}</a>`, byCountry[c].toLocaleString('en')]);
+if (byCountry['عن بعد']) countryRows.push(['عن بعد', byCountry['عن بعد'].toLocaleString('en')]);
+const countrySum = countryOrder.reduce((n, c) => n + (byCountry[c] || 0), 0) + (byCountry['عن بعد'] || 0);
+const noCountry = openJobs.length - countrySum;
+if (noCountry > 0) countryRows.push(['غير محدّد الدولة', noCountry.toLocaleString('en')]);
+const countryNote = `سطر «عن بعد» هو إعلانات لا دولة لها، ولهذا لا تظهر في أي صفحة دولة. مجموع العمود يساوي عدد الإعلانات المعروضة أعلاه (${openJobs.length.toLocaleString('en')}) بالضبط.` + (noCountry > 0 ? ` ويُضاف سطر «غير محدّد الدولة» لـ${noCountry.toLocaleString('en')} إعلانًا لا يذكر دولة في مصدره.` : '');
+const tbl = (head, rows, note = '') => `<table style="width:100%;border-collapse:collapse;font-size:15px;margin:10px 0">${head ? `<thead><tr>${head.map((h, i) => `<th style="text-align:${i ? 'left' : 'right'};padding:8px 6px;border-bottom:2px solid var(--line);font-weight:700">${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td style="text-align:${i ? 'left' : 'right'};padding:8px 6px;border-bottom:1px solid var(--line)">${c}</td>`).join('')}</tr>`).join('')}</tbody></table>${note ? `<p class="muted-note">${note}</p>` : ''}`;
 const homePitch = `
   <section class="section section--tight" id="about-site">
     <div class="container">
       <style>#about-site .hero__stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px}
 #about-site .hero__stats .stat{text-align:center;padding:10px 6px}
 #about-site .hub-links{line-height:2}
+#about-site ol{padding-inline-start:22px;line-height:1.9}
 @media(max-width:640px){#about-site .hero__stats{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
       <div class="panel">
-        <h2>ما هذا الموقع، ومن أين تأتي الوظائف</h2>
-        <p>${esc(site.brand.nameAr)} يجمع إعلانات التوظيف التي تنشرها الشركات على صفحات التوظيف الرسمية لها في الخليج — من أنظمة إدارة التوظيف مثل <span dir="ltr">Greenhouse, Workable, Lever, Ashby, SmartRecruiters, Recruitee</span> — ويعيد عرضها هنا مع رابط التقديم الأصلي لدى الشركة. لا حساب ولا تسجيل: تقرأ الإعلان، وتقدّم على صفحة الشركة نفسها.</p>
-        <p class="muted-note" lang="en" dir="ltr"><b>In English:</b> ${esc(site.brand.nameEn)} collects job ads that employers publish on their own careers pages across the Gulf — from applicant tracking systems such as Greenhouse, Workable, Lever, Ashby, SmartRecruiters and Recruitee — and republishes them here with the original application link. No account needed; you always apply on the employer's page.</p>
+        <h2>ما هذا الموقع، وكيف تصل الوظائف إلى هنا</h2>
+        <p>${esc(site.brand.nameAr)} يعرض إعلانات التوظيف التي تنشرها الشركات بنفسها على صفحات التوظيف الخاصة بها في الخليج، ويضع على كل إعلان رابطًا إلى صفحة الشركة حيث التقديم. لا حساب ولا تسجيل، والتقديم دائمًا عند صاحب العمل.</p>
+        <p><b>كيف يصل الإعلان إلى هذه الصفحة:</b></p>
+        <ol>
+          <li>الشركة تنشر الإعلان على نظام التوظيف الذي تستخدمه — <span dir="ltr">Greenhouse, Workable, Lever, Ashby, SmartRecruiters, Recruitee, Oracle, Teamtailor, Zoho Recruit</span> — أو على صفحة توظيف عامة.</li>
+          <li>نقرأ قائمة الوظائف من الصفحة نفسها كل ساعة، وننقل نص الإعلان كما هو.</li>
+          <li>نعيد التحقق أن الإعلان ما زال معروضًا عند الشركة. ما يختفي من مصدره يختفي من هنا في البناء التالي، وأي إعلان يبقى معروضًا 90 يومًا كحد أقصى ثم يُسحب.</li>
+          <li>نعيد بناء الصفحات كل ساعة، فما يُنشر عند الشركة يظهر هنا في غضون ساعة تقريبًا.</li>
+        </ol>
+        <p>ما لا يظهر هنا: الوظائف التي لا تُنشر على صفحة توظيف إلكترونية — إعلانات الجرائد والمكاتب الحكومية والمتاجر التي تعلن على واتساب — لا نراها ولا نستطيع عرضها. لذلك هذا الموقع ليس كل سوق العمل الخليجي، بل الإعلانات التي تُنشر إلكترونيًا على صفحات الشركات، والتغطية أقوى في الإمارات والسعودية منها في بقية الدول.</p>
+        <p class="muted-note" lang="en" dir="ltr"><b>In English:</b> ${esc(site.brand.nameEn)} republishes job ads that employers publish on their own careers pages across the Gulf — read from applicant tracking systems such as Greenhouse, Workable, Lever, Ashby, SmartRecruiters and Recruitee, and checked hourly. Each ad links to the employer's page, where you apply. Ads that disappear from the employer's page leave this site at the next rebuild, and nothing stays listed longer than 90 days. Jobs that are never published on a careers page are not covered.</p>
+      </div>
+      <div class="panel">
+        <h2>الأرقام الآن (${arDayYear(TODAY_CAIRO)})</h2>
         <div class="hero__stats">
-          <div class="stat"><b>${jobsToday}</b><span>وظيفة نُشرت اليوم <span dir="ltr">(${TODAY_CAIRO})</span></span></div>
-          <div class="stat"><b>${employerCount}</b><span>شركة نتابع إعلاناتها</span></div>
-          <div class="stat"><b>${emiratesCovered.size}</b><span>من ${EMIRATES.length} إمارات مغطاة اليوم</span></div>
+          <div class="stat"><b>${openJobs.length.toLocaleString('en')}</b><span>إعلانًا معروضًا الآن</span></div>
+          <div class="stat"><b>${employerCount.toLocaleString('en')}</b><span>شركة وجهة توظيف</span></div>
+          <div class="stat"><b>${countryOrder.filter((c) => byCountry[c]).length}</b><span>دول خليجية</span></div>
           <div class="stat"><b>${catCounts.size}</b><span>تخصصًا وظيفيًا</span></div>
         </div>
-        <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.${dataStaleNote} نعيد بناء الموقع كل ساعة من صفحات الشركات، فما يُنشر عند الشركة يظهر هنا في غضون ساعة تقريبًا، وما يُغلق لديها يختفي عند البناء التالي.</p>
+        <p>نُشر ${postedLast7.toLocaleString('en')} من هذه الإعلانات في الأيام السبعة الأخيرة (${arDay(WEEK_AGO)} – ${arDay(postedMax)}). التاريخ المذكور هو تاريخ نشر الإعلان نفسه كما أعلنته الشركة، لا تاريخ إضافته إلى الموقع.</p>
+        ${tbl(['الدولة', 'إعلانات معروضة'], countryRows, countryNote)}
+        <p class="muted-note">كل رقم في هذه الصفحة محسوب من الإعلانات المعروضة على الموقع لحظة البناء. ليست تقديرات ولا إحصاءات رسمية للسوق.</p>
       </div>
       <div class="panel">
         <h2>ابدأ من الإمارة أو التخصص</h2>
         <p class="hub-links"><b>الإمارات والمدن:</b> ${emirateHubs.map(([c, sl, n]) => `<a href="city/${sl}.html">وظائف ${esc(c)} (${n})</a>`).join(' · ')}</p>
         <p class="hub-links"><b>التخصصات:</b> ${topCats.map(([c, n]) => `<a href="category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p>
+        <p class="hub-links"><b>بقية التخصصات:</b> ${[...catCounts].sort((a, b) => b[1] - a[1]).slice(6).map(([c, n]) => `<a href="category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p>
       </div>
       <div class="panel">
-        <h2>أكثر ما يُطلب اليوم</h2>
-        <p>أكثر تخصص يُعلن عنه اليوم: <b>${esc(catName(topCats[0][0]))}</b> بـ${topCats[0][1]} وظيفة مفتوحة، ثم ${topCats.slice(1, 4).map(([c, n]) => `${esc(catName(c))} (${n})`).join('، ')}.</p>
-        <p class="hub-links"><b>أكثر الشركات إعلانًا:</b> ${topEmps.map(([c, n]) => `${esc(c)} (${n})`).join(' · ')}</p>
-        <p class="muted-note">الأرقام محسوبة من الإعلانات المفتوحة في بياناتنا وقت البناء، وليست تقديرات.</p>
+        <h2>أكثر الشركات والقطاعات إعلانًا الآن</h2>
+        ${tbl(['الشركة', 'إعلانات مفتوحة'], topEmps.map(([c, n]) => [esc(c), n.toLocaleString('en')]), 'أكثر الشركات إعلانًا بين الإعلانات المعروضة الآن. العدد يشمل كل إعلانات الشركة المفتوحة عندنا، لا وظيفة واحدة.')}
+        ${tbl(['التخصص', 'إعلانات مفتوحة'], topCats.map(([c, n]) => [`<a href="category/${c}.html">${esc(catName(c))}</a>`, `${n.toLocaleString('en')} (${Math.round((n / openJobs.length) * 100)}٪)`]), 'النسبة من إجمالي الإعلانات المعروضة الآن. التصنيف يأتي من الإعلان نفسه أو من عنوانه، وهو تصنيفنا لا تصنيف رسمي.')}
+      </div>
+      <div class="panel">
+        <h2>آخر تحديث: ماذا يعني هذا الختم</h2>
+        <p>هذه الصفحة بُنيت في ${dataStamp} بتوقيت القاهرة. آخر قراءة فعلية لصفحات الشركات كانت في ${ingestRunAt ? ingestStampAr : 'وقت غير مسجل'}${ingestAgeH !== null ? ` (قبل ${ageWordsAr(ingestAgeH)})` : ''}.</p>
+        <p>الفرق بين الوقتين هو عمر البيانات: إعلان نُشر عند الشركة بعد وقت القراءة لن يظهر هنا حتى البناء التالي، وإعلان أُغلق عندها قد يبقى معروضًا حتى ذلك الحين.${dataStaleNote}</p>
+        <p class="muted-note">نعرض تاريخ النشر المعلن في الإعلان وتاريخ آخر تحقق منه حيث تتوفر، ولا نكتب تاريخًا لا يقابله حدث.</p>
       </div>
     </div>
   </section>
 `;
 
-
 // كتلة تعريفية لصفحة الإمارات: نفس مبدأ الصفحة الرئيسية، بأرقام محسوبة من قائمة هذه الصفحة
-function countryPitch(list) {
+function countryPitch(list, cc) {
   const open = list.filter((j) => !j.closed);
-  const todays = open.filter((j) => j.posted === TODAY_CAIRO).length;
   const emps = new Set(open.map((j) => j.company)).size;
   const cov = new Map();
+  let unclassified = 0;
   for (const j of open) {
     const hay = `${j.addr?.region || ''} ${j.city || ''}`;
-    for (const [ar, re] of EMIRATES) if (re.test(hay)) { cov.set(ar, (cov.get(ar) || 0) + 1); break; }
+    let hit = false;
+    for (const [ar, re] of EMIRATES) if (re.test(hay)) { cov.set(ar, (cov.get(ar) || 0) + 1); hit = true; break; }
+    if (!hit) unclassified++;
   }
   const cityCnt = new Map();
   for (const j of open) if (j.city) cityCnt.set(j.city, (cityCnt.get(j.city) || 0) + 1);
   const hubs = [...cityCnt].filter(([c, n]) => n >= 8 && Object.keys(CITY_AR).some((e) => CITY_AR[e] === c))
     .sort((a, b) => b[1] - a[1]).slice(0, 7)
     .map(([c, n]) => { const k = Object.keys(CITY_AR).find((e) => CITY_AR[e] === c); return [c, k.replace(/\s+/g, '-'), n]; });
-  const top = [...new Set(open.map((j) => j.category))]
-    .map((c) => [c, open.filter((j) => j.category === c).length]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const cats = [...new Set(open.map((j) => j.category))]
+    .map((c) => [c, open.filter((j) => j.category === c).length]).sort((a, b) => b[1] - a[1]);
+  const empsTop = Object.entries(open.reduce((m, j) => { m[j.company] = (m[j.company] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const posted7 = open.filter((j) => j.posted && j.posted >= WEEK_AGO && j.posted <= postedMax).length;
+  const emirateRows = [...cov].sort((a, b) => b[1] - a[1]).map(([ar, n]) => [ar, n.toLocaleString('en'), `${Math.round((n / open.length) * 100)}٪`]);
+  if (unclassified) emirateRows.push(['غير محدّد الإمارة', unclassified.toLocaleString('en'), `${Math.round((unclassified / open.length) * 100)}٪`]);
   return `<div class="panel google-anno-skip">
-      <h2>وظائف الإمارات اليوم: كيف تُجمع هذه القائمة</h2>
-      <p>نجمع هذه الإعلانات من صفحات التوظيف الرسمية للشركات ونعيد بناء الصفحة كل ساعة، مع رابط التقديم الأصلي لكل وظيفة. لا حساب ولا تسجيل، والتقديم دائمًا على صفحة الشركة.</p>
-      <p class="muted-note">آخر تحديث للبيانات: ${dataStamp} بتوقيت القاهرة.${dataStaleNote}</p>
+      <h2>وظائف ${esc(cc)} اليوم: كيف تُجمع هذه القائمة</h2>
+      <p>نجمع هذه الإعلانات من صفحات التوظيف الرسمية للشركات وجهات التوظيف — <span dir="ltr">Greenhouse, Workable, Lever, Ashby, SmartRecruiters, Recruitee, Oracle, Teamtailor, Zoho Recruit</span> — ونعيد قراءتها كل ساعة. ما يختفي من صفحة الشركة يختفي من هنا في البناء التالي، وأي إعلان يبقى 90 يومًا كحد أقصى. لا حساب ولا تسجيل، والتقديم دائمًا على صفحة الشركة.</p>
       <div class="hero__stats" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 6px">
-        <div class="stat" style="text-align:center;padding:10px 6px"><b>${open.length}</b><span>وظيفة مفتوحة في الإمارات</span></div>
-        <div class="stat" style="text-align:center;padding:10px 6px"><b>${todays}</b><span>نُشرت اليوم <span dir="ltr">(${TODAY_CAIRO})</span></span></div>
-        <div class="stat" style="text-align:center;padding:10px 6px"><b>${emps}</b><span>شركة</span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${open.length.toLocaleString('en')}</b><span>إعلانًا معروضًا الآن</span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${emps.toLocaleString('en')}</b><span>شركة وجهة توظيف</span></div>
+        <div class="stat" style="text-align:center;padding:10px 6px"><b>${posted7.toLocaleString('en')}</b><span>نُشر في آخر 7 أيام</span></div>
         <div class="stat" style="text-align:center;padding:10px 6px"><b>${cov.size}</b><span>من ${EMIRATES.length} إمارات</span></div>
       </div>
-      <p class="hub-links"><b>حسب الإمارة والمدينة:</b> ${hubs.map(([c, sl, n]) => `<a href="../city/${sl}.html">${esc(c)} (${n})</a>`).join(' · ')}</p>
-      <p class="hub-links"><b>حسب التخصص:</b> ${top.map(([c, n]) => `<a href="../category/${c}.html">${esc(catName(c))} (${n})</a>`).join(' · ')}</p>
+      <h3>الإعلانات حسب الإمارة</h3>
+      ${tbl(['الإمارة', 'إعلانات', 'النسبة'], emirateRows, 'الإمارة مأخوذة من حقل المدينة أو المنطقة في الإعلان بمطابقة اسم الإمارة كما هو. سطر «غير محدّد» يعني أن الحقلين لم يطابقا اسم أي من الإمارات السبع، لا أن الإعلان بلا مكان، ولا نوزّعه بالتخمين.')}
+      <p class="hub-links"><b>مدن لها صفحات:</b> ${hubs.map(([c, sl, n]) => `<a href="../city/${sl}.html">${esc(c)} (${n})</a>`).join(' · ')}</p>
+      <h3>أكثر التخصصات إعلانًا</h3>
+      ${tbl(['التخصص', 'إعلانات', 'النسبة'], cats.slice(0, 8).map(([c, n]) => [`<a href="../category/${c}.html">${esc(catName(c))}</a>`, n.toLocaleString('en'), `${Math.round((n / open.length) * 100)}٪`]), 'التصنيف من الإعلان نفسه أو من عنوانه، وهو تصنيفنا لا تصنيف رسمي.')}
+      <h3>أكثر الشركات إعلانًا</h3>
+      ${tbl(['الشركة', 'إعلانات مفتوحة'], empsTop.map(([c, n]) => [COMP_SLUG.has(c) ? `<a href="../company/${COMP_SLUG.get(c)}.html">${esc(c)}</a>` : esc(c), n.toLocaleString('en')]), 'العدد يشمل كل إعلانات الشركة المفتوحة عندنا الآن.')}
+      <p class="muted-note">آخر بناء لهذه الصفحة: ${dataStamp} بتوقيت القاهرة. آخر قراءة لصفحات الشركات: ${ingestRunAt ? ingestStampAr : 'غير مسجل'}${ingestAgeH !== null ? ` (قبل ${ageWordsAr(ingestAgeH)})` : ''}.${dataStaleNote}</p>
+      ${cc === 'الإمارات' ? '<p><a href="../en/uae/index.html" lang="en" dir="ltr">This list in English</a></p>' : ''}
     </div>`;
 }
+
 
 const indexBody = `
 <main>
@@ -1457,7 +1504,7 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     <div class="panel google-anno-skip" style="margin-top:20px"><p>${esc(intro)}</p>
       ${comps.length ? `<p><b>أكثر الشركات إعلانًا:</b> ${comps.map(([c, n]) => `${esc(c)} (${n})`).join('، ')}</p>` : ''}
     </div>
-    ${first && cc === 'الإمارات' ? countryPitch(list) : ''}
+    ${first && cc === 'الإمارات' ? countryPitch(list, cc) : ''}
     ${first ? marketNotes(list) : ''}
     ${first ? extraHtml : ''}
     ${first && cc ? `<div class="panel google-anno-skip"><p>بعد استلام أول راتب، يمكنك مقارنة طرق إرسال الأموال إلى بلدك في صفحة <a href="https://www.maelumatii.com/tahweel-folous/">تحويل الفلوس</a> على معلوماتي.</p></div>` : ''}
@@ -2294,7 +2341,21 @@ for (const [k, sl] of COMBO) {
     crumbName: `${catName(cat)} في ${c}`, crumbUrl: url,
   });
 }
-landingUrls.push(...buildUaeEnglish({ uae: UAE_EN, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials }));
+const enStamp = (d) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Africa/Cairo', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).format(d);
+const ingestStampEn = ingestRunAt ? enStamp(new Date(ingestRunAt)) : 'not recorded';
+// English provenance block for /en/uae/: the same facts the Arabic hub states, in English, computed from the same list.
+const enProvenance = `<div class="panel google-anno-skip"><h2>Where these jobs come from</h2>
+<p>Every opening on this page is published by the employer on its own careers page — read from applicant tracking systems such as <span dir="ltr">Greenhouse, Workable, Lever, Ashby, SmartRecruiters, Recruitee, Oracle, Teamtailor and Zoho Recruit</span>, and from public careers pages.</p>
+<ol style="padding-inline-start:22px;line-height:1.9">
+<li>The employer publishes the ad on its own site.</li>
+<li>We read that page every hour and copy the ad text as it is.</li>
+<li>We re-check that the ad is still open. An ad that disappears from the employer's page leaves this list at the next rebuild, and nothing stays listed longer than 90 days.</li>
+<li>The page is rebuilt every hour, so an ad published this morning is usually here within the hour.</li>
+</ol>
+<p>We do not receive applications and there is no account: every card links to the employer's page, where you apply.</p>
+<p><b>What the update stamp means.</b> This page was built on ${enStamp(new Date())}. The last actual read of employer pages was ${ingestStampEn}${ingestAgeH !== null ? ` — ${Math.round(ingestAgeH)} hours before this build` : ''}. An ad published after that read appears at the next rebuild, and an ad closed since then may still be listed until then.</p>
+<p class="muted-note">Every number on this page is counted from the ads listed here at build time. Nothing is estimated. <a href="${site.baseUrl}/country/uae.html" lang="ar" dir="rtl">القائمة بالعربية</a></p></div>`;
+landingUrls.push(...buildUaeEnglish({ uae: UAE_EN, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, provenance: enProvenance }));
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
