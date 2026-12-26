@@ -637,7 +637,7 @@ const openJobs = jobs.filter((j) => !j.closed);
 const jobsToday = openJobs.filter((j) => j.posted === TODAY_CAIRO).length;
 const employerCount = new Set(openJobs.map((j) => j.company)).size;
 // الإمارات السبع: نطابق أسماءها داخل حقل المنطقة أو المدينة، لأن الحقل نفسه نص حر بأشكال مختلفة
-const EMIRATES = [['أبوظبي', /abu ?dhabi/i], ['دبي', /dubai/i], ['الشارقة', /sharjah/i], ['عجمان', /ajman/i], ['رأس الخيمة', /ras al ?khaimah/i], ['الفجيرة', /fujairah/i], ['أم القيوين', /umm al ?quwain/i]];
+const EMIRATES = [['أبوظبي', /abu ?dhabi|al ?ain|al ?dhafra|أبوظبي|العين|الظفرة/i], ['دبي', /dubai|دبي/i], ['الشارقة', /sharjah|الشارقة/i], ['عجمان', /ajman|عجمان/i], ['رأس الخيمة', /ras al ?khaimah|رأس الخيمة|راس الخيمة/i], ['الفجيرة', /fujairah|الفجيرة/i], ['أم القيوين', /umm al ?quwain|أم القيوين/i]];
 const emiratesCovered = new Map();
 for (const j of openJobs) {
   if (j.countryCode !== 'AE') continue;
