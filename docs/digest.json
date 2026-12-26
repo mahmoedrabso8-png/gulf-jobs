@@ -1,14 +1,14 @@
 {
   "date": "2026-12-26",
-  "generated_at": "2026-12-26T14:49:41.140Z",
+  "generated_at": "2026-12-26T16:35:45.291Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 89,
+  "total_new": 91,
   "sources_count": 22,
   "counts_by_country": {
     "الكويت": 3,
-    "الإمارات": 64,
-    "السعودية": 12,
+    "الإمارات": 65,
+    "السعودية": 13,
     "البحرين": 3,
     "قطر": 6,
     "عن بعد": 1
@@ -186,6 +186,23 @@
     },
     {
       "fresh": true,
+      "title": "Tailor",
+      "title_ar": "",
+      "title_en": "Tailor",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169006549.html",
+      "country_slug": "uae",
+      "company": "AccorHotel",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Ras Al-Khaimah, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-26",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169006549.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169006549"
+    },
+    {
+      "fresh": true,
       "title": "Accounts Payable",
       "title_ar": "",
       "title_en": "Accounts Payable",
@@ -200,23 +217,6 @@
       "posted": "2026-12-25",
       "url": "https://jobs.maelumatii.com/jobs/wk-rotana-hotels-3a21421289.html",
       "original_url": "https://apply.workable.com/j/3A21421289"
-    },
-    {
-      "fresh": true,
-      "title": "ACUTE MEDICINE PHYSICIAN - Government & Private Healthcare Facilities UAE",
-      "title_ar": "",
-      "title_en": "ACUTE MEDICINE PHYSICIAN - Government & Private Healthcare Facilities UAE",
-      "link": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-f6f9930d4f.html",
-      "country_slug": "uae",
-      "company": "SearchPlus HR",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Abu Dhabi, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-25",
-      "url": "https://jobs.maelumatii.com/jobs/wk-searchplus-hr-4-f6f9930d4f.html",
-      "original_url": "https://apply.workable.com/j/F6F9930D4F"
     }
   ]
 }
