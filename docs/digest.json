@@ -1,17 +1,17 @@
 {
-  "date": "2026-12-26",
-  "generated_at": "2026-12-26T21:01:30.431Z",
+  "date": "2026-12-27",
+  "generated_at": "2026-12-26T23:23:56.314Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 19,
-  "sources_count": 11,
+  "total_new": 18,
+  "sources_count": 10,
   "counts_by_country": {
     "عن بعد": 2,
     "الكويت": 3,
-    "الإمارات": 8,
     "السعودية": 4,
     "البحرين": 1,
-    "قطر": 1
+    "قطر": 1,
+    "الإمارات": 7
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -47,23 +47,6 @@
       "posted": "2026-12-26",
       "url": "https://jobs.maelumatii.com/jobs/rc-hudsonmanpower-2890544.html",
       "original_url": "https://hudsonmanpower.recruitee.com/o/assistant-pastry-chef-kuwait"
-    },
-    {
-      "fresh": true,
-      "title": "Forward Deployed Engineer - Curveglass",
-      "title_ar": "",
-      "title_en": "Forward Deployed Engineer - Curveglass",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-171791.html",
-      "country_slug": "uae",
-      "company": "AE Studio",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "UAE",
-      "lang": "en",
-      "posted": "2026-12-26",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-171791.html",
-      "original_url": "https://jobicy.com/jobs/171791-forward-deployed-engineer-curveglass"
     },
     {
       "fresh": true,
@@ -118,6 +101,23 @@
     },
     {
       "fresh": true,
+      "title": "Senior UX Service Designer - Guest 360",
+      "title_ar": "",
+      "title_en": "Senior UX Service Designer - Guest 360",
+      "link": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000169010289.html",
+      "country_slug": "uae",
+      "company": "EtihadAirways5",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-26",
+      "url": "https://jobs.maelumatii.com/jobs/sr-etihadairways5-744000169010289.html",
+      "original_url": "https://jobs.smartrecruiters.com/EtihadAirways5/744000169010289"
+    },
+    {
+      "fresh": true,
       "title": "Cloud Engineering Manager",
       "title_ar": "",
       "title_en": "Cloud Engineering Manager",
@@ -147,23 +147,6 @@
       "posted": "2026-12-26",
       "url": "https://jobs.maelumatii.com/jobs/rc-hudsonmanpower-2890543.html",
       "original_url": "https://hudsonmanpower.recruitee.com/o/creative-pastry-chef-kuwait-1"
-    },
-    {
-      "fresh": true,
-      "title": "Health Lab Test Results - Freelance Document Data Contributor",
-      "title_ar": "",
-      "title_en": "Health Lab Test Results - Freelance Document Data Contributor",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mindrift-jobs-health-lab-test-results-freelance-document-data-contributor-1539941617.html",
-      "country_slug": "uae",
-      "company": "Mindrift",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Brazil, Canada, Germany, Indonesia, Ireland, Israel, Norway, Poland, Portugal, Spain, Switzerland, Turkey, United Arab Emirates, United Kingdom",
-      "lang": "en",
-      "posted": "2026-12-26",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mindrift-jobs-health-lab-test-results-freelance-document-data-contributor-1539941617.html",
-      "original_url": "https://himalayas.app/companies/mindrift/jobs/health-lab-test-results-freelance-document-data-contributor-1539941617?utm_source=api"
     },
     {
       "fresh": true,
@@ -215,6 +198,23 @@
       "posted": "2026-12-26",
       "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-bf55802a32.html",
       "original_url": "https://apply.workable.com/j/BF55802A32"
+    },
+    {
+      "fresh": true,
+      "title": "Commercial Graduate Scheme, Junior Data Scientist - Dubai, UAE",
+      "title_ar": "",
+      "title_en": "Commercial Graduate Scheme, Junior Data Scientist - Dubai, UAE",
+      "link": "https://jobs.maelumatii.com/jobs/gh-cobblestoneenergy-7772325003.html",
+      "country_slug": "uae",
+      "company": "Cobblestone Energy`",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Dubai, UAE",
+      "lang": "en",
+      "posted": "2026-12-23",
+      "url": "https://jobs.maelumatii.com/jobs/gh-cobblestoneenergy-7772325003.html",
+      "original_url": "https://job-boards.greenhouse.io/cobblestoneenergy/jobs/7772325003"
     }
   ]
 }
