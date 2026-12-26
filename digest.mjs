@@ -57,6 +57,9 @@ const out = {
   site: BASE + '/',
   basis,
   total_new: fresh.length,
+  // Main, 26 Dec: the source count the post prints is computed here, from the same snapshot as
+  // total_new, never typed into the poster. A quiet day of 12 fresh from 8 sources says 8.
+  sources_count: new Set(fresh.map((j) => j.source || j.company || j.id)).size,
   counts_by_country: counts,
   arabic_count: arPick.length,
   arabic_new_count: arFresh.length,
