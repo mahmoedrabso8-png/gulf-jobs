@@ -1,4 +1,6 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/arabicai /company/arabic-ai 301
+/company/arabicai.html /company/arabic-ai 301
 /company/unitedalsaqergroup /company/united-al-saqer-group 301
 /company/unitedalsaqergroup.html /company/united-al-saqer-group 301
 /company/extra-hop /company/extrahop 301
@@ -41,8 +43,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/innovation-team.html /company/innovationteam 301
 /company/world-fish /company/worldfish 301
 /company/world-fish.html /company/worldfish 301
-/company/arabicai /company/arabic-ai 301
-/company/arabicai.html /company/arabic-ai 301
 /company/brain-rocket /company/brainrocket 301
 /company/brain-rocket.html /company/brainrocket 301
 /company/fever-up /company/fever 301
