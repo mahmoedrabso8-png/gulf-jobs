@@ -1,17 +1,16 @@
 {
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T16:59:29.792Z",
+  "generated_at": "2026-12-27T19:29:46.629Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 77,
-  "sources_count": 28,
+  "total_new": 74,
+  "sources_count": 26,
   "counts_by_country": {
     "السعودية": 51,
     "عُمان": 2,
     "قطر": 7,
-    "الإمارات": 9,
-    "البحرين": 6,
-    "عن بعد": 2
+    "الإمارات": 8,
+    "البحرين": 6
   },
   "arabic_count": 3,
   "arabic_new_count": 3,
@@ -154,21 +153,6 @@
     },
     {
       "fresh": true,
-      "title": "Alliances Field Engineer",
-      "title_ar": "",
-      "title_en": "Alliances Field Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-171838.html",
-      "company": "Canonical",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-26",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-171838.html",
-      "original_url": "https://jobicy.com/jobs/171838-alliances-field-engineer-2"
-    },
-    {
-      "fresh": true,
       "title": "Architectural Design Manager",
       "title_ar": "",
       "title_en": "Architectural Design Manager",
@@ -237,21 +221,6 @@
     },
     {
       "fresh": true,
-      "title": "Cloud Engineering Manager",
-      "title_ar": "",
-      "title_en": "Cloud Engineering Manager",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-171844.html",
-      "company": "Canonical",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Anywhere",
-      "lang": "en",
-      "posted": "2026-12-26",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-171844.html",
-      "original_url": "https://jobicy.com/jobs/171844-cloud-engineering-manager-2"
-    },
-    {
-      "fresh": true,
       "title": "Automation Manger",
       "title_ar": "",
       "title_en": "Automation Manger",
@@ -266,6 +235,40 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/ora-asmo-201.html",
       "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/201"
+    },
+    {
+      "fresh": true,
+      "title": "Executive Secretary",
+      "title_ar": "",
+      "title_en": "Executive Secretary",
+      "link": "https://jobs.maelumatii.com/jobs/tt-qureosinc-8946452.html",
+      "country_slug": "bahrain",
+      "company": "Qureos",
+      "country": "bahrain",
+      "country_ar": "البحرين",
+      "countryCode": "BH",
+      "city": "Manama, Bahrain",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/tt-qureosinc-8946452.html",
+      "original_url": "https://jobs.qureos.com/jobs/8946452-executive-secretary"
+    },
+    {
+      "fresh": true,
+      "title": "Business Development Executive | Saudi Nationals Only",
+      "title_ar": "",
+      "title_en": "Business Development Executive | Saudi Nationals Only",
+      "link": "https://jobs.maelumatii.com/jobs/sr-btranz-744000169044169.html",
+      "country_slug": "saudi",
+      "company": "BTranz",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Riyadh, Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/sr-btranz-744000169044169.html",
+      "original_url": "https://jobs.smartrecruiters.com/BTranz/744000169044169"
     }
   ]
 }
