@@ -3679,5 +3679,17 @@
     "org": "trivium",
     "name": "Trivium",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "keyfactorinc",
+    "name": "Keyfactor, Inc.",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "keller-executive-search",
+    "name": "Keller Executive Search",
+    "auto": true
   }
 ]
