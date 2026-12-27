@@ -1,12 +1,12 @@
 {
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T05:54:12.993Z",
+  "generated_at": "2026-12-27T07:23:26.868Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 22,
-  "sources_count": 12,
+  "total_new": 26,
+  "sources_count": 13,
   "counts_by_country": {
-    "السعودية": 6,
+    "السعودية": 10,
     "البحرين": 2,
     "عن بعد": 2,
     "الكويت": 3,
@@ -18,20 +18,20 @@
   "items": [
     {
       "fresh": true,
-      "title": "Contract Lifecycle Analyst (Chemicals​​)",
+      "title": "Contract Advisor (Saudi Arabia)",
       "title_ar": "",
-      "title_en": "Contract Lifecycle Analyst (Chemicals​​)",
-      "link": "https://jobs.maelumatii.com/jobs/ora-asmo-196.html",
+      "title_en": "Contract Advisor (Saudi Arabia)",
+      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-ef77da41e0.html",
       "country_slug": "saudi",
-      "company": "ASMO",
+      "company": "Eram Talent",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Saudi Arabia",
+      "city": "Dhahran, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/ora-asmo-196.html",
-      "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/196"
+      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-ef77da41e0.html",
+      "original_url": "https://apply.workable.com/j/EF77DA41E0"
     },
     {
       "fresh": true,
@@ -118,10 +118,10 @@
     },
     {
       "fresh": true,
-      "title": "Spend Management Analyst (Chemicals​​)",
+      "title": "Contract Lifecycle Analyst (Chemicals​​)",
       "title_ar": "",
-      "title_en": "Spend Management Analyst (Chemicals​​)",
-      "link": "https://jobs.maelumatii.com/jobs/ora-asmo-197.html",
+      "title_en": "Contract Lifecycle Analyst (Chemicals​​)",
+      "link": "https://jobs.maelumatii.com/jobs/ora-asmo-196.html",
       "country_slug": "saudi",
       "company": "ASMO",
       "country": "saudi",
@@ -130,8 +130,8 @@
       "city": "Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/ora-asmo-197.html",
-      "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/197"
+      "url": "https://jobs.maelumatii.com/jobs/ora-asmo-196.html",
+      "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/196"
     },
     {
       "fresh": true,
