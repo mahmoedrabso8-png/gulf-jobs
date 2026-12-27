@@ -3691,5 +3691,17 @@
     "org": "keller-executive-search",
     "name": "Keller Executive Search",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "advansys-is",
+    "name": "AIS",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "decentralized-masters",
+    "name": "Decentralized Masters",
+    "auto": true
   }
 ]
