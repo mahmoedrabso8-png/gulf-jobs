@@ -1,22 +1,55 @@
 {
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T14:45:07.033Z",
+  "generated_at": "2026-12-27T16:59:29.792Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
   "total_new": 77,
   "sources_count": 28,
   "counts_by_country": {
-    "السعودية": 48,
+    "السعودية": 51,
     "عُمان": 2,
-    "قطر": 8,
-    "الإمارات": 7,
-    "البحرين": 7,
-    "عن بعد": 2,
-    "الكويت": 3
+    "قطر": 7,
+    "الإمارات": 9,
+    "البحرين": 6,
+    "عن بعد": 2
   },
-  "arabic_count": 1,
-  "arabic_new_count": 1,
+  "arabic_count": 3,
+  "arabic_new_count": 3,
   "items": [
+    {
+      "fresh": true,
+      "title": "أخصائي أول مبيعات ميدانية (B2B)",
+      "title_ar": "",
+      "title_en": "",
+      "link": "https://jobs.maelumatii.com/jobs/tt-rize-1730897254-8946632.html",
+      "country_slug": "saudi",
+      "company": "Rize",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Saudi Arabia",
+      "lang": "ar",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/tt-rize-1730897254-8946632.html",
+      "original_url": "https://careers.rize.sa/jobs/8946632-b2b"
+    },
+    {
+      "fresh": true,
+      "title": "أخصائي مبيعات ميدانية (B2B)",
+      "title_ar": "",
+      "title_en": "",
+      "link": "https://jobs.maelumatii.com/jobs/tt-rize-1730897254-8946631.html",
+      "country_slug": "saudi",
+      "company": "Rize",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Saudi Arabia",
+      "lang": "ar",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/tt-rize-1730897254-8946631.html",
+      "original_url": "https://careers.rize.sa/jobs/8946631-b2b"
+    },
     {
       "fresh": true,
       "title": "Legal Coordinator (تدريب تعاوني)",
@@ -136,23 +169,6 @@
     },
     {
       "fresh": true,
-      "title": "Assistant Pastry Chef | Kuwait",
-      "title_ar": "",
-      "title_en": "Assistant Pastry Chef | Kuwait",
-      "link": "https://jobs.maelumatii.com/jobs/rc-hudsonmanpower-2890544.html",
-      "country_slug": "kuwait",
-      "company": "Hudsonmanpower",
-      "country": "kuwait",
-      "country_ar": "الكويت",
-      "countryCode": "KW",
-      "city": "Kuwait City, Al Farwānīyah, Kuwait",
-      "lang": "en",
-      "posted": "2026-12-26",
-      "url": "https://jobs.maelumatii.com/jobs/rc-hudsonmanpower-2890544.html",
-      "original_url": "https://hudsonmanpower.recruitee.com/o/assistant-pastry-chef-kuwait"
-    },
-    {
-      "fresh": true,
       "title": "Architectural Design Manager",
       "title_ar": "",
       "title_en": "Architectural Design Manager",
@@ -233,6 +249,23 @@
       "posted": "2026-12-26",
       "url": "https://jobs.maelumatii.com/jobs/jcy-171844.html",
       "original_url": "https://jobicy.com/jobs/171844-cloud-engineering-manager-2"
+    },
+    {
+      "fresh": true,
+      "title": "Automation Manger",
+      "title_ar": "",
+      "title_en": "Automation Manger",
+      "link": "https://jobs.maelumatii.com/jobs/ora-asmo-201.html",
+      "country_slug": "saudi",
+      "company": "ASMO",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Saudi Arabia",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/ora-asmo-201.html",
+      "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/201"
     }
   ]
 }
