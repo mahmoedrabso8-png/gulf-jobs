@@ -667,7 +667,17 @@ const ingestRunAt = (() => {
 })();
 const ingestAgeH = ingestRunAt ? (Date.now() - new Date(ingestRunAt).getTime()) / 36e5 : null;
 // صيغة العدد بالعربية: ٣-١٠ «ساعات»، وما فوقها «ساعة»، والواحدة والمثنى لهما لفظهما.
+// Main, 27 Dec: on a jobs site the freshness sentence is the product, so the unit has to follow the gap.
+// This used to round to whole hours first, so a seven-minute gap (0.12h -> 0) printed "ساعة واحدة" while
+// the build stamp beside it said the build was seven minutes old - two numbers on one line contradicting
+// each other. Under an hour now reads in minutes; an hour and over keeps the hour forms.
 function ageWordsAr(h) {
+  const mins = Math.max(0, Math.round(h * 60));
+  if (mins < 60) {
+    if (mins <= 1) return 'دقيقة واحدة';
+    if (mins === 2) return 'دقيقتين';
+    return mins <= 10 ? `${mins} دقائق` : `${mins} دقيقة`;
+  }
   const n = Math.round(h);
   if (n <= 1) return 'ساعة واحدة';
   if (n === 2) return 'ساعتين';
