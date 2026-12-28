@@ -248,6 +248,32 @@ const addrOf = (street, region, postal) => {
   return Object.keys(o).length ? o : undefined;
 };
 const UNIT = { year: 'YEAR', yearly: 'YEAR', annual: 'YEAR', 'per-year-salary': 'YEAR', '1 year': 'YEAR', month: 'MONTH', monthly: 'MONTH', 'per-month-salary': 'MONTH', '1 month': 'MONTH', hour: 'HOUR', hourly: 'HOUR', 'per-hour-wage': 'HOUR', '1 hour': 'HOUR', week: 'WEEK', day: 'DAY' };
+// Some sources hand us a salary as a sentence rather than a range object: Remotive sends strings like
+// "$35,3k- $52k", "OTE $25k - $35k", "$50-$75 /hour". Parse only what the string states: a currency, at
+// least one amount, and a period. No period means no unit, and no unit means no baseSalary - a guessed
+// unit would be an invented number, which is the one thing this site does not do.
+const CURRENCY = { '$': 'USD', '€': 'EUR', '£': 'GBP', usd: 'USD', eur: 'EUR', gbp: 'GBP', aed: 'AED', sar: 'SAR', kwd: 'KWD', qar: 'QAR', egp: 'EGP' };
+const PERIOD = [[/\/\s*(hour|hr)\b|per hour|hourly/i, 'HOUR'], [/\/\s*month\b|per month|monthly/i, 'MONTH'], [/\/\s*year\b|per year|per annum|annual|yearly/i, 'YEAR'], [/\/\s*day\b|per day|daily/i, 'DAY'], [/\/\s*week\b|per week|weekly/i, 'WEEK']];
+const amount = (t) => {
+  const m = String(t).toLowerCase().replace(/\s/g, '').match(/^(\d+(?:[.,]\d+)?)(k)?$/);
+  if (!m) return 0;
+  const n = Number(m[1].replace(',', '.'));
+  return Math.round((m[2] ? n * 1000 : n) * 100) / 100;
+};
+const payFromText = (raw) => {
+  const t = String(raw || '');
+  if (!t.trim()) return undefined;
+  const curKey = (t.match(/\b(usd|eur|gbp|aed|sar|kwd|qar|egp)\b/i) || [])[1] || (t.match(/[$€£]/) || [])[0];
+  const cur = CURRENCY[String(curKey || '').toLowerCase()] || CURRENCY[curKey];
+  if (!cur) return undefined;
+  const unit = (PERIOD.find(([re]) => re.test(t)) || [])[1];
+  if (!unit) return undefined;
+  const nums = (t.replace(/[^\d.,k\s-–]/gi, ' ').match(/\d+(?:[.,]\d+)?k?/gi) || []).map(amount).filter((n) => n > 0);
+  if (!nums.length) return undefined;
+  const min = Math.min(...nums), max = Math.max(...nums);
+  return { min, max, cur, unit };
+};
+
 const payOf = (c, kind) => {
   if (!c) return undefined;
   let min, max, cur, unit;
@@ -539,6 +565,7 @@ const adapters = {
       applyUrl: j.url,
       paragraphs: toParagraphs(j.description || ''),
       salary: j.salary || '',
+      pay: payFromText(j.salary),
       allowGlobalRemote: true,
     }));
   },
