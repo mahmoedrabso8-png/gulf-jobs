@@ -1148,6 +1148,45 @@ for (const j of jobs) {
   j.descLen = desc.length;
   j.lowValue = false;
 }
+// ---- أرقام محسوبة من قائمتنا، لا من الإعلان ----
+// A job page that only repeats the employer's ad gives Google nothing it does not already have, and
+// that is why these pages get indexed and then dropped. These are three facts that exist nowhere on
+// the ad: how long it has been open, how many roles that employer has open with us right now, and how
+// many open roles share its place and field. Every number prints the sample it came from, and a group
+// under 10 renders nothing at all rather than a number with a caveat beside it. Computed per build, so
+// they move with the list, and dated so a reader can tell how old the number is.
+const FACTS_MIN = 10;
+const coCount = new Map();
+const grpCount = new Map();
+const cityCount = new Map();
+for (const j of jobs) {
+  const co = (j.company || '').trim();
+  if (co) coCount.set(co, (coCount.get(co) || 0) + 1);
+  const g = j.country + '|' + j.category;
+  grpCount.set(g, (grpCount.get(g) || 0) + 1);
+  if (j.city) cityCount.set(j.city, (cityCount.get(j.city) || 0) + 1);
+}
+const openDays = (iso) => {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const d = new Date(iso + 'T00:00:00Z');
+  if (isNaN(d)) return null;
+  return Math.max(0, Math.floor((Date.now() - d.getTime()) / 86400000));
+};
+const factBlock = (j) => {
+  const rows = [];
+  const days = openDays(j.posted);
+  if (days !== null) rows.push(`<li>إعلان صاحب العمل منشور منذ <b>${days === 0 ? 'أقل من يوم' : days + ' يومًا'}</b>، حسب تاريخ النشر الذي ذكره (${esc(fmtDate(j.posted))}).</li>`);
+  const co = (j.company || '').trim();
+  const coN = co ? (coCount.get(co) || 0) : 0;
+  if (coN >= FACTS_MIN) rows.push(`<li><b>${esc(co)}</b> لديها <b>${coN} وظيفة مفتوحة</b> في قائمتنا الآن، وهذه واحدة منها.</li>`);
+  const gN = grpCount.get(j.country + '|' + j.category) || 0;
+  if (gN >= FACTS_MIN) rows.push(`<li>في مجال <b>${esc(catName(j.category))}</b> داخل <b>${esc(j.country)}</b>: <b>${gN} وظيفة مفتوحة</b> عندنا الآن، وهذه إحداها.</li>`);
+  const cN = j.city ? (cityCount.get(j.city) || 0) : 0;
+  if (cN >= FACTS_MIN) rows.push(`<li>في <b>${esc(cityClean(j.city))}</b> وحدها: <b>${cN} وظيفة مفتوحة</b> عندنا الآن.</li>`);
+  if (!rows.length) return '';
+  return `<div class="panel computed-facts" id="computed-facts"><h2>أرقام من قائمتنا، لا من الإعلان</h2><ul>${rows.join('')}</ul><p class="muted-note">محسوبة من ${jobs.length.toLocaleString('en')} إعلانًا في قائمتنا بتاريخ ${esc(fmtDate(TODAY))}، ولا تُقرأ من إعلان صاحب العمل. لا يظهر أي رقم إلا عندما تكون مجموعته ${FACTS_MIN} إعلانات أو أكثر. ليست إحصاءات سوق رسمية، وتتغير مع كل تحديث للقائمة. <a href="../about.html">كيف نجمع الإعلانات</a></p></div>`;
+};
+
 // ---------- صفحات الوظائف ----------
 for (const j of jobs) {
   const related = [...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country === j.country), ...jobs.filter((x) => x.id !== j.id && x.category === j.category && x.country !== j.country)].slice(0, 4);
@@ -1290,6 +1329,7 @@ for (const j of jobs) {
             <p class="apply-note">يفتح في نافذة جديدة على موقع الشركة.</p>
           </div>
         </div>
+        ${factBlock(j)}
         <div class="panel google-anno-skip">
           <h2>تنبيه من الاحتيال</h2>
           <p><b>لا تدفع أي مبلغ</b> مقابل التقديم أو المقابلة أو التأشيرة أو «ضمان الوظيفة». الشركات الجادة لا تطلب ذلك من المتقدم. لا ترسل صور جواز السفر أو بيانات البنك قبل التأكد من العرض الرسمي، وتحقق أن رابط التقديم على موقع الشركة نفسه. وإن بدا لك الإعلان مريبًا فلا تتقدم عليه، وأبلغنا عنه من صفحة <a href="../contact.html">تواصل معنا</a>.</p>
