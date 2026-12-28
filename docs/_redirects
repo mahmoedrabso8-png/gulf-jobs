@@ -1,6 +1,8 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/ahsproperties /company/ahs-properties 301
 /company/ahsproperties.html /company/ahs-properties 301
+/company/rapid-dev /company/rapiddev 301
+/company/rapid-dev.html /company/rapiddev 301
 /company/sapitbusinesssysteme /company/sap 301
 /company/sapitbusinesssysteme.html /company/sap 301
 /company/arabicai /company/arabic-ai 301

@@ -1,18 +1,18 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T14:31:34.657Z",
+  "generated_at": "2026-12-28T16:46:02.454Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 174,
-  "sources_count": 56,
+  "total_new": 184,
+  "sources_count": 57,
   "counts_by_country": {
-    "الإمارات": 92,
+    "الإمارات": 104,
     "قطر": 13,
-    "السعودية": 54,
-    "البحرين": 7,
-    "الكويت": 3,
+    "السعودية": 49,
+    "البحرين": 8,
+    "الكويت": 4,
     "عُمان": 3,
-    "عن بعد": 2
+    "عن بعد": 3
   },
   "arabic_count": 2,
   "arabic_new_count": 2,
@@ -221,20 +221,20 @@
     },
     {
       "fresh": true,
-      "title": "Security Analyst (Level 2)",
+      "title": "License Owner, Kuwait City",
       "title_ar": "",
-      "title_en": "Security Analyst (Level 2)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-zaintech-a12a5fb093.html",
+      "title_en": "License Owner, Kuwait City",
+      "link": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-d4e447162f.html",
       "country_slug": "kuwait",
-      "company": "ZainTECH",
+      "company": "Stranger Soccer",
       "country": "kuwait",
       "country_ar": "الكويت",
       "countryCode": "KW",
       "city": "Kuwait City, Kuwait",
       "lang": "en",
       "posted": "2026-12-28",
-      "url": "https://jobs.maelumatii.com/jobs/wk-zaintech-a12a5fb093.html",
-      "original_url": "https://apply.workable.com/j/A12A5FB093"
+      "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-d4e447162f.html",
+      "original_url": "https://apply.workable.com/j/D4E447162F"
     },
     {
       "fresh": true,
