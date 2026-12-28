@@ -426,7 +426,7 @@ function placeArticleAds(html) {
   }
   return html.slice(0, a) + out + html.slice(end);
 }
-function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website', noindex = false }) {
+function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang = 'ar', alternates = [], ogType = 'website', noindex = false, relPrev = '', relNext = '' }) {
   const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
   return `<!doctype html>
 <html lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}">
@@ -451,6 +451,7 @@ function page({ title, desc, body, rel = '', canonical = '', jsonld = null, lang
 <meta property="og:image:height" content="630" />
 <meta name="twitter:image" content="${site.baseUrl}/og-image.png" />
 ${canonical ? `<link rel="canonical" href="${canonical}" />\n<meta property="og:url" content="${canonical}" />` : ''}
+${relPrev ? `<link rel="prev" href="${relPrev}" />` : ''}${relNext ? `<link rel="next" href="${relNext}" />` : ''}
 ${alternates.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${a.href}" />`).join('\n')}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1538,14 +1539,21 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
       { '@type': 'ListItem', position: 2, name: crumbName, item: crumbUrl },
     ],
   };
+  // Every card that renders on this page is in the list, and the list says which slice of the whole
+  // set it is. It used to stop at 20 while the page rendered 60, which is a mismatch a crawler reads
+  // as "this page has fewer jobs than it claims" (found 28 Dec).
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: pageList.slice(0, 20).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
+    numberOfItems: list.length,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    itemListElement: pageList.map((j, i) => ({ '@type': 'ListItem', position: (pg - 1) * PAGE_SIZE + i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
   };
   const enFile = first && UAE_EN.pairs.get(file);
   const alternates = enFile ? [{ hreflang: 'ar', href: urlP }, { hreflang: 'en', href: `${site.baseUrl}/${enFile}` }, { hreflang: 'x-default', href: `${site.baseUrl}/${enFile}` }] : [];
-  fs.writeFileSync(path.join(OUT, fileP), page({ title, desc, body, rel: '../', canonical: urlP, jsonld: [crumbs, itemList], noindex, alternates }));
+  const dirUrl = crumbUrl.slice(0, crumbUrl.lastIndexOf('/') + 1);
+  const absP = (n) => `${dirUrl}${pfile(n)}`;
+  fs.writeFileSync(path.join(OUT, fileP), page({ title, desc, body, rel: '../', canonical: urlP, jsonld: [crumbs, itemList], noindex, alternates, relPrev: pg > 1 ? absP(pg - 1) : '', relNext: pg < np ? absP(pg + 1) : '' }));
 }
 const countryLinks = countryOrder.filter((c) => byCountry[c]).map((c) => `<a href="../country/${CSLUG[c]}.html">وظائف ${esc(c)}</a>`).join(' · ');
 const catLinks = presentCats.map((c) => `<a href="../category/${c}.html">${esc(catName(c))}</a>`).join(' · ');
