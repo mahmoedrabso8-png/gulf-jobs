@@ -1182,7 +1182,7 @@ const factBlock = (j) => {
   const gN = grpCount.get(j.country + '|' + j.category) || 0;
   if (gN >= FACTS_MIN) rows.push(`<li>في مجال <b>${esc(catName(j.category))}</b> داخل <b>${esc(j.country)}</b>: <b>${gN} وظيفة مفتوحة</b> عندنا الآن، وهذه إحداها.</li>`);
   const cN = j.city ? (cityCount.get(j.city) || 0) : 0;
-  if (cN >= FACTS_MIN) rows.push(`<li>في <b>${esc(cityClean(j.city))}</b> وحدها: <b>${cN} وظيفة مفتوحة</b> عندنا الآن.</li>`);
+  if (cN >= FACTS_MIN) rows.push(`<li>في <b>${esc(cityClean(j.city))}</b> وحدها: <b>${cN} وظيفة مفتوحة</b> على موقعنا الآن.</li>`);
   if (!rows.length) return '';
   return `<div class="panel computed-facts" id="computed-facts"><h2>أرقام من قائمتنا، لا من الإعلان</h2><ul>${rows.join('')}</ul><p class="muted-note">محسوبة من ${jobs.length.toLocaleString('en')} إعلانًا في قائمتنا بتاريخ ${esc(fmtDate(TODAY))}، ولا تُقرأ من إعلان صاحب العمل. لا يظهر أي رقم إلا عندما تكون مجموعته ${FACTS_MIN} إعلانات أو أكثر. ليست إحصاءات سوق رسمية، وتتغير مع كل تحديث للقائمة. <a href="../about.html">كيف نجمع الإعلانات</a></p></div>`;
 };
