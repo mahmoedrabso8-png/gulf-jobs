@@ -1,4 +1,8 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/ahsproperties /company/ahs-properties 301
+/company/ahsproperties.html /company/ahs-properties 301
+/company/sapitbusinesssysteme /company/sap 301
+/company/sapitbusinesssysteme.html /company/sap 301
 /company/arabicai /company/arabic-ai 301
 /company/arabicai.html /company/arabic-ai 301
 /company/unitedalsaqergroup /company/united-al-saqer-group 301
@@ -21,8 +25,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/purestorage.html /company/everpure 301
 /company/abb-vie /company/abbvie 301
 /company/abb-vie.html /company/abbvie 301
-/company/sapitbusinesssysteme /company/sap 301
-/company/sapitbusinesssysteme.html /company/sap 301
 /company/masterworksco /company/master-works 301
 /company/masterworksco.html /company/master-works 301
 /company/accor-corpo /company/accor 301
@@ -47,8 +49,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/fever-up.html /company/fever 301
 /company/sentinellabs /company/sentinelone 301
 /company/sentinellabs.html /company/sentinelone 301
-/company/ahsproperties /company/ahs-properties 301
-/company/ahsproperties.html /company/ahs-properties 301
 /company/lenskartcareers /company/lenskart 301
 /company/lenskartcareers.html /company/lenskart 301
 /company/riderlevettbucknall /company/rider-levett-bucknall 301
