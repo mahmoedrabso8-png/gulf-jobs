@@ -51,6 +51,11 @@ jobs:
       # --update` after reviewing, which is the deliberate way to accept a new divergence.
       - name: Article parity check (Arabic vs English structure)
         run: node scripts/article-parity.mjs
+      - name: Drift, for information (walk-in age, untranslated titles)
+        # Two numbers that drift without anyone seeing them, in the run summary rather than as alarms:
+        # how old data/walk-ins.json is (its step is continue-on-error on purpose, the page keeps the
+        # last good file) and how many published titles have no Arabic yet. Main, 28 Dec 2026.
+        run: node scripts/run-summary.mjs
       - name: Write the digest
         run: node digest.mjs
       - name: Record what this build was built from
