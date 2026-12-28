@@ -1,15 +1,15 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T02:34:04.236Z",
+  "generated_at": "2026-12-28T03:37:43.251Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 76,
-  "sources_count": 27,
+  "total_new": 77,
+  "sources_count": 28,
   "counts_by_country": {
+    "الإمارات": 11,
     "السعودية": 51,
     "عُمان": 2,
     "قطر": 7,
-    "الإمارات": 10,
     "البحرين": 6
   },
   "arabic_count": 3,
@@ -68,6 +68,23 @@
     },
     {
       "fresh": true,
+      "title": "Ejecutivo Comercial Call Center Remoto / Sueldo + Movilidad + Comisiones Ilimitadas /Huancavelica",
+      "title_ar": "",
+      "title_en": "Ejecutivo Comercial Call Center Remoto / Sueldo + Movilidad + Comisiones Ilimitadas /Huancavelica",
+      "link": "https://jobs.maelumatii.com/jobs/lever-jobgether-13166cfe-c641-4fc4-b216-40ef954f26a2.html",
+      "country_slug": "uae",
+      "company": "Jobgether",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-28",
+      "url": "https://jobs.maelumatii.com/jobs/lever-jobgether-13166cfe-c641-4fc4-b216-40ef954f26a2.html",
+      "original_url": "https://jobs.lever.co/jobgether/13166cfe-c641-4fc4-b216-40ef954f26a2"
+    },
+    {
+      "fresh": true,
       "title": "AI SME (Audit)",
       "title_ar": "",
       "title_en": "AI SME (Audit)",
@@ -119,23 +136,6 @@
     },
     {
       "fresh": true,
-      "title": "Binance Charity Director",
-      "title_ar": "",
-      "title_en": "Binance Charity Director",
-      "link": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
-      "country_slug": "uae",
-      "company": "Binance",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Hong Kong; United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
-      "original_url": "https://job-boards.eu.greenhouse.io/binance/jobs/5088778101"
-    },
-    {
-      "fresh": true,
       "title": "Coordinator of IT Support",
       "title_ar": "",
       "title_en": "Coordinator of IT Support",
@@ -150,6 +150,23 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/wk-aubh-1aaf8d4103.html",
       "original_url": "https://apply.workable.com/j/1AAF8D4103"
+    },
+    {
+      "fresh": true,
+      "title": "Binance Charity Director",
+      "title_ar": "",
+      "title_en": "Binance Charity Director",
+      "link": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
+      "country_slug": "uae",
+      "company": "Binance",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Hong Kong; United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
+      "original_url": "https://job-boards.eu.greenhouse.io/binance/jobs/5088778101"
     },
     {
       "fresh": true,
@@ -204,23 +221,6 @@
     },
     {
       "fresh": true,
-      "title": "Buyer",
-      "title_ar": "",
-      "title_en": "Buyer",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
-      "country_slug": "uae",
-      "company": "AccorHotel",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
-      "lang": "en",
-      "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169044569"
-    },
-    {
-      "fresh": true,
       "title": "DATABASE ADMINISTRATOR",
       "title_ar": "",
       "title_en": "DATABASE ADMINISTRATOR",
@@ -238,6 +238,23 @@
     },
     {
       "fresh": true,
+      "title": "Buyer",
+      "title_ar": "",
+      "title_en": "Buyer",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
+      "country_slug": "uae",
+      "company": "AccorHotel",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Dubai, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169044569"
+    },
+    {
+      "fresh": true,
       "title": "Automation Manger",
       "title_ar": "",
       "title_en": "Automation Manger",
@@ -252,23 +269,6 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/ora-asmo-201.html",
       "original_url": "https://iaagkf.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/201"
-    },
-    {
-      "fresh": true,
-      "title": "Executive Secretary",
-      "title_ar": "",
-      "title_en": "Executive Secretary",
-      "link": "https://jobs.maelumatii.com/jobs/tt-qureosinc-8946452.html",
-      "country_slug": "bahrain",
-      "company": "Qureos",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Manama, Bahrain",
-      "lang": "en",
-      "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/tt-qureosinc-8946452.html",
-      "original_url": "https://jobs.qureos.com/jobs/8946452-executive-secretary"
     }
   ]
 }
