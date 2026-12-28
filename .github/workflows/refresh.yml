@@ -43,13 +43,13 @@ jobs:
           if [ "$fresh" = "true" ]; then echo "walk-in supply fresh, skipping"; else node scripts/walkin-supply.mjs; fi
       - name: Build the site
         run: node build.mjs
-      # Warning, never a block: an article built from data/articles.mjs plus an extra block in
-      # data/enrichment/*.mjs can be corrected in one file and not the other, which leaves the Arabic
-      # and English pages disagreeing while both look finished. Known divergences are in
-      # data/article-parity-baseline.json; only a new one is printed. Refresh the baseline with
-      # `node scripts/article-parity.mjs --update` after reviewing.
-      - name: Article parity check (Arabic vs English structure, warning only)
-        continue-on-error: true
+      # An article built from data/articles.mjs plus an extra block in data/enrichment/*.mjs can be
+      # corrected in one file and not the other, which leaves the Arabic and English pages disagreeing
+      # while both look finished. Known divergences are in data/article-parity-baseline.json; only a new
+      # one fails. Main, 28 Dec 2026: it used to be continue-on-error, which made the check a log line
+      # nobody reads - it is red now. Refresh the baseline with `node scripts/article-parity.mjs
+      # --update` after reviewing, which is the deliberate way to accept a new divergence.
+      - name: Article parity check (Arabic vs English structure)
         run: node scripts/article-parity.mjs
       - name: Write the digest
         run: node digest.mjs

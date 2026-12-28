@@ -164,4 +164,8 @@ if (fresh.length) {
   console.log('no new divergence since the baseline');
 }
 if (healed.length) console.log(`\n${healed.length} baseline entries no longer reproduce (fixed or restructured); --update clears them`);
-if (STRICT && fresh.length) process.exit(1);
+// A divergence check that cannot go red is a log line, not a check (Main, 28 Dec 2026). A new
+// divergence - a block that landed in one language and not the other - and an article that is
+// missing its render in one language are both defects a reader sees, so both fail the run. The
+// workflow step carries no continue-on-error any more, so this exit is what turns it red.
+if (fresh.length || missing.length) process.exit(1);
