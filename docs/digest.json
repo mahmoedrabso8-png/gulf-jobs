@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-28T00:03:10.329Z",
+  "generated_at": "2026-12-28T02:34:04.236Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
   "total_new": 76,
@@ -9,9 +9,8 @@
     "السعودية": 51,
     "عُمان": 2,
     "قطر": 7,
-    "الإمارات": 9,
-    "البحرين": 6,
-    "عن بعد": 1
+    "الإمارات": 10,
+    "البحرين": 6
   },
   "arabic_count": 3,
   "arabic_new_count": 3,
@@ -120,20 +119,20 @@
     },
     {
       "fresh": true,
-      "title": "Buyer",
+      "title": "Binance Charity Director",
       "title_ar": "",
-      "title_en": "Buyer",
-      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
+      "title_en": "Binance Charity Director",
+      "link": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
       "country_slug": "uae",
-      "company": "AccorHotel",
+      "company": "Binance",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Dubai, United Arab Emirates",
+      "city": "Hong Kong; United Arab Emirates",
       "lang": "en",
       "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
-      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169044569"
+      "url": "https://jobs.maelumatii.com/jobs/gh-binance-5088778101.html",
+      "original_url": "https://job-boards.eu.greenhouse.io/binance/jobs/5088778101"
     },
     {
       "fresh": true,
@@ -151,21 +150,6 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/wk-aubh-1aaf8d4103.html",
       "original_url": "https://apply.workable.com/j/1AAF8D4103"
-    },
-    {
-      "fresh": true,
-      "title": "Sales Engineer",
-      "title_ar": "",
-      "title_en": "Sales Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-rapiddev-jobs-sales-engineer.html",
-      "company": "RapidDev",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-rapiddev-jobs-sales-engineer.html",
-      "original_url": "https://himalayas.app/companies/rapiddev/jobs/sales-engineer?utm_source=api"
     },
     {
       "fresh": true,
@@ -217,6 +201,23 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000169042689.html",
       "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000169042689"
+    },
+    {
+      "fresh": true,
+      "title": "Buyer",
+      "title_ar": "",
+      "title_en": "Buyer",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
+      "country_slug": "uae",
+      "company": "AccorHotel",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Dubai, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169044569.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169044569"
     },
     {
       "fresh": true,
