@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generated_at": "2026-12-27T22:31:05.602Z",
+  "generated_at": "2026-12-28T00:03:10.329Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
   "total_new": 76,
@@ -9,8 +9,9 @@
     "السعودية": 51,
     "عُمان": 2,
     "قطر": 7,
-    "الإمارات": 10,
-    "البحرين": 6
+    "الإمارات": 9,
+    "البحرين": 6,
+    "عن بعد": 1
   },
   "arabic_count": 3,
   "arabic_new_count": 3,
@@ -153,6 +154,21 @@
     },
     {
       "fresh": true,
+      "title": "Sales Engineer",
+      "title_ar": "",
+      "title_en": "Sales Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-rapiddev-jobs-sales-engineer.html",
+      "company": "RapidDev",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Worldwide",
+      "lang": "en",
+      "posted": "2026-12-27",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-rapiddev-jobs-sales-engineer.html",
+      "original_url": "https://himalayas.app/companies/rapiddev/jobs/sales-engineer?utm_source=api"
+    },
+    {
+      "fresh": true,
       "title": "Architectural Design Manager",
       "title_ar": "",
       "title_en": "Architectural Design Manager",
@@ -252,23 +268,6 @@
       "posted": "2026-12-27",
       "url": "https://jobs.maelumatii.com/jobs/tt-qureosinc-8946452.html",
       "original_url": "https://jobs.qureos.com/jobs/8946452-executive-secretary"
-    },
-    {
-      "fresh": true,
-      "title": "Business Development Executive | Saudi Nationals Only",
-      "title_ar": "",
-      "title_en": "Business Development Executive | Saudi Nationals Only",
-      "link": "https://jobs.maelumatii.com/jobs/sr-btranz-744000169044169.html",
-      "country_slug": "saudi",
-      "company": "BTranz",
-      "country": "saudi",
-      "country_ar": "السعودية",
-      "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
-      "lang": "en",
-      "posted": "2026-12-27",
-      "url": "https://jobs.maelumatii.com/jobs/sr-btranz-744000169044169.html",
-      "original_url": "https://jobs.smartrecruiters.com/BTranz/744000169044169"
     }
   ]
 }
