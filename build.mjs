@@ -123,6 +123,13 @@ function summaryFrom(paras, max = 220) {
 const readTitles = (f) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8')) : {});
 const AR_TITLES = { ...readTitles('ar-titles.json'), ...readTitles('ar-titles-manual.json') };
 for (const j of jobs) { j.titleAr = (j.own && j.titleAr) || AR_TITLES[j.title] || ''; }
+// With the translation key missing (28 Dec 2026) most titles have no Arabic. An untranslated title stays
+// exactly as the employer wrote it; what it must not be is an unmarked English string in an Arabic page,
+// so the card and the job page mark it and the listing explains the mark once.
+const EN_MARK = '<span class="tag-en" lang="en" title="العنوان كما ورد في الإعلان الأصلي بالإنجليزية">EN</span>';
+const titleInner = (j) => (j.titleAr ? esc(j.titleAr) : `${esc(j.title)} ${EN_MARK}`);
+const titleAttrs = (j) => (j.titleAr ? 'dir="auto"' : 'dir="auto" lang="en"');
+const enLegend = (list) => (list.some((j) => !j.titleAr) ? `<p class="muted-note en-legend">العناوين التي بعدها ${EN_MARK} لم تُترجم بعد، وتُعرض كما وردت في الإعلان الأصلي.</p>` : '');
 // ---- تنظيف أسماء الشركات والمدن ----
 const CO_FIX = { Palazzoversacedubai: 'Palazzo Versace Dubai', Andurilindustries: 'Anduril Industries', Fundamentalhospitality: 'Fundamental Hospitality', Hudsonmanpower: 'Hudson Manpower', EtihadAirways5: 'Etihad Airways', AECOM2: 'AECOM', SamsungEnA: 'Samsung E&A', InformaGroupPlc: 'Informa Group', 'Advansys Esc 1': 'Advansys', 'Driven Properties 1': 'Driven Properties', 'Clear 4': 'Clear', AccorHotel: 'Accor', DeliveryHero: 'Delivery Hero', EgisGroup: 'Egis Group', GhobashGroup: 'Ghobash Group', Point72: 'Point72', ElevenLabs: 'ElevenLabs', SellAnyCar: 'SellAnyCar' };
 // What the company was called before its name was corrected; only used to redirect the old company page.
@@ -581,7 +588,7 @@ function card(j, rel = '') {
     <div class="job-card__head">
       <div class="avatar" style="--h:${hue}" aria-hidden="true">${esc(initials(j.company))}</div>
       <div class="job-card__title">
-        <h3><a dir="auto" href="${rel}jobs/${j.id}.html">${esc(j.titleAr || j.title)}</a></h3>${j.titleAr && j.titleAr !== j.title ? `<p class="job-card__orig" dir="auto">${esc(j.title)}</p>` : ''}
+        <h3><a ${titleAttrs(j)} href="${rel}jobs/${j.id}.html">${titleInner(j)}</a></h3>${j.titleAr && j.titleAr !== j.title ? `<p class="job-card__orig" dir="auto">${esc(j.title)}</p>` : ''}
       </div>
       ${fresh ? '<span class="badge-new">جديد</span>' : ''}
     </div>
@@ -836,6 +843,7 @@ ${homePitch}
   <section class="section" id="jobs">
     <div class="container">
       <div class="section-head"><div><h2>أحدث الوظائف</h2><p>مرتبة من الأحدث إعلانًا.</p></div></div>
+      ${enLegend(homeJobs)}
       <div class="toolbar">
         <div class="chips">
           <button class="chip is-active" data-cat="">كل التخصصات</button>
@@ -1251,7 +1259,7 @@ for (const j of jobs) {
   <section class="job-hero">
     <div class="container">
       <div class="breadcrumb"><a href="../index.html">الرئيسية</a> / ${cslug ? `<a href="../country/${cslug}.html">وظائف ${esc(j.country)}</a> / ` : ''}<a href="../category/${j.category}.html">${esc(catName(j.category))}</a> / ${esc(j.title)}</div>
-      <h1 dir="auto">${esc(j.titleAr || j.title)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig"><bdi>${esc(j.title)}</bdi></p>` : ''}
+      <h1 ${titleAttrs(j)}>${titleInner(j)}</h1>${j.titleAr && j.titleAr !== j.title ? `<p class="job-orig"><bdi>${esc(j.title)}</bdi></p>` : ''}
       ${j.lang === 'ru' || j.lang === 'unk' ? `<div class="job-card__tags" style="margin-top:10px"><span class="tag tag--lang">${esc(LANG_NOTE[j.lang])}</span></div>` : ''}
       <div class="job-hero__meta">
         <span>${esc(j.company)}</span>
@@ -1525,6 +1533,7 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     ${first && cc === 'البحرين' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في البحرين</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/bahrain-end-of-service-gratuity-expats.html">مكافأة نهاية الخدمة للعاملين غير البحرينيين</a>.</p></div>` : ''}
     ${first && cc === 'عُمان' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في عُمان</h2><p>مقالنا المبني على مصدر رسمي: <a href="../articles/oman-end-of-service-gratuity-labour-law-2023.html">مكافأة نهاية الخدمة في قانون العمل العُماني</a>.</p></div>` : ''}
     ${first && cc === 'السعودية' ? `<div class="panel google-anno-skip"><h2>قبل التقديم في السعودية</h2><p>مقالنا المبني على مصادر وزارة الموارد البشرية: <a href="../articles/saudi-end-of-service-and-transfer.html">مكافأة نهاية الخدمة ونقل الخدمات</a>.</p></div>` : ''}
+    ${enLegend(pageList)}
     <div class="jobs-grid" style="margin-top:20px">${pageList.map((j) => card(j, '../')).join('\n')}</div>
     ${pager}
         

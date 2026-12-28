@@ -180,7 +180,10 @@ img { max-width: 100%; }
 .job-card__foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--line); }
 .salary { font-size: .85rem; font-weight: 700; color: var(--brand-dark); }
 .posted { font-size: .78rem; color: var(--muted); }
-.badge-new { position: absolute; top: 14px; left: 14px; background: var(--accent); color: #4a3600; font-size: .68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
+/* The "جديد" pill used to float over the card at top-left, which covered the first letters of a long
+   English title (every untranslated title on the Arabic site, 28 Dec 2026). In the head row it takes its
+   own space and the title wraps instead of running underneath it. */
+.badge-new { position: static; flex: 0 0 auto; background: var(--accent); color: #4a3600; font-size: .68rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; }
 
 .empty { text-align: center; padding: 56px 20px; color: var(--muted); background: #fff; border: 1px dashed var(--line); border-radius: var(--radius); }
 
@@ -548,3 +551,9 @@ html,body{overflow-x:clip;max-width:100%}
 :root[data-theme="dark"] .article-toc,:root[data-theme="dark"] .faq-list details{background:#162538;border-color:var(--line)}
 :root[data-theme="dark"] .btn--ghost{background:#18263a;color:var(--ink);border-color:var(--line)}
 .ad-unit{margin:18px 0}
+
+/* An untranslated job title: the employer's own English, marked rather than passed off as Arabic. */
+.tag-en{display:inline-block;font-size:.66em;font-weight:700;line-height:1.1;padding:2px 5px;margin-inline-start:4px;border-radius:4px;border:1px solid rgba(0,0,0,.14);background:rgba(0,0,0,.06);color:var(--muted,#6b7280);vertical-align:middle;letter-spacing:.04em;unicode-bidi:isolate}
+.en-legend{margin:0 0 12px;font-size:.9rem;color:var(--muted,#6b7280)}
+.job-hero .tag-en{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.34);color:#e3eef6}
+
