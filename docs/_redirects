@@ -33,6 +33,8 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/accor-corpo.html /company/accor 301
 /company/max-accelerate /company/maxaccelerate 301
 /company/max-accelerate.html /company/maxaccelerate 301
+/company/remo-first /company/remofirst 301
+/company/remo-first.html /company/remofirst 301
 /company/ener-mech /company/enermech 301
 /company/ener-mech.html /company/enermech 301
 /company/inter-systems /company/intersystems 301
@@ -55,8 +57,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/riderlevettbucknall.html /company/rider-levett-bucknall 301
 /company/sanacommerce /company/sana-commerce 301
 /company/sanacommerce.html /company/sana-commerce 301
-/company/i-capital /company/icapital 301
-/company/i-capital.html /company/icapital 301
 /company/one-bull-ex /company/onebullex 301
 /company/one-bull-ex.html /company/onebullex 301
 /company/trans-perfect /company/transperfect 301
