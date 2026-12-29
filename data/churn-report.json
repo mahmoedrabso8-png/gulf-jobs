@@ -2,15 +2,6 @@
  "note": "per build: how many previously published listings disappeared and which stage dropped each one. not-returned-by-source means the adapter did not produce the id at all this run.",
  "builds": [
   {
-   "at": "2026-12-23T17:26:55.381Z",
-   "published": 5478,
-   "prev_published": 5447,
-   "dropped": 52,
-   "by_stage": {
-    "not-returned-by-source": 52
-   }
-  },
-  {
    "at": "2026-12-23T23:03:42.244Z",
    "published": 5449,
    "prev_published": 5478,
@@ -561,6 +552,16 @@
    "dropped": 26,
    "by_stage": {
     "not-returned-by-source": 25,
+    "dup-url": 1
+   }
+  },
+  {
+   "at": "2026-12-29T22:50:59.974Z",
+   "published": 5435,
+   "prev_published": 5443,
+   "dropped": 11,
+   "by_stage": {
+    "not-returned-by-source": 10,
     "dup-url": 1
    }
   }
