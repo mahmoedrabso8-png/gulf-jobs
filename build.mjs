@@ -1166,6 +1166,13 @@ for (const j of jobs) {
   grpCount.set(g, (grpCount.get(g) || 0) + 1);
   if (j.city) cityCount.set(j.city, (cityCount.get(j.city) || 0) + 1);
 }
+// صيغة عدد الأيام بالعربية: 1 «يوم»، 2 «يومين»، 3-10 جمع «أيام»، 11+ مفرد منصوب «يومًا».
+const dayForm = (n) => {
+  if (n === 1) return 'يوم';
+  if (n === 2) return 'يومين';
+  if (n >= 3 && n <= 10) return `${n} أيام`;
+  return `${n} يومًا`;
+};
 const openDays = (iso) => {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
   const d = new Date(iso + 'T00:00:00Z');
@@ -1175,14 +1182,14 @@ const openDays = (iso) => {
 const factBlock = (j) => {
   const rows = [];
   const days = openDays(j.posted);
-  if (days !== null) rows.push(`<li>إعلان صاحب العمل منشور منذ <b>${days === 0 ? 'أقل من يوم' : days + ' يومًا'}</b>، حسب تاريخ النشر الذي ذكره (${esc(fmtDate(j.posted))}).</li>`);
+  if (days !== null) rows.push(`<li>إعلان صاحب العمل منشور <b>${days === 0 ? 'اليوم' : 'منذ ' + dayForm(days)}</b>، حسب تاريخ النشر الذي ذكره (${esc(fmtDate(j.posted))}).</li>`);
   const co = (j.company || '').trim();
   const coN = co ? (coCount.get(co) || 0) : 0;
-  if (coN >= FACTS_MIN) rows.push(`<li><b>${esc(co)}</b> لديها <b>${coN} وظيفة مفتوحة</b> في قائمتنا الآن، وهذه واحدة منها.</li>`);
+  if (coN >= FACTS_MIN) rows.push(`<li><b>${esc(co)}</b> لديها <b>${coN.toLocaleString('en')} وظيفة مفتوحة</b> في قائمتنا الآن، وهذه واحدة منها.</li>`);
   const gN = grpCount.get(j.country + '|' + j.category) || 0;
-  if (gN >= FACTS_MIN) rows.push(`<li>في مجال <b>${esc(catName(j.category))}</b> داخل <b>${esc(j.country)}</b>: <b>${gN} وظيفة مفتوحة</b> عندنا الآن، وهذه إحداها.</li>`);
+  if (gN >= FACTS_MIN) rows.push(`<li>في مجال <b>${esc(catName(j.category))}</b> داخل <b>${esc(j.country)}</b>: <b>${gN.toLocaleString('en')} وظيفة مفتوحة</b> عندنا الآن، وهذه إحداها.</li>`);
   const cN = j.city ? (cityCount.get(j.city) || 0) : 0;
-  if (cN >= FACTS_MIN) rows.push(`<li>في <b>${esc(cityClean(j.city))}</b> وحدها: <b>${cN} وظيفة مفتوحة</b> على موقعنا الآن.</li>`);
+  if (cN >= FACTS_MIN) rows.push(`<li>في <b>${esc(cityClean(j.city))}</b> وحدها: <b>${cN.toLocaleString('en')} وظيفة مفتوحة</b> على موقعنا الآن.</li>`);
   if (!rows.length) return '';
   return `<div class="panel computed-facts" id="computed-facts"><h2>أرقام من قائمتنا، لا من الإعلان</h2><ul>${rows.join('')}</ul><p class="muted-note">محسوبة من ${jobs.length.toLocaleString('en')} إعلانًا في قائمتنا بتاريخ ${esc(fmtDate(TODAY))}، ولا تُقرأ من إعلان صاحب العمل. لا يظهر أي رقم إلا عندما تكون مجموعته ${FACTS_MIN} إعلانات أو أكثر. ليست إحصاءات سوق رسمية، وتتغير مع كل تحديث للقائمة. <a href="../about.html">كيف نجمع الإعلانات</a></p></div>`;
 };
@@ -1374,7 +1381,7 @@ for (const j of jobs) {
             <div><dt>التخصص</dt><dd>${esc(catName(j.category))}</dd></div>
             <div><dt>الراتب</dt><dd>${payHtml(j) || 'حسب الإعلان'}</dd></div>
             ${j.posted ? `<div><dt>تاريخ النشر</dt><dd>${esc(fmtDate(j.posted))}</dd></div>` : ''}
-            <div><dt>${j.closed ? 'حالة الإعلان' : 'مدة ظهور الإعلان'}</dt><dd>${esc(expiryNote(j))}</dd></div>
+            <div><dt>${j.closed ? 'حالة الإعلان' : 'مدة بقاء الإعلان عندنا'}</dt><dd>${esc(expiryNote(j))}</dd></div>
           </dl>
           <a class="btn btn--block" style="margin-top:14px" href="${esc(j.applyUrl)}" target="_blank" rel="noopener nofollow">التقديم على الإعلان الأصلي ↗</a>
         </div>
