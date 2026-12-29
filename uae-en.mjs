@@ -4,7 +4,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const AE = 'الإمارات';
-const PER_PAGE = 60;
+// One page size for both languages, and one naming/count function for both. build.mjs imports these so the Arabic
+// and English series cannot drift apart: page N of one is always page N of the other. Main's decision, 29 Dec 2026.
+export const enPageName = (slug, n) => (n === 1 ? `${slug}.html` : slug === 'index' ? `p${n}.html` : `${slug}-p${n}.html`);
+export const enPageCount = (n, perPage) => Math.max(1, Math.ceil(n / perPage));
 // The newest 300 of each list. Only the first page is meant for search; the rest are for browsing.
 const MAX_PAGES = 5;
 const FIELD = { tech: 'IT & Software', engineering: 'Engineering', sales: 'Sales', marketing: 'Marketing', finance: 'Accounting & Finance', design: 'Design', healthcare: 'Healthcare', logistics: 'Logistics & Supply Chain', education: 'Education', hospitality: 'Hotel & Hospitality', admin: 'Admin & Secretarial', hr: 'HR', beauty: 'Beauty', other: 'Other' };
@@ -22,7 +25,7 @@ export function uaeEnglish({ jobs, CITY_SLUG, COMBO }) {
   return { list, fullCount: jobs.filter((j) => j.country === AE && !j.closed).length, cities: cities.sort(by), fields: fields.sort(by), pairs };
 }
 
-export function buildUaeEnglish({ uae, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, provenance = '' }) {
+export function buildUaeEnglish({ uae, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, perPage = 60, provenance = '' }) {
   const urls = [];
   if (!uae.list.length) return urls;
   fs.mkdirSync(path.join(OUT, 'en', 'uae'), { recursive: true });
@@ -50,12 +53,15 @@ f.addEventListener('submit',function(){var w=q.value.toLowerCase().trim().split(
 m.textContent=a.length?(a.length+' UAE jobs found'+(a.length>60?', showing the first 60':'')):'No UAE jobs match. Try a shorter word.';
 a.slice(0,60).forEach(function(j){var c=el('article','job-card'),h=el('h3'),l=el('a','',j.t);l.href='/jobs/'+j.i;h.appendChild(l);c.appendChild(h);c.appendChild(el('p','job-card__meta',j.c+(CITY[j.l]?' · '+CITY[j.l]:'')));r.appendChild(c)})}).catch(function(){idx=null;m.textContent='Search is not available right now. Please try again.'})})})();</script>`;
 
-  const build = ({ slug, list, h1, title, desc, intro, arUrl, crumb, label, arabicLabel }) => {
-    const all = order(list), shown = all.slice(0, PER_PAGE * MAX_PAGES), np = Math.max(1, Math.ceil(shown.length / PER_PAGE));
-    const name = (n) => (n === 1 ? `${slug}.html` : `${slug}-p${n}.html`), url = `${site.baseUrl}/en/uae/${name(1)}`;
+  const build = ({ slug, list, h1, title, desc, intro, arUrl, crumb, label, arabicLabel, full = false }) => {
+    // full: the main UAE list runs the whole series, so it pairs page for page with the Arabic hub. The emirate and
+    // field lists keep the newest 300, because they are browsing aids rather than the page search lands on.
+    const all = order(list), shown = full ? all : all.slice(0, perPage * MAX_PAGES), np = enPageCount(shown.length, perPage);
+    const name = (n) => enPageName(slug, n), url = `${site.baseUrl}/en/uae/${name(1)}`;
+    const arName = (n) => (n === 1 ? arUrl : arUrl.replace(/\.html$/, `-p${n}.html`));
     const comps = Object.entries(list.reduce((m, j) => { m[j.company] = (m[j.company] || 0) + 1; return m; }, {})).sort((a, b) => b[1] - a[1]);
     for (let pg = 1; pg <= np; pg++) {
-      const first = pg === 1, part = shown.slice((pg - 1) * PER_PAGE, pg * PER_PAGE);
+      const first = pg === 1, part = shown.slice((pg - 1) * perPage, pg * perPage);
       const pager = np > 1 ? `<nav class="pager" aria-label="Pages" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:24px 0">${Array.from({ length: np }, (_, i) => i + 1).map((n) => (n === pg ? `<b class="btn btn--primary" aria-current="page">${n}</b>` : `<a class="btn" href="${name(n)}">${n}</a>`)).join('')}</nav>` : '';
       const body = `<main><section class="job-hero"><div class="container"><div class="breadcrumb">${crumb ? `<a href="index.html">UAE jobs</a> / ${esc(crumb)}` : 'UAE jobs'}</div><h1>${esc(h1)}${first ? '' : ` – page ${pg}`}</h1>
 <div class="job-hero__meta"><span>${label || `${list.length} openings`}</span><span>·</span><span>${comps.length} employers</span><span>·</span><span>Updated ${enDate(TODAY)}</span><span>·</span><a href="${arUrl}" lang="ar" dir="rtl" style="color:#fff;text-decoration:underline">${arabicLabel || 'العربية'}</a></div></div></section>
@@ -64,13 +70,17 @@ a.slice(0,60).forEach(function(j){var c=el('article','job-card'),h=el('h3'),l=el
 ${first && !crumb ? '' : browse}${guides}</div></main>${first && !crumb ? script : ''}`;
       const crumbs = [{ '@type': 'ListItem', position: 1, name: 'UAE jobs', item: `${site.baseUrl}/en/uae/index.html` }, ...(crumb ? [{ '@type': 'ListItem', position: 2, name: crumb, item: url }] : [])];
       const jsonld = first ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: part.slice(0, 20).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })) }] : null;
-      fs.writeFileSync(path.join(OUT, 'en', 'uae', name(pg)), page({ title: first ? title : `${h1}: page ${pg} | ${site.brand.nameEn}`, desc: first ? desc : `Page ${pg} of ${np}. ${desc}`, body, rel: '../../', canonical: `${site.baseUrl}/en/uae/${name(pg)}`, jsonld, lang: 'en', noindex: !first,
-        alternates: first ? [{ hreflang: 'ar', href: arUrl }, { hreflang: 'en', href: url }, { hreflang: 'x-default', href: url }] : [] }));
+      const self = `${site.baseUrl}/en/uae/${name(pg)}`;
+      const alternates = full || first ? [{ hreflang: 'ar', href: arName(pg) }, { hreflang: 'en', href: self }, { hreflang: 'x-default', href: self }] : [];
+      fs.writeFileSync(path.join(OUT, 'en', 'uae', name(pg)), page({ title: first ? title : `${h1}: page ${pg} | ${site.brand.nameEn}`, desc: first ? desc : `Page ${pg} of ${np}. ${desc}`, body, rel: '../../', canonical: self, jsonld, lang: 'en', noindex: !first && !full,
+        alternates,
+        relPrev: pg > 1 ? `${site.baseUrl}/en/uae/${name(pg - 1)}` : '',
+        relNext: pg < np ? `${site.baseUrl}/en/uae/${name(pg + 1)}` : '' }));
     }
     urls.push(url);
   };
   const ar = (f) => `${site.baseUrl}/${f}`;
-  build({ slug: 'index', list: uae.list, arUrl: ar('country/uae.html'), h1: 'Jobs in the UAE Today',
+  build({ slug: 'index', list: uae.list, arUrl: ar('country/uae.html'), full: true, h1: 'Jobs in the UAE Today',
     label: `${uae.list.length} openings written in English`, arabicLabel: `العربية — all ${(uae.fullCount || uae.list.length).toLocaleString('en')}`,
     title: `Jobs in UAE Today: ${uae.list.length} Openings in Dubai & Abu Dhabi | ${site.brand.nameEn}`,
     desc: `${uae.list.length} jobs in the UAE from employers' own career pages: Dubai, Abu Dhabi, Sharjah and more. Refreshed through the day, with a direct link to apply.`,

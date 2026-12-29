@@ -4,7 +4,7 @@ import { AR as AR_WALKIN, EN as EN_WALKIN, AR_CITY, EN_CITY, eventsBlock } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
-import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
+import { buildUaeEnglish, uaeEnglish, enPageCount, enPageName } from './uae-en.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
@@ -1605,7 +1605,13 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     itemListOrder: 'https://schema.org/ItemListOrderDescending',
     itemListElement: pageList.map((j, i) => ({ '@type': 'ListItem', position: (pg - 1) * PAGE_SIZE + i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
   };
-  const enFile = first && UAE_EN.pairs.get(file);
+  // Every page of the UAE series declares its language twin, page N paired with page N, using the same count and
+  // naming functions the English hub builds with so the two series cannot drift (Main, 29 Dec 2026).
+  const uaeSeries = file === 'country/uae.html' || /^country\/uae-p\d+\.html$/.test(file);
+  const enPages = uaeSeries ? enPageCount(UAE_EN.list.length, PAGE_SIZE) : 0;
+  const enFile = uaeSeries
+    ? (pg <= enPages ? `en/uae/${enPageName('index', pg)}` : '')
+    : (first && UAE_EN.pairs.get(file));
   const alternates = enFile ? [{ hreflang: 'ar', href: urlP }, { hreflang: 'en', href: `${site.baseUrl}/${enFile}` }, { hreflang: 'x-default', href: `${site.baseUrl}/${enFile}` }] : [];
   const dirUrl = crumbUrl.slice(0, crumbUrl.lastIndexOf('/') + 1);
   const absP = (n) => `${dirUrl}${pfile(n)}`;
@@ -2429,7 +2435,7 @@ const enProvenance = `<div class="panel google-anno-skip"><h2>Where these jobs c
 <p>We do not receive applications and there is no account: every card links to the employer's page, where you apply.</p>
 <p><b>What the update stamp means.</b> This page was built on ${enStamp(new Date())}. The last actual read of employer pages was ${ingestStampEn}${ingestAgeH !== null ? ` — ${Math.round(ingestAgeH)} hours before this build` : ''}. An ad published after that read appears at the next rebuild, and an ad closed since then may still be listed until then.</p>
 <p class="muted-note">Every number on this page is counted from the ads listed here at build time. Nothing is estimated. <a href="${site.baseUrl}/country/uae.html" lang="ar" dir="rtl">القائمة بالعربية</a></p></div>`;
-landingUrls.push(...buildUaeEnglish({ uae: UAE_EN, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, provenance: enProvenance }));
+landingUrls.push(...buildUaeEnglish({ uae: UAE_EN, page, esc, site, OUT, CITY_EN, TODAY, addDays, hueOf, initials, perPage: PAGE_SIZE, provenance: enProvenance }));
 const pageUrls = [[site.baseUrl + '/', TODAY], [site.baseUrl + '/privacy.html', TODAY], ...landingUrls.map((u) => [u, TODAY]), ...extraSitemapPages];
 fs.writeFileSync(path.join(OUT, 'sitemap-pages.xml'), urlset(pageUrls));
 const JOBS_PER_MAP = 1000;
