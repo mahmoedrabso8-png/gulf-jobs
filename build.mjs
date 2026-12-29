@@ -4,7 +4,7 @@ import { AR as AR_WALKIN, EN as EN_WALKIN, AR_CITY, EN_CITY, eventsBlock } from 
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
-import { buildUaeEnglish, uaeEnglish, enPageCount, enPageName } from './uae-en.mjs';
+import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
@@ -1605,13 +1605,10 @@ function landingOne({ file, cid, cc, extraHtml = '', h1, title, desc, list, intr
     itemListOrder: 'https://schema.org/ItemListOrderDescending',
     itemListElement: pageList.map((j, i) => ({ '@type': 'ListItem', position: (pg - 1) * PAGE_SIZE + i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })),
   };
-  // Every page of the UAE series declares its language twin, page N paired with page N, using the same count and
-  // naming functions the English hub builds with so the two series cannot drift (Main, 29 Dec 2026).
-  const uaeSeries = file === 'country/uae.html' || /^country\/uae-p\d+\.html$/.test(file);
-  const enPages = uaeSeries ? enPageCount(UAE_EN.list.length, PAGE_SIZE) : 0;
-  const enFile = uaeSeries
-    ? (pg <= enPages ? `en/uae/${enPageName('index', pg)}` : '')
-    : (first && UAE_EN.pairs.get(file));
+  // hreflang on the head pages only. The paginated Arabic pages are slices of a different list from the English
+  // ones, so page N is not a translation of page N; they keep self-canonical and rel prev/next instead
+  // (Main, 29 Dec 2026).
+  const enFile = first && UAE_EN.pairs.get(file);
   const alternates = enFile ? [{ hreflang: 'ar', href: urlP }, { hreflang: 'en', href: `${site.baseUrl}/${enFile}` }, { hreflang: 'x-default', href: `${site.baseUrl}/${enFile}` }] : [];
   const dirUrl = crumbUrl.slice(0, crumbUrl.lastIndexOf('/') + 1);
   const absP = (n) => `${dirUrl}${pfile(n)}`;

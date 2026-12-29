@@ -71,7 +71,10 @@ ${first && !crumb ? '' : browse}${guides}</div></main>${first && !crumb ? script
       const crumbs = [{ '@type': 'ListItem', position: 1, name: 'UAE jobs', item: `${site.baseUrl}/en/uae/index.html` }, ...(crumb ? [{ '@type': 'ListItem', position: 2, name: crumb, item: url }] : [])];
       const jsonld = first ? [{ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs }, { '@context': 'https://schema.org', '@type': 'ItemList', itemListElement: part.slice(0, 20).map((j, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.baseUrl}/jobs/${j.id}.html`, name: j.title })) }] : null;
       const self = `${site.baseUrl}/en/uae/${name(pg)}`;
-      const alternates = full || first ? [{ hreflang: 'ar', href: arName(pg) }, { hreflang: 'en', href: self }, { hreflang: 'x-default', href: self }] : [];
+      // hreflang only on the head pages: the two hubs are the same section in two languages there. The paginated
+      // pages are slices of two differently filtered lists, so declaring page N an alternate of page N would be
+      // claiming a translation that does not exist (Main, 29 Dec 2026). They keep self-canonical and prev/next.
+      const alternates = first ? [{ hreflang: 'ar', href: arName(1) }, { hreflang: 'en', href: self }, { hreflang: 'x-default', href: self }] : [];
       fs.writeFileSync(path.join(OUT, 'en', 'uae', name(pg)), page({ title: first ? title : `${h1}: page ${pg} | ${site.brand.nameEn}`, desc: first ? desc : `Page ${pg} of ${np}. ${desc}`, body, rel: '../../', canonical: self, jsonld, lang: 'en', noindex: !first && !full,
         alternates,
         relPrev: pg > 1 ? `${site.baseUrl}/en/uae/${name(pg - 1)}` : '',
