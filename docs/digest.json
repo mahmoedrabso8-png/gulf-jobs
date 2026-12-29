@@ -1,37 +1,22 @@
 {
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T02:01:21.243Z",
+  "generated_at": "2026-12-29T03:40:15.017Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 174,
+  "total_new": 172,
   "sources_count": 55,
   "counts_by_country": {
-    "عن بعد": 3,
-    "الإمارات": 103,
+    "الإمارات": 102,
     "قطر": 13,
     "السعودية": 42,
     "البحرين": 6,
     "الكويت": 4,
-    "عُمان": 3
+    "عُمان": 3,
+    "عن بعد": 2
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
   "items": [
-    {
-      "fresh": true,
-      "title": "AI Security Engineer",
-      "title_ar": "",
-      "title_en": "AI Security Engineer",
-      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-techfund-jobs-ai-security-engineer.html",
-      "company": "TECHFUND",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "Worldwide",
-      "lang": "en",
-      "posted": "2026-12-29",
-      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-techfund-jobs-ai-security-engineer.html",
-      "original_url": "https://himalayas.app/companies/techfund/jobs/ai-security-engineer?utm_source=api"
-    },
     {
       "fresh": true,
       "title": "AC Technician",
@@ -216,6 +201,23 @@
       "posted": "2026-12-28",
       "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-d4e447162f.html",
       "original_url": "https://apply.workable.com/j/D4E447162F"
+    },
+    {
+      "fresh": true,
+      "title": "Mechanic (Auto Diesel)",
+      "title_ar": "",
+      "title_en": "Mechanic (Auto Diesel)",
+      "link": "https://jobs.maelumatii.com/jobs/zo-galfar-385532000018594015.html",
+      "country_slug": "oman",
+      "company": "Galfar Engineering & Contracting",
+      "country": "oman",
+      "country_ar": "عُمان",
+      "countryCode": "OM",
+      "city": "Muscat, Oman",
+      "lang": "en",
+      "posted": "2026-12-28",
+      "url": "https://jobs.maelumatii.com/jobs/zo-galfar-385532000018594015.html",
+      "original_url": "https://galfar.zohorecruit.com/jobs/Careers/385532000018594015"
     }
   ]
 }
