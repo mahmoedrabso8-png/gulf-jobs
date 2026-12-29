@@ -51,8 +51,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/lenskartcareers.html /company/lenskart 301
 /company/riderlevettbucknall /company/rider-levett-bucknall 301
 /company/riderlevettbucknall.html /company/rider-levett-bucknall 301
-/company/go-mining /company/gomining 301
-/company/go-mining.html /company/gomining 301
 /company/sanacommerce /company/sana-commerce 301
 /company/sanacommerce.html /company/sana-commerce 301
 /company/i-capital /company/icapital 301
@@ -69,6 +67,8 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/just-markets.html /company/justmarkets 301
 /company/horizon3ai /company/horizon3-ai 301
 /company/horizon3ai.html /company/horizon3-ai 301
+/company/go-mining /company/gomining 301
+/company/go-mining.html /company/gomining 301
 /company/fly-akeed /company/flyakeed 301
 /company/fly-akeed.html /company/flyakeed 301
 /company/econstruct /company/e-construct 301
