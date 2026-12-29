@@ -3703,5 +3703,17 @@
     "org": "decentralized-masters",
     "name": "Decentralized Masters",
     "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "newxel",
+    "name": "newxel",
+    "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "libertexgroup",
+    "name": "Libertex Group",
+    "auto": true
   }
 ]
