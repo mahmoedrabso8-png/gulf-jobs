@@ -1,13 +1,13 @@
 {
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T16:48:00.439Z",
+  "generated_at": "2026-12-29T18:09:11.922Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 184,
-  "sources_count": 49,
+  "total_new": 185,
+  "sources_count": 48,
   "counts_by_country": {
-    "الإمارات": 145,
-    "السعودية": 33,
+    "الإمارات": 144,
+    "السعودية": 35,
     "قطر": 3,
     "عُمان": 2,
     "عن بعد": 1
@@ -85,20 +85,20 @@
     },
     {
       "fresh": true,
-      "title": "Beauty consultant - Jeddah",
+      "title": "Associate Field Compliance Coordinator (Saudi Arabia)",
       "title_ar": "",
-      "title_en": "Beauty consultant - Jeddah",
-      "link": "https://jobs.maelumatii.com/jobs/tt-chalhoubgroup-8950352.html",
+      "title_en": "Associate Field Compliance Coordinator (Saudi Arabia)",
+      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-c445fcc455.html",
       "country_slug": "saudi",
-      "company": "Chalhoub Group",
+      "company": "Eram Talent",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Jeddah, Saudi Arabia",
+      "city": "Al Jubail, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-29",
-      "url": "https://jobs.maelumatii.com/jobs/tt-chalhoubgroup-8950352.html",
-      "original_url": "https://careers.chalhoubgroup.com/jobs/8950352-beauty-consultant-jeddah"
+      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-c445fcc455.html",
+      "original_url": "https://apply.workable.com/j/C445FCC455"
     },
     {
       "fresh": true,
@@ -168,20 +168,20 @@
     },
     {
       "fresh": true,
-      "title": "Civil Engineering",
+      "title": "Beauty consultant - Jeddah",
       "title_ar": "",
-      "title_en": "Civil Engineering",
-      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000169206639.html",
+      "title_en": "Beauty consultant - Jeddah",
+      "link": "https://jobs.maelumatii.com/jobs/tt-chalhoubgroup-8950352.html",
       "country_slug": "saudi",
-      "company": "AECOM2",
+      "company": "Chalhoub Group",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Riyadh, Saudi Arabia",
+      "city": "Jeddah, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-29",
-      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000169206639.html",
-      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000169206639"
+      "url": "https://jobs.maelumatii.com/jobs/tt-chalhoubgroup-8950352.html",
+      "original_url": "https://careers.chalhoubgroup.com/jobs/8950352-beauty-consultant-jeddah"
     },
     {
       "fresh": true,
@@ -236,20 +236,20 @@
     },
     {
       "fresh": true,
-      "title": "Civil Inspection - IEU (Saudi Arabia)",
+      "title": "BIM/GIS Engineer",
       "title_ar": "",
-      "title_en": "Civil Inspection - IEU (Saudi Arabia)",
-      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-a40fcb64b3.html",
+      "title_en": "BIM/GIS Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000169263619.html",
       "country_slug": "saudi",
-      "company": "Eram Talent",
+      "company": "AECOM2",
       "country": "saudi",
       "country_ar": "السعودية",
       "countryCode": "SA",
-      "city": "Dammam, Saudi Arabia",
+      "city": "Riyadh, Saudi Arabia",
       "lang": "en",
       "posted": "2026-12-29",
-      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-a40fcb64b3.html",
-      "original_url": "https://apply.workable.com/j/A40FCB64B3"
+      "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000169263619.html",
+      "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000169263619"
     }
   ]
 }
