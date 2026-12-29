@@ -1,16 +1,15 @@
 {
   "date": "2026-12-29",
-  "generated_at": "2026-12-29T18:09:11.922Z",
+  "generated_at": "2026-12-29T20:19:52.770Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 185,
-  "sources_count": 48,
+  "total_new": 188,
+  "sources_count": 47,
   "counts_by_country": {
-    "الإمارات": 144,
-    "السعودية": 35,
+    "الإمارات": 145,
+    "السعودية": 38,
     "قطر": 3,
-    "عُمان": 2,
-    "عن بعد": 1
+    "عُمان": 2
   },
   "arabic_count": 2,
   "arabic_new_count": 2,
@@ -116,21 +115,6 @@
       "posted": "2026-12-29",
       "url": "https://jobs.maelumatii.com/jobs/wk-we-are-social-1-befebffc78.html",
       "original_url": "https://apply.workable.com/j/BEFEBFFC78"
-    },
-    {
-      "fresh": true,
-      "title": "Technical Account Manager",
-      "title_ar": "",
-      "title_en": "Technical Account Manager",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-172993.html",
-      "company": "HackerOne",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "EMEA",
-      "lang": "en",
-      "posted": "2026-12-29",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-172993.html",
-      "original_url": "https://jobicy.com/jobs/172993-technical-account-manager"
     },
     {
       "fresh": true,
@@ -250,6 +234,23 @@
       "posted": "2026-12-29",
       "url": "https://jobs.maelumatii.com/jobs/sr-aecom2-744000169263619.html",
       "original_url": "https://jobs.smartrecruiters.com/AECOM2/744000169263619"
+    },
+    {
+      "fresh": true,
+      "title": "Associate Director (Commercial)",
+      "title_ar": "",
+      "title_en": "Associate Director (Commercial)",
+      "link": "https://jobs.maelumatii.com/jobs/sr-turnertownsend-744000169236709.html",
+      "country_slug": "uae",
+      "company": "Turner & Townsend",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-29",
+      "url": "https://jobs.maelumatii.com/jobs/sr-turnertownsend-744000169236709.html",
+      "original_url": "https://jobs.smartrecruiters.com/TurnerTownsend/744000169236709"
     }
   ]
 }
