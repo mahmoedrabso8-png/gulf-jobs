@@ -8,3 +8,10 @@
 /api/*
   Cache-Control: public, max-age=1800
   Access-Control-Allow-Origin: *
+
+# The digest is the freshest thing on this site and it is read by the morning message and by the guard.
+# 29 Dec 2026: the edge was serving it with s-maxage=604800 - seven days - from a rule in the Cloudflare
+# dashboard, while the repo carried a build 2.6h newer. This asks for a short TTL here as well, so the
+# intent is recorded in the repo even if the dashboard rule wins.
+/digest.json
+  Cache-Control: public, max-age=60, s-maxage=60
