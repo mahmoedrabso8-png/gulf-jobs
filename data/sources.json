@@ -3715,5 +3715,11 @@
     "org": "libertexgroup",
     "name": "Libertex Group",
     "auto": true
+  },
+  {
+    "type": "workable",
+    "org": "we-are-social-1",
+    "name": "We Are Social",
+    "auto": true
   }
 ]
