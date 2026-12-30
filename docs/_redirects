@@ -1,4 +1,6 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/one-stream /company/onestream 301
+/company/one-stream.html /company/onestream 301
 /company/unitedalsaqergroup /company/united-al-saqer-group 301
 /company/unitedalsaqergroup.html /company/united-al-saqer-group 301
 /company/ahsproperties /company/ahs-properties 301
@@ -83,8 +85,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/flyingbisons.html /company/flying-bisons 301
 /company/hecparisinqatar /company/hec-paris-doha 301
 /company/hecparisinqatar.html /company/hec-paris-doha 301
-/company/one-stream /company/onestream 301
-/company/one-stream.html /company/onestream 301
 /company/infoprolearning /company/infopro-learning 301
 /company/infoprolearning.html /company/infopro-learning 301
 /company/intellecthq /company/intellect 301
