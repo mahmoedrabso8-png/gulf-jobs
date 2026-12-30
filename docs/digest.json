@@ -1,18 +1,18 @@
 {
-  "date": "2026-12-30",
-  "generated_at": "2026-12-30T21:30:46.370Z",
+  "date": "2026-12-31",
+  "generated_at": "2026-12-30T23:59:28.456Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 142,
+  "total_new": 141,
   "sources_count": 47,
   "counts_by_country": {
     "عُمان": 2,
-    "الإمارات": 74,
-    "السعودية": 54,
+    "الإمارات": 73,
+    "السعودية": 53,
     "قطر": 4,
+    "عن بعد": 2,
     "البحرين": 5,
-    "الكويت": 2,
-    "عن بعد": 1
+    "الكويت": 2
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -87,6 +87,21 @@
     },
     {
       "fresh": true,
+      "title": "Cloud Field Engineer",
+      "title_ar": "",
+      "title_en": "Cloud Field Engineer",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-173561.html",
+      "company": "Canonical",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "Anywhere",
+      "lang": "en",
+      "posted": "2026-12-30",
+      "url": "https://jobs.maelumatii.com/jobs/jcy-173561.html",
+      "original_url": "https://jobicy.com/jobs/173561-cloud-field-engineer-2"
+    },
+    {
+      "fresh": true,
       "title": "GIS Developer",
       "title_ar": "",
       "title_en": "GIS Developer",
@@ -118,21 +133,6 @@
       "posted": "2026-12-30",
       "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-fa47fb56a1.html",
       "original_url": "https://apply.workable.com/j/FA47FB56A1"
-    },
-    {
-      "fresh": true,
-      "title": "Research Staff, LLMs",
-      "title_ar": "",
-      "title_en": "Research Staff, LLMs",
-      "link": "https://jobs.maelumatii.com/jobs/jcy-173465.html",
-      "company": "Deepgram",
-      "country_ar": "عن بعد",
-      "countryCode": "",
-      "city": "EMEA",
-      "lang": "en",
-      "posted": "2026-12-30",
-      "url": "https://jobs.maelumatii.com/jobs/jcy-173465.html",
-      "original_url": "https://jobicy.com/jobs/173465-research-staff-llms-2"
     },
     {
       "fresh": true,
@@ -204,20 +204,18 @@
     },
     {
       "fresh": true,
-      "title": "License Owner, Bahrain",
+      "title": "Research Staff, LLMs",
       "title_ar": "",
-      "title_en": "License Owner, Bahrain",
-      "link": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-6542b1ad81.html",
-      "country_slug": "bahrain",
-      "company": "Stranger Soccer",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Bahrain, Pakistan",
+      "title_en": "Research Staff, LLMs",
+      "link": "https://jobs.maelumatii.com/jobs/jcy-173465.html",
+      "company": "Deepgram",
+      "country_ar": "عن بعد",
+      "countryCode": "",
+      "city": "EMEA",
       "lang": "en",
       "posted": "2026-12-30",
-      "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-6542b1ad81.html",
-      "original_url": "https://apply.workable.com/j/6542B1AD81"
+      "url": "https://jobs.maelumatii.com/jobs/jcy-173465.html",
+      "original_url": "https://jobicy.com/jobs/173465-research-staff-llms-2"
     }
   ]
 }
