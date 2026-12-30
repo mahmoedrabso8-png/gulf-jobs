@@ -3721,5 +3721,23 @@
     "org": "we-are-social-1",
     "name": "We Are Social",
     "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "zscaler",
+    "name": "Zscaler",
+    "auto": true
+  },
+  {
+    "type": "greenhouse",
+    "org": "spacexglobal",
+    "name": "SpaceX_Global",
+    "auto": true
+  },
+  {
+    "type": "ashby",
+    "org": "augrade",
+    "name": "augrade",
+    "auto": true
   }
 ]
