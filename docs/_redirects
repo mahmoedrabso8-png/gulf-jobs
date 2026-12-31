@@ -1,4 +1,6 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
+/company/code-ninja /company/codeninja 301
+/company/code-ninja.html /company/codeninja 301
 /company/masterworksco /company/master-works 301
 /company/masterworksco.html /company/master-works 301
 /company/accor-corpo /company/accor 301
@@ -17,8 +19,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/arabicai.html /company/arabic-ai 301
 /company/advansys /company/advansys-esc 301
 /company/advansys.html /company/advansys-esc 301
-/company/code-ninja /company/codeninja 301
-/company/code-ninja.html /company/codeninja 301
 /company/jasarapmc /company/jasara-pmc 301
 /company/jasarapmc.html /company/jasara-pmc 301
 /company/beyond-trust /company/beyondtrust 301
