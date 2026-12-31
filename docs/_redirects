@@ -1,6 +1,8 @@
 https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/code-ninja /company/codeninja 301
 /company/code-ninja.html /company/codeninja 301
+/company/one-bull-ex /company/onebullex 301
+/company/one-bull-ex.html /company/onebullex 301
 /company/masterworksco /company/master-works 301
 /company/masterworksco.html /company/master-works 301
 /company/accor-corpo /company/accor 301
@@ -57,8 +59,6 @@ https://gulf-jobs.pages.dev/* https://jobs.maelumatii.com/:splat 301!
 /company/riderlevettbucknall.html /company/rider-levett-bucknall 301
 /company/sanacommerce /company/sana-commerce 301
 /company/sanacommerce.html /company/sana-commerce 301
-/company/one-bull-ex /company/onebullex 301
-/company/one-bull-ex.html /company/onebullex 301
 /company/trans-perfect /company/transperfect 301
 /company/trans-perfect.html /company/transperfect 301
 /company/echeloncareers /company/echelon 301
