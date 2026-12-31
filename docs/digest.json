@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T20:37:06.624Z",
+  "date": "2027-01-01",
+  "generated_at": "2026-12-31T23:08:50.579Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 142,
+  "total_new": 138,
   "sources_count": 35,
   "counts_by_country": {
     "السعودية": 55,
     "الكويت": 7,
-    "الإمارات": 74,
+    "الإمارات": 70,
     "عن بعد": 3,
     "قطر": 3
   },
