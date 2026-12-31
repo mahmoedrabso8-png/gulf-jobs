@@ -1,17 +1,16 @@
 {
   "date": "2026-12-31",
-  "generated_at": "2026-12-31T17:09:51.765Z",
+  "generated_at": "2026-12-31T18:52:53.355Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 147,
-  "sources_count": 38,
+  "total_new": 144,
+  "sources_count": 37,
   "counts_by_country": {
-    "السعودية": 54,
-    "الكويت": 8,
+    "السعودية": 53,
+    "الكويت": 7,
     "الإمارات": 78,
     "عن بعد": 3,
-    "قطر": 3,
-    "البحرين": 1
+    "قطر": 3
   },
   "arabic_count": 2,
   "arabic_new_count": 26,
@@ -135,23 +134,6 @@
     },
     {
       "fresh": true,
-      "title": "License Owner, Bahrain",
-      "title_ar": "",
-      "title_en": "License Owner, Bahrain",
-      "link": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-6542b1ad81.html",
-      "country_slug": "bahrain",
-      "company": "Stranger Soccer",
-      "country": "bahrain",
-      "country_ar": "البحرين",
-      "countryCode": "BH",
-      "city": "Bahrain, Pakistan",
-      "lang": "en",
-      "posted": "2026-12-30",
-      "url": "https://jobs.maelumatii.com/jobs/wk-stranger-soccer-1-6542b1ad81.html",
-      "original_url": "https://apply.workable.com/j/6542B1AD81"
-    },
-    {
-      "fresh": true,
       "title": "Assistant Manager - SAP Success Factors",
       "title_ar": "",
       "title_en": "Assistant Manager - SAP Success Factors",
@@ -249,6 +231,23 @@
       "posted": "2026-12-31",
       "url": "https://jobs.maelumatii.com/jobs/wk-nasoft-eg-44b23cacf2.html",
       "original_url": "https://apply.workable.com/j/44B23CACF2"
+    },
+    {
+      "fresh": true,
+      "title": "Assistant Reservations Manager",
+      "title_ar": "",
+      "title_en": "Assistant Reservations Manager",
+      "link": "https://jobs.maelumatii.com/jobs/wk-rotana-hotels-e64f730b63.html",
+      "country_slug": "uae",
+      "company": "Rotana Hotels",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, United Arab Emirates",
+      "lang": "en",
+      "posted": "2026-12-31",
+      "url": "https://jobs.maelumatii.com/jobs/wk-rotana-hotels-e64f730b63.html",
+      "original_url": "https://apply.workable.com/j/E64F730B63"
     }
   ]
 }
