@@ -950,6 +950,9 @@ ${homePitch}
   </section>
 </main>`;
 
+// Main، 1 يناير 2027: بناءٌ خطؤه الممكن حذف ثلاثة آلاف صفحة حيّة لا يجوز أن يحسب ذلك العدد من مدخل
+// قد يعود فارغًا بصمت. نأخذ قائمة الصفحات المعروضة قبل المسح، ونقارنها بما بُني بعده.
+const pagesBefore = (() => { try { return fs.readdirSync(path.join(OUT, 'jobs')).filter((f) => f.endsWith('.html')); } catch { return []; } })();
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'jobs'), { recursive: true });
 
@@ -2518,6 +2521,26 @@ fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* ht
 // صفحة الإعلان المستبعد تُحذف من الموقع: لا صفحة يتيمة، ولا شاهد قبر يبقي الرابط حيًّا.
 for (const id of OFF_LANG_IDS) fs.rmSync(path.join(OUT, 'jobs', `${id}.html`), { force: true });
 console.log(`built ${jobs.length} jobs -> ${OUT} (closed pages: ${tombstoned}, unverified pages: ${uncertainPages})`);
+// أرضية الحذف: نقص أكثر من 2% من الصفحات التي كانت معروضة، أو مجموعة إغلاق فارغة بينما كان هناك
+// الآلاف، هو عطل لا حالة. نتوقف قبل النشر، ونطبع عيّنات والمدخل الذي أنتجها. العلم الصريح
+// --allow-large-deletion يمرّر حذفًا كبيرًا مقصودًا، ولا بد من كتابته.
+{
+  const after = (() => { try { return new Set(fs.readdirSync(path.join(OUT, 'jobs')).filter((f) => f.endsWith('.html'))); } catch { return new Set(); } })();
+  const missing = pagesBefore.filter((f) => !after.has(f));
+  const closedItems = Object.keys(closedState.items || {}).length;
+  const share = pagesBefore.length ? missing.length / pagesBefore.length : 0;
+  const emptyClosedSet = closedItems === 0 && pagesBefore.length > 1000;
+  if ((missing.length > 5 && share > 0.02) || emptyClosedSet) {
+    console.log(`::warning title=Large page deletion::${missing.length} of ${pagesBefore.length} job pages (${(share * 100).toFixed(1)}%) are not in this build; closed-jobs.json holds ${closedItems} items`);
+    for (const f of missing.slice(0, 5)) console.log(`  would remove: docs/jobs/${f}`);
+    console.log(`  input: ${CLOSED_STATE_FILE} (${closedItems} items), data/jobs.json (${jobs.length} jobs)`);
+    if (!process.argv.includes('--allow-large-deletion')) {
+      console.log('REFUSING TO PUBLISH: this looks like a broken input, not a closed batch. Re-run with --allow-large-deletion if the deletion is intended.');
+      process.exit(1);
+    }
+    console.log('continuing: --allow-large-deletion was given');
+  }
+}
 
 // ---------- روابط نظيفة: Cloudflare Pages يحوّل x.html إلى /x بـ308، فنجعل canonical والـsitemap والروابط تشير للنسخة النظيفة ----------
 {
