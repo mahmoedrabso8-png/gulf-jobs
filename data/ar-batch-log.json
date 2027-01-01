@@ -185,5 +185,12 @@
   "accepted": 200,
   "rejected": 0,
   "note": "tail 9551-9600 re-sent and loaded; 18 previously accepted rows overwritten"
+ },
+ {
+  "batch": 49,
+  "rows": 200,
+  "accepted": 168,
+  "rejected": 0,
+  "note": "32 rows were the batch-48 tail already loaded; 168 new loaded"
  }
 ]
