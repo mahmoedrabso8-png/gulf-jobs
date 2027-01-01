@@ -178,5 +178,12 @@
   "rows": 200,
   "accepted": 200,
   "rejected": 0
+ },
+ {
+  "batch": 48,
+  "rows": 200,
+  "accepted": 168,
+  "rejected": 32,
+  "note": "rows 9551-9600 misaligned: Arabic belongs to other sources"
  }
 ]
