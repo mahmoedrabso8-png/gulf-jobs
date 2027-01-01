@@ -32,7 +32,10 @@ const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 const AR = /[\u0600-\u06FF]/;
 const CJK = /[\u3000-\u303F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/;
-const latinWords = (s) => (s.match(/[A-Za-z][A-Za-z0-9&+.#]*/g) || []).map((w) => w.toLowerCase().replace(/\.$/, ''));
+// الجمع لا يغيّر المصطلح: «VPNs» في الأصل و«VPN» في الترجمة اسم واحد. الجذر يُقارَن
+// على الجانبين بالتساوي، فلا يمرّ مصطلح جديد بحجة الجمع.
+const stemWord = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
+const latinWords = (s) => (s.match(/[A-Za-z][A-Za-z0-9&+.#]*/g) || []).map((w) => stemWord(w.toLowerCase().replace(/\.$/, '')));
 const western = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
 
 // الأرقام: قيمة الرقم لا شكل كتابته (Main، 1 يناير 2027). «سنتان» و«2» و«two» و«اثنان»
@@ -60,14 +63,17 @@ export function numericValues(s) {
   const out = [];
   for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) out.push(Number(m[0].replace(',', '')));
   // كلمات إنجليزية
-  const en = text.toLowerCase().match(/[a-z]+/g) || [];
+  const en = [...text.matchAll(/[A-Za-z]+/g)].map((m) => ({ w: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
   let run = [];
   for (let i = 0; i < en.length; i++) {
-    const w = en[i];
+    const w = en[i].w;
     // "one of the leading..." is not the number one, and counting it would reject a faithful line.
     // "two of:" is a count, not an idiom - Main's row 752, "at least two of: BI/analytics...".
-    const idiom = w === 'one' && en[i + 1] === 'of';
-    if (w in EN_NUM && !idiom) run.push(EN_NUM[w]);
+    const idiom = w === 'one' && en[i + 1] && en[i + 1].w === 'of';
+    // "an established one." is a pronoun standing in for a noun, not a count: a numeral is
+    // followed by what it counts, a pronoun ends its clause. Main's row 849.
+    const pronoun = w === 'one' && (!en[i + 1] || /[.,;:!?)\]]/.test(text.slice(en[i].end, en[i + 1].start)));
+    if (w in EN_NUM && !idiom && !pronoun) run.push(EN_NUM[w]);
     else if (w === 'and' && run.length) continue;
     else { if (run.length) out.push(spellRun(run)); run = []; }
   }

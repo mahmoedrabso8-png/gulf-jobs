@@ -58,4 +58,10 @@ ok("Proven track record in at least two of: BI/analytics delivery, logistics opt
 
 no('Carry out daily inspections of the LV Room, the ETS Room and the Chiller Room.', 'تنفيذ جولات.'); // a stub that is not a translation of the line
 
+// 8. Two more rows from batch 5, both refused by the check rather than by the translation.
+ok("A track record of building or materially improving a product compliance function, including its operating model, service levels and quality standards, not only running an established one.", "سجل في بناء وظيفة امتثال المنتجات أو تحسينها جوهرياً، بما في ذلك نموذج تشغيلها ومستويات خدمتها ومعايير جودتها، وليس فقط إدارة وظيفة قائمة."); // row 849: "an established one" is a pronoun, not the number one
+ok("Strong technical knowledge of network security technologies, including HTTP, proxies, firewalls, SSL/IPsec, VPNs, Data Loss Prevention (DLP), and SaaS solutions.", "معرفة تقنية قوية بتقنيات أمن الشبكات، بما في ذلك HTTP والوكلاء وجدران الحماية وSSL/IPsec وشبكات VPN وحلول منع تسرب البيانات (DLP) وحلول SaaS."); // row 884: VPNs and VPN are the same term
+no('Strong knowledge of SSL and firewalls.', 'معرفة قوية بـ SSL وشبكات VPN والجدران.'); // a term that is not in the source is still refused
+no('We need one.', 'نحتاج إلى اثنين.'); // a real count in the source still has to appear
+
 console.log(`arabic-valid: ${n} assertions passed`);
