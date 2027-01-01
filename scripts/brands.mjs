@@ -48,6 +48,14 @@ export const BRANDS = [
   { latin: 'Node.js', forms: ['Node.js', 'NodeJS'] },
   { latin: 'Orbit', forms: ['Orbit'] },
   { latin: 'SOLIDWORKS', forms: ['SOLIDWORKS', 'SolidWorks', 'سوليدووركس'] },
+  // Main، 1 يناير 2027، batch 41: أربعة مرّت من الفحص (Nawy، SCADA، Unity، LWC) واثنان أوقفهما
+  // الفحص بالرقم أو بالحرف الكبير الداخلي (GuardDuty، Microsoft 365). الستة هنا، وصفوفها شواهدها.
+  { latin: 'GuardDuty', forms: ['GuardDuty', 'جارد ديوتي'] },
+  { latin: 'Microsoft 365', forms: ['Microsoft 365', 'مايكروسوفت 365'] },
+  { latin: 'Nawy', forms: ['Nawy', 'ناوي'] },
+  { latin: 'SCADA', forms: ['SCADA', 'سكادا'] },
+  { latin: 'Unity', forms: ['Unity', 'يونتي'] },
+  { latin: 'LWC', forms: ['LWC'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },

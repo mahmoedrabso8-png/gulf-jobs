@@ -73,4 +73,18 @@ for (const [en, ar, name] of b40) {
   assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
 }
 
-console.log('brands: 37 assertions, both directions, including the real rows 6833, 7422 and the twelve from batches 39 and 40');
+// Main، 1 يناير 2027، batch 41: الستة التالية، كل واحد بصفّه.
+const b41 = [
+  ['Own cloud detection and response with GuardDuty, building detection mechanisms and investigating incidents.', 'امتلاك الكشف والاستجابة في السحابة مع أدوات مثل GuardDuty.', 'GuardDuty'],
+  ['Support Windows, Chrome OS, Microsoft 365, printers and common business applications.', 'دعم Windows وChrome OS وMicrosoft 365 والطابعات وتطبيقات الأعمال الشائعة.', 'Microsoft 365'],
+  ['Coordinate commercial terms and execute agreements with Nawy leadership.', 'تنسيق الشروط التجارية وتنفيذ الاتفاقيات مع قيادة Nawy.', 'Nawy'],
+  ['Design and configure SCADA and HMI applications to monitor and control the plant.', 'تصميم تطبيقات SCADA وHMI وتهيئتها لمراقبة المحطة والتحكم فيها.', 'SCADA'],
+  ['Experience delivering animation to Unity or Unreal.', 'خبرة في تسليم الرسوم المتحركة إلى Unity أو Unreal.', 'Unity'],
+  ['Develop and test APEX code, triggers and Lightning Web Components (LWC).', 'تطوير أكواد APEX والمحفزات ومكونات Lightning Web Components (LWC) واختبارها.', 'LWC'],
+];
+for (const [en, ar, name] of b41) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
+}
+
+console.log('brands: 49 assertions, both directions, including the real rows from batches 35, 38, 39, 40 and 41');
