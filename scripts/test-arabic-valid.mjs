@@ -134,4 +134,8 @@ no('1 0+ Experience in Front Office Department', 'خبرة 10+ في قسم ال�
 no('3 5 years of experience.', 'خبرة من 3 إلى 5 سنوات.');
 ok('10+ Experience in Front Office Department', 'خبرة 10+ في قسم الاستقبال.');
 
+
+// 21. «الاثنين» is Monday, not the number two.
+ok('Attend the Dubai office 4 days a week (Monday - Thursday).', 'الحضور إلى مكتب دبي 4 أيام في الأسبوع (من الاثنين إلى الخميس).');
+
 console.log(`arabic-valid: ${n} assertions passed`);
