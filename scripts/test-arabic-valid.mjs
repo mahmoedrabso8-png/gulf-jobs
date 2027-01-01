@@ -95,4 +95,10 @@ ok('Give the team one clear view of the roadmap.', 'إعطاء الفريق رؤ
 no('Minimum 1 report per week.', 'تقرير أسبوعيًا.');                              // a numeral written as a digit cannot vanish
 ok('Minimum one report per week.', 'تقرير أسبوعيًا.');                            // the word one may drop before a singular
 
+
+// 14. "from A to Z" is an idiom on both sides: the letters are not a product, and الألف is not 1000.
+ok('Handle everything related to outside catering, from A to Z including pricing and closing deals.',
+   'تولّي كل ما يتعلق بالتموين الخارجي من الألف إلى الياء، بما يشمل التسعير وإتمام الصفقات.');
+no('Manage a budget of 1000 riyals.', 'إدارة ميزانية من الألف إلى الياء.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

@@ -68,7 +68,9 @@ function spellRun(tokens) {
 
 // كل قيمة رقمية في النص، بالصيغة التي كُتبت بها: أرقام أو كلمات، عربية أو إنجليزية.
 export function numericParts(s) {
-  const text = western(String(s || ''));
+  // «من الألف إلى الياء» هي "from A to Z": الألف هنا حرف لا عدد. تُحيَّد قبل أي استخراج، وإلا قرأها
+  // القارئ ألفًا (1000) ورفض سطرًا عربيًا سليمًا. الاختبار المضاد يبقى: «ألف ريال» عدد.
+  const text = western(String(s || '')).replace(/(?:من\s+)?الألف\s+إلى\s+الياء/g, ' ');
   const out = [];
   const digits = [];
   for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) { const v = Number(m[0].replace(',', '')); out.push(v); digits.push(v); }
