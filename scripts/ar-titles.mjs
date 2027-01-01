@@ -184,6 +184,9 @@ function lengthBound(src, kind) {
 }
 
 export function valid(src, ar, kind = 'title') {
+  // 1 يناير 2027، Main: U+FFFD هو محرف «تُلف في النقل»، لا خطأ إملائي. صفٌّ يحمله لا يُنشر أبدًا،
+  // وهذه الحالة الوحيدة بين عيوب اليوم التي يمكن للبناء أن يرفضها بلا اجتهاد.
+  if (/\uFFFD/.test(String(src) + String(ar))) return null;
   if (typeof ar !== 'string') return null;
   ar = ar.replace(/[\r\n]+/g, ' ').replace(/^["'«“\s]+|["'»”\s]+$/g, '').replace(/\s+/g, ' ').trim();
   if (!ar || !AR.test(ar) || /[{}<>]|https?:/.test(ar)) return null;
