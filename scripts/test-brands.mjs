@@ -195,4 +195,30 @@ for (const [en, ar, name, arForms] of b46) {
 // Main's Excel/excellent case: a name inside a longer word must not fire.
 assert.deepEqual(missingBrands('Excellent communication skills.', 'مهارات تواصل ممتازة.'), []);
 
-console.log('brands: 172 assertions, both directions, including the real rows from batches 35 and 38 to 46');
+// Main، 1 يناير 2027، batch 47: أسماء المؤسسات، ولكل واحد صفّه.
+const b47 = [
+  ["Monitor Tanfeeth applications and ensure system availability, stability, and performance.", "متابعة تطبيقات Tanfeeth وضمان توفر النظام واستقراره وأدائه.", "Tanfeeth", []],
+  ["Experience supporting Watheeq applications.", "خبرة في دعم تطبيقات Watheeq.", "Watheeq", []],
+  ["Working knowledge of OpenShift and containerized environments.", "معرفة عملية بـ OpenShift والبيئات الحاوية.", "OpenShift", []],
+  ["Coordinate technical reviews with AECOM's Architects, Interior Designers, Structural Engineers, Electrical and Mechanical teams, and relevant specialist managers to ensure fit-out delivery aligns with design intent.", "تنسيق المراجعات التقنية مع معماريي AECOM ومصممي الديكور الداخلي ومهندسي الإنشاءات وفرق الكهرباء والميكانيكا والمديرين المتخصصين المعنيين لضمان توافق تسليم التجهيز مع نية التصميم.", "AECOM", []],
+  ["Fundamental Hospitality is looking to hire a Waiter to join our team at La Maison Ani in Dubai.", "تبحث Fundamental Hospitality عن عامل خدمة (ويتر) للانضمام إلى فريقنا في La Maison Ani في دبي.", "Fundamental Hospitality", []],
+  ["Fundamental Hospitality is looking to hire a Waiter to join our team at La Maison Ani in Dubai.", "تبحث Fundamental Hospitality عن عامل خدمة (ويتر) للانضمام إلى فريقنا في La Maison Ani في دبي.", "La Maison Ani", []],
+  ["Fundamental Hospitality is looking to hire an experienced Waitress to join our team at GAIA in Dubai.", "تبحث Fundamental Hospitality عن نادلة متمرسة للانضمام إلى فريقنا في GAIA في دبي.", "GAIA", []],
+  ["Experience at a brokerage, a stock trading platform, or another investor-facing TradFi business. Understand stock investors’ needs and decision-making, as well as the account opening, funding, and trading journeys.", "خبرة في شركة وساطة أو منصة تداول أسهم أو نشاط مالي تقليدي TradFi يواجه المستثمرين. وفهم احتياجات مستثمري الأسهم وقراراتهم، إضافة إلى رحلات فتح الحساب والتمويل والتداول.", "TradFi", []],
+  ["h)To support ENBD ESG initiative through automation of scorecard integrated in nCino (Loan Origination System) for credit assessment of proposals > AED 50M.", "ح) دعم مبادرة ESG لدى ENBD عبر أتمتة بطاقة الأداء المدمجة في nCino (نظام نشأة القروض) لتقييم الائتمان للعروض التي تتجاوز 50 مليون درهم.", "ENBD", []],
+  ["h)To support ENBD ESG initiative through automation of scorecard integrated in nCino (Loan Origination System) for credit assessment of proposals > AED 50M.", "ح) دعم مبادرة ESG لدى ENBD عبر أتمتة بطاقة الأداء المدمجة في nCino (نظام نشأة القروض) لتقييم الائتمان للعروض التي تتجاوز 50 مليون درهم.", "nCino", []],
+  ["Solid understanding of MOHRE processes, UAE labor law, and compliance requirements.", "فهم راسخ لعمليات MOHRE وقانون العمل الإماراتي ومتطلبات الالتزام.", "MOHRE", []],
+  ["ITP Media Group is looking for an experienced, commercially driven and strategic Commercial Director to lead commercial strategy and drive revenue growth across its Arabian Business Group.", "تبحث ITP Media Group عن مدير تجاري متمرس ومدفوع تجاريًا واستراتيجي لقيادة الاستراتيجية التجارية ودفع نمو الإيرادات في مجموعة Arabian Business.", "ITP Media Group", []],
+  ["ITP Media Group is looking for an experienced, commercially driven and strategic Commercial Director to lead commercial strategy and drive revenue growth across its Arabian Business Group.", "تبحث ITP Media Group عن مدير تجاري متمرس ومدفوع تجاريًا واستراتيجي لقيادة الاستراتيجية التجارية ودفع نمو الإيرادات في مجموعة Arabian Business.", "Arabian Business", []],
+  ["Experience with a GitLab use case (SCM, CI, CD, DevSecOps, Agile Planning) to provide in-depth customer guidance and enablement", "خبرة في أحد حالات استخدام GitLab (SCM أو CI أو CD أو DevSecOps أو Agile Planning) لتقديم توجيه وتمكين عميقين للعميل", "GitLab", []],
+  ["GIAC, Security+, Certified Threat Intelligence Analyst", "GIAC وSecurity+ وCertified Threat Intelligence Analyst", "GIAC", []],
+  ["▪ Certified Data Privacy Solutions Engineer (CDPSE) preferred.", "▪ يفضل شهادة Certified Data Privacy Solutions Engineer (CDPSE).", "CDPSE", []],
+  ["AT APPLIED INTUITION, YOU WILL:", "في APPLIED INTUITION، ستقوم بـ:", "APPLIED INTUITION", []],
+  ["As a Test Pilot for the Omen developmental aircraft system you will be involved in Design Reviews and working groups.", "بصفتك طيار اختبار لنظام Omen للطائرات قيد التطوير، ستشارك في مراجعات التصميم ومجموعات العمل.", "Omen", []],
+];
+for (const [en, ar, name, arForms] of b47) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+
+console.log('brands: 210 assertions, both directions, including the real rows from batches 35 and 38 to 47');
