@@ -74,4 +74,8 @@ ok("Job posting deadline: One month from the date of posting.", "آخر موعد
 ok("Proven expertise in one or more MDM tools (e.g., Informatica MDM/IDMC, SAP MDG, Reltio).", "خبرة مثبتة في أداة أو أكثر من أدوات MDM (مثل Informatica MDM/IDMC وSAP MDG وReltio)."); // row 2175: "one or more" is an idiom Arabic writes without a numeral
 ok("Minimum 2 years of experience as an F&B Storekeeper or Storekeeper in a four- or five-star hotel.", "خبرة لا تقل عن 2 سنوات كأمين مخزن أغذية ومشروبات أو أمين مخزن في فندق أربع أو خمس نجوم."); // row 2123: "four- or five-star" keeps both numbers in Arabic words
 
+// 11. A magnitude behind an Arabic preposition is still the magnitude (row 2313).
+ok("Generate high-quality leads for Senior Sellers to fuel a multi-million dollar pipeline", "توليد عملاء محتملين عالي الجودة لكبار البائعين لتغذية خط مبيعات بملايين الدولارات");
+no('Generate leads for a million-dollar pipeline.', 'توليد عملاء لخط مبيعات بملايين الدولارات.'); // a different magnitude still fails
+
 console.log(`arabic-valid: ${n} assertions passed`);
