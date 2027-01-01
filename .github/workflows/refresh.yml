@@ -24,6 +24,16 @@ on:
       - 'package.json'
       - 'package-lock.json'
   workflow_dispatch:
+    # A manual dispatch with preview_branch empty is the ordinary production run. Filled in, it deploys
+    # that branch to a Pages preview subdomain and nothing else. Main, 31 Dec 2026: the preview exists so
+    # a change to the deploy path itself can be seen serving before it is merged, and the production
+    # branch must be unreachable from it.
+    inputs:
+      preview_branch:
+        description: 'Branch to deploy as a preview (leave empty for the normal production run)'
+        required: false
+        default: ''
+        type: string
 permissions:
   contents: write
 concurrency:
@@ -37,7 +47,7 @@ jobs:
   refresh:
     # The hourly refresh and the manual dispatch collect, build, commit and deploy. A push does none of
     # that; it takes the deploy-on-push job below.
-    if: github.event_name != 'push'
+    if: github.event_name != 'push' && !inputs.preview_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -151,7 +161,7 @@ jobs:
   # refresh's promises, and a code change has not changed any of them. The world index is restored from
   # the cache world.yml writes, exactly as refresh does, so the deploy cannot drop docs/api.
   deploy-on-push:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && !inputs.preview_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -174,3 +184,78 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 pages deploy docs --project-name gulf-jobs --branch main --commit-dirty=true
+
+  # A preview dispatch: render the branch named in the input and deploy it to a Pages preview subdomain
+  # of this same project. It runs no ingest, no digest, no commit back to main, no sitemap, no IndexNow
+  # and no Google Indexing, and it never touches the production branch or the live host. The two jobs
+  # above are gated on an empty input so a preview can never take the production deploy path.
+  preview:
+    if: ${{ inputs.preview_branch }}
+    runs-on: ubuntu-latest
+    # Its own group so two previews serialize against each other. The workflow-level publish lock still
+    # applies on top of this one, so a preview run queues with refresh like any other run of this file -
+    # harmless, because a preview writes nothing back to main.
+    concurrency:
+      group: gulf-jobs-pages-preview
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.preview_branch }}
+      # The branch name arrives through the environment, never interpolated into the script: an input
+      # pasted into a shell body is a command, and this one is typed by hand.
+      - name: Refuse a branch that could reach production
+        env:
+          PREVIEW_BRANCH: ${{ inputs.preview_branch }}
+        run: |
+          set -euo pipefail
+          B="$PREVIEW_BRANCH"
+          if [ -z "$B" ]; then echo "refusing an empty branch name" >&2; exit 1; fi
+          case "$B" in
+            main|master|production|prod) echo "refusing reserved branch name: $B" >&2; exit 1 ;;
+            -*) echo "refusing a branch name that starts with a hyphen: $B" >&2; exit 1 ;;
+          esac
+          if printf '%s' "$B" | grep -q '[^A-Za-z0-9._-]'; then
+            echo "refusing a branch name with characters outside [A-Za-z0-9._-]: $B" >&2; exit 1
+          fi
+          if [ "${#B}" -gt 64 ]; then
+            echo "refusing a branch name longer than 64 characters" >&2; exit 1
+          fi
+          echo "preview branch: $B"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Build the site
+        run: node build.mjs
+      - name: Restore the world index (built daily by world.yml)
+        uses: actions/cache/restore@v4
+        with:
+          path: world-out
+          key: world-index-none
+          restore-keys: world-index-
+      - name: Add the world index to the site
+        run: |
+          if [ -f world-out/api/v1/meta.json ]; then rm -rf docs/api && cp -r world-out/api docs/api && echo "api: $(find docs/api -type f | wc -l) files"; else echo "no world index yet"; fi
+      - name: Deploy the preview to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PREVIEW_BRANCH: ${{ inputs.preview_branch }}
+        run: |
+          set -euo pipefail
+          B="$PREVIEW_BRANCH"
+          if [ -z "$B" ]; then echo "refusing an empty branch name" >&2; exit 1; fi
+          case "$B" in
+            main|master|production|prod) echo "refusing reserved branch name: $B" >&2; exit 1 ;;
+            -*) echo "refusing a branch name that starts with a hyphen: $B" >&2; exit 1 ;;
+          esac
+          if printf '%s' "$B" | grep -q '[^A-Za-z0-9._-]'; then
+            echo "refusing a branch name with characters outside [A-Za-z0-9._-]: $B" >&2; exit 1
+          fi
+          if [ "${#B}" -gt 64 ]; then
+            echo "refusing a branch name longer than 64 characters" >&2; exit 1
+          fi
+          # Repeated here on purpose: this step must be unable to deploy a production branch even if the
+          # step above were removed or reordered.
+          echo "deploying preview branch: $B"
+          npx --yes wrangler@4 pages deploy docs --project-name gulf-jobs --branch "$B" --commit-dirty=true
