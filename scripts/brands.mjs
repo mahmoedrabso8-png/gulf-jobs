@@ -26,6 +26,9 @@ export const BRANDS = [
   // Main، 1 يناير 2027، الصف 6833: أسماء تُكتب بحرف كبير واحد ثم حروف صغيرة، فلا يراها أي نمط ولا
   // يشملها إعفاء الأسماء المختصرة. القائمة وحدها تمسكها.
   { latin: 'Perforce', forms: ['Perforce'] },
+  // Main، 1 يناير 2027، الصف 7422: «Data Cloud» كلمتان بحرف كبير أول وليس بينهما حرف كبير، فلا
+  // يراها نمط المنتج. حذفها من العربية كان يمرّ. هذا الصف هو شاهدها.
+  { latin: 'Data Cloud', forms: ['Data Cloud', 'داتا كلاود'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },

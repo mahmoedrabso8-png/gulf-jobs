@@ -72,7 +72,7 @@ function spellRun(tokens) {
 export function numericParts(s) {
   // «من الألف إلى الياء» هي "from A to Z": الألف هنا حرف لا عدد. تُحيَّد قبل أي استخراج، وإلا قرأها
   // القارئ ألفًا (1000) ورفض سطرًا عربيًا سليمًا. الاختبار المضاد يبقى: «ألف ريال» عدد.
-  let text = western(String(s || '')).replace(/(?:من\s+)?الألف\s+إلى\s+الياء/g, ' ');
+  let text = western(String(s || '')).replace(/https?:\/\/\S+/g, ' ').replace(/(?:من\s+)?الألف\s+إلى\s+الياء/g, ' ');
   // "one-to-one" و"one on one" تعني «فردية»، وليست عددًا: العربية تقول «حصص فردية» بلا رقم.
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*ones?\b/gi, ' individual ').replace(/\bone\s+on\s+ones?\b/gi, ' individual ');
   // «single sign-on» و«single point of contact» تصير «موحّد» بلا رقم: ليست عددًا هنا.
@@ -84,6 +84,14 @@ export function numericParts(s) {
   text = text
     .replace(/\b([A-Za-z]+)\s*\(\s*(\d{1,7})\s*\)/g, (m, w, d) => (EN_NUM[w.toLowerCase()] === Number(d) ? d : m))
     .replace(/\b(\d{1,7})\s*\(\s*([A-Za-z]+)\s*\)/g, (m, d, w) => (EN_NUM[w.toLowerCase()] === Number(d) ? d : m));
+  // «100K» و«100 ألف» تقولان مئة ألف، و«1M» و«مليون» تقولان مليونًا. بلا هذا يُقرأ 100K مئةً
+  // فتُرفض ترجمة صحيحة تقول «100 ألف دولار» (الصف 7406). التحويل على الجانبين بالقيمة نفسها،
+  // فمن يكتب «100 دولار» عن 100K يبقى مرفوضًا.
+  text = text
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Kk]\b(?!\s*[A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e3)))
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Mm]\b(?!\s*[A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e6)))
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*(?:ألف|الف)(?![\u0621-\u064A])/g, (m, n) => String(Math.round(Number(n) * 1e3)))
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*مليون(?![\u0621-\u064A])/g, (m, n) => String(Math.round(Number(n) * 1e6)));
   const out = [];
   const digits = [];
   const spelled = [];
@@ -266,7 +274,16 @@ export function validWhy(src, ar, kind = 'title') {
   ar = ar.replace(/[\r\n]+/g, ' ').replace(/^["'«“\s]+|["'»”\s]+$/g, '').replace(/\s+/g, ' ').trim();
   if (!ar) return no('EMPTY');
   if (!AR.test(ar)) return no('NO_ARABIC');
-  if (/[{}<>]|https?:/.test(ar)) return no('MARKUP');
+  // سطر مصدره رابط فيديو: العربية تعيد الرابط نفسه، وليس ذلك ترميزًا (الصف 7558). الرابط الذي
+  // جاء من المصدر يُقبل ويُحيَّد قبل بقية الفحوص، والرابط الذي لم يأتِ منه يبقى مرفوضًا.
+  // النص كما سيُحفظ: الرابط يبقى في العربية وإن حُيِّد للفحص، وإلا خرجت الصفحة بلا رابط الفيديو.
+  const arKeep = ar;
+  const urls = String(ar).match(/https?:\/\/\S+/g) || [];
+  if (urls.length) {
+    if (!urls.every((u) => String(src).includes(u))) return no('MARKUP');
+    ar = String(ar).replace(/https?:\/\/\S+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  if (/[{}<>]/.test(ar)) return no('MARKUP');
   if (ar.length > lengthBound(src, kind)) return no('TOO_LONG');
   if (kind === 'line' && ar.length < src.length * 0.35) return no('TOO_SHORT');
   // 1 يناير 2027، Main: قائمة العلامات المنقّاة. العلامة التي تُكتب بحرف كبير واحد ثم حروف صغيرة
@@ -281,7 +298,7 @@ export function validWhy(src, ar, kind = 'title') {
     ? !numbersAgree(src, ar)
     : numbers(ar).split(' ').some((n) => n && !numbers(src).split(' ').includes(n) && !(n === '2' && hasDual(ar)));
   if (nums) return no('NUMBERS');
-  return { ok: true, rule: null, ar };
+  return { ok: true, rule: null, ar: arKeep };
 }
 
 export function valid(src, ar, kind = 'title') {

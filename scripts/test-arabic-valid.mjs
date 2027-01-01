@@ -174,4 +174,12 @@ ok('Manage direct reports, including one-to-ones and reviews.',
 ok('Arrange one on ones with each report.', 'ترتيب اجتماعات فردية مع كل مرؤوس.');
 no('Give one extra day of leave.', 'منح يومين إضافيين من الإجازة.');
 
+
+// 27. «100K» و«100 ألف» قيمة واحدة (الصف 7406)، و«1M» و«مليون» كذلك. والرابط الذي جاء من
+// المصدر ليس ترميزًا (الصف 7558)، والرابط الذي لم يأتِ منه يبقى مرفوضًا.
+ok('Target enterprises with $100K+ ACV potential.', 'استهداف المؤسسات بقيمة عقد سنوي محتملة 100 ألف دولار أو أكثر.');
+no('Target enterprises with $100K+ ACV potential.', 'استهداف المؤسسات بقيمة 100 دولار.');
+ok('Video overview: https://youtu.be/M-lW1rN0JUE', 'نظرة عامة بالفيديو: https://youtu.be/M-lW1rN0JUE');
+no('Video overview', 'نظرة عامة: https://youtu.be/M-lW1rN0JUE');
+
 console.log(`arabic-valid: ${n} assertions passed`);
