@@ -1092,9 +1092,12 @@ const AR_TR = fs.existsSync(path.join(DATA, 'ar-translations.json')) ? JSON.pars
 // ترجمة سطر إعلان إنجليزي: نستخدم الترجمة المخزنة فقط إذا كان النص الإنجليزي مطابقًا تمامًا
 // data/ar-lines.json: ترجمة آلية يفحصها scripts/ar-titles.mjs سطرًا سطرًا؛ الترجمة اليدوية تسبقها دائمًا.
 const AR_AUTO = fs.existsSync(path.join(DATA, 'ar-lines.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-lines.json'), 'utf8')) : {};
-const trLine = (en) => AR_TR[en] || AR_AUTO[en] || '';
+// Both roles read every hand dictionary (1 Jan 2027): a line translated for one role and not the
+// other stayed in the todo for ever, because the todo writer and the renderer disagreed about what
+// "translated" means. Main asked for the disagreement to go, not for the todo to be silenced.
+const trLine = (en) => AR_TR[en] || AR_AUTO[en] || AR_FB[en] || '';
 const AR_FB = fs.existsSync(path.join(DATA, 'ar-fallback.json')) ? JSON.parse(fs.readFileSync(path.join(DATA, 'ar-fallback.json'), 'utf8')) : {};
-const fbLine = (en) => AR_FB[en] || AR_AUTO[en] || '';
+const fbLine = (en) => AR_FB[en] || AR_TR[en] || AR_AUTO[en] || '';
 // مقتطفات مترجمة: بعض الإعلانات لا تفصل المهام والمتطلبات في عناوين نتعرف عليها، فلا يجد المستخرج
 // شيئًا. لهذه الصفحات نترجم أول ثلاث فقرات جوهرية من الإعلان. الترجمات تُحفظ في
 // data/ar-fallback.json منفصلة عن data/ar-translations.json حتى يبقى واضحًا أي ملخص مبني على أسطر
