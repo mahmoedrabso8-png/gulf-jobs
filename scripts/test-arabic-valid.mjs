@@ -138,4 +138,12 @@ ok('10+ Experience in Front Office Department', 'خبرة 10+ في قسم الا
 // 21. «الاثنين» is Monday, not the number two.
 ok('Attend the Dubai office 4 days a week (Monday - Thursday).', 'الحضور إلى مكتب دبي 4 أيام في الأسبوع (من الاثنين إلى الخميس).');
 
+
+// 22. «في كل مرة» is "every time", not a count; "one who" is a pronoun, not a one.
+ok('Deliver an amazing guest experience every time.', 'تقديم تجربة ضيوف رائعة في كل مرة.');
+ok('Tell the difference between a creator with big numbers and one who brings quality players.',
+   'التمييز بين صانع محتوى بأرقام كبيرة وآخر يجذب لاعبين ذوي جودة.');
+ok('Build it once and reuse globally.', 'بناء القدرات مرة واحدة وإعادة استخدامها عالميًا.');
+no('Build it and reuse globally.', 'بناء القدرات مرة واحدة وإعادة استخدامها عالميًا.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

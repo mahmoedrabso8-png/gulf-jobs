@@ -51,7 +51,7 @@ const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 
   // الجمع المبهم يحمل القيمة نفسها: «بملايين الدولارات» هي المليون في الأصل.
   'ملايين': 1000000, 'مليار': 1000000000, 'ملياران': 2000000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
   // الصفة العددية تحمل الرقم: «الاسترجاع ثنائي البرج» فيها اثنان، و«ثلاثي الأبعاد» ثلاثة.
-  'مرة': 1, 'مرتين': 2, 'مزدوج': 2, 'مزدوجة': 2,
+  'مرتين': 2, 'مزدوج': 2, 'مزدوجة': 2,
   'أحادي': 1, 'ثنائي': 2, 'ثنائية': 2, 'ثلاثي': 3, 'ثلاثية': 3, 'رباعي': 4, 'رباعية': 4,
   'خماسي': 5, 'خماسية': 5, 'سداسي': 6, 'سباعي': 7, 'تساعي': 9, 'عشاري': 10 };
 
@@ -98,7 +98,11 @@ export function numericParts(s) {
 
     // "an established one." is a pronoun standing in for a noun, not a count: a numeral is
     // followed by what it counts, a pronoun ends its clause. Main's row 849.
-    const pronoun = w === 'one' && (!en[i + 1] || /[.,;:!?)\]]/.test(text.slice(en[i].end, en[i + 1].start)));
+    // «one who / one that / one which» ضمير أيضًا، لا عدد: "a creator with big numbers and one who
+    // brings quality players". Main، 1 يناير 2027، الصف 5597.
+    const pronoun = w === 'one' && (!en[i + 1]
+      || /[.,;:!?)\]]/.test(text.slice(en[i].end, en[i + 1].start))
+      || /^(who|whom|whose|that|which)$/i.test(en[i + 1].w));
     if (w in EN_NUM && !idiom && !pronoun) run.push(EN_NUM[w]);
     // «tens of millions» سلسلة واحدة: «of» تصل ولا تقطع، كما «و» في العربية.
     else if ((w === 'and' || w === 'of') && run.length) continue;
@@ -110,7 +114,7 @@ export function numericParts(s) {
   // بالكلمة: «واحدة،» ليست «واحدة»، فيضيع العدد من العربية ويُرفض سطر سليم. Main، 1 يناير 2027.
   // «مرة واحدة» تقول واحدًا مرتين: كلمة «مرة» وكلمة «واحدة». تُطوى إلى «مرة» قبل العدّ، وإلا بدا
   // العدد واحدًا في الإنجليزية واثنين في العربية فرُفض سطر سليم. «مرتين» تبقى اثنين.
-  const arText = text.replace(/مرة\s+واحدة/g, 'مرة');
+  const arText = text.replace(/مرة\s+واحدة/g, 'واحدة');
   const arTokens = arText.replace(/[\u060C\u061B\u061F\u066B\u066C\u0640]/g, ' ').match(/[\u0600-\u06FF]+/g) || [];
   run = [];
   for (let i = 0; i < arTokens.length; i++) {
