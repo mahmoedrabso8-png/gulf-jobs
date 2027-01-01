@@ -228,7 +228,7 @@ img { max-width: 100%; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; }
 .footer-grid h3 { font-size: .9rem; margin: 0 0 12px; }
 .footer-grid a, .footer-grid p { display: block; color: var(--muted); font-size: .88rem; margin: 0 0 8px; }
-.footer-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .8rem; }
+.footer-bottom { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 28px; padding-top: 18px; color: var(--muted); font-size: .8rem; /* 1 يناير 2027: شريط سفلي ثابت (إعلان لا نملكه) كان يغطي آخر سطر في التذييل عند عرض 390 بكسل. ‏60px مساحة سفلية تُبقي السطر مقروءًا حين يظهر الشريط. الرقم تسوية مقابل شريط يتغيّر ارتفاعه، فالفراغ الزائد حين يغيب الشريط مقصود وليس خطأ تنسيق. */ padding-bottom: 60px; }
 
 /* ---------- فتحة الإعلان ---------- */
 
