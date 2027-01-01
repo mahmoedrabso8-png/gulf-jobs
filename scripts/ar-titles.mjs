@@ -49,7 +49,7 @@ const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, e
   dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4, once: 1, twice: 2 };
 const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000,
   // الجمع المبهم يحمل القيمة نفسها: «بملايين الدولارات» هي المليون في الأصل.
-  'ملايين': 1000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
+  'ملايين': 1000000, 'مليار': 1000000000, 'ملياران': 2000000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
   // الصفة العددية تحمل الرقم: «الاسترجاع ثنائي البرج» فيها اثنان، و«ثلاثي الأبعاد» ثلاثة.
   'مرة': 1, 'مرتين': 2, 'مزدوج': 2, 'مزدوجة': 2,
   'أحادي': 1, 'ثنائي': 2, 'ثنائية': 2, 'ثلاثي': 3, 'ثلاثية': 3, 'رباعي': 4, 'رباعية': 4,
@@ -79,7 +79,9 @@ export function numericParts(s) {
     .replace(/\b(\d{1,7})\s*\(\s*([A-Za-z]+)\s*\)/g, (m, d, w) => (EN_NUM[w.toLowerCase()] === Number(d) ? d : m));
   const out = [];
   const digits = [];
-  for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) { const v = Number(m[0].replace(',', '')); out.push(v); digits.push(v); }
+  const spelled = [];
+  const origin = [];
+  for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) { const v = Number(m[0].replace(',', '')); out.push(v); digits.push(v); origin.push('digit'); }
   // كلمات إنجليزية
   const en = [...text.matchAll(/[A-Za-z]+/g)].map((m) => ({ w: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
   let run = [];
@@ -100,9 +102,9 @@ export function numericParts(s) {
     if (w in EN_NUM && !idiom && !pronoun) run.push(EN_NUM[w]);
     // «tens of millions» سلسلة واحدة: «of» تصل ولا تقطع، كما «و» في العربية.
     else if ((w === 'and' || w === 'of') && run.length) continue;
-    else { if (run.length) out.push(spellRun(run)); run = []; }
+    else { if (run.length) { out.push(spellRun(run)); origin.push('word'); } run = []; }
   }
-  if (run.length) out.push(spellRun(run));
+  if (run.length) { out.push(spellRun(run)); origin.push('word'); }
   // كلمات عربية، مع «و» التي تصل العشرات: خمسة وعشرون
   // الفاصلة العربية «،» والفاصلة المنقوطة وعلامة الاستفهام تقع داخل نطاق 0600-06FF، فكانت تلتصق
   // بالكلمة: «واحدة،» ليست «واحدة»، فيضيع العدد من العربية ويُرفض سطر سليم. Main، 1 يناير 2027.
@@ -125,14 +127,14 @@ export function numericParts(s) {
     const atClauseStart = !prev || prev.startsWith('و');
     const idiom = (w === 'واحد' || w === 'واحدة') && arTokens[i + 1] === 'من' && atClauseStart;
     if (w in AR_NUM && !idiom) run.push(AR_NUM[w]);
-    else { if (run.length) out.push(spellRun(run)); run = []; }
+    else { if (run.length) { out.push(spellRun(run)); origin.push('word'); } run = []; }
   }
-  if (run.length) out.push(spellRun(run));
+  if (run.length) { out.push(spellRun(run)); origin.push('word'); }
   const all = out.filter((n) => Number.isFinite(n));
   // ما جاء رقمًا وما جاء كلمةً، منفصلين: «ثلاثية الأبعاد (3D)» تكتب الثلاثة مرتين، مرة
   // صفةً ومرة رمزًا، وهي ثلاثة واحدة. الفصل يسمح بعدّها مرة واحدة دون أن يمرّ رقم مضاف.
   const digitSet = [...digits].sort((a, b) => a - b);
-  const words = all.filter((n) => !digitSet.includes(n));
+  const words = out.filter((v, i) => origin[i] === 'word');
   return { all, digits: digitSet, words };
 }
 export function numericValues(s) {
@@ -168,9 +170,20 @@ function oneMayDrop(src, ar) {
 function numbersAgree(src, ar) {
   const sParts = numericParts(src);
   const aParts = numericParts(ar);
-  const s = [...sParts.all].sort((x, y) => x - y);
+  // العدد نفسه مكتوبًا رقمًا وكلمةً ("4 سنوات ... four") يُعدّ مرة واحدة لكل جانب، والأكثر ظهورًا
+  // هو ما يُقارن: رقم مرتين في المصدر مقابل رقم مرة في العربية يبقى مخالفًا.
+  const mult = (parts) => {
+    const d = new Map(), w = new Map(), m = new Map();
+    for (const n of parts.digits) d.set(n, (d.get(n) || 0) + 1);
+    for (const n of parts.words) w.set(n, (w.get(n) || 0) + 1);
+    for (const n of new Set([...d.keys(), ...w.keys()])) m.set(n, Math.max(d.get(n) || 0, w.get(n) || 0));
+    return m;
+  };
+  const sMult = mult(sParts), aMult = mult(aParts);
+  const expand = (m) => [...m.entries()].flatMap(([n, c]) => Array(c).fill(n)).sort((x, y) => x - y);
+  const s = expand(sMult);
   // على جانب العربية: الصفة أو الكلمة التي تكرّر رقمًا مكتوبًا بجانبها لا تُحسب مرتين.
-  const a = [...aParts.digits, ...aParts.words].sort((x, y) => x - y);
+  const a = expand(aMult);
   if (sameCount(s, a)) return true;
   // The dual says two without writing it.
   if (hasDual(ar)) {
@@ -209,6 +222,9 @@ function lengthBound(src, kind) {
 export function validWhy(src, ar, kind = 'title') {
   const no = (rule) => ({ ok: false, rule, ar: null });
   if (/\uFFFD/.test(String(src) + String(ar))) return no('REPLACEMENT');
+  // Main، 1 يناير 2027: «1 0+» ليست 10، و«3 5 years» قد تكون مدى لا خمسة وثلاثين. لا نُصلح نص
+  // صاحب العمل آليًا؛ نمسك الصفّ ونعيده لصاحبه ليقرر. رقم، فراغ، رقم.
+  if (/\d[ \t]+\d/.test(String(src))) return no('SUSPECT_NUMBER');
   if (typeof ar !== 'string') return no('NOT_A_STRING');
   ar = ar.replace(/[\r\n]+/g, ' ').replace(/^["'«“\s]+|["'»”\s]+$/g, '').replace(/\s+/g, ' ').trim();
   if (!ar) return no('EMPTY');

@@ -128,4 +128,10 @@ ok('Normally acquired through one to two years of experience.',
 no('Normally acquired through one to two years of experience.',
    'تُكتسب عادة عبر خبرة مرتين.');
 
+
+// 20. A number split by a space is not repaired, it is held: "1 0+" is not 10 and "3 5" may be a range.
+no('1 0+ Experience in Front Office Department', 'خبرة 10+ في قسم الاستقبال.');
+no('3 5 years of experience.', 'خبرة من 3 إلى 5 سنوات.');
+ok('10+ Experience in Front Office Department', 'خبرة 10+ في قسم الاستقبال.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
