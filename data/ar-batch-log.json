@@ -390,5 +390,12 @@
   "accepted": 199,
   "rejected": 1,
   "note": "15601 URL; 15727 glued token and 15733 seven-figure loaded as checker false positives"
+ },
+ {
+  "batch": 80,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "15801 URL"
  }
 ]
