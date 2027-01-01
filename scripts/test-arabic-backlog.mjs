@@ -1,7 +1,7 @@
 // Tests for scripts/arabic-backlog.mjs. Run: node scripts/test-arabic-backlog.mjs
 // --legacy  asserts the old behaviour (every reading "unchanged"), so the test can be shown red
 import assert from 'assert';
-import { trend, summary } from './arabic-backlog.mjs';
+import { trend, summary, movement, silentShrink } from './arabic-backlog.mjs';
 
 const LEGACY = process.argv.includes('--legacy');
 let n = 0;
@@ -39,5 +39,43 @@ const s = summary({ titles: 1, lines: 17518, tr: up });
 ok(s.includes('17560'), 'the summary carries the waiting number');
 ok(s.includes('UP 39'), 'the summary carries the direction');
 ok(s.includes('not a regression'), 'and says the missing key is expected');
+
+
+// 7. the four numbers separate progress from churn (Main, 1 Jan 2027)
+if (!LEGACY) {
+  const prevTodo = ['a', 'b', 'c', 'd'];
+  const curTodo = ['a', 'e', 'f'];
+  const lines = { b: 'ب' };            // b left because it was translated
+  const m = movement({ prevTodo, curTodo, lines });
+  eq(m.waiting, 3, 'waiting is the current backlog');
+  eq(m.translated, 1, 'one line left because it was translated');
+  eq(m.dropped, 2, 'two left because the ad went away');
+  eq(m.arrived, 2, 'two new lines came in');
+  eq(m.translated + m.dropped, 3, 'translated plus dropped is every line that left');
+
+  // hand-written translations count as translated, not dropped
+  const m2 = movement({ prevTodo: ['x'], curTodo: [], hand: { x: 'س' } });
+  eq(m2.translated, 1, 'a hand-written line is progress, not churn');
+  eq(m2.dropped, 0, 'and is not counted as churn');
+
+  // 8. shrinking without translating is the condition worth shouting about
+  const now = Date.parse('2027-01-01T12:00:00Z');
+  const quiet = silentShrink([
+    { at: '2027-01-01T08:00:00Z', translated: 0, dropped: 19 },
+    { at: '2027-01-01T12:00:00Z', translated: 0, dropped: 12 },
+  ], now);
+  ok(quiet, 'a day of drops with no translation is flagged');
+  eq(quiet.dropped, 31, 'and it carries the size of the churn');
+  const working = silentShrink([
+    { at: '2027-01-01T08:00:00Z', translated: 200, dropped: 19 },
+    { at: '2027-01-01T12:00:00Z', translated: 0, dropped: 12 },
+  ], now);
+  ok(!working, 'a day with translation in it is not flagged');
+  const stale = silentShrink([
+    { at: '2026-12-30T08:00:00Z', translated: 0, dropped: 40 },
+    { at: '2026-12-30T12:00:00Z', translated: 0, dropped: 12 },
+  ], now);
+  ok(!stale, 'readings older than the window are ignored');
+}
 
 console.log(`${LEGACY ? 'LEGACY ' : ''}arabic-backlog: ${n} assertions passed`);
