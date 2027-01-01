@@ -355,5 +355,12 @@
   "accepted": 199,
   "rejected": 1,
   "note": "14801 same bare URL rejected"
+ },
+ {
+  "batch": 76,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "15001 same bare URL rejected"
  }
 ]
