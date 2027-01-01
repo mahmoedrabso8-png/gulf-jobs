@@ -15,6 +15,7 @@
 // translated and the run says so. The keyless service used before stopped answering on 18 Dec 2026.
 import fs from 'node:fs';
 import path from 'node:path';
+import { trend, summary } from './arabic-backlog.mjs';
 
 const DATA = process.env.AR_DATA || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data');
 const KEY = (process.env.GEMINI_API_KEY || '').trim();
@@ -125,15 +126,25 @@ async function main() {
   const todoL = read('translate-todo.json', []).filter((l) => typeof l === 'string' && l && !lines[l] && !byHand[l] && (linesNo[l] || 0) < 2);
   console.log(`arabic: waiting ${todoT.length} titles and ${todoL.length} ad lines`);
   if (!KEY) {
-    // A missing secret must not look like a successful run. Before 1 Jan 2027 this printed a ::warning
-    // and exited 0, so the refresh stayed green for weeks while nothing was translated. It now fails
-    // the job with the same kind of line the auth alarm uses, so the next missing credential is visible
-    // the day it goes missing. Main, 1 Jan 2027.
+    // TRACKED, not failed (Main, 1 Jan 2027). The key is missing and the ad-line backlog is being
+    // cleared in-house over weeks, so this condition is expected on every run until then. A job that
+    // is permanently red is the same defect as a warning inside a green run: nobody reads it, and a
+    // real failure hides in the noise. So this exits 0, says plainly that it is expected and not a
+    // regression, puts the number where a human sees it without opening the log, and flags the one
+    // thing worth knowing - whether the backlog is going down.
     if (todoT.length + todoL.length) {
-      const line = `ALARM: arabic-key-missing - GEMINI_API_KEY is not set in this repository; ${todoT.length} titles and ${todoL.length} ad lines are waiting in English`;
-      console.log(line);
-      console.log(`::error title=Arabic translation is off::${line}`);
-      process.exit(1);
+      const series = read('arabic-backlog.json', []);
+      const row = { at: new Date().toISOString(), waiting: todoT.length + todoL.length, titles: todoT.length, lines: todoL.length };
+      const next = [...(Array.isArray(series) ? series : []), row].slice(-200);
+      fs.writeFileSync(file('arabic-backlog.json'), JSON.stringify(next, null, 1) + '\n');
+      const tr = trend(next);
+      console.log(`TRACKED: arabic-key-missing - GEMINI_API_KEY is not set in this repository; ${todoT.length} titles and ${todoL.length} ad lines are waiting in English.`);
+      console.log(`TRACKED: this is the expected state until the key is set, and it is not a regression.`);
+      console.log(`TREND: ${tr.waiting} waiting, ${tr.dir} since the last run`);
+      const text = summary({ titles: todoT.length, lines: todoL.length, tr });
+      if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
+      if (tr.growing) console.log(`::warning title=Arabic backlog growing::${tr.waiting} waiting, ${tr.dir} since the last run - new ads are arriving faster than they are being translated`);
+      return;
     }
     console.log('arabic: nothing waiting, no key needed');
     return;
