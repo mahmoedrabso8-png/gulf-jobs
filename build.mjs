@@ -33,6 +33,13 @@ const UNPUB_IDS = new Set((UNPUBLISHED.items || []).map((x) => (typeof x === 'st
 const WITHHELD = jobsAll.map((j) => ({ id: j.id, why: testPosting(j) ? 'test posting' : placeConflict(j) })).filter((x) => x.why);
 fs.writeFileSync(path.join(DATA, 'withheld.json'), JSON.stringify({ items: WITHHELD, notRemote: jobsAll.filter((j) => j.remote && officeRequired(j)).map((j) => j.id) }, null, 1) + '\n');
 for (const x of WITHHELD) UNPUB_IDS.add(x.id);
+// Main, 1 Jan 2027: the rate gate (scripts/publish-gate.mjs) holds ids from publishing when the
+// site is producing pages faster than Google will take them. Same meaning as the hand list above:
+// the row stays in data/jobs.json, gets no page, no sitemap entry and no landing list, and is
+// exempt from the closed-list comparison below, so a held ad is never mistaken for a closed one.
+try {
+  for (const id of (JSON.parse(fs.readFileSync(path.join(DATA, 'publish-hold.json'), 'utf8')).ids || [])) UNPUB_IDS.add(id);
+} catch { /* no gate output yet */ }
 if (WITHHELD.length) console.log(`withheld: ${WITHHELD.length} -> ${WITHHELD.map((x) => `${x.id} ${x.why}`).join(', ')}`);
 const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
 for (const j of jobs) {

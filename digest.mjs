@@ -11,13 +11,21 @@ for (const j of jobs) if (!first[j.id]) first[j.id] = seen ? now.toISOString() :
 const ids = new Set(jobs.map((j) => j.id));
 for (const k of Object.keys(first)) if (!ids.has(k) && first[k] !== 'seed') { /* keep history */ }
 fs.writeFileSync(seenPath, JSON.stringify(first));
+// Main, 1 Jan 2027: the digest announces jobs a reader can open. Anything held from publishing -
+// by hand in data/unpublished.json or by the rate gate in data/publish-hold.json - has no page, so
+// announcing it would send the channel to a 404. Read both lists and digest only what is published.
+const hidden = new Set(['unpublished.json', 'publish-hold.json'].flatMap((f) => {
+  try { return (JSON.parse(fs.readFileSync(`data/${f}`, 'utf8')).items || JSON.parse(fs.readFileSync(`data/${f}`, 'utf8')).ids || []).map((x) => (typeof x === 'string' ? x : x.id)).filter(Boolean); }
+  catch { return []; }
+}));
+const published = jobs.filter((j) => !hidden.has(j.id));
 const cutoff = now.getTime() - 24 * 3600e3;
 const weekAgo = new Date(now.getTime() - 7 * 86400e3).toISOString().slice(0, 10);
-let fresh = jobs.filter((j) => first[j.id] !== 'seed' && new Date(first[j.id]).getTime() >= cutoff && (!j.posted || j.posted >= weekAgo));
+let fresh = published.filter((j) => first[j.id] !== 'seed' && new Date(first[j.id]).getTime() >= cutoff && (!j.posted || j.posted >= weekAgo));
 let basis = 'first_seen_24h';
 if (!fresh.length) { // أول تشغيل أو يوم هادئ: أحدث الوظائف حسب تاريخ النشر
   const d2 = new Date(now.getTime() - 2 * 86400e3).toISOString().slice(0, 10);
-  fresh = jobs.filter((j) => j.posted && j.posted >= d2);
+  fresh = published.filter((j) => j.posted && j.posted >= d2);
   basis = 'posted_last_2_days';
 }
 const counts = {};

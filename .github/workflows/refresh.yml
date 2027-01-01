@@ -86,6 +86,13 @@ jobs:
         run: node scripts/run-summary.mjs
       - name: Write the digest
         run: node digest.mjs
+      # How many new job pages this run publishes (Main, 1 Jan 2027). Dark for now: it measures and
+      # reports, and holds nothing until the cap is set from a day of these numbers. The test runs
+      # here because a gate nothing tests is a gate that breaks quietly.
+      - name: Publish gate (dark)
+        run: |
+          node scripts/test-publish-gate.mjs
+          node scripts/publish-gate.mjs --dark
       - name: Record what this build was built from
         run: node scripts/publish-guard.mjs record
       - name: Commit refreshed pages
