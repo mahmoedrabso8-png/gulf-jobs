@@ -82,6 +82,8 @@ export function numericParts(s) {
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*ones?\b/gi, ' individual ').replace(/\bone\s+on\s+ones?\b/gi, ' individual ');
   // «single sign-on» و«single point of contact» تصير «موحّد» بلا رقم: ليست عددًا هنا.
   text = text.replace(/\bsingle\s+(sign|point|source|window|tenant|view|page|thread|instance|vendor|supplier)\b/gi, ' unified ');
+  // «double diamond» اسم إطار تصميم لا عدد: «الماسة المزدوجة» تقول الاسم لا اثنين (11508).
+  text = text.replace(/\bdouble\s+diamond\b/gi, 'diamond').replace(/الماسة\s+المزدوجة/g, 'الماسة');
   // «more than one» عدد لا ضمير: كانت «one» في آخر السطر تُقرأ ضميرًا فلا تُعدّ، والعربية تقول
   // «أكثر من واحد» فتُعدّ، فيُرفض سطر سليم (10557).
   text = text.replace(/\b(more|less|fewer)\s+than\s+one\b/gi, '$1 than 1');

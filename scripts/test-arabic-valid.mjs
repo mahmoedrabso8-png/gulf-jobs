@@ -207,4 +207,9 @@ no('Provide candidates with a point of contact.', 'تزويد المرشحين �
 ok('Provide timely technical support for Net\u0441racker applications.', 'تقديم دعم تقني لتطبيقات Netcracker.');
 no('Provide support for Netcracker applications.', 'تقديم الدعم لتطبيقات NetcrackerX.');
 
+
+// 33. «double diamond» اسم إطار، و«الماسة المزدوجة» اسمه العربي، لا عدد (11508).
+ok('Advance knowledge of frameworks such as double diamond and design thinking.', 'معرفة متقدمة بأطر مثل الماسة المزدوجة والتفكير التصميمي.');
+no('Work double shifts.', 'العمل في 3 ورديات.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
