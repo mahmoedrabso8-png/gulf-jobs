@@ -29,6 +29,16 @@ export const BRANDS = [
   // Main، 1 يناير 2027، الصف 7422: «Data Cloud» كلمتان بحرف كبير أول وليس بينهما حرف كبير، فلا
   // يراها نمط المنتج. حذفها من العربية كان يمرّ. هذا الصف هو شاهدها.
   { latin: 'Data Cloud', forms: ['Data Cloud', 'داتا كلاود'] },
+  // Main، 1 يناير 2027، batch 39: ستة حذوفات مرّت من الفحص العام. أسماء بحرف كبير واحد
+  // (Azure, Databricks, Illustrator) لا قاعدة لها في الفحص أصلًا، والمختصرات (KYC, SOPs) تخرج
+  // من إعفاء الأحرف الكبيرة. هذه أشكالها العربية المسجَّلة، والصفوف نفسها شواهدها.
+  { latin: 'Azure', forms: ['Azure', 'أزور', 'آزور'] },
+  { latin: 'Databricks', forms: ['Databricks'] },
+  { latin: 'Illustrator', forms: ['Illustrator', 'إليستريتور'] },
+  { latin: 'KYC', forms: ['KYC', 'اعرف عميلك', 'اعرف العميل'] },
+  { latin: 'SOPs', forms: ['SOPs', 'إجراءات التشغيل القياسية'] },
+  // «Solutions Architect» عنوان وظيفة لا علامة، فله أشكاله العربية: من كتب «مهندس حلول» لم يُسقط شيئًا.
+  { latin: 'Solutions Architect', forms: ['Solutions Architect', 'مهندس حلول', 'مهندس الحلول', 'مهندسي الحلول'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },

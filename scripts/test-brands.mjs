@@ -31,4 +31,26 @@ const row7422Ar = 'تصميم حلول Marketing Cloud Next وبناؤها وا�
 assert.deepEqual(missingBrands(row7422, row7422Ar), [], 'the delivered row passes with Data Cloud');
 assert.deepEqual(missingBrands(row7422, row7422Ar.replace('Data Cloud', '')), ['Data Cloud'], 'deleting Data Cloud is caught');
 
-console.log('brands: 11 assertions, both directions, including the real rows 6833 and 7422');
+// Main، 1 يناير 2027، batch 39: الستة التي مرّت من الفحص العام. لكل واحد صفّه الحقيقي، والحذف مرفوض.
+const b39 = [
+  ['Architect single sign-on across the Sitecore admin and the CRM using the enterprise identity provider (Azure AD).',
+   'تصميم تسجيل دخول موحد عبر لوحة إدارة Sitecore ونظام CRM باستخدام مزود الهوية المؤسسي (Azure AD).', 'Azure'],
+  ['Support the development of data pipelines using Spark (PySpark and SQL) on Databricks',
+   'دعم تطوير مسارات البيانات باستخدام Spark (PySpark وSQL) على Databricks', 'Databricks'],
+  ['Advanced proficiency in Adobe InDesign, Photoshop, and Illustrator.',
+   'إجادة متقدمة لـ Adobe InDesign وPhotoshop وIllustrator.', 'Illustrator'],
+  ['Deep expertise in U.S. and EU fund compliance regulations, AML/KYC requirements, sanctions regulations.',
+   'خبرة عميقة في لوائح الالتزام للصناديق في الولايات المتحدة والاتحاد الأوروبي، ومتطلبات AML/KYC، ولوائح العقوبات.', 'KYC'],
+  ['Hold thorough, practised knowledge of all Butler Service SOPs',
+   'إلمام كامل ومتمرس بجميع إجراءات SOPs لخدمة الباتلر', 'SOPs'],
+  ['AWS Certified Solutions Architect - Professional.',
+   'شهادة AWS Certified Solutions Architect - Professional.', 'Solutions Architect'],
+];
+for (const [en, ar, name] of b39) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
+}
+// وعنوان الوظيفة بالعربية لا يُرفض
+assert.deepEqual(missingBrands('AWS Certified Solutions Architect - Professional.', 'شهادة مهندس حلول معتمد من AWS'), []);
+
+console.log('brands: 24 assertions, both directions, including the real rows 6833, 7422 and the six from batch 39');
