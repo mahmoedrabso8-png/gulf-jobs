@@ -462,11 +462,13 @@
    "by_stage": {}
   },
   {
-   "at": "2027-01-01T17:41:51.036Z",
-   "published": 5324,
+   "at": "2027-01-01T17:32:44.805Z",
+   "published": 5322,
    "prev_published": 5324,
-   "dropped": 0,
-   "by_stage": {}
+   "dropped": 2,
+   "by_stage": {
+    "not-returned-by-source": 2
+   }
   }
  ]
 }
