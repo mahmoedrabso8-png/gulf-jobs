@@ -46,11 +46,12 @@ const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, e
   // الجمع المبهم والصفة العددية على الجانب الإنجليزي أيضًا: «tens of millions» عشرة ملايين،
   // و«bilingual» لغتان. بدونهما يبدو الرقم في العربية مضافًا من العدم. Main، 1 يناير 2027.
   tens: 10, hundreds: 100, thousands: 1000, millions: 1000000, billions: 1000000000, dozens: 12,
-  dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4 };
+  dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4, once: 1, twice: 2 };
 const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000,
   // الجمع المبهم يحمل القيمة نفسها: «بملايين الدولارات» هي المليون في الأصل.
   'ملايين': 1000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
   // الصفة العددية تحمل الرقم: «الاسترجاع ثنائي البرج» فيها اثنان، و«ثلاثي الأبعاد» ثلاثة.
+  'مرة': 1, 'مرتين': 2,
   'أحادي': 1, 'ثنائي': 2, 'ثنائية': 2, 'ثلاثي': 3, 'ثلاثية': 3, 'رباعي': 4, 'رباعية': 4,
   'خماسي': 5, 'خماسية': 5, 'سداسي': 6, 'سباعي': 7, 'تساعي': 9, 'عشاري': 10 };
 
@@ -98,7 +99,12 @@ export function numericParts(s) {
   }
   if (run.length) out.push(spellRun(run));
   // كلمات عربية، مع «و» التي تصل العشرات: خمسة وعشرون
-  const arTokens = text.match(/[\u0600-\u06FF]+/g) || [];
+  // الفاصلة العربية «،» والفاصلة المنقوطة وعلامة الاستفهام تقع داخل نطاق 0600-06FF، فكانت تلتصق
+  // بالكلمة: «واحدة،» ليست «واحدة»، فيضيع العدد من العربية ويُرفض سطر سليم. Main، 1 يناير 2027.
+  // «مرة واحدة» تقول واحدًا مرتين: كلمة «مرة» وكلمة «واحدة». تُطوى إلى «مرة» قبل العدّ، وإلا بدا
+  // العدد واحدًا في الإنجليزية واثنين في العربية فرُفض سطر سليم. «مرتين» تبقى اثنين.
+  const arText = text.replace(/مرة\s+واحدة/g, 'مرة');
+  const arTokens = arText.replace(/[\u060C\u061B\u061F\u066B\u066C\u0640]/g, ' ').match(/[\u0600-\u06FF]+/g) || [];
   run = [];
   for (let i = 0; i < arTokens.length; i++) {
     const raw = arTokens[i];
@@ -142,6 +148,8 @@ function oneMayDrop(src, ar) {
   if (sp.digits.includes(1)) return false;
   // «one or more» يبقى تباينًا، لكن العربية تصرّفه بالمفرد النكرة مع «أو أكثر»: «أداة أو أكثر»
   // هي «one or more tools». فالشرط أن يكون التباين حاضرًا في العربية، لا أن يكون الرقم حاضرًا.
+  // «مرتين» تقول اثنين، فلا يجوز أن يُسقط استثناءُ الواحد رقمًا في العربية يحمل اثنين.
+  if (hasDual(String(ar))) return false;
   if (/\bone\s+of\b/i.test(String(src))) return false;
   if (/\bone\s+or\s+(more|less)\b/i.test(String(src)) && !/أو\s+أكثر|أو\s+أقل/.test(String(ar))) return false;
   const s = [...sp.all].sort((x, y) => x - y);
@@ -185,21 +193,31 @@ function lengthBound(src, kind) {
   return kind === 'title' ? Math.min(110 * (dense ? 3 : 1), s.length * factor + room) : s.length * factor + room;
 }
 
-export function valid(src, ar, kind = 'title') {
-  // 1 يناير 2027، Main: U+FFFD هو محرف «تُلف في النقل»، لا خطأ إملائي. صفٌّ يحمله لا يُنشر أبدًا،
-  // وهذه الحالة الوحيدة بين عيوب اليوم التي يمكن للبناء أن يرفضها بلا اجتهاد.
-  if (/\uFFFD/.test(String(src) + String(ar))) return null;
-  if (typeof ar !== 'string') return null;
+// نفس الحكم، لكنه يقول أي قاعدة رفضت الصفّ. «unstated» كانت تكلّفني عشر دقائق كل مرة: أرى رفضًا
+// بلا سبب فأعيد بناء كل قاعدة ذهنيًا. الاسم هنا للقارئ، والحكم نفسه لا يتغيّر.
+export function validWhy(src, ar, kind = 'title') {
+  const no = (rule) => ({ ok: false, rule, ar: null });
+  if (/\uFFFD/.test(String(src) + String(ar))) return no('REPLACEMENT');
+  if (typeof ar !== 'string') return no('NOT_A_STRING');
   ar = ar.replace(/[\r\n]+/g, ' ').replace(/^["'«“\s]+|["'»”\s]+$/g, '').replace(/\s+/g, ' ').trim();
-  if (!ar || !AR.test(ar) || /[{}<>]|https?:/.test(ar)) return null;
-  if (ar.length > lengthBound(src, kind)) return null;
-  if (kind === 'line' && ar.length < src.length * 0.35) return null;
+  if (!ar) return no('EMPTY');
+  if (!AR.test(ar)) return no('NO_ARABIC');
+  if (/[{}<>]|https?:/.test(ar)) return no('MARKUP');
+  if (ar.length > lengthBound(src, kind)) return no('TOO_LONG');
+  if (kind === 'line' && ar.length < src.length * 0.35) return no('TOO_SHORT');
   const known = new Set(latinWords(src));
-  if (latinWords(ar).some((w) => !known.has(w))) return null;
-  // A title may drop a reference number; an ad line keeps every figure (years, hours, degrees),
-  // in whatever form it is written - digits or words, on either side.
-  if (kind === 'line' ? !numbersAgree(src, ar) : numbers(ar).split(' ').some((n) => n && !numbers(src).split(' ').includes(n) && !(n === '2' && hasDual(ar)))) return null;
-  return ar;
+  const added = latinWords(ar).filter((w) => !known.has(w));
+  if (added.length) return no('LATIN:' + added.join(','));
+  const nums = kind === 'line'
+    ? !numbersAgree(src, ar)
+    : numbers(ar).split(' ').some((n) => n && !numbers(src).split(' ').includes(n) && !(n === '2' && hasDual(ar)));
+  if (nums) return no('NUMBERS');
+  return { ok: true, rule: null, ar };
+}
+
+export function valid(src, ar, kind = 'title') {
+  const v = validWhy(src, ar, kind);
+  return v.ok ? v.ar : null;
 }
 
 const PROMPT = {

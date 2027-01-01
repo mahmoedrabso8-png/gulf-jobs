@@ -61,5 +61,12 @@
   "translated": 198,
   "dropped": 0,
   "arrived": 0
+ },
+ {
+  "at": "2027-01-01T15:01:31.035Z",
+  "waiting": 13316,
+  "translated": 2,
+  "dropped": 0,
+  "arrived": 0
  }
 ]

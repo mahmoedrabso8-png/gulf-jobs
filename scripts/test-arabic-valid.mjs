@@ -101,4 +101,13 @@ ok('Handle everything related to outside catering, from A to Z including pricing
    'تولّي كل ما يتعلق بالتموين الخارجي من الألف إلى الياء، بما يشمل التسعير وإتمام الصفقات.');
 no('Manage a budget of 1000 riyals.', 'إدارة ميزانية من الألف إلى الياء.');
 
+
+// 15. Arabic punctuation sits inside the 0600-06FF block and used to glue itself to the word, so «واحدة،»
+//     was not «واحدة» and a correct line failed the numerals rule. Two rows from batch 21.
+ok('Fix the manual process first: one checklist, one owner, a clear status at every step.',
+   'إصلاح العملية اليدوية أولًا: قائمة تحقق واحدة، ومالك واحد، وحالة واضحة في كل خطوة.');
+ok('Decide which capabilities should be built once and reused globally.',
+   'تحديد القدرات التي يجب بناؤها مرة واحدة وإعادة استخدامها عالميًا.');
+no('Decide which capabilities should be built once and reused globally.', 'تحديد القدرات التي يجب بناؤها مرتين وإعادة استخدامها عالميًا.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
