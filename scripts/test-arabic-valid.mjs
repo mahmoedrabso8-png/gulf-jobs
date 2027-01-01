@@ -187,4 +187,9 @@ no('Video overview', 'نظرة عامة: https://youtu.be/M-lW1rN0JUE');
 ok('Pillar Two (DMTT, IIR and UTPR) compliance and reporting', 'الالتزام بالركيزة الثانية (DMTT وIIR وUTPR) والتقارير عنها');
 no('Pillar Two compliance and reporting.', 'الالتزام بالركيزة 3 والتقارير عنها.');
 
+
+// 29. «two» و«B2B» في المصدر عددان يحملان القيمة 2، والعربية تكتب 2 مرتين: متساويان (10187).
+ok('Minimum two years’ experience in B2B event sales.', 'خبرة لا تقل عن 2 سنوات في مبيعات فعاليات B2B.');
+no('Two years of experience.', 'خبرة 2 و2 سنوات.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

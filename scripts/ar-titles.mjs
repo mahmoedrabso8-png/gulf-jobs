@@ -233,6 +233,10 @@ function numbersAgree(src, ar) {
   // sameCount يقارن الأرقام المكتوبة فقط، فيقبل «اجتماعين» عن سطر لا عدد فيه (الصف 7220 المضاد).
   if (dualTwo(ar) && s.length === 0) return false;
   if (sameCount(s, a)) return true;
+  // «two ... B2B»: العدد نفسه يظهر مرتين في المصدر (كلمةً ورقمًا داخل اسم) فصار max قيمةً واحدة،
+  // بينما العربية تكتب 2 مرتين. القيم نفسها والعدد نفسه: متساويان (الصف 10187).
+  if (sParts.all.length === aParts.all.length
+      && JSON.stringify([...new Set(s)].sort()) === JSON.stringify([...new Set(a)].sort())) return true;
   // The dual says two without writing it.
   if (hasDual(ar)) {
     const withDual = [...a, 2].sort((x, y) => x - y);
