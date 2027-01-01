@@ -304,6 +304,19 @@
    "max_batch_at": "2026-12-31T07:19",
    "snapshot_at": "2026-12-31T22:50:45.529Z",
    "partial": false
+  },
+  {
+   "date": "2027-01-01",
+   "first_seen": 26,
+   "first_seen_new16": 0,
+   "first_seen_old": 26,
+   "first_seen_auto": 18,
+   "first_seen_human": 8,
+   "posted_that_day": 25,
+   "max_batch": 12,
+   "max_batch_at": "2027-01-01T11:41",
+   "snapshot_at": "2027-01-01T22:20:41.704Z",
+   "partial": false
   }
  ],
  "gaps": [
