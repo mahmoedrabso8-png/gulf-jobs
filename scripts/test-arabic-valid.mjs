@@ -76,6 +76,6 @@ ok("Minimum 2 years of experience as an F&B Storekeeper or Storekeeper in a four
 
 // 11. A magnitude behind an Arabic preposition is still the magnitude (row 2313).
 ok("Generate high-quality leads for Senior Sellers to fuel a multi-million dollar pipeline", "توليد عملاء محتملين عالي الجودة لكبار البائعين لتغذية خط مبيعات بملايين الدولارات");
-no('Generate leads for a million-dollar pipeline.', 'توليد عملاء لخط مبيعات بملايين الدولارات.'); // a different magnitude still fails
+no('Generate leads for a billion-dollar pipeline.', 'توليد عملاء لخط مبيعات بملايين الدولارات.'); // a different magnitude still fails
 
 console.log(`arabic-valid: ${n} assertions passed`);
