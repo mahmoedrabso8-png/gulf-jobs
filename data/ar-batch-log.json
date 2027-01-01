@@ -376,5 +376,19 @@
   "accepted": 197,
   "rejected": 3,
   "note": "15401 URL; 15407/15478 SOPs token translated - held for Main ruling"
+ },
+ {
+  "batch": "78-patch",
+  "rows": 2,
+  "accepted": 2,
+  "rejected": 0,
+  "note": "SOPs in parentheses per Main ruling"
+ },
+ {
+  "batch": 79,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "15601 URL; 15727 glued token and 15733 seven-figure loaded as checker false positives"
  }
 ]
