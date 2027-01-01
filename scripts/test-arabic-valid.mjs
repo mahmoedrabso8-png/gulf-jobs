@@ -160,4 +160,12 @@ ok('Shipped at least one mobile or web product you can walk us through.',
 ok('Monitoring for drift once they are live.', 'مراقبة الانحراف بعد تشغيلها.');
 no('Build the feature and ship it once.', 'بناء الميزة وإطلاقها مرتين.');
 
+
+// 25. "single" is a count when Arabic says «واحدة», and a compound when Arabic says «موحّد».
+ok('Consolidating them into a single comprehensive database.',
+   'ودمجها في قاعدة بيانات شاملة واحدة تُعرض وتُصان.');
+ok('Manage single sign-on across tenants.', 'إدارة الدخول الموحّد عبر المستأجرين.');
+no('Consolidating them into a single comprehensive database.', 'ودمجها في قاعدتي بيانات شاملتين.');
+no('Manage single sign-on across tenants.', 'إدارة الدخول الموحّد عبر 3 مستأجرين.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

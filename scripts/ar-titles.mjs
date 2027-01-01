@@ -47,7 +47,7 @@ const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, e
   // الجمع المبهم والصفة العددية على الجانب الإنجليزي أيضًا: «tens of millions» عشرة ملايين،
   // و«bilingual» لغتان. بدونهما يبدو الرقم في العربية مضافًا من العدم. Main، 1 يناير 2027.
   tens: 10, hundreds: 100, thousands: 1000, millions: 1000000, billions: 1000000000, dozens: 12,
-  dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4, once: 1, twice: 2 };
+  dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4, once: 1, twice: 2, single: 1 };
 const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000,
   // الجمع المبهم يحمل القيمة نفسها: «بملايين الدولارات» هي المليون في الأصل.
   'ملايين': 1000000, 'مليار': 1000000000, 'ملياران': 2000000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
@@ -75,6 +75,8 @@ export function numericParts(s) {
   let text = western(String(s || '')).replace(/(?:من\s+)?الألف\s+إلى\s+الياء/g, ' ');
   // "one-to-one" و"one on one" تعني «فردية»، وليست عددًا: العربية تقول «حصص فردية» بلا رقم.
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*one\b/gi, ' individual ').replace(/\bone\s+on\s+one\b/gi, ' individual ');
+  // «single sign-on» و«single point of contact» تصير «موحّد» بلا رقم: ليست عددًا هنا.
+  text = text.replace(/\bsingle\s+(sign|point|source|window|tenant|view|page|thread|instance|vendor|supplier)\b/gi, ' unified ');
   // "once" حرف ربط حين يبدأ جملة ("once they are live")، وعدد حين يقف وحده ("built once"). 6513.
   text = text.replace(/\bonce\s+(they|it|you|we|he|she|i|this|that|these|those|installed|deployed|live)\b/gi, ' when ');
   // الرقم مكتوبًا مرتين: "ten (10)" أو "10 (ten)" هو رقم واحد. كان يُعدّ مرتين في الإنجليزية ومرة
