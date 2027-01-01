@@ -453,5 +453,12 @@
   "accepted": 199,
   "rejected": 1,
   "note": "17201 URL; 17371 contradictory source loaded"
+ },
+ {
+  "batch": 88,
+  "rows": 184,
+  "accepted": 183,
+  "rejected": 1,
+  "note": "17401 URL; 17502 http://Customer.io stripped by Main"
  }
 ]
