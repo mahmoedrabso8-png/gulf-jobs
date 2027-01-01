@@ -439,5 +439,19 @@
   "accepted": 199,
   "rejected": 1,
   "note": "17001 URL; 17002 duplicate text of 16684"
+ },
+ {
+  "batch": "86-patch",
+  "rows": 3,
+  "accepted": 3,
+  "rejected": 0,
+  "note": "M&A/L&D tokens restored per ruling"
+ },
+ {
+  "batch": 87,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "17201 URL; 17371 contradictory source loaded"
  }
 ]
