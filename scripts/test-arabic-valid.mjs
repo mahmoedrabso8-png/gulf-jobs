@@ -197,4 +197,9 @@ no('Two years of experience.', 'خبرة 2 و2 سنوات.');
 ok('Hands on knowledge of Maximo, IFS or Hexagon EAM, ideally more than one', 'معرفة عملية بـMaximo أو IFS أو Hexagon EAM، ويفضل أكثر من واحد');
 no('More than one year of experience.', 'أكثر من 3 سنوات خبرة.');
 
+
+// 31. «single point of contact» تُحيَّد، و«واحدة» توكيد للمفرد لا رقم زائد (10770).
+ok('Provide candidates with a single point of contact for any questions.', 'تزويد المرشحين بجهة اتصال واحدة لأي أسئلة.');
+no('Provide candidates with a point of contact.', 'تزويد المرشحين بجهة اتصال 3.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
