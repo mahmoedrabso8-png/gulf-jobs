@@ -15,8 +15,7 @@
 // translated and the run says so. The keyless service used before stopped answering on 18 Dec 2026.
 import fs from 'node:fs';
 import path from 'node:path';
-import { trend, summary, movement, silentShrink } from './arabic-backlog.mjs';
-import { execSync } from 'node:child_process';
+import { trend, summary } from './arabic-backlog.mjs';
 
 const DATA = process.env.AR_DATA || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data');
 const KEY = (process.env.GEMINI_API_KEY || '').trim();
@@ -118,17 +117,6 @@ async function run(kind, todo, known, rejected) {
   return `+${added} kept, ${bad} refused`;
 }
 
-// The four numbers come from the two committed snapshots of the backlog, so they need no new state.
-// The newest commit touching the file is what this run sees; the one before it is the last reading.
-function todoSnapshots() {
-  try {
-    const revs = execSync('git log --format=%H -2 -- data/translate-todo.json', { encoding: 'utf8' }).trim().split('\n').filter(Boolean);
-    if (revs.length < 2) return null;
-    const at = (r) => JSON.parse(execSync(`git show ${r}:data/translate-todo.json`, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
-    return { prev: at(revs[1]), cur: at(revs[0]) };
-  } catch { return null; }
-}
-
 async function main() {
   const titles = read('ar-titles.json', {}), titlesNo = read('ar-titles-rejected.json', {}), manual = read('ar-titles-manual.json', {});
   const lines = read('ar-lines.json', {}), linesNo = read('ar-lines-rejected.json', {});
@@ -146,9 +134,11 @@ async function main() {
     // thing worth knowing - whether the backlog is going down.
     if (todoT.length + todoL.length) {
       const series = read('arabic-backlog.json', []);
-      const snap = todoSnapshots();
-      const mv = snap ? movement({ prevTodo: snap.prev, curTodo: snap.cur, lines, hand: byHand }) : null;
-      const row = { at: new Date().toISOString(), waiting: todoT.length + todoL.length, titles: todoT.length, lines: todoL.length, ...(mv ? { translated: mv.translated, dropped: mv.dropped, arrived: mv.arrived } : {}) };
+      // The four numbers are measured by the refresh job, where the previous committed backlog and this
+      // build exist side by side (scripts/arabic-movement.mjs). This job only reports the newest reading.
+      const prevSeries = read('arabic-backlog.json', []);
+      const mv = [...(Array.isArray(prevSeries) ? prevSeries : [])].reverse().find((r) => r && Number.isInteger(r.translated)) || null;
+      const row = { at: new Date().toISOString(), waiting: todoT.length + todoL.length, titles: todoT.length, lines: todoL.length };
       const next = [...(Array.isArray(series) ? series : []), row].slice(-200);
       fs.writeFileSync(file('arabic-backlog.json'), JSON.stringify(next, null, 1) + '\n');
       const tr = trend(next);

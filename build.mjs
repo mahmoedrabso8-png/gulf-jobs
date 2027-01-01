@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
 import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
+import { record as recordArabicMovement } from './scripts/arabic-movement.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.join(ROOT, 'data');
@@ -2457,6 +2458,10 @@ const JOBS_PER_MAP = 1000;
     if (!ls.length) for (const l of fbLines(j)) if (!fbLine(l)) todo.add(l);
   }
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));
+  // The four numbers (waiting, translated, dropped, arrived), measured here because this is the only
+  // moment the previous committed backlog and this build exist side by side. A measurement must never
+  // be able to break the build or the deploy.
+  try { recordArabicMovement(); } catch (e) { console.log(`::warning title=arabic movement not measured::${e.message}`); }
 }
 const sitemapJobs = jobs.filter((j) => !j.lowValue).sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')));
 const jobMaps = [];
