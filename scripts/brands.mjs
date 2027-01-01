@@ -70,6 +70,19 @@ export const BRANDS = [
   { latin: 'Swissôtel', forms: ['Swissôtel', 'سويسوتيل'] },
   { latin: 'Salla', forms: ['Salla', 'سلة'] },
   { latin: 'GAYA', forms: ['GAYA', 'جايا'] },
+  // Main، 1 يناير 2027، batch 44: سطح العلامات الأكثف حتى الآن. أُضيفت الأسماء المميزة التي وردت
+  // باللاتينية في العربية المسلَّمة، وصفوفها شواهدها. المختصرات (AEM، AEP، AJO، CJA، ADF) تُركت
+  // لإعفاء المختصرات، وإضافتها تجعل القائمة تصرخ في كل سطر سليم.
+  { latin: 'ServiceNow', forms: ['ServiceNow', 'سيرفس ناو'] },
+  { latin: 'TikTok', forms: ['TikTok', 'تيك توك'] },
+  { latin: 'Coca-Cola Arena', forms: ['Coca-Cola Arena', 'كوكا كولا أرينا'] },
+  { latin: 'Delta Lake', forms: ['Delta Lake'] },
+  { latin: 'Power BI', forms: ['Power BI', 'باور بي آي'] },
+  { latin: 'Sprinklr', forms: ['Sprinklr'] },
+  { latin: 'Workfront', forms: ['Workfront', 'وورك فرونت'] },
+  { latin: 'ArcGIS', forms: ['ArcGIS', 'آرك جي آي إس'] },
+  { latin: 'Freshservice', forms: ['Freshservice'] },
+  { latin: 'ManageEngine', forms: ['ManageEngine'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },

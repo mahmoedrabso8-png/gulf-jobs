@@ -115,4 +115,22 @@ for (const [en, ar, name] of b43) {
 // Main's substring warning, as a standing assertion: a name inside a longer word does not fire.
 assert.deepEqual(missingBrands('Manage the pre-commissioning and commissioning plan.', 'إدارة خطة ما قبل التشغيل والتشغيل'), []);
 
-console.log('brands: 66 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41, 42 and 43');
+// Main، 1 يناير 2027، batch 44: الأسماء المميزة في السطح الأكثف، كل واحد بصفّه الحقيقي.
+const b44 = [
+  ["· Advanced hands-on experience with an enterprise ITSM platform such as ServiceNow, ManageEngine ServiceDesk Plus, Freshservice or equivalent is mandatory.", "· خبرة عملية متقدمة بمنصة ITSM للمؤسسات مثل ServiceNow أو ManageEngine ServiceDesk Plus أو Freshservice أو ما يعادلها إلزامية.", "ServiceNow"],
+  ["Assist with the creation, scheduling and publishing of social media content across YouTube, Instagram, X, TikTok and Facebook.", "المساعدة في إنشاء محتوى وسائل التواصل الاجتماعي وجدولته ونشره عبر YouTube وInstagram وX وTikTok وFacebook.", "TikTok"],
+  ["Maintaining the Coca-Cola Arena and its ancillary facilities as a premier, high-performance venue through meticulous management of hard and soft services, strategic capital projects, and comprehensive asset management.", "الحفاظ على Coca-Cola Arena ومرافقها الملحقة كموقع متميز عالي الأداء عبر إدارة دقيقة للخدمات الصلبة واللينة والمشاريع الرأسمالية الاستراتيجية وإدارة شاملة للأصول.", "Coca-Cola Arena"],
+  ["Lakehouse fluency — Medallion architecture, Delta Lake, Unity Catalog, governance, orchestration (Workflows, DLT/Lakeflow, Airflow, ADF); Microsoft Fabric exposure a bonus.", "إجادة Lakehouse: معمارية Medallion وDelta Lake وUnity Catalog والحوكمة والتنسيق (Workflows وDLT/Lakeflow وAirflow وADF)؛ والتعرض لـ Microsoft Fabric ميزة إضافية.", "Delta Lake"],
+  ["Design, develop, and maintain solutions using Power Apps, Power Automate, Dataverse, and Power BI.", "تصميم الحلول وتطويرها وصيانتها باستخدام Power Apps وPower Automate وDataverse وPower BI.", "Power BI"],
+  ["Strong understanding of MarTech platforms and digital experience capabilities, ideally including Adobe Experience Cloud, AEM, AEP, AJO, CJA, Target, DAM / Content Hub, Sprinklr or Workfront.", "فهم قوي لمنصات MarTech وقدرات التجربة الرقمية، ويفضل أن تشمل Adobe Experience Cloud وAEM وAEP وAJO وCJA وTarget وDAM / Content Hub وSprinklr أو Workfront.", "Sprinklr"],
+  ["Strong understanding of MarTech platforms and digital experience capabilities, ideally including Adobe Experience Cloud, AEM, AEP, AJO, CJA, Target, DAM / Content Hub, Sprinklr or Workfront.", "فهم قوي لمنصات MarTech وقدرات التجربة الرقمية، ويفضل أن تشمل Adobe Experience Cloud وAEM وAEP وAJO وCJA وTarget وDAM / Content Hub وSprinklr أو Workfront.", "Workfront"],
+  ["Develop GIS solutions using ArcGIS Maps SDK for JavaScript, ArcGIS Experience Builder, and ArcGIS Dashboards.", "تطوير حلول GIS باستخدام ArcGIS Maps SDK for JavaScript وArcGIS Experience Builder وArcGIS Dashboards.", "ArcGIS"],
+  ["· Advanced hands-on experience with an enterprise ITSM platform such as ServiceNow, ManageEngine ServiceDesk Plus, Freshservice or equivalent is mandatory.", "· خبرة عملية متقدمة بمنصة ITSM للمؤسسات مثل ServiceNow أو ManageEngine ServiceDesk Plus أو Freshservice أو ما يعادلها إلزامية.", "Freshservice"],
+  ["· Advanced hands-on experience with an enterprise ITSM platform such as ServiceNow, ManageEngine ServiceDesk Plus, Freshservice or equivalent is mandatory.", "· خبرة عملية متقدمة بمنصة ITSM للمؤسسات مثل ServiceNow أو ManageEngine ServiceDesk Plus أو Freshservice أو ما يعادلها إلزامية.", "ManageEngine"],
+];
+for (const [en, ar, name] of b44) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
+}
+
+console.log('brands: 86 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41, 42, 43 and 44');
