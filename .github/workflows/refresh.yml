@@ -15,6 +15,10 @@ on:
     # listed on purpose: they are the hourly refresh's job, and a push deploy runs no collection, no
     # digest, no sitemap and no IndexNow.
     paths:
+      # Functions are part of what the site serves: a push that only changes a Pages Function used to
+      # sit undeployed until something else triggered a refresh, so a green repo could be serving the
+      # old function. Main, 1 Jan 2027.
+      - 'functions/**'
       - 'build.mjs'
       - 'sections.mjs'
       - 'uae-en.mjs'
