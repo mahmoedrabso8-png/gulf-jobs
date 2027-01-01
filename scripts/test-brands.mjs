@@ -221,4 +221,15 @@ for (const [en, ar, name, arForms] of b47) {
   if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
 }
 
-console.log('brands: 210 assertions, both directions, including the real rows from batches 35 and 38 to 47');
+// Main، 1 يناير 2027، batch 48: صفوف الدفاع، ولكل اسم صفّه.
+const b48 = [
+  ["Orchestrate Tactical Deployments: Lead the physical deployment and configuration of our Connected Warfare hardware, software, and sensor networks in support of Kuwaiti customer missions.", "قيادة النشر التكتيكي: قيادة النشر المادي والتهيئة لعتادنا وبرمجياتنا وشبكات الحساسات في Connected Warfare دعمًا لمهام العملاء في الكويت.", "Connected Warfare", []],
+  ["The Major Account Manager will be responsible for consultative selling and solution development efforts that best address large enterprise customer needs within a small list of targeted Global 2000 Organizations..", "سيكون مدير الحسابات الرئيسية مسؤولًا عن البيع الاستشاري وجهود تطوير الحلول التي تلبي احتياجات عملاء المؤسسات الكبرى على أفضل وجه ضمن قائمة صغيرة من مؤسسات Global 2000 المستهدفة..", "Global 2000", []],
+  ["Serve as liaison to Anduril US for international trade and export compliance matters.", "أن تكون حلقة الوصل مع Anduril US في مسائل التجارة الدولية والالتزام بالتصدير.", "Anduril US", ["Anduril"]],
+];
+for (const [en, ar, name, arForms] of b48) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+
+console.log('brands: 216 assertions, both directions, including the real rows from batches 35 and 38 to 48');

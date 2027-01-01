@@ -147,6 +147,10 @@ export const BRANDS = [
   { latin: "CDPSE", forms: ["CDPSE"] },
   { latin: "APPLIED INTUITION", forms: ["APPLIED INTUITION"] },
   { latin: "Omen", forms: ["Omen"] },
+  // Main، 1 يناير 2027، batch 48: أسماء صناعة الدفاع في 9491-9496.
+  { latin: "Connected Warfare", forms: ["Connected Warfare"] },
+  { latin: "Global 2000", forms: ["Global 2000"] },
+  { latin: "Anduril US", forms: ["Anduril US", "Anduril"] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },
