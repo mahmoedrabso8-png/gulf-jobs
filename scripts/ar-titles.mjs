@@ -43,7 +43,10 @@ const western = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨�
 // في الترجمة ليس في الأصل، أو رقم في الأصل غاب من الترجمة - وهما الحالتان اللتان تحمي
 // القاعدةُ معناهما، لا شكلَ الكتابة.
 const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, million: 1000000 };
-const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000 };
+const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000,
+  // الصفة العددية تحمل الرقم: «الاسترجاع ثنائي البرج» فيها اثنان، و«ثلاثي الأبعاد» ثلاثة.
+  'أحادي': 1, 'ثنائي': 2, 'ثنائية': 2, 'ثلاثي': 3, 'ثلاثية': 3, 'رباعي': 4, 'رباعية': 4,
+  'خماسي': 5, 'خماسية': 5, 'سداسي': 6, 'سباعي': 7, 'تساعي': 9, 'عشاري': 10 };
 
 // يقرأ سلسلة كلمات أرقام ويجمعها: «twenty eight» = 28، «خمسة وعشرون» = 25،
 // «one hundred and five» = 105، «مائة وخمسون» = 150.
@@ -69,7 +72,11 @@ export function numericValues(s) {
     const w = en[i].w;
     // "one of the leading..." is not the number one, and counting it would reject a faithful line.
     // "two of:" is a count, not an idiom - Main's row 752, "at least two of: BI/analytics...".
-    const idiom = w === 'one' && en[i + 1] && en[i + 1].w === 'of';
+    // "one or more MDM tools" is the same idiom in another dress: Arabic says "أداة أو أكثر", one
+    // tool, without a numeral, and nothing is lost. Main's row 2175.
+    const nextWord = en[i + 1] ? en[i + 1].w : '';
+    const idiom = w === 'one' && (nextWord === 'of' || (nextWord === 'or' && ['more', 'less'].includes(en[i + 2] ? en[i + 2].w : '')));
+
     // "an established one." is a pronoun standing in for a noun, not a count: a numeral is
     // followed by what it counts, a pronoun ends its clause. Main's row 849.
     const pronoun = w === 'one' && (!en[i + 1] || /[.,;:!?)\]]/.test(text.slice(en[i].end, en[i + 1].start)));
@@ -86,7 +93,11 @@ export function numericValues(s) {
     // «واحد» و«واحدة» تبدأ بالواو، فلا تُجرَّد الواو قبل السؤال: الكلمة نفسها قد تكون العدد.
     const w = raw in AR_NUM ? raw : raw.replace(/^و(?=.{2,})/, '');
     // «واحدة من الشركات الرائدة» ليست العدد واحد، كما أن "one of the leading" ليست واحدًا.
-    const idiom = (w === 'واحد' || w === 'واحدة') && arTokens[i + 1] === 'من';
+    // لكن «شهر واحد من تاريخ النشر» عدد: الكلمة تسبقها «شهر»، فلا تكون بداية عبارة «أحد ...».
+    // الشرط أن تكون الكلمة بداية الكلام أو بعد واو العطف. Main، 1 يناير 2027، الصف 2075.
+    const prev = arTokens[i - 1] || '';
+    const atClauseStart = !prev || prev.startsWith('و');
+    const idiom = (w === 'واحد' || w === 'واحدة') && arTokens[i + 1] === 'من' && atClauseStart;
     if (w in AR_NUM && !idiom) run.push(AR_NUM[w]);
     else { if (run.length) out.push(spellRun(run)); run = []; }
   }

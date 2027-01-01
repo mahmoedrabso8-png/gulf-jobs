@@ -68,4 +68,10 @@ no('We need one.', 'نحتاج إلى اثنين.'); // a real count in the sour
 ok("1. ICT / ELV Design Management", "1. إدارة تصميم أنظمة تقنية المعلومات والاتصالات ICT / الأنظمة الإلكترونية منخفضة الجهد ELV");
 no('Manage the site.', 'إدارة الموقع الإلكتروني للشركة بكل أقسامه ووحداته وفروعه في المنطقة بأكملها.'); // the same length bound still refuses padding on a line with no acronyms
 
+// 10. Batch 11: three shapes where a number is carried by something other than a numeral.
+ok("Building learning-to-rank and recommendation models, gradient-boosted rankers, two-tower retrieval, sequence and transformer models, and choosing the simplest approach that delivers measurable value.", "بناء نماذج التعلم للترتيب ونماذج التوصية، ونماذج الترتيب المعززة بالتدرّج، والاسترجاع ثنائي البرج، ونماذج التسلسل والمحوّلات، واختيار أبسط نهج يحقق قيمة قابلة للقياس."); // row 2017: "two-tower" is the Arabic adjective ثنائي
+ok("Job posting deadline: One month from the date of posting.", "آخر موعد للتقديم: شهر واحد من تاريخ نشر الإعلان."); // row 2075: "شهر واحد من" is a count, not the idiom "one of"
+ok("Proven expertise in one or more MDM tools (e.g., Informatica MDM/IDMC, SAP MDG, Reltio).", "خبرة مثبتة في أداة أو أكثر من أدوات MDM (مثل Informatica MDM/IDMC وSAP MDG وReltio)."); // row 2175: "one or more" is an idiom Arabic writes without a numeral
+ok("Minimum 2 years of experience as an F&B Storekeeper or Storekeeper in a four- or five-star hotel.", "خبرة لا تقل عن 2 سنوات كأمين مخزن أغذية ومشروبات أو أمين مخزن في فندق أربع أو خمس نجوم."); // row 2123: "four- or five-star" keeps both numbers in Arabic words
+
 console.log(`arabic-valid: ${n} assertions passed`);
