@@ -78,4 +78,9 @@ ok("Minimum 2 years of experience as an F&B Storekeeper or Storekeeper in a four
 ok("Generate high-quality leads for Senior Sellers to fuel a multi-million dollar pipeline", "توليد عملاء محتملين عالي الجودة لكبار البائعين لتغذية خط مبيعات بملايين الدولارات");
 no('Generate leads for a billion-dollar pipeline.', 'توليد عملاء لخط مبيعات بملايين الدولارات.'); // a different magnitude still fails
 
+// 12. Batch 13: an indefinite magnitude and a count written as an adjective (rows 2417, 2446).
+ok("Own the architecture and core frameworks of an iOS app used by tens of millions of users.", "تولّي معمارية تطبيق iOS وأطره الأساسية، وهو تطبيق يستخدمه عشرات الملايين من المستخدمين.");
+ok("Communications: Design and deliver a bilingual (English / Arabic) communications plan covering leadership messaging, program updates, success stories and go-live communications.", "الاتصالات: تصميم خطة اتصالات ثنائية اللغة (الإنجليزية / العربية) وتنفيذها، تشمل رسائل القيادة وتحديثات البرنامج وقصص النجاح واتصالات الإطلاق."); // bilingual is two languages on both sides
+no('Own an app used by tens of millions.', 'تولّي تطبيق يستخدمه ملايين المستخدمين.'); // a magnitude that does not match still fails
+
 console.log(`arabic-valid: ${n} assertions passed`);

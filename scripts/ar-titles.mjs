@@ -42,7 +42,11 @@ const western = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨�
 // كلها الرقم نفسه، فالمقارنة على القيم لا على الأرقام المكتوبة. وما يجب أن يفشل هو رقم
 // في الترجمة ليس في الأصل، أو رقم في الأصل غاب من الترجمة - وهما الحالتان اللتان تحمي
 // القاعدةُ معناهما، لا شكلَ الكتابة.
-const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, million: 1000000, billion: 1000000000 };
+const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, million: 1000000, billion: 1000000000,
+  // الجمع المبهم والصفة العددية على الجانب الإنجليزي أيضًا: «tens of millions» عشرة ملايين،
+  // و«bilingual» لغتان. بدونهما يبدو الرقم في العربية مضافًا من العدم. Main، 1 يناير 2027.
+  tens: 10, hundreds: 100, thousands: 1000, millions: 1000000, billions: 1000000000, dozens: 12,
+  dual: 2, bilingual: 2, trilingual: 3, triple: 3, quadruple: 4 };
 const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000,
   // الجمع المبهم يحمل القيمة نفسها: «بملايين الدولارات» هي المليون في الأصل.
   'ملايين': 1000000, 'مئات': 100, 'عشرات': 10, 'مليارات': 1000000000, 'بلايين': 1000000000,
@@ -63,10 +67,11 @@ function spellRun(tokens) {
 }
 
 // كل قيمة رقمية في النص، بالصيغة التي كُتبت بها: أرقام أو كلمات، عربية أو إنجليزية.
-export function numericValues(s) {
+export function numericParts(s) {
   const text = western(String(s || ''));
   const out = [];
-  for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) out.push(Number(m[0].replace(',', '')));
+  const digits = [];
+  for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) { const v = Number(m[0].replace(',', '')); out.push(v); digits.push(v); }
   // كلمات إنجليزية
   const en = [...text.matchAll(/[A-Za-z]+/g)].map((m) => ({ w: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length }));
   let run = [];
@@ -83,7 +88,8 @@ export function numericValues(s) {
     // followed by what it counts, a pronoun ends its clause. Main's row 849.
     const pronoun = w === 'one' && (!en[i + 1] || /[.,;:!?)\]]/.test(text.slice(en[i].end, en[i + 1].start)));
     if (w in EN_NUM && !idiom && !pronoun) run.push(EN_NUM[w]);
-    else if (w === 'and' && run.length) continue;
+    // «tens of millions» سلسلة واحدة: «of» تصل ولا تقطع، كما «و» في العربية.
+    else if ((w === 'and' || w === 'of') && run.length) continue;
     else { if (run.length) out.push(spellRun(run)); run = []; }
   }
   if (run.length) out.push(spellRun(run));
@@ -107,7 +113,15 @@ export function numericValues(s) {
     else { if (run.length) out.push(spellRun(run)); run = []; }
   }
   if (run.length) out.push(spellRun(run));
-  return out.filter((n) => Number.isFinite(n));
+  const all = out.filter((n) => Number.isFinite(n));
+  // ما جاء رقمًا وما جاء كلمةً، منفصلين: «ثلاثية الأبعاد (3D)» تكتب الثلاثة مرتين، مرة
+  // صفةً ومرة رمزًا، وهي ثلاثة واحدة. الفصل يسمح بعدّها مرة واحدة دون أن يمرّ رقم مضاف.
+  const digitSet = [...digits].sort((a, b) => a - b);
+  const words = all.filter((n) => !digitSet.includes(n));
+  return { all, digits: digitSet, words };
+}
+export function numericValues(s) {
+  return numericParts(s).all;
 }
 const numbers = (s) => numericValues(s).sort((a, b) => a - b).join(' ');
 
@@ -117,8 +131,11 @@ const numbers = (s) => numericValues(s).sort((a, b) => a - b).join(' ');
 const hasDual = (s) => /(تين|تان|ين|ان)(?=[\s،؛.,:!؟)»"\u0600-\u06FF]|$)/.test(String(s || ''));
 function sameCount(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
 export function numbersAgree(src, ar) {
-  const s = numericValues(src).sort((x, y) => x - y);
-  const a = numericValues(ar).sort((x, y) => x - y);
+  const sParts = numericParts(src);
+  const aParts = numericParts(ar);
+  const s = [...sParts.all].sort((x, y) => x - y);
+  // على جانب العربية: الصفة أو الكلمة التي تكرّر رقمًا مكتوبًا بجانبها لا تُحسب مرتين.
+  const a = [...aParts.digits, ...aParts.words].sort((x, y) => x - y);
   if (sameCount(s, a)) return true;
   // The dual says two without writing it.
   if (hasDual(ar)) {
