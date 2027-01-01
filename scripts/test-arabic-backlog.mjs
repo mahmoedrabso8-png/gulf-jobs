@@ -76,6 +76,11 @@ if (!LEGACY) {
     { at: '2026-12-30T12:00:00Z', translated: 0, dropped: 12 },
   ], now);
   ok(!stale, 'readings older than the window are ignored');
+  const nothing = silentShrink([
+    { at: '2027-01-01T08:00:00Z', translated: 0, dropped: 0 },
+    { at: '2027-01-01T12:00:00Z', translated: 0, dropped: 0 },
+  ], now);
+  ok(!nothing, 'a quiet day with nothing leaving the backlog is not a warning');
 }
 
 console.log(`${LEGACY ? 'LEGACY ' : ''}arabic-backlog: ${n} assertions passed`);

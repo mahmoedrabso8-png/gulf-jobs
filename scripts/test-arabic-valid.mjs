@@ -56,4 +56,6 @@ ok('At least one ERP implementation.', 'تنفيذ ERP واحد على الأق�
 
 ok("Proven track record in at least two of: BI/analytics delivery, logistics optimization, and product rollout execution.", "سجل مثبت في 2 على الأقل من: تسليم ذكاء الأعمال BI والتحليلات، وتحسين اللوجستيات، وتنفيذ إطلاق المنتجات."); // row 752: "two of:" is a count, not the idiom "one of the"
 
+no('Carry out daily inspections of the LV Room, the ETS Room and the Chiller Room.', 'تنفيذ جولات.'); // a stub that is not a translation of the line
+
 console.log(`arabic-valid: ${n} assertions passed`);
