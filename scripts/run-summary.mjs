@@ -32,5 +32,18 @@ const missing = rows.filter((j) => {
 const pct = rows.length ? ((missing.length / rows.length) * 100).toFixed(1) : '0.0';
 lines.push(`- untranslated titles: ${missing.length} of ${rows.length} published jobs (${pct}%) have no Arabic title yet`);
 
+// Main, 1 Jan 2027: a number split by a space is not repaired, it is reported. "1 0+" is a mangled 10
+// but "3 5 years" may be a range typed with a space, and joining it turns three-to-five into thirty-five.
+// A broken number in a scraped string is not urgent; a broken number published is. So this is a list to
+// look at, not a rewrite, and it lives in the summary rather than in the batch loop.
+const split = [];
+for (const j of rows) {
+  for (const p of (j.paragraphs || [])) {
+    if (typeof p === 'string' && /\d[ \t]+\d/.test(p)) split.push(p.trim().slice(0, 70));
+  }
+}
+const uniq = [...new Set(split)];
+lines.push(`- numbers split by a space in the ingested text: ${uniq.length}${uniq.length ? ' - ' + uniq.slice(0, 5).map((s) => `"${s}"`).join('; ') + (uniq.length > 5 ? ` and ${uniq.length - 5} more` : '') : ''}`);
+
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Drift, for information\n\n${lines.join('\n')}\n`);
