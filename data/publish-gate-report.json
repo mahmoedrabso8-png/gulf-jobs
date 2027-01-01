@@ -2,29 +2,29 @@
  "today": "2027-01-01",
  "mode": "dark",
  "cap": 120,
- "fresh": 145,
+ "fresh": 148,
  "published": 120,
- "held": 25,
+ "held": 28,
  "dropped": [],
  "preview": [
   {
    "cap": 50,
    "published": 50,
-   "held": 95
+   "held": 98
   },
   {
    "cap": 100,
    "published": 100,
-   "held": 45
+   "held": 48
   },
   {
    "cap": 120,
    "published": 120,
-   "held": 25
+   "held": 28
   },
   {
    "cap": 200,
-   "published": 145,
+   "published": 148,
    "held": 0
   }
  ]
