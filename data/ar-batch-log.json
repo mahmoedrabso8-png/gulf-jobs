@@ -404,5 +404,12 @@
   "accepted": 199,
   "rejected": 1,
   "note": "16001 URL"
+ },
+ {
+  "batch": 82,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "16201 URL; 16281/16285 currency-symbol false positives loaded"
  }
 ]
