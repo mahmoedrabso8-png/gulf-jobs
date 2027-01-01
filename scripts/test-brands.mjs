@@ -87,4 +87,12 @@ for (const [en, ar, name] of b41) {
   assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
 }
 
-console.log('brands: 49 assertions, both directions, including the real rows from batches 35, 38, 39, 40 and 41');
+// Main، 1 يناير 2027، batch 42: خمسة بنوك في الصف 8293، وGoldman Sachs أول من سقط من قائمته.
+const row8293 = 'Senior experience gained at a tier-one global financial institution, such as J.P. Morgan, Goldman Sachs, Morgan Stanley, UBS, Barclays or a comparable investment bank.';
+const row8293Ar = 'خبرة أولى مكتسبة في مؤسسة مالية عالمية من الصف الأول، مثل J.P. Morgan أو Goldman Sachs أو Morgan Stanley أو UBS أو Barclays أو بنك استثماري مماثل.';
+assert.deepEqual(missingBrands(row8293, row8293Ar), [], 'the delivered row passes with all five banks');
+for (const bank of ['J.P. Morgan', 'Goldman Sachs', 'Morgan Stanley', 'UBS', 'Barclays']) {
+  assert.deepEqual(missingBrands(row8293, row8293Ar.split(bank).join('')), [bank], `deleting ${bank} is caught`);
+}
+
+console.log('brands: 55 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41 and 42');

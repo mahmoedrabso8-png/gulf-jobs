@@ -182,4 +182,9 @@ no('Target enterprises with $100K+ ACV potential.', 'استهداف المؤسس
 ok('Video overview: https://youtu.be/M-lW1rN0JUE', 'نظرة عامة بالفيديو: https://youtu.be/M-lW1rN0JUE');
 no('Video overview', 'نظرة عامة: https://youtu.be/M-lW1rN0JUE');
 
+
+// 28. «Pillar Two» اسم لقواعد الضريبة الدنيا، لا عدد: «الركيزة الثانية» صحيحة بلا رقم (8284-8286).
+ok('Pillar Two (DMTT, IIR and UTPR) compliance and reporting', 'الالتزام بالركيزة الثانية (DMTT وIIR وUTPR) والتقارير عنها');
+no('Pillar Two compliance and reporting.', 'الالتزام بالركيزة 3 والتقارير عنها.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

@@ -77,6 +77,9 @@ export function numericParts(s) {
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*ones?\b/gi, ' individual ').replace(/\bone\s+on\s+ones?\b/gi, ' individual ');
   // «single sign-on» و«single point of contact» تصير «موحّد» بلا رقم: ليست عددًا هنا.
   text = text.replace(/\bsingle\s+(sign|point|source|window|tenant|view|page|thread|instance|vendor|supplier)\b/gi, ' unified ');
+  // «Pillar Two» اسم لا عدد: قواعد الضريبة الدنيا العالمية، والعربية تقول «الركيزة الثانية» بلا رقم.
+  // كان القارئ يعدّ two عددًا (2) فيرفض ثلاث صفحات صحيحة (8284، 8285، 8286).
+  text = text.replace(/\bpillar\s+(one|two|three)\b/gi, ' pillar ');
   // "once" حرف ربط حين يبدأ جملة ("once they are live")، وعدد حين يقف وحده ("built once"). 6513.
   text = text.replace(/\bonce\s+(they|it|you|we|he|she|i|this|that|these|those|installed|deployed|live)\b/gi, ' when ');
   // الرقم مكتوبًا مرتين: "ten (10)" أو "10 (ten)" هو رقم واحد. كان يُعدّ مرتين في الإنجليزية ومرة

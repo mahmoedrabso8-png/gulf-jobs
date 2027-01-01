@@ -56,6 +56,12 @@ export const BRANDS = [
   { latin: 'SCADA', forms: ['SCADA', 'سكادا'] },
   { latin: 'Unity', forms: ['Unity', 'يونتي'] },
   { latin: 'LWC', forms: ['LWC'] },
+  // Main، 1 يناير 2027، batch 42: البنوك في الصف 8293. رموز بحث لمن يبحث عنها بالعربية.
+  { latin: 'J.P. Morgan', forms: ['J.P. Morgan', 'جي بي مورجان', 'JPMorgan'] },
+  { latin: 'Goldman Sachs', forms: ['Goldman Sachs', 'جولدمان ساكس', 'غولدمان ساكس'] },
+  { latin: 'Morgan Stanley', forms: ['Morgan Stanley', 'مورجان ستانلي'] },
+  { latin: 'UBS', forms: ['UBS', 'يو بي إس'] },
+  { latin: 'Barclays', forms: ['Barclays', 'باركليز', 'باركليز'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },
