@@ -56,6 +56,10 @@ function textLang(text) {
   if (/[\u0600-\u06FF]/.test(s)) return 'ar';
   const cy = (s.match(/[\u0400-\u04FF]/g) || []).length;
   const la = (s.match(/[A-Za-z]/g) || []).length;
+  // الصينية واليابانية والكورية: الكاشف لم يكن يسأل عنها أصلًا، فمرّت خمسة إعلانات صينية
+  // موسومة «إنجليزية» ونُشرت على موقع عربي. Main، 1 يناير 2027.
+  const cjk = (s.match(/[\u3000-\u303F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/g) || []).length;
+  if (cjk >= 150 && cjk / ((cjk + la + cy) || 1) >= 0.15) return 'zh';
   // الحكم على كامل النص لا على أول فقرتين: إعلانات Wjb تبدأ بمعرّف تيليجرام وسطر قصير،
   // فالنص الروسي يظهر في الفقرة الثالثة وما بعدها.
   const share = cy / ((cy + la) || 1);
@@ -73,8 +77,22 @@ const LANG_TAG = { en: 'إنجليزي', ru: 'روسي', ar: 'عربي', unk: '�
 // الإنجليزي هو الوضع الطبيعي على موقع عربي، فيكفيه وسم «إنجليزي» القصير كما كان.
 const LANG_NOTE = { en: 'وصف الوظيفة بالإنجليزية', ru: 'وصف الوظيفة بالروسية', unk: 'لغة وصف الوظيفة غير مؤكدة' };
 for (const j of jobs) {
-  if (j.lang !== 'ar') j.lang = textLang([j.title, j.summary || '', ...(j.paragraphs || [])].join(' '));
+  // المتطلبات جزء من نص الإعلان: إعلان لغته في المتطلبات فقط كان يمرّ بلا وسم.
+  if (j.lang !== 'ar') j.lang = textLang([j.title, j.summary || '', ...(j.paragraphs || []), ...(j.requirements || [])].join(' '));
 }
+// الموقع ينشر بالعربية والإنجليزية. إعلان مكتوب بلغة ثالثة لا يُنشر: من يفتحه يقرأ نصًا لا
+// يفهمه، ومحرك البحث يفهرس نصًا صينيًا في موقع عربي. Main، 1 يناير 2027 - والروسية سبق أن
+// أُخرجت بالطريقة نفسها في 11 ديسمبر (data/unpublished.json، 14 إعلانًا).
+// وما لا يمكن كشف لغته ('unk') يبقى منشورًا بوسمه: استبعاد ما لا نصنّفه يُنقص المجموعة بصمت.
+// القاعدة هي صيغة ملاحظة ديسمبر نفسها: «اللوحة عربية وإنجليزية، فهذه خارج الجمهور» - أي لغة
+// كُشفت فعليًا وليست واحدة منهما، لا قائمة أسماء تُحدَّث كلما ظهرت لغة.
+const SITE_LANGS = new Set(['ar', 'en', 'unk']);
+const offLanguage = jobs.filter((j) => !SITE_LANGS.has(j.lang));
+if (offLanguage.length) {
+  console.log(`off-language: ${offLanguage.length} postings not published -> ${offLanguage.map((j) => `${j.id} ${j.lang}`).join(', ')}`);
+  for (let i = jobs.length - 1; i >= 0; i--) if (!SITE_LANGS.has(jobs[i].lang)) jobs.splice(i, 1);
+}
+const OFF_LANG_IDS = new Set(offLanguage.map((j) => j.id));
 // ملخص البطاقة: وحدات كاملة من نص صاحب العمل. نأخذ الفقرات/النقاط كاملة، ونمدّد حتى نهاية
 // جملة كاملة، ونقطعه عند جملة إذا كانت الفقرة نفسها أطول من الحد. لا نقطع في منتصف جملة أبدًا.
 function sentenceCut(t, max = 220) {
@@ -292,6 +310,8 @@ else {
   }
   // الإعلان الذي غاب في تحديث سابق يخرج من فهرس البناء السابق، فلا يمرّ بالحلقة أعلاه. كل بناء جديد تحديث مستقل، فنعدّ له غيابًا هنا. بدون هذا يبقى العدّ عند 1 ولا يصير الإعلان مغلقًا أبدًا.
   for (const [id, e] of Object.entries(closedState.items)) {
+    // الإعلان المستبعد بلغة غير لغة الموقع لا يصير «غير متحقق» ولا شاهد قبر: صفحته تُحذف.
+    if (OFF_LANG_IDS.has(id)) continue;
     if (liveIds.has(id) || touched.has(id) || UNPUB_IDS.has(id)) continue;
     e.missing_passes = (e.missing_passes || 1) + 1;
     e.last_missing_at = NOW_ISO;
@@ -2491,6 +2511,8 @@ fs.writeFileSync(path.join(OUT, '_redirects'), 'https://gulf-jobs.pages.dev/* ht
   + [...COMPANY_RENAMED].map(([was, now]) => [slugify(was), COMP_SLUG.get(now)]).filter(([a, b]) => a && b && a !== b && ![...COMP_SLUG.values()].includes(a))
     .map(([a, b]) => `/company/${a} /company/${b} 301\n/company/${a}.html /company/${b} 301\n`).join(''));
 
+// صفحة الإعلان المستبعد تُحذف من الموقع: لا صفحة يتيمة، ولا شاهد قبر يبقي الرابط حيًّا.
+for (const id of OFF_LANG_IDS) fs.rmSync(path.join(OUT, 'jobs', `${id}.html`), { force: true });
 console.log(`built ${jobs.length} jobs -> ${OUT} (closed pages: ${tombstoned}, unverified pages: ${uncertainPages})`);
 
 // ---------- روابط نظيفة: Cloudflare Pages يحوّل x.html إلى /x بـ308، فنجعل canonical والـsitemap والروابط تشير للنسخة النظيفة ----------

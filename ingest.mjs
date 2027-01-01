@@ -641,6 +641,9 @@ function langOf(text) {
   if (/[\u0600-\u06FF]/.test(s)) return 'ar';
   const cy = (s.match(/[\u0400-\u04FF]/g) || []).length;
   const la = (s.match(/[A-Za-z]/g) || []).length;
+  // الصينية واليابانية والكورية كانت تُوسم «إنجليزية» لأن الكاشف لم يسأل عنها.
+  const cjk = (s.match(/[\u3000-\u303F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/g) || []).length;
+  if (cjk >= 150 && cjk / ((cjk + la + cy) || 1) >= 0.15) return 'zh';
   return cy > 100 && cy / ((cy + la) || 1) >= 0.4 ? 'ru' : 'en';
 }
 
