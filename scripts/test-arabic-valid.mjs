@@ -146,4 +146,9 @@ ok('Tell the difference between a creator with big numbers and one who brings qu
 ok('Build it once and reuse globally.', 'بناء القدرات مرة واحدة وإعادة استخدامها عالميًا.');
 no('Build it and reuse globally.', 'بناء القدرات مرة واحدة وإعادة استخدامها عالميًا.');
 
+
+// 23. "one-to-one" means individual, not two ones.
+ok('Conduct both group sessions and private one-to-one classes.', 'تقديم حصص جماعية وحصص خاصة فردية.');
+no('Conduct 3 group sessions and private one-to-one classes.', 'تقديم حصص جماعية وحصص خاصة فردية.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
