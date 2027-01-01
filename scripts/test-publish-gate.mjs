@@ -55,4 +55,22 @@ if (!LEGACY) {
   ok(r6.dropped.some((d) => d.id === 'gone'), 'an id no longer in the pipeline is dropped');
 }
 
+
+// 7. a role counts once for the cap, however many cities name it (Main, 1 Jan 2027)
+if (!LEGACY) {
+  const cluster = [
+    { id: 'c1', posted: '2026-12-31', company: 'Jobs for Humanity', title: 'تسويق', city: 'Riyadh' },
+    { id: 'c2', posted: '2026-12-31', company: 'Jobs for Humanity', title: 'تسويق', city: 'Jeddah' },
+    { id: 'c3', posted: '2026-12-31', company: 'Jobs for Humanity', title: 'تسويق', city: 'Dammam' },
+    { id: 'o1', posted: '2026-12-30', company: 'Other', title: 'Waiter', city: 'Dubai' },
+  ];
+  const fs7 = { c1: now, c2: now, c3: now, o1: now };
+  const r7 = selectHeld({ jobs: cluster, firstSeen: fs7, today, cap: 1 });
+  eq(r7.counts.published, 3, 'one role in three cities publishes three pages');
+  ok(r7.publish.includes('c1') && r7.publish.includes('c2') && r7.publish.includes('c3'), 'all three city pages of the role are published');
+  ok(r7.hold.includes('o1'), 'the next role waits, because the cluster counted as one');
+  const r7b = selectHeld({ jobs: cluster, firstSeen: fs7, today, cap: 2 });
+  eq(r7b.counts.published, 4, 'with room for two roles everything publishes');
+}
+
 console.log(`${LEGACY ? 'LEGACY ' : ''}publish-gate: ${n} assertions passed`);

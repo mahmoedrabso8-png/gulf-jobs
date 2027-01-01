@@ -46,15 +46,32 @@ export function selectHeld({ jobs, firstSeen, humanUnpub = [], prevHold = [], to
     return Date.parse(f) >= cutoff;
   });
 
+  // A role counts once, however many cities name it (Main, 1 Jan 2027). One employer expanding
+  // across the Gulf publishes a page per city, and if each page counted against the cap that
+  // employer could take a whole day's allowance by itself. The cap counts roles; every city page
+  // of a role that makes the cut is still published.
+  const roleOf = (j) => {
+    const n = (x) => String(x || '').toLowerCase().replace(/[^\w\u0600-\u06ff ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    return (n(j.company) && n(j.title)) ? `${n(j.company)}|${n(j.title)}` : String(j.id);
+  };
+  const roles = new Map();
+  for (const j of fresh) {
+    const k = roleOf(j);
+    if (!roles.has(k)) roles.set(k, []);
+    roles.get(k).push(j);
+  }
   // Newest ad first: if we can only publish a few, publish the ones a reader can still act on.
-  // Ties break on id so the same day always produces the same list.
-  const ordered = [...fresh].sort((a, b) => {
-    const p = String(b.posted || '').localeCompare(String(a.posted || ''));
-    return p !== 0 ? p : String(a.id).localeCompare(String(b.id));
+  // Ties break on the role key so the same day always produces the same list.
+  const orderedRoles = [...roles.entries()].map(([k, list]) => ({
+    key: k,
+    list: [...list].sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')) || String(a.id).localeCompare(String(b.id))),
+  })).sort((a, b) => {
+    const p = String(b.list[0].posted || '').localeCompare(String(a.list[0].posted || ''));
+    return p !== 0 ? p : a.key.localeCompare(b.key);
   });
 
-  const publish = ordered.slice(0, cap);
-  const holdNow = ordered.slice(cap).map((j) => j.id);
+  const publish = orderedRoles.slice(0, cap).flatMap((r) => r.list).map((j) => j.id);
+  const holdNow = orderedRoles.slice(cap).flatMap((r) => r.list).map((j) => j.id);
 
   // Everything held today, plus what was held before. Previous holds are carried only while the
   // ad is still live and still inside its age window; anything past that is dropped for good.
@@ -71,17 +88,17 @@ export function selectHeld({ jobs, firstSeen, humanUnpub = [], prevHold = [], to
       dropped.push({ id, why: `past ${MAX_AGE_DAYS} days` });
       continue;
     }
-    if (publish.some((p) => p.id === id)) continue;
+    if (publish.includes(id)) continue;
     carried.push(id);
   }
 
   return {
     cap,
     fresh: fresh.length,
-    publish: publish.map((j) => j.id),
+    publish,
     hold: carried,
     dropped,
-    counts: { fresh: fresh.length, published: publish.length, held: carried.length, dropped: dropped.length },
+    counts: { fresh: fresh.length, roles: roles.size, published: publish.length, held: carried.length, dropped: dropped.length },
   };
 }
 
@@ -115,7 +132,7 @@ function main(argv) {
     fs.writeFileSync(holdPath, JSON.stringify({ note: 'Written by scripts/publish-gate.mjs. Ids here are held from publishing; they stay in data/jobs.json and are never tombstoned. Do not edit by hand.', updated: today, cap, ids: out.hold }, null, 1) + '\n');
   }
 
-  console.log(`publish gate (${mode}): fresh ${out.counts.fresh}, published ${out.counts.published}, held ${out.counts.held}, dropped ${out.counts.dropped}`);
+  console.log(`publish gate (${mode}): fresh ${out.counts.fresh} in ${out.counts.roles} roles, published ${out.counts.published}, held ${out.counts.held}, dropped ${out.counts.dropped}`);
   for (const p of preview) console.log(`  cap ${p.cap}: publish ${p.published}, hold ${p.held}`);
 }
 

@@ -43,8 +43,16 @@ const freshIds = new Set(fresh.map((j) => j.id));
 const byPosted = (a, b) => String(b.posted || '').localeCompare(String(a.posted || ''));
 const SOURCE_CAP = 2;
 const usedSrc = new Map();
+// Main, 1 Jan 2027: the cap was per source, and a company walks past it by changing the city in
+// each row - Jobs for Humanity posted the same two roles across 13 Saudi cities for two days and
+// took most of a digest each time. The key is company + title, so thirteen city variants are one
+// entry and one employer cannot take a quarter of the digest. A human was filtering these by hand.
+const capKeyOf = (j) => {
+  const n = (x) => String(x || '').toLowerCase().replace(/[^\w\u0600-\u06ff ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return (n(j.company) && n(j.title)) ? `${n(j.company)}|${n(j.title)}` : (j.source || j.company || j.id);
+};
 const take = (j) => {
-  const s = j.source || j.company || j.id;
+  const s = capKeyOf(j);
   const n = usedSrc.get(s) || 0;
   if (n >= SOURCE_CAP) return false;
   usedSrc.set(s, n + 1);
