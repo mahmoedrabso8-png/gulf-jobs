@@ -31,20 +31,102 @@ const save = (f, o) => fs.writeFileSync(file(f), JSON.stringify(sorted(o), null,
 const sleep = (ms) => new Promise((ok) => setTimeout(ok, ms));
 
 const AR = /[\u0600-\u06FF]/;
+const CJK = /[\u3000-\u303F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/;
 const latinWords = (s) => (s.match(/[A-Za-z][A-Za-z0-9&+.#]*/g) || []).map((w) => w.toLowerCase().replace(/\.$/, ''));
 const western = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
-const numbers = (s) => (western(s).match(/\d+/g) || []).map(Number).sort((a, b) => a - b).join(' ');
+
+// الأرقام: قيمة الرقم لا شكل كتابته (Main، 1 يناير 2027). «سنتان» و«2» و«two» و«اثنان»
+// كلها الرقم نفسه، فالمقارنة على القيم لا على الأرقام المكتوبة. وما يجب أن يفشل هو رقم
+// في الترجمة ليس في الأصل، أو رقم في الأصل غاب من الترجمة - وهما الحالتان اللتان تحمي
+// القاعدةُ معناهما، لا شكلَ الكتابة.
+const EN_NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90, hundred: 100, thousand: 1000, million: 1000000 };
+const AR_NUM = { 'واحد': 1, 'واحدة': 1, 'اثنين': 2, 'اثنان': 2, 'اثنتين': 2, 'اثنتان': 2, 'ثلاثة': 3, 'ثلاث': 3, 'أربعة': 4, 'أربع': 4, 'خمسة': 5, 'خمس': 5, 'ستة': 6, 'ست': 6, 'سبعة': 7, 'سبع': 7, 'ثمانية': 8, 'ثماني': 8, 'تسعة': 9, 'تسع': 9, 'عشرة': 10, 'عشر': 10, 'عشرون': 20, 'عشرين': 20, 'ثلاثون': 30, 'ثلاثين': 30, 'أربعون': 40, 'أربعين': 40, 'خمسون': 50, 'خمسين': 50, 'ستون': 60, 'ستين': 60, 'سبعون': 70, 'سبعين': 70, 'ثمانون': 80, 'ثمانين': 80, 'تسعون': 90, 'تسعين': 90, 'مئة': 100, 'مائة': 100, 'مائتان': 200, 'مائتين': 200, 'ألف': 1000, 'آلاف': 1000, 'ألفان': 2000, 'مليون': 1000000 };
+
+// يقرأ سلسلة كلمات أرقام ويجمعها: «twenty eight» = 28، «خمسة وعشرون» = 25،
+// «one hundred and five» = 105، «مائة وخمسون» = 150.
+function spellRun(tokens) {
+  let total = 0, cur = 0;
+  for (const v of tokens) {
+    if (v >= 1000) { total += (cur || 1) * v; cur = 0; }
+    else if (v >= 100) { cur = (cur || 1) * v; }
+    else cur += v;
+  }
+  return total + cur;
+}
+
+// كل قيمة رقمية في النص، بالصيغة التي كُتبت بها: أرقام أو كلمات، عربية أو إنجليزية.
+export function numericValues(s) {
+  const text = western(String(s || ''));
+  const out = [];
+  for (const m of text.matchAll(/\d+(?:[.,]\d+)?/g)) out.push(Number(m[0].replace(',', '')));
+  // كلمات إنجليزية
+  const en = text.toLowerCase().match(/[a-z]+/g) || [];
+  let run = [];
+  for (let i = 0; i < en.length; i++) {
+    const w = en[i];
+    // "one of the leading..." is not the number one, and counting it would reject a faithful line.
+    const idiom = (w === 'one' || w === 'two') && en[i + 1] === 'of';
+    if (w in EN_NUM && !idiom) run.push(EN_NUM[w]);
+    else if (w === 'and' && run.length) continue;
+    else { if (run.length) out.push(spellRun(run)); run = []; }
+  }
+  if (run.length) out.push(spellRun(run));
+  // كلمات عربية، مع «و» التي تصل العشرات: خمسة وعشرون
+  const arTokens = text.match(/[\u0600-\u06FF]+/g) || [];
+  run = [];
+  for (let i = 0; i < arTokens.length; i++) {
+    const raw = arTokens[i];
+    // «واحد» و«واحدة» تبدأ بالواو، فلا تُجرَّد الواو قبل السؤال: الكلمة نفسها قد تكون العدد.
+    const w = raw in AR_NUM ? raw : raw.replace(/^و(?=.{2,})/, '');
+    // «واحدة من الشركات الرائدة» ليست العدد واحد، كما أن "one of the leading" ليست واحدًا.
+    const idiom = (w === 'واحد' || w === 'واحدة') && arTokens[i + 1] === 'من';
+    if (w in AR_NUM && !idiom) run.push(AR_NUM[w]);
+    else { if (run.length) out.push(spellRun(run)); run = []; }
+  }
+  if (run.length) out.push(spellRun(run));
+  return out.filter((n) => Number.isFinite(n));
+}
+const numbers = (s) => numericValues(s).sort((a, b) => a - b).join(' ');
+
+// المثنى العربي يحمل «اثنين» في بنية الكلمة لا في رمز: «تحولين» اثنان. و«واحد» و«واحدة»
+// في قائمة الكلمات. Main، 1 يناير 2027: القاعدة تقبل رقمًا مكتوبًا أو كلمة عدد أو مثنى،
+// وتبقى تفشل في الحالتين اللتين وُجدت لهما: رقم في الترجمة ليس في الأصل، ورقم في الأصل غاب.
+const hasDual = (s) => /(تين|تان|ين|ان)(?=[\s،؛.,:!؟)»"\u0600-\u06FF]|$)/.test(String(s || ''));
+function sameCount(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
+export function numbersAgree(src, ar) {
+  const s = numericValues(src).sort((x, y) => x - y);
+  const a = numericValues(ar).sort((x, y) => x - y);
+  if (sameCount(s, a)) return true;
+  // The dual says two without writing it.
+  if (hasDual(ar)) {
+    const withDual = [...a, 2].sort((x, y) => x - y);
+    if (sameCount(s, withDual)) return true;
+  }
+  return false;
+}
+
+// حدّ الطول يتبع كثافة لغة المصدر لا الإنجليزية وحدها: الحرف الصيني يحمل معنى سطر،
+// فترجمة أمينة له إلى العربية تبلغ ثلاثة أضعاف عدد حروفه.
+function lengthBound(src, kind) {
+  const s = String(src || '');
+  const cjk = (s.match(new RegExp(CJK.source, 'g')) || []).length;
+  const letters = (s.match(/[A-Za-z\u0600-\u06FF]/g) || []).length + cjk;
+  const dense = letters > 0 && cjk / letters >= 0.3;
+  const factor = kind === 'title' ? (dense ? 3.2 : 2.6) : (dense ? 3.6 : 1.8);
+  return kind === 'title' ? Math.min(110 * (dense ? 3 : 1), s.length * factor + 24) : s.length * factor + 30;
+}
 
 export function valid(src, ar, kind = 'title') {
   if (typeof ar !== 'string') return null;
   ar = ar.replace(/[\r\n]+/g, ' ').replace(/^["'«“\s]+|["'»”\s]+$/g, '').replace(/\s+/g, ' ').trim();
   if (!ar || !AR.test(ar) || /[{}<>]|https?:/.test(ar)) return null;
-  if (ar.length > (kind === 'title' ? Math.min(110, src.length * 2.6 + 24) : src.length * 1.8 + 30)) return null;
+  if (ar.length > lengthBound(src, kind)) return null;
   if (kind === 'line' && ar.length < src.length * 0.35) return null;
   const known = new Set(latinWords(src));
   if (latinWords(ar).some((w) => !known.has(w))) return null;
-  // A title may drop a reference number; an ad line keeps every figure (years, hours, degrees).
-  if (kind === 'line' ? numbers(src) !== numbers(ar) : numbers(ar).split(' ').some((n) => n && !numbers(src).split(' ').includes(n))) return null;
+  // A title may drop a reference number; an ad line keeps every figure (years, hours, degrees),
+  // in whatever form it is written - digits or words, on either side.
+  if (kind === 'line' ? !numbersAgree(src, ar) : numbers(ar).split(' ').some((n) => n && !numbers(src).split(' ').includes(n) && !(n === '2' && hasDual(ar)))) return null;
   return ar;
 }
 

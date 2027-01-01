@@ -280,8 +280,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - name: Arabic backlog trend test
-        run: node scripts/test-arabic-backlog.mjs
+      - name: Arabic tests
+        run: node scripts/test-arabic-backlog.mjs && node scripts/test-arabic-valid.mjs
       - name: Arabic titles and ad lines (new ones only)
         timeout-minutes: 15
         env:

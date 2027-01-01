@@ -1,0 +1,57 @@
+// Tests for the check every translation must pass (valid() in ar-titles.mjs).
+// Run: node scripts/test-arabic-valid.mjs   (exits non-zero on the first failure)
+import assert from 'node:assert/strict';
+import { valid } from './ar-titles.mjs';
+
+let n = 0;
+const ok = (src, ar, kind = 'line') => { assert.equal(valid(src, ar, kind), ar.trim(), `should pass: ${src}`); n++; };
+const no = (src, ar, kind = 'line') => { assert.equal(valid(src, ar, kind), null, `should fail: ${src} -> ${ar}`); n++; };
+
+// 1. A number keeps its meaning, not its spelling (Main, 1 Jan 2027): "two" and 2 are the same.
+ok('Management of two direct and eight indirect reports;', 'إدارة 2 من المرؤوسين المباشرين و8 من المرؤوسين غير المباشرين؛');
+ok('Management of 2 direct and 8 indirect reports;', 'إدارة اثنين من المرؤوسين المباشرين وثمانية من المرؤوسين غير المباشرين؛');
+ok('Keep 5 years of records.', 'حفظ سجلات لمدة خمس سنوات.');
+ok('Keep five years of records.', 'حفظ سجلات لمدة 5 سنوات.');
+ok('Carry out 3 inspections per shift.', 'تنفيذ 3 جولات في كل وردية.');
+ok('Twenty-eight days of annual leave.', 'ثمانية وعشرون يومًا من الإجازة السنوية.');
+ok('Twenty-eight days of annual leave.', '28 يومًا من الإجازة السنوية.');
+ok('Handle 25 tickets a day.', 'معالجة 25 تذكرة يوميًا.');
+
+// 2. The two failures the rule is actually for.
+no('Carry out daily inspections.', 'تنفيذ 3 جولات يومية.');              // a number that is not in the source
+no('Carry out 3 inspections per shift.', 'تنفيذ جولات يومية في كل وردية.'); // a source number missing
+no('Keep 5 years of records.', 'حفظ سجلات لمدة 7 سنوات.');               // a different number
+no('Keep 5 years of records and 5 of them audited.', 'حفظ سجلات لمدة 5 سنوات.'); // one of the two fives missing
+
+// 3. The rest of the check still applies.
+no('Attend daily maintenance requests.', 'Attend daily maintenance requests.');       // no Arabic
+no('Work with the SAP system.', 'العمل على نظام Oracle SAP.');                          // a Latin word not in the source
+no('Carry out inspections.', 'https://example.com تنفيذ الجولات');                     // a URL
+no('Carry out inspections.', 'X');                                                    // too short to be a translation
+ok('Work with the SAP system and HSE rules.', 'العمل على نظام SAP وقواعد HSE.');        // Latin words from the source survive
+
+// 4. "one of the leading companies" is not the number one.
+ok('One of the leading companies in the region.', 'من الشركات الرائدة في المنطقة.');
+ok('One of the leading companies in the region.', 'واحدة من الشركات الرائدة في المنطقة.');
+
+// 5. The length bound follows the source script: dense scripts expand more into Arabic.
+const zh = '负责核心系统的稳定性和性能优化，协助处理线上问题，并推动研发流程改进和团队协作能力的提升。';
+const arZh = 'المسؤولية عن استقرار النظام الأساسي وتحسين الأداء، والمساعدة في معالجة المشكلات أثناء التشغيل، ودفع تحسين عملية البحث والتطوير وقدرة الفريق على التعاون.';
+ok(zh, arZh);
+no('Check the system.', arZh); // the same Arabic against a short English source is padding, and the English bound still bites
+const ru = 'Отвечать за стабильность и производительность основной системы, помогать в решении проблем и улучшать процессы разработки.';
+ok(ru, arZh);
+
+// 6. Titles may drop a reference number, and still may not invent one.
+ok('Senior Accountant - Ref 4471', 'محاسب أول', 'title');
+no('Senior Accountant', 'محاسب أول 4471', 'title');
+
+
+// 7. Main, 1 Jan 2027: three rows that a digits-only check would refuse, sent on purpose.
+ok("Build talabat's policy narrative for the region: what we stand for and what we contribute through riders, restaurants, local shops and communities, so governments hear one talabat adapted to each market", "بناء السرد السياسي لشركة talabat في المنطقة: ما نمثله وما نساهم به عبر السائقين والمطاعم والمتاجر المحلية والمجتمعات، لتسمع الحكومات رسالة talabat واحدة متكيفة مع كل سوق"); // row 474: one as a singular voice
+ok("Hands-on change management experience on at least one ERP implementation, preferably SAP S/4HANA, SuccessFactors or Ariba", "خبرة عملية في إدارة التغيير في تنفيذ ERP واحد على الأقل، يُفضّل SAP S/4HANA أو SuccessFactors أو Ariba"); // row 555: one implementation
+ok("Led change management on at least two large-scale ERP transformations, preferably SAP S/4HANA, SuccessFactors or Ariba", "قيادة إدارة التغيير في تحولين على الأقل من تحولات ERP واسعة النطاق، يُفضّل SAP S/4HANA أو SuccessFactors أو Ariba"); // row 600: the Arabic dual says two
+ok('One of the leading companies in the region.', 'واحدة من الشركات الرائدة في المنطقة.'); // the same idiom on both sides
+ok('At least one ERP implementation.', 'تنفيذ ERP واحد على الأقل.'); // a word starting with waw is still the number
+
+console.log(`arabic-valid: ${n} assertions passed`);
