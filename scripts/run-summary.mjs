@@ -45,5 +45,17 @@ for (const j of rows) {
 const uniq = [...new Set(split)];
 lines.push(`- numbers split by a space in the ingested text: ${uniq.length}${uniq.length ? ' - ' + uniq.slice(0, 5).map((s) => `"${s}"`).join('; ') + (uniq.length > 5 ? ` and ${uniq.length - 5} more` : '') : ''}`);
 
+// Main, 1 Jan 2027: a batch whose refusal count jumps by an order of magnitude is a rule failing on
+// correct work, not a worse batch. Today one of my own rules would have shown 60 to 89 refusals against
+// a usual 1 to 3. The number is printed per batch so that jump is visible at a glance.
+const batchLog = read('data/ar-batch-log.json', []);
+if (Array.isArray(batchLog) && batchLog.length) {
+  const recent = batchLog.slice(-6);
+  const counts = recent.map((r) => r.rejected || 0).sort((a, b) => a - b);
+  const median = counts[Math.floor(counts.length / 2)];
+  const jump = recent.filter((r) => (r.rejected || 0) > Math.max(10, median * 5));
+  lines.push(`- arabic batches, last ${recent.length}: ` + recent.map((r) => `#${r.batch} ${r.accepted}/${r.rows}${r.rejected ? ` (${r.rejected} refused)` : ''}`).join(', ') + (jump.length ? ` - JUMP: ${jump.map((r) => '#' + r.batch + ' refused ' + r.rejected).join(', ')} - check the rule, not the batch` : ''));
+}
+
 console.log(lines.join('\n'));
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `## Drift, for information\n\n${lines.join('\n')}\n`);
