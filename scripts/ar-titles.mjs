@@ -36,7 +36,12 @@ const CJK = /[\u3000-\u303F\u4E00-\u9FFF\u3040-\u30FF\uAC00-\uD7AF]/;
 // الجمع لا يغيّر المصطلح: «VPNs» في الأصل و«VPN» في الترجمة اسم واحد. الجذر يُقارَن
 // على الجانبين بالتساوي، فلا يمرّ مصطلح جديد بحجة الجمع.
 const stemWord = (w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w);
-const latinWords = (s) => (s.match(/[A-Za-z][A-Za-z0-9&+.#]*/g) || []).map((w) => stemWord(w.toLowerCase().replace(/\.$/, '')));
+// الحروف المتشابهة (homoglyphs): المصدر كتب Netcracker بحرف с سيريلي (U+0441)، والعربية كتبته
+// باللاتيني، فقرأ القارئ كلمة لاتينية ليست في المصدر ورفض سطرًا سليمًا (11372). نُوحّد المتشابهات
+// في الجانبين قبل أي مقارنة، لأن الصفحة تعرض الحرفين بالشكل نفسه.
+const HOMOGLYPHS = { '\u0430': 'a', '\u0435': 'e', '\u043E': 'o', '\u0440': 'p', '\u0441': 'c', '\u0443': 'y', '\u0445': 'x', '\u0456': 'i', '\u0458': 'j', '\u0455': 's', '\u0410': 'A', '\u0415': 'E', '\u041E': 'O', '\u0420': 'P', '\u0421': 'C', '\u0423': 'Y', '\u0425': 'X', '\u0406': 'I', '\u0408': 'J', '\u0405': 'S' };
+const deHomoglyph = (s) => String(s || '').replace(/[\u0400-\u04FF]/g, (ch) => HOMOGLYPHS[ch] || ch);
+const latinWords = (s) => (deHomoglyph(s).match(/[A-Za-z][A-Za-z0-9&+.#]*/g) || []).map((w) => stemWord(w.toLowerCase().replace(/\.$/, '')));
 const western = (s) => String(s).replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g, '.').replace(/٬/g, ',');
 
 // الأرقام: قيمة الرقم لا شكل كتابته (Main، 1 يناير 2027). «سنتان» و«2» و«two» و«اثنان»

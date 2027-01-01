@@ -202,4 +202,9 @@ no('More than one year of experience.', 'أكثر من 3 سنوات خبرة.');
 ok('Provide candidates with a single point of contact for any questions.', 'تزويد المرشحين بجهة اتصال واحدة لأي أسئلة.');
 no('Provide candidates with a point of contact.', 'تزويد المرشحين بجهة اتصال 3.');
 
+
+// 32. حرف سيريلي داخل اسم لاتيني (Netcracker) لا يُقرأ كلمة جديدة: المتشابهات تُوحَّد قبل المقارنة (11372).
+ok('Provide timely technical support for Net\u0441racker applications.', 'تقديم دعم تقني لتطبيقات Netcracker.');
+no('Provide support for Netcracker applications.', 'تقديم الدعم لتطبيقات NetcrackerX.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
