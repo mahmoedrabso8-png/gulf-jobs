@@ -83,4 +83,16 @@ ok("Own the architecture and core frameworks of an iOS app used by tens of milli
 ok("Communications: Design and deliver a bilingual (English / Arabic) communications plan covering leadership messaging, program updates, success stories and go-live communications.", "الاتصالات: تصميم خطة اتصالات ثنائية اللغة (الإنجليزية / العربية) وتنفيذها، تشمل رسائل القيادة وتحديثات البرنامج وقصص النجاح واتصالات الإطلاق."); // bilingual is two languages on both sides
 no('Own an app used by tens of millions.', 'تولّي تطبيق يستخدمه ملايين المستخدمين.'); // a magnitude that does not match still fails
 
+
+// 13. Main's "one" policy (1 Jan 2027): the singular means one, the contrast does not.
+// Two assertions that must disagree, or the rule is doing nothing.
+ok('At least one year of experience.', 'سنة على الأقل من الخبرة.');            // the singular already means one
+ok('One month from the date of posting.', 'شهر واحد من تاريخ النشر.');          // written out is fine too
+no('One or more of the following areas.', 'أكثر من المجالات التالية.');          // the boundary between one and more is the meaning
+ok('One or more of the following areas.', 'مجال واحد أو أكثر من المجالات التالية.');
+ok('One of the following areas.', 'أحد المجالات التالية.');                      // "one of" is its own idiom
+ok('Give the team one clear view of the roadmap.', 'إعطاء الفريق رؤية واضحة لخريطة الطريق.'); // a singular noun, no contrast
+no('Minimum 1 report per week.', 'تقرير أسبوعيًا.');                              // a numeral written as a digit cannot vanish
+ok('Minimum one report per week.', 'تقرير أسبوعيًا.');                            // the word one may drop before a singular
+
 console.log(`arabic-valid: ${n} assertions passed`);

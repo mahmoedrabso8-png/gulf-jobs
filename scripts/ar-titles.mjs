@@ -82,7 +82,9 @@ export function numericParts(s) {
     // "one or more MDM tools" is the same idiom in another dress: Arabic says "أداة أو أكثر", one
     // tool, without a numeral, and nothing is lost. Main's row 2175.
     const nextWord = en[i + 1] ? en[i + 1].w : '';
-    const idiom = w === 'one' && (nextWord === 'of' || (nextWord === 'or' && ['more', 'less'].includes(en[i + 2] ? en[i + 2].w : '')));
+    // «one of the leading» ليست العدد واحد. أما «one or more» فهي عدد يقع على حدّ: واحد أو
+    // أكثر، والترجمة التي تسقطه تُفقد الحدّ نفسه. Main، 1 يناير 2027.
+    const idiom = w === 'one' && nextWord === 'of';
 
     // "an established one." is a pronoun standing in for a noun, not a count: a numeral is
     // followed by what it counts, a pronoun ends its clause. Main's row 849.
@@ -130,7 +132,25 @@ const numbers = (s) => numericValues(s).sort((a, b) => a - b).join(' ');
 // وتبقى تفشل في الحالتين اللتين وُجدت لهما: رقم في الترجمة ليس في الأصل، ورقم في الأصل غاب.
 const hasDual = (s) => /(تين|تان|ين|ان)(?=[\s،؛.,:!؟)»"\u0600-\u06FF]|$)/.test(String(s || ''));
 function sameCount(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
-export function numbersAgree(src, ar) {
+export // القاعدة التي طلبها Main، 1 يناير 2027: «one» قبل اسم مفرد قابل للعدّ يجوز إسقاطه، لأن
+// المفرد العربي يعني واحدًا ولا يفهم منه اثنان؛ ويجب إبقاؤه حين يقوم بعمل تباين - «one of»،
+// «one or more»، أو حين يجاور عددًا آخر. والرقم المكتوب بخطه لا يسقط أبدًا.
+function oneMayDrop(src, ar) {
+  const sp = numericParts(src);
+  if (sp.digits.includes(1)) return false;
+  // «one or more» يبقى تباينًا، لكن العربية تصرّفه بالمفرد النكرة مع «أو أكثر»: «أداة أو أكثر»
+  // هي «one or more tools». فالشرط أن يكون التباين حاضرًا في العربية، لا أن يكون الرقم حاضرًا.
+  if (/\bone\s+of\b/i.test(String(src))) return false;
+  if (/\bone\s+or\s+(more|less)\b/i.test(String(src)) && !/أو\s+أكثر|أو\s+أقل/.test(String(ar))) return false;
+  const s = [...sp.all].sort((x, y) => x - y);
+  const a = [...numericParts(ar).digits, ...numericParts(ar).words].sort((x, y) => x - y);
+  const i = s.indexOf(1);
+  if (i < 0) return false;
+  s.splice(i, 1);
+  return sameCount(s, a);
+}
+
+function numbersAgree(src, ar) {
   const sParts = numericParts(src);
   const aParts = numericParts(ar);
   const s = [...sParts.all].sort((x, y) => x - y);
@@ -142,6 +162,7 @@ export function numbersAgree(src, ar) {
     const withDual = [...a, 2].sort((x, y) => x - y);
     if (sameCount(s, withDual)) return true;
   }
+  if (oneMayDrop(src, ar)) return true;
   return false;
 }
 
