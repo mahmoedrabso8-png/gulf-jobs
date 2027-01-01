@@ -2,149 +2,6 @@
  "note": "per build: how many previously published listings disappeared and which stage dropped each one. not-returned-by-source means the adapter did not produce the id at all this run.",
  "builds": [
   {
-   "at": "2026-12-29T00:41:05.553Z",
-   "published": 5404,
-   "prev_published": 5450,
-   "dropped": 50,
-   "by_stage": {
-    "not-returned-by-source": 9,
-    "old": 41
-   }
-  },
-  {
-   "at": "2026-12-29T02:00:52.344Z",
-   "published": 5404,
-   "prev_published": 5404,
-   "dropped": 2,
-   "by_stage": {
-    "not-returned-by-source": 2
-   }
-  },
-  {
-   "at": "2026-12-29T03:39:45.396Z",
-   "published": 5399,
-   "prev_published": 5404,
-   "dropped": 6,
-   "by_stage": {
-    "not-returned-by-source": 6
-   }
-  },
-  {
-   "at": "2026-12-29T06:15:45.209Z",
-   "published": 5412,
-   "prev_published": 5399,
-   "dropped": 12,
-   "by_stage": {
-    "not-returned-by-source": 10,
-    "dup-url": 1,
-    "dup-role": 1
-   }
-  },
-  {
-   "at": "2026-12-29T08:56:14.085Z",
-   "published": 5423,
-   "prev_published": 5412,
-   "dropped": 24,
-   "by_stage": {
-    "not-returned-by-source": 23,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-29T09:57:27.452Z",
-   "published": 5425,
-   "prev_published": 5423,
-   "dropped": 27,
-   "by_stage": {
-    "not-returned-by-source": 27
-   }
-  },
-  {
-   "at": "2026-12-29T12:17:32.987Z",
-   "published": 5440,
-   "prev_published": 5425,
-   "dropped": 41,
-   "by_stage": {
-    "not-returned-by-source": 40,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-29T14:29:50.534Z",
-   "published": 5451,
-   "prev_published": 5440,
-   "dropped": 34,
-   "by_stage": {
-    "not-returned-by-source": 33,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-29T16:47:36.985Z",
-   "published": 5460,
-   "prev_published": 5451,
-   "dropped": 5,
-   "by_stage": {
-    "not-returned-by-source": 5
-   }
-  },
-  {
-   "at": "2026-12-29T18:08:49.786Z",
-   "published": 5461,
-   "prev_published": 5460,
-   "dropped": 2,
-   "by_stage": {
-    "not-returned-by-source": 2
-   }
-  },
-  {
-   "at": "2026-12-29T20:19:20.812Z",
-   "published": 5443,
-   "prev_published": 5461,
-   "dropped": 26,
-   "by_stage": {
-    "not-returned-by-source": 25,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-29T22:50:59.974Z",
-   "published": 5435,
-   "prev_published": 5443,
-   "dropped": 11,
-   "by_stage": {
-    "not-returned-by-source": 10,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-29T23:45:21.925Z",
-   "published": 5434,
-   "prev_published": 5435,
-   "dropped": 2,
-   "by_stage": {
-    "not-returned-by-source": 1,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-30T02:21:30.545Z",
-   "published": 5405,
-   "prev_published": 5434,
-   "dropped": 30,
-   "by_stage": {
-    "not-returned-by-source": 3,
-    "old": 27
-   }
-  },
-  {
-   "at": "2026-12-30T03:41:03.200Z",
-   "published": 5409,
-   "prev_published": 5405,
-   "dropped": 0,
-   "by_stage": {}
-  },
-  {
    "at": "2026-12-30T05:55:00.376Z",
    "published": 5411,
    "prev_published": 5409,
@@ -510,22 +367,123 @@
    "by_stage": {}
   },
   {
-   "at": "2027-01-01T15:50:04.496Z",
+   "at": "2027-01-01T14:53:21.949Z",
    "published": 5325,
    "prev_published": 5325,
-   "dropped": 3,
-   "by_stage": {
-    "not-returned-by-source": 3
-   }
+   "dropped": 0,
+   "by_stage": {}
   },
   {
-   "at": "2027-01-01T15:57:03.918Z",
-   "published": 5324,
+   "at": "2027-01-01T14:58:19.137Z",
+   "published": 5325,
    "prev_published": 5325,
-   "dropped": 1,
-   "by_stage": {
-    "not-returned-by-source": 1
-   }
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:01:08.880Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:04:11.891Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:04:43.292Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:08:02.720Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:12:06.674Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:14:33.849Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:17:05.725Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:17:49.335Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:18:54.873Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:21:06.941Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:21:47.300Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:24:48.489Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:27:26.303Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:31:29.406Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T15:42:50.165Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
   }
  ]
 }

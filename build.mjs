@@ -2534,3 +2534,13 @@ console.log(`built ${jobs.length} jobs -> ${OUT} (closed pages: ${tombstoned}, u
     if (t !== o) fs.writeFileSync(f, t);
   }
 }
+
+// Main، 1 يناير 2027: مسار منشور لا يوجد إلا حين يعمل الـcron ليس مسارًا منشورًا. digest.mjs كان يعمل
+// في مهمة التحديث وحدها، فأي دفع آخر ينشر شجرة بلا digest، ويبقى المسار المجرّد يعيش على كائن مخزَّن
+// على الحافة. البناء يكتبه الآن أيضًا، فكل نشر يحمل المسارين على الأصل.
+try {
+  const { execFileSync } = await import('node:child_process');
+  execFileSync(process.execPath, ['digest.mjs'], { stdio: 'inherit' });
+} catch (e) {
+  console.log('digest not written by the build: ' + (e && e.message ? e.message : e));
+}
