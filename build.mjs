@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
 import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
 import { decodeJob } from './scripts/entities.mjs';
+import { dayForm, daysAgo } from './scripts/ar-days.mjs';
 import { record as recordArabicMovement } from './scripts/arabic-movement.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -250,16 +251,7 @@ const fmtDate = (iso) => {
   if (isNaN(d)) return '';
   return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 };
-const daysAgo = (iso) => {
-  if (!iso) return '';
-  const d = new Date(iso + 'T00:00:00Z');
-  const diff = Math.floor((Date.now() - d.getTime()) / 86400000);
-  if (diff <= 0) return 'اليوم';
-  if (diff === 1) return 'منذ يوم';
-  if (diff === 2) return 'منذ يومين';
-  if (diff < 11) return `منذ ${diff} أيام`;
-  return `منذ ${diff} يومًا`;
-};
+
 
 const CSLUG = { 'الإمارات': 'uae', 'السعودية': 'saudi', 'الكويت': 'kuwait', 'قطر': 'qatar', 'البحرين': 'bahrain', 'عُمان': 'oman' };
 const CEN = { uae: 'UAE', saudi: 'Saudi Arabia', kuwait: 'Kuwait', qatar: 'Qatar', bahrain: 'Bahrain', oman: 'Oman' };
@@ -1204,13 +1196,6 @@ for (const j of jobs) {
   grpCount.set(g, (grpCount.get(g) || 0) + 1);
   if (j.city) cityCount.set(j.city, (cityCount.get(j.city) || 0) + 1);
 }
-// صيغة عدد الأيام بالعربية: 1 «يوم»، 2 «يومين»، 3-10 جمع «أيام»، 11+ مفرد منصوب «يومًا».
-const dayForm = (n) => {
-  if (n === 1) return 'يوم';
-  if (n === 2) return 'يومين';
-  if (n >= 3 && n <= 10) return `${n} أيام`;
-  return `${n} يومًا`;
-};
 const openDays = (iso) => {
   if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
   const d = new Date(iso + 'T00:00:00Z');

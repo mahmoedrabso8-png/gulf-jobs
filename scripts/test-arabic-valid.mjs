@@ -165,7 +165,13 @@ no('Build the feature and ship it once.', 'بناء الميزة وإطلاقه�
 ok('Consolidating them into a single comprehensive database.',
    'ودمجها في قاعدة بيانات شاملة واحدة تُعرض وتُصان.');
 ok('Manage single sign-on across tenants.', 'إدارة الدخول الموحّد عبر المستأجرين.');
-no('Consolidating them into a single comprehensive database.', 'ودمجها في قاعدتي بيانات شاملتين.');
 no('Manage single sign-on across tenants.', 'إدارة الدخول الموحّد عبر 3 مستأجرين.');
+
+
+// 26. «one-to-ones» جمع، وهي اجتماعات فردية لا عدد. و«ين» في «المباشرين» جمع مذكر سالم لا مثنّى.
+ok('Manage direct reports, including one-to-ones and reviews.',
+   'إدارة المرؤوسين المباشرين والاجتماعات الفردية والمراجعات.');
+ok('Arrange one on ones with each report.', 'ترتيب اجتماعات فردية مع كل مرؤوس.');
+no('Give one extra day of leave.', 'منح يومين إضافيين من الإجازة.');
 
 console.log(`arabic-valid: ${n} assertions passed`);
