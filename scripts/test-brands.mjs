@@ -165,4 +165,34 @@ for (const [en, ar, name, arForms] of b45) {
   if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
 }
 
-console.log('brands: 129 assertions, both directions, including the real rows from batches 35 and 38 to 45');
+// Main، 1 يناير 2027، batch 46: عشرون اسمًا من صفوفها.
+const b46 = [
+  ["Provide L1/L2 technical and operational support for ENME, EFS, and Stelink.", "تقديم دعم تقني وتشغيلي L1/L2 لـ ENME وEFS وStelink.", "ENME", []],
+  ["Provide L1/L2 technical and operational support for ENME, EFS, and Stelink.", "تقديم دعم تقني وتشغيلي L1/L2 لـ ENME وEFS وStelink.", "EFS", []],
+  ["Provide L1/L2 technical and operational support for ENME, EFS, and Stelink.", "تقديم دعم تقني وتشغيلي L1/L2 لـ ENME وEFS وStelink.", "Stelink", []],
+  ["Strong understanding of REST/SOAP APIs, XML/JSON, ISO 20022, and middleware messaging queues such as IBM MQ.", "فهم قوي لواجهات REST/SOAP وXML/JSON وISO 20022 وقوائم انتظار الرسائل الوسيطة مثل IBM MQ.", "IBM MQ", []],
+  ["Strong understanding of REST/SOAP APIs, XML/JSON, ISO 20022, and middleware messaging queues such as IBM MQ.", "فهم قوي لواجهات REST/SOAP وXML/JSON وISO 20022 وقوائم انتظار الرسائل الوسيطة مثل IBM MQ.", "ISO 20022", []],
+  ["As an IT Business Development Intern at SMART Technology Solutions, you will gain hands-on experience in B2B sales, business development and IT solutions while targeting the Saudi market.", "بصفتك متدربًا في تطوير أعمال IT لدى SMART Technology Solutions، ستكتسب خبرة عملية في مبيعات B2B وتطوير الأعمال وحلول IT مع استهداف السوق السعودي.", "SMART Technology Solutions", []],
+  ["Complying with Policies, Procedures, and Practices of the SSMC facilities and other regulatory requirements", "الالتزام بسياسات وإجراءات وممارسات منشآت SSMC وغيرها من المتطلبات التنظيمية", "SSMC", []],
+  ["Achieve the highest degree in applied hygiene and food safety as per the ADFCA, HACCP guidelines to ensure that the food served to the Guest is of highest quality and standard", "تحقيق أعلى درجات النظافة التطبيقية وسلامة الغذاء وفق إرشادات ADFCA وHACCP لضمان تقديم أعلى جودة ومستوى من الطعام للضيف", "ADFCA", []],
+  ["Knowledge of Opera PMS or a similar hotel reservation system.", "معرفة بـ Opera PMS أو نظام حجوزات فندقي مشابه.", "Opera PMS", []],
+  ["Lead the NOC team and oversee 24/7 monitoring of Atheer’s network and customer links.", "قيادة فريق NOC والإشراف على المراقبة على مدار 24/7 لشبكة Atheer وروابط العملاء.", "Atheer", []],
+  ["5+ years in data integration, including 3+ years hands-on with Informatica PowerCenter.", "5+ سنوات في تكامل البيانات، منها 3+ سنوات عملية مع Informatica PowerCenter.", "Informatica PowerCenter", []],
+  ["2+ years hands-on with Informatica BDM / DEI.", "2+ سنوات عملية مع Informatica BDM / DEI.", "Informatica BDM", []],
+  ["2. EDW: Kimball, Inmon, Data Vault 2.0, Star Schema Snowflake Schema", "2. EDW: مناهج النمذجة Kimball وInmon وData Vault 2.0 وStar Schema وSnowflake Schema", "Data Vault 2.0", []],
+  ["2. EDW: Kimball, Inmon, Data Vault 2.0, Star Schema Snowflake Schema", "2. EDW: مناهج النمذجة Kimball وInmon وData Vault 2.0 وStar Schema وSnowflake Schema", "Kimball", []],
+  ["2. EDW: Kimball, Inmon, Data Vault 2.0, Star Schema Snowflake Schema", "2. EDW: مناهج النمذجة Kimball وInmon وData Vault 2.0 وStar Schema وSnowflake Schema", "Inmon", []],
+  ["Develop dimensional data models using Star Schema, Snowflake Schema, and normalized modeling techniques.", "تطوير نماذج بيانات بعدية باستخدام Star Schema وSnowflake Schema وتقنيات النمذجة المعيارية.", "Star Schema", []],
+  ["Develop dimensional data models using Star Schema, Snowflake Schema, and normalized modeling techniques.", "تطوير نماذج بيانات بعدية باستخدام Star Schema وSnowflake Schema وتقنيات النمذجة المعيارية.", "Snowflake Schema", []],
+  ["Produce high-quality motion and still content for social platforms using Adobe Creative Suite.", "إنتاج محتوى متحرك وثابت عالي الجودة لمنصات التواصل الاجتماعي باستخدام Adobe Creative Suite.", "Adobe Creative Suite", []],
+  ["Manually apply seam sealers, hem flange sealers, underbody sealing, PVC coatings, anti-chip, and NVH materials on BIW and painted bodies according to OEM standards and work instructions.", "تطبيق مواد عزل اللحامات وعوازل حواف الطي وعزل الأسفل وطلاءات PVC ومواد مقاومة التنقيط ومواد NVH يدويًا على الهياكل BIW والأجسام المطلية وفق معايير OEM وتعليمات العمل.", "BIW", []],
+  ["Manually apply seam sealers, hem flange sealers, underbody sealing, PVC coatings, anti-chip, and NVH materials on BIW and painted bodies according to OEM standards and work instructions.", "تطبيق مواد عزل اللحامات وعوازل حواف الطي وعزل الأسفل وطلاءات PVC ومواد مقاومة التنقيط ومواد NVH يدويًا على الهياكل BIW والأجسام المطلية وفق معايير OEM وتعليمات العمل.", "NVH", []],
+];
+for (const [en, ar, name, arForms] of b46) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+// Main's Excel/excellent case: a name inside a longer word must not fire.
+assert.deepEqual(missingBrands('Excellent communication skills.', 'مهارات تواصل ممتازة.'), []);
+
+console.log('brands: 172 assertions, both directions, including the real rows from batches 35 and 38 to 46');
