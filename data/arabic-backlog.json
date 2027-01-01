@@ -152,5 +152,19 @@
   "translated": 0,
   "dropped": 5,
   "arrived": 11
+ },
+ {
+  "at": "2027-01-01T15:58:06.179Z",
+  "waiting": 11122,
+  "translated": 200,
+  "dropped": 0,
+  "arrived": 0
+ },
+ {
+  "at": "2027-01-01T16:06:43.459Z",
+  "waiting": 10928,
+  "translated": 394,
+  "dropped": 0,
+  "arrived": 0
  }
 ]

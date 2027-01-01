@@ -16,6 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { trend, summary, silentShrink } from './arabic-backlog.mjs';
+import { missingBrands } from './brands.mjs';
 
 const DATA = process.env.AR_DATA || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data');
 const KEY = (process.env.GEMINI_API_KEY || '').trim();
@@ -74,6 +75,8 @@ export function numericParts(s) {
   let text = western(String(s || '')).replace(/(?:من\s+)?الألف\s+إلى\s+الياء/g, ' ');
   // "one-to-one" و"one on one" تعني «فردية»، وليست عددًا: العربية تقول «حصص فردية» بلا رقم.
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*one\b/gi, ' individual ').replace(/\bone\s+on\s+one\b/gi, ' individual ');
+  // "once" حرف ربط حين يبدأ جملة ("once they are live")، وعدد حين يقف وحده ("built once"). 6513.
+  text = text.replace(/\bonce\s+(they|it|you|we|he|she|i|this|that|these|those|installed|deployed|live)\b/gi, ' when ');
   // الرقم مكتوبًا مرتين: "ten (10)" أو "10 (ten)" هو رقم واحد. كان يُعدّ مرتين في الإنجليزية ومرة
   // في العربية، فيُرفض سطر سليم. التحويل هنا لا يمسّ رقمين متكررين حقيقيين مثل "5 ... and 5". 
   text = text
@@ -153,7 +156,10 @@ const numbers = (s) => numericValues(s).sort((a, b) => a - b).join(' ');
 // المثنى العربي يحمل «اثنين» في بنية الكلمة لا في رمز: «تحولين» اثنان. و«واحد» و«واحدة»
 // في قائمة الكلمات. Main، 1 يناير 2027: القاعدة تقبل رقمًا مكتوبًا أو كلمة عدد أو مثنى،
 // وتبقى تفشل في الحالتين اللتين وُجدت لهما: رقم في الترجمة ليس في الأصل، ورقم في الأصل غاب.
-const hasDual = (s) => /(تين|تان|ين|ان)(?=[\s،؛.,:!؟)»"\u0600-\u06FF]|$)/.test(String(s || ''));
+// المثنّى في آخر الكلمة فقط: النون والياء في «ينجح» ليست مثنّى. كان النطاق العربي داخل الـlookahead
+// يجعل «ين» تُطابق داخل الكلمة، فصار المثنّى يُكتشف في كل سطر تقريبًا - وهو سبب رفض 60 إلى 89 صفًا
+// حين جرّبتُ جعل المثنّى رفضًا. Main، 1 يناير 2027.
+const hasDual = (s) => /(تين|تان|ين|ان)(?=[\s،؛.,:!؟)»"]|$)/.test(String(s || ''));
 function sameCount(a, b) { return a.length === b.length && a.every((x, i) => x === b[i]); }
 export // القاعدة التي طلبها Main، 1 يناير 2027: «one» قبل اسم مفرد قابل للعدّ يجوز إسقاطه، لأن
 // المفرد العربي يعني واحدًا ولا يفهم منه اثنان؛ ويجب إبقاؤه حين يقوم بعمل تباين - «one of»،
@@ -165,6 +171,9 @@ function oneMayDrop(src, ar) {
   // هي «one or more tools». فالشرط أن يكون التباين حاضرًا في العربية، لا أن يكون الرقم حاضرًا.
   // «مرتين» تقول اثنين، فلا يجوز أن يُسقط استثناءُ الواحد رقمًا في العربية يحمل اثنين.
   if (hasDual(String(ar))) return false;
+  // «على الأقل» تقول «واحدًا على الأقل» بلا رقم، و«ERP واحد على الأقل» تقوله برقم. الاثنان صحيحان،
+  // فالحذف مسموح هنا ولا يُفرض. Main، 1 يناير 2027، الصف 6439.
+  if (/\bat\s+least\s+one\b/i.test(String(src))) return true;
   if (/\bone\s+of\b/i.test(String(src))) return false;
   if (/\bone\s+or\s+(more|less)\b/i.test(String(src)) && !/أو\s+أكثر|أو\s+أقل/.test(String(ar))) return false;
   const s = [...sp.all].sort((x, y) => x - y);
@@ -240,6 +249,11 @@ export function validWhy(src, ar, kind = 'title') {
   if (/[{}<>]|https?:/.test(ar)) return no('MARKUP');
   if (ar.length > lengthBound(src, kind)) return no('TOO_LONG');
   if (kind === 'line' && ar.length < src.length * 0.35) return no('TOO_SHORT');
+  // 1 يناير 2027، Main: قائمة العلامات المنقّاة. العلامة التي تُكتب بحرف كبير واحد ثم حروف صغيرة
+  // (Lagree) لا يراها أي نمط، ولا الأسماء المختصرة التي يستثنيها الإعفاء (CDH، CDP). الرفض يطبع
+  // العلامة والصفّ والعربية التي نظر إليها، فيُحكم على الرفض الخاطئ من سطر واحد.
+  const brandMiss = missingBrands(src, ar);
+  if (brandMiss.length) return no('BRAND:' + brandMiss.join(','));
   const known = new Set(latinWords(src));
   const added = latinWords(ar).filter((w) => !known.has(w));
   if (added.length) return no('LATIN:' + added.join(','));
