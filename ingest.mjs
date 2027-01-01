@@ -119,6 +119,15 @@ function sentenceCut(t, max = 220) {
   return '';
 }
 const TERM = /[.!?؟]["'”’)\]]?$/;
+// 1 يناير 2027، Main: محرف من منطقة الاستخدام الخاص (U+F0A7، U+F0B7 — رصاصات خط Symbol) يأتي من نص
+// صاحب العمل نفسه، في منتصف السطر غالبًا. كان يُنشر كما هو داخل <li> يرسم رصاصته بنفسه، فيراه القارئ
+// نقطة ثانية أو مربعًا فارغًا حسب خط جهازه. التنظيف هنا، عند الإدخال، مرة واحدة: في بداية السطر يُحذف
+// مع الفراغ الذي يتركه، وفي منتصفه يصير مسافة واحدة حتى لا تلتصق الكلمتان. الدالة عاطلة عن التكرار:
+// بعد أول تمرير لا يبقى محرف تنظّفه.
+const normalizePua = (s) => String(s)
+  .replace(/(^|\n)[\uE000-\uF8FF]+[ \t]*/g, '$1')
+  .replace(/[\uE000-\uF8FF]+[ \t]*/g, ' ');
+
 function summaryFrom(paras, max = 220) {
   const ps = (paras || []).map((p) => String(p).replace(/\s+/g, ' ').trim()).filter(Boolean);
   if (!ps.length) return '';
@@ -812,6 +821,7 @@ for (const src of activeSources) {
       // فكان يتغير بين بناء وآخر ويجعل الإعلان يختفي ويعود بلا أن يتغير شيء عند صاحب العمل.
       // الآن نجمع كل المرشحين ونختار الفائز بمقارنة ثابتة بعد الحلقة
       // (أقدم تاريخ نشر، ثم أصغر معرّف)، فلا يعتمد على ترتيب الوصول أبدًا.
+      paragraphs = paragraphs.map((p) => (typeof p === 'string' ? normalizePua(p) : p));
       jobs.push({
         id: j.externalId.replace(/[^a-z0-9]+/gi, '-').toLowerCase(),
         title: j.title.trim(),

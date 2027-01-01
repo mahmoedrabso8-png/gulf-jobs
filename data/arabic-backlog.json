@@ -1,16 +1,44 @@
 [
  {
-  "at": "2027-01-01T13:44:42.947Z",
-  "waiting": 15925,
-  "translated": 1596,
-  "dropped": 39,
-  "arrived": 40
- },
- {
-  "at": "2027-01-01T13:52:44.603Z",
-  "waiting": 15525,
-  "translated": 400,
+  "at": "2027-01-01T14:26:41.693Z",
+  "waiting": 14730,
+  "translated": 795,
   "dropped": 0,
   "arrived": 0
+ },
+ {
+  "at": "2027-01-01T14:30:04.424Z",
+  "waiting": 14530,
+  "translated": 995,
+  "dropped": 0,
+  "arrived": 0
+ },
+ {
+  "at": "2027-01-01T14:32:23.134Z",
+  "waiting": 14330,
+  "translated": 1195,
+  "dropped": 0,
+  "arrived": 0
+ },
+ {
+  "at": "2027-01-01T14:36:00.391Z",
+  "waiting": 14131,
+  "translated": 1394,
+  "dropped": 0,
+  "arrived": 0
+ },
+ {
+  "at": "2027-01-01T14:39:31.950Z",
+  "waiting": 13931,
+  "translated": 1594,
+  "dropped": 0,
+  "arrived": 0
+ },
+ {
+  "at": "2027-01-01T14:43:03.567Z",
+  "waiting": 13716,
+  "translated": 1803,
+  "dropped": 35,
+  "arrived": 29
  }
 ]

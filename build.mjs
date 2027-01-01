@@ -265,11 +265,7 @@ const CSLUG = { 'الإمارات': 'uae', 'السعودية': 'saudi', 'الك�
 const CEN = { uae: 'UAE', saudi: 'Saudi Arabia', kuwait: 'Kuwait', qatar: 'Qatar', bahrain: 'Bahrain', oman: 'Oman' };
 const TODAY = new Date().toISOString().slice(0, 10);
 const addDays = (iso, n) => new Date(new Date(iso + 'T00:00:00Z').getTime() + n * 86400000).toISOString().slice(0, 10);
-// 1 يناير 2027، Main: رمز من منطقة الاستخدام الخاص (U+F0A7 وU+F0B7، رصاصات خط Symbol) كان يُنشر
-// كما هو في بداية سطر داخل <li>، فيراه القارئ نقطة ثانية أو مربعًا فارغًا حسب خط جهازه. نزيل الرمز
-// والفراغ الذي يتركه في بداية السطر فقط، ولا نمسّ شيئًا بعده: العربي المنشور ليس مكانًا لتنظيف البناء.
-const stripLeadPua = (s) => String(s).replace(/(^|\n)[\uE000-\uF8FF]+[ \t]*/g, '$1');
-const esc = (s = '') => stripLeadPua(String(s)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- الإعلانات المختفية: صفحة صادقة بدل إعلان يبدو حيًّا ----------
 // 14 ديسمبر: النسخة الأولى صنّفت الإعلان «مغلقًا» بعد غياب واحد، فصار 17 من 24 إعلانًا مختفًى
