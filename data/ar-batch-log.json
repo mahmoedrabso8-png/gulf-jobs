@@ -432,5 +432,12 @@
   "accepted": 199,
   "rejected": 1,
   "note": "16801 URL"
+ },
+ {
+  "batch": 86,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "17001 URL; 17002 duplicate text of 16684"
  }
 ]
