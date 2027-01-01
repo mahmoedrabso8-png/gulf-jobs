@@ -192,4 +192,9 @@ no('Pillar Two compliance and reporting.', 'الالتزام بالركيزة 3 
 ok('Minimum two years’ experience in B2B event sales.', 'خبرة لا تقل عن 2 سنوات في مبيعات فعاليات B2B.');
 no('Two years of experience.', 'خبرة 2 و2 سنوات.');
 
+
+// 30. «more than one» عدد لا ضمير (10557): «أكثر من واحد» تطابقه، ورقم زائد يبقى مرفوضًا.
+ok('Hands on knowledge of Maximo, IFS or Hexagon EAM, ideally more than one', 'معرفة عملية بـMaximo أو IFS أو Hexagon EAM، ويفضل أكثر من واحد');
+no('More than one year of experience.', 'أكثر من 3 سنوات خبرة.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

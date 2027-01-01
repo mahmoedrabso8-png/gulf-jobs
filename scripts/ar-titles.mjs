@@ -77,6 +77,9 @@ export function numericParts(s) {
   text = text.replace(/\bone\s*[-–]?\s*to\s*[-–]?\s*ones?\b/gi, ' individual ').replace(/\bone\s+on\s+ones?\b/gi, ' individual ');
   // «single sign-on» و«single point of contact» تصير «موحّد» بلا رقم: ليست عددًا هنا.
   text = text.replace(/\bsingle\s+(sign|point|source|window|tenant|view|page|thread|instance|vendor|supplier)\b/gi, ' unified ');
+  // «more than one» عدد لا ضمير: كانت «one» في آخر السطر تُقرأ ضميرًا فلا تُعدّ، والعربية تقول
+  // «أكثر من واحد» فتُعدّ، فيُرفض سطر سليم (10557).
+  text = text.replace(/\b(more|less|fewer)\s+than\s+one\b/gi, '$1 than 1');
   // «Pillar Two» اسم لا عدد: قواعد الضريبة الدنيا العالمية، والعربية تقول «الركيزة الثانية» بلا رقم.
   // كان القارئ يعدّ two عددًا (2) فيرفض ثلاث صفحات صحيحة (8284، 8285، 8286).
   text = text.replace(/\bpillar\s+(one|two|three)\b/gi, ' pillar ');
