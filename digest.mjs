@@ -83,4 +83,13 @@ const out = {
 };
 fs.mkdirSync('docs', { recursive: true });
 fs.writeFileSync('docs/digest.json', JSON.stringify(out, null, 2));
+// Main، 1 يناير 2027: الرابط الثابت على الحافة بقي يخدم نسخة 08:26 سبع ساعات بينما الملف في المستودع
+// حديث. فنكتب نسخة باسم يحمل وقت التوليد: مسار جديد لا يوجد له كائن مخزَّن، فيصل القارئ إلى بايتات
+// طازجة دائمًا. digest.json يبقى نسخة للقارئ البشري، ولا نضيف إعادة توجيه ولا قاعدة كتابة: ملف عادي.
+const stamp = String(out.generated_at).replace(/[:]/g, '-');
+fs.writeFileSync(`docs/digest-${stamp}.json`, JSON.stringify(out, null, 2));
+// نُبقي آخر 48 نسخة فقط: كل تشغيل يكتب واحدة، و48 ساعة تكفي لأي قارئ يحتاج نسخة بعينها.
+const old = fs.readdirSync('docs').filter((f) => /^digest-.*\.json$/.test(f)).sort();
+for (const f of old.slice(0, Math.max(0, old.length - 48))) fs.unlinkSync(`docs/${f}`);
+console.log('digest written:', `docs/digest-${stamp}.json`);
 console.log(out.total_new, basis, picked.length);
