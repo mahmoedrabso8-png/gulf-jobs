@@ -33,6 +33,18 @@ if [ "$failed" -ne 0 ]; then
   exit 1
 fi
 
+
+# 1 يناير 2027: بناء محلي لا يُنتج كل ملفات docs (مثل docs/digest.json الذي يكتبه digest.mjs في مهمة
+# التحديث فقط). فتكون الملفات غائبة عن الشجرة، وgit add يحذفها من المستودع، ويُخدم على الحافة نسخة
+# قديمة. نُعيد كل ملف موجود في origin/main وغائب محليًا قبل الإضافة. MISSING-FROM-BUILD
+if git rev-parse --verify -q origin/main >/dev/null; then
+  missing=$(comm -23 <(git ls-tree -r --name-only origin/main -- docs | sort) <(git ls-files docs | sort))
+  if [ -n "$missing" ]; then
+    echo "$missing" | while read -r f; do [ -n "$f" ] && git checkout origin/main -- "$f"; done
+    echo "restored $(echo "$missing" | wc -l) docs file(s) the local build does not produce"
+  fi
+fi
+
 git add -- "$@"
 if git diff --cached --quiet; then
   echo "nothing staged; nothing to push"
