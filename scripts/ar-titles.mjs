@@ -125,7 +125,17 @@ async function main() {
   const todoL = read('translate-todo.json', []).filter((l) => typeof l === 'string' && l && !lines[l] && !byHand[l] && (linesNo[l] || 0) < 2);
   console.log(`arabic: waiting ${todoT.length} titles and ${todoL.length} ad lines`);
   if (!KEY) {
-    if (todoT.length + todoL.length) console.log(`::warning title=Arabic translation is off::the repository secret GEMINI_API_KEY is not set; ${todoT.length} titles and ${todoL.length} ad lines wait in English`);
+    // A missing secret must not look like a successful run. Before 1 Jan 2027 this printed a ::warning
+    // and exited 0, so the refresh stayed green for weeks while nothing was translated. It now fails
+    // the job with the same kind of line the auth alarm uses, so the next missing credential is visible
+    // the day it goes missing. Main, 1 Jan 2027.
+    if (todoT.length + todoL.length) {
+      const line = `ALARM: arabic-key-missing - GEMINI_API_KEY is not set in this repository; ${todoT.length} titles and ${todoL.length} ad lines are waiting in English`;
+      console.log(line);
+      console.log(`::error title=Arabic translation is off::${line}`);
+      process.exit(1);
+    }
+    console.log('arabic: nothing waiting, no key needed');
     return;
   }
   const t = await run('title', todoT, titles, titlesNo);

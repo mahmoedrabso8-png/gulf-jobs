@@ -61,11 +61,6 @@ jobs:
       # The fallback-slot stale check is gone with the fallback slots it guarded: it could only ever
       # match the '53 */3' cron, so leaving it here would be a step that can never run.
       - run: node ingest.mjs
-      - name: Arabic titles and ad lines (new ones only)
-        timeout-minutes: 10
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: node scripts/ar-titles.mjs || echo "arabic translation skipped"
       # Walk-in listings: the dated events behind /walk-in. Fetched at most every 6 hours, not every
       # run, because it reads a few hundred pages from one source. A failure here must not stop the
       # jobs refresh: the page keeps the last good data/walk-ins.json and says nothing new.
@@ -263,3 +258,36 @@ jobs:
           # step above were removed or reordered.
           echo "deploying preview branch: $B"
           npx --yes wrangler@4 pages deploy docs --project-name gulf-jobs --branch "$B" --commit-dirty=true
+
+  # Arabic translation, moved out of refresh on 1 Jan 2027. It used to be a step inside refresh with
+  # `|| echo "arabic translation skipped"`, so a missing GEMINI_API_KEY printed one warning and the run
+  # stayed green for weeks while 17,527 lines and 2,301 titles waited in English. A missing secret must
+  # not look like a successful run. This job runs after the deploy, so it can fail loudly without
+  # holding the site back, and it commits whatever it translated.
+  arabic:
+    needs: refresh
+    if: ${{ always() && github.event_name != 'push' && !inputs.preview_branch }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Arabic titles and ad lines (new ones only)
+        timeout-minutes: 15
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: node scripts/ar-titles.mjs
+      - name: Commit the new translations
+        run: |
+          git config user.name "jobs-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ar-titles.json data/ar-titles-rejected.json data/ar-lines.json data/ar-lines-rejected.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: arabic translations"
+            git fetch origin main
+            git rebase -X theirs origin/main
+            git push
+          else
+            echo "no new translations"
+          fi
