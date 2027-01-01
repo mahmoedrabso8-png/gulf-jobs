@@ -2,6 +2,7 @@
 // المصادر: واجهات لوحات الوظائف العامة (Greenhouse / Ashby / Lever / Workable / SmartRecruiters)
 // التشغيل: node ingest.mjs
 import fs from 'node:fs';
+import { decodeJob } from './scripts/entities.mjs';
 import path from 'node:path';
 import { extraAdapters } from './adapters-extra.mjs';
 
@@ -833,6 +834,7 @@ for (const src of activeSources) {
         source: j.company,
         sourceUrl: boardUrlOf(src),
         remote,
+        ...(() => { const d = decodeJob({ title: j.title, paragraphs, requirements: j.requirements }); j.title = d.title; paragraphs = d.paragraphs; if (d.requirements) j.requirements = d.requirements; return {}; })(),
         lang: langOf(j.title + ' ' + paragraphs.join(' ')),
       });
       jobs[jobs.length - 1]._role = roleKey;

@@ -281,7 +281,7 @@ jobs:
         with:
           node-version: '20'
       - name: Arabic tests
-        run: node scripts/test-arabic-backlog.mjs && node scripts/test-arabic-valid.mjs
+        run: node scripts/test-arabic-backlog.mjs && node scripts/test-arabic-valid.mjs && node scripts/test-entities.mjs
       - name: Arabic titles and ad lines (new ones only)
         timeout-minutes: 15
         env:

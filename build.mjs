@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPANY_NAMES, COMPANY_SITES, fixCategory, fullyRemote, officeRequired, placeConflict, schemaTitle, testPosting } from './job-quality.mjs';
 import { buildUaeEnglish, uaeEnglish } from './uae-en.mjs';
+import { decodeJob } from './scripts/entities.mjs';
 import { record as recordArabicMovement } from './scripts/arabic-movement.mjs';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
@@ -43,6 +44,9 @@ try {
 } catch { /* no gate output yet */ }
 if (WITHHELD.length) console.log(`withheld: ${WITHHELD.length} -> ${WITHHELD.map((x) => `${x.id} ${x.why}`).join(', ')}`);
 const jobs = jobsAll.filter((j) => !UNPUB_IDS.has(j.id));
+// نص الإعلان كما وصل، لا كما ترمّزه صفحة صاحب العمل: «P&amp;L» تظهر للقارئ «P&amp;L»،
+// و«cr egrave;che» تظهر كلمتين. الفكّ هنا يغطي كل الإعلانات المخزّنة، لا الجديدة وحدها.
+for (const j of jobs) decodeJob(j);
 for (const j of jobs) {
   // The board said remote, the ad asks for office days: the page must not call it remote.
   if (j.remote && officeRequired(j)) { j.remote = false; if (j.type === 'عن بعد') j.type = 'دوام كامل'; }
