@@ -120,7 +120,13 @@ function lengthBound(src, kind) {
   const letters = (s.match(/[A-Za-z\u0600-\u06FF]/g) || []).length + cjk;
   const dense = letters > 0 && cjk / letters >= 0.3;
   const factor = kind === 'title' ? (dense ? 3.2 : 2.6) : (dense ? 3.6 : 1.8);
-  return kind === 'title' ? Math.min(110 * (dense ? 3 : 1), s.length * factor + 24) : s.length * factor + 30;
+  // كل اختصار لاتيني يُبقى كما هو ويُشرح بالعربية بجانبه، فيضيف طولًا مشروعًا: «ICT / ELV»
+  // تصير «أنظمة تقنية المعلومات والاتصالات ICT / الأنظمة الإلكترونية منخفضة الجهد ELV».
+  // بلا هذا يُرفض سطر قصير ترجمته أمينة. والسطر بلا اختصارات يبقى على حدّه القديم، فيبقى
+  // الحشو مرفوضًا (اختبار الحشو ما زال قائمًا).
+  const acronyms = new Set((s.match(/\b[A-Z][A-Z0-9&/+.-]{1,}\b/g) || []).map((x) => x.replace(/[.-]+$/, ''))).size;
+  const room = kind === 'title' ? 24 : 30 + 25 * acronyms;
+  return kind === 'title' ? Math.min(110 * (dense ? 3 : 1), s.length * factor + room) : s.length * factor + room;
 }
 
 export function valid(src, ar, kind = 'title') {

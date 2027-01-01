@@ -64,4 +64,8 @@ ok("Strong technical knowledge of network security technologies, including HTTP,
 no('Strong knowledge of SSL and firewalls.', 'معرفة قوية بـ SSL وشبكات VPN والجدران.'); // a term that is not in the source is still refused
 no('We need one.', 'نحتاج إلى اثنين.'); // a real count in the source still has to appear
 
+// 9. A short line whose acronyms are expanded in Arabic is not padding (row 1196).
+ok("1. ICT / ELV Design Management", "1. إدارة تصميم أنظمة تقنية المعلومات والاتصالات ICT / الأنظمة الإلكترونية منخفضة الجهد ELV");
+no('Manage the site.', 'إدارة الموقع الإلكتروني للشركة بكل أقسامه ووحداته وفروعه في المنطقة بأكملها.'); // the same length bound still refuses padding on a line with no acronyms
+
 console.log(`arabic-valid: ${n} assertions passed`);
