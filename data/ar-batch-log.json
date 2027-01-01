@@ -266,5 +266,11 @@
   "accepted": 199,
   "rejected": 1,
   "note": "12001 the CSS rule again, skipped"
+ },
+ {
+  "batch": 62,
+  "rows": 200,
+  "accepted": 200,
+  "rejected": 0
  }
 ]
