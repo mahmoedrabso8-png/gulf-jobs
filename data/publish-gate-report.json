@@ -1,31 +1,31 @@
 {
- "today": "2027-01-01",
+ "today": "2027-01-02",
  "mode": "dark",
  "cap": 120,
- "fresh": 169,
- "roles": 142,
- "published": 147,
- "held": 22,
+ "fresh": 26,
+ "roles": 23,
+ "published": 26,
+ "held": 0,
  "dropped": [],
  "preview": [
   {
    "cap": 50,
-   "published": 53,
-   "held": 116
+   "published": 26,
+   "held": 0
   },
   {
    "cap": 100,
-   "published": 127,
-   "held": 42
+   "published": 26,
+   "held": 0
   },
   {
    "cap": 120,
-   "published": 147,
-   "held": 22
+   "published": 26,
+   "held": 0
   },
   {
    "cap": 200,
-   "published": 169,
+   "published": 26,
    "held": 0
   }
  ]
