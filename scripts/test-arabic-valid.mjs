@@ -54,4 +54,6 @@ ok("Led change management on at least two large-scale ERP transformations, prefe
 ok('One of the leading companies in the region.', 'واحدة من الشركات الرائدة في المنطقة.'); // the same idiom on both sides
 ok('At least one ERP implementation.', 'تنفيذ ERP واحد على الأقل.'); // a word starting with waw is still the number
 
+ok("Proven track record in at least two of: BI/analytics delivery, logistics optimization, and product rollout execution.", "سجل مثبت في 2 على الأقل من: تسليم ذكاء الأعمال BI والتحليلات، وتحسين اللوجستيات، وتنفيذ إطلاق المنتجات."); // row 752: "two of:" is a count, not the idiom "one of the"
+
 console.log(`arabic-valid: ${n} assertions passed`);

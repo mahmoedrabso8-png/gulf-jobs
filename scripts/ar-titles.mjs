@@ -65,7 +65,8 @@ export function numericValues(s) {
   for (let i = 0; i < en.length; i++) {
     const w = en[i];
     // "one of the leading..." is not the number one, and counting it would reject a faithful line.
-    const idiom = (w === 'one' || w === 'two') && en[i + 1] === 'of';
+    // "two of:" is a count, not an idiom - Main's row 752, "at least two of: BI/analytics...".
+    const idiom = w === 'one' && en[i + 1] === 'of';
     if (w in EN_NUM && !idiom) run.push(EN_NUM[w]);
     else if (w === 'and' && run.length) continue;
     else { if (run.length) out.push(spellRun(run)); run = []; }
