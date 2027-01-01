@@ -320,5 +320,12 @@
   "rows": 200,
   "accepted": 200,
   "rejected": 0
+ },
+ {
+  "batch": 71,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "14001 bare URL rejected by load gate"
  }
 ]
