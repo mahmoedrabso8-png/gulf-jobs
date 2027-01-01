@@ -212,4 +212,9 @@ no('Provide support for Netcracker applications.', 'تقديم الدعم لتط
 ok('Advance knowledge of frameworks such as double diamond and design thinking.', 'معرفة متقدمة بأطر مثل الماسة المزدوجة والتفكير التصميمي.');
 no('Work double shifts.', 'العمل في 3 ورديات.');
 
+
+// 34. «50M» أمام كلمة ليست وحدة قياس: 50 مليون. و«5Mbps» تبقى وحدة لا رقمًا (11886).
+ok('A product with 50M monthly visits', 'منتج يحقق 50 مليون زيارة شهريًا');
+ok('Network speed of 5Mbps', 'سرعة شبكة 5Mbps');
+
 console.log(`arabic-valid: ${n} assertions passed`);

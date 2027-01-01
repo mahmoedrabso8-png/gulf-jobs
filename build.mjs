@@ -2466,7 +2466,10 @@ const JOBS_PER_MAP = 1000;
   for (const j of [...jobs].sort((a, b) => String(b.posted || '').localeCompare(String(a.posted || '')))) {
     if (j.lang !== 'en' || NON_LATIN(j)) continue;
     const ls = [...keyDuties(j), ...keyReqs(j)];
-    for (const l of ls) if (!trLine(l)) todo.add(l);
+    // Main، 1 يناير 2027، batch 60: سطر 11899 في المصدر ليس نصًا بل قاعدة CSS انزلقت من كشط الصفحة
+    // («a { text-decoration: none; ... }»). لا يدخل قائمة الترجمة، فلا يصل إلى صفحة ولا يعود في دفعة.
+    const isMarkupLine = (l) => /[{}]/.test(l) || /\b(text-decoration|border|padding|margin|font-size)\s*:/.test(l);
+    for (const l of ls) if (!trLine(l) && !isMarkupLine(l)) todo.add(l);
     if (!ls.length) for (const l of fbLines(j)) if (!fbLine(l)) todo.add(l);
   }
   fs.writeFileSync(path.join(DATA, 'translate-todo.json'), JSON.stringify([...todo], null, 1));

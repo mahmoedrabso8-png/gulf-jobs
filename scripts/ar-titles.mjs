@@ -101,8 +101,8 @@ export function numericParts(s) {
   // فتُرفض ترجمة صحيحة تقول «100 ألف دولار» (الصف 7406). التحويل على الجانبين بالقيمة نفسها،
   // فمن يكتب «100 دولار» عن 100K يبقى مرفوضًا.
   text = text
-    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Kk]\b(?!\s*[A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e3)))
-    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Mm]\b(?!\s*[A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e6)))
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Kk](?![A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e3)))
+    .replace(/(\d{1,7}(?:\.\d+)?)\s*[Mm](?![A-Za-z])/g, (m, n) => String(Math.round(Number(n) * 1e6)))
     .replace(/(\d{1,7}(?:\.\d+)?)\s*(?:ألف|الف)(?![\u0621-\u064A])/g, (m, n) => String(Math.round(Number(n) * 1e3)))
     .replace(/(\d{1,7}(?:\.\d+)?)\s*مليون(?![\u0621-\u064A])/g, (m, n) => String(Math.round(Number(n) * 1e6)));
   const out = [];

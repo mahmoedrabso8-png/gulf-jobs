@@ -252,5 +252,12 @@
   "rows": 200,
   "accepted": 200,
   "rejected": 0
+ },
+ {
+  "batch": 60,
+  "rows": 200,
+  "accepted": 199,
+  "rejected": 1,
+  "note": "11899 is a CSS rule in the source scrape; skipped"
  }
 ]
