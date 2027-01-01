@@ -263,4 +263,8 @@ for (const [en, ar, name, arForms] of b50) {
   if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
 }
 
-console.log('brands: 246 assertions, both directions, including the real rows from batches 35 and 38 to 50');
+// Main، 1 يناير 2027، batch 52: «الإجراءات المعيارية» شكل عربي ثانٍ لـ SOPs (الصف 10379).
+assert.deepEqual(missingBrands('Drafting SOPs for operations and maintenance.', 'صياغة الإجراءات المعيارية للعمليات والصيانة.'), []);
+assert.ok(missingBrands('Drafting SOPs for operations and maintenance.', 'صياغة الإجراءات للعمليات والصيانة.').includes('SOPs'));
+
+console.log('brands: 248 assertions, both directions, including the real rows from batches 35 and 38 to 52');

@@ -36,7 +36,7 @@ export const BRANDS = [
   { latin: 'Databricks', forms: ['Databricks'] },
   { latin: 'Illustrator', forms: ['Illustrator', 'إليستريتور'] },
   { latin: 'KYC', forms: ['KYC', 'اعرف عميلك', 'اعرف العميل'] },
-  { latin: 'SOPs', forms: ['SOPs', 'إجراءات التشغيل القياسية'] },
+  { latin: 'SOPs', forms: ['SOPs', 'إجراءات التشغيل القياسية', 'الإجراءات المعيارية'] },
   // «Solutions Architect» عنوان وظيفة لا علامة، فله أشكاله العربية: من كتب «مهندس حلول» لم يُسقط شيئًا.
   { latin: 'Solutions Architect', forms: ['Solutions Architect', 'مهندس حلول', 'مهندس الحلول', 'مهندسي الحلول'] },
   // Main، 1 يناير 2027، batch 40: ما لا تصل إليه أي قاعدة — اسم بحرف كبير واحد (Node.js، Orbit)،
