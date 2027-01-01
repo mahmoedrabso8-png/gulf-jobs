@@ -53,4 +53,24 @@ for (const [en, ar, name] of b39) {
 // وعنوان الوظيفة بالعربية لا يُرفض
 assert.deepEqual(missingBrands('AWS Certified Solutions Architect - Professional.', 'شهادة مهندس حلول معتمد من AWS'), []);
 
-console.log('brands: 24 assertions, both directions, including the real rows 6833, 7422 and the six from batch 39');
+// Main، 1 يناير 2027، batch 40: الستة التي لا تصل إليها قاعدة. لكل واحد صفّه، والحذف مرفوض.
+const b40 = [
+  ['Execute troubleshooting, overhaul, commissioning support for MAAG Vacorex VX450/560 pumps.',
+   'تنفيذ استكشاف الأعطال والإصلاح الشامل ودعم التشغيل والتشغيل التجريبي لمضخات MAAG Vacorex VX450/560.', 'MAAG Vacorex VX450/560'],
+  ['Strong knowledge of OSHA, NEBOSH, ISO 45001 and local HSE regulations.',
+   'معرفة قوية بـ OSHA وNEBOSH وISO 45001 ولوائح HSE المحلية.', 'ISO 45001'],
+  ['Run daily execution across DeployCo, OpenAI and customer teams.',
+   'إدارة التنفيذ اليومي عبر DeployCo وOpenAI وفرق العملاء.', 'OpenAI'],
+  ['Strong mastery of TypeScript and Node.js, and of Python.',
+   'إتقان قوي لـ TypeScript وNode.js، وإتقان قوي لـ Python.', 'Node.js'],
+  ['Robotics software experience: programming ability to integrate Orbit and other systems.',
+   'خبرة برمجيات الروبوتات: قدرة برمجية للمساعدة في التكامل بين Orbit وأنظمة أخرى.', 'Orbit'],
+  ['Create and modify 3D models using SOLIDWORKS.',
+   'إنشاء نماذج 3D وتعديلها باستخدام SOLIDWORKS.', 'SOLIDWORKS'],
+];
+for (const [en, ar, name] of b40) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
+}
+
+console.log('brands: 37 assertions, both directions, including the real rows 6833, 7422 and the twelve from batches 39 and 40');

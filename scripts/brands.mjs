@@ -39,6 +39,15 @@ export const BRANDS = [
   { latin: 'SOPs', forms: ['SOPs', 'إجراءات التشغيل القياسية'] },
   // «Solutions Architect» عنوان وظيفة لا علامة، فله أشكاله العربية: من كتب «مهندس حلول» لم يُسقط شيئًا.
   { latin: 'Solutions Architect', forms: ['Solutions Architect', 'مهندس حلول', 'مهندس الحلول', 'مهندسي الحلول'] },
+  // Main، 1 يناير 2027، batch 40: ما لا تصل إليه أي قاعدة — اسم بحرف كبير واحد (Node.js، Orbit)،
+  // واسم بأحرف كبيرة كلها يغطيه إعفاء المختصرات (SOLIDWORKS)، ومنتج برقم (ISO 45001، VX450/560).
+  // القائمة هي البوابة، والصفوف نفسها شواهدها.
+  { latin: 'MAAG Vacorex VX450/560', forms: ['MAAG Vacorex VX450/560', 'VX450/560'] },
+  { latin: 'ISO 45001', forms: ['ISO 45001', 'أيزو 45001'] },
+  { latin: 'OpenAI', forms: ['OpenAI', 'أوبن إيه آي'] },
+  { latin: 'Node.js', forms: ['Node.js', 'NodeJS'] },
+  { latin: 'Orbit', forms: ['Orbit'] },
+  { latin: 'SOLIDWORKS', forms: ['SOLIDWORKS', 'SolidWorks', 'سوليدووركس'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },
