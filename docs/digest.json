@@ -1,15 +1,15 @@
 {
   "date": "2027-01-01",
-  "generated_at": "2027-01-01T19:33:49.379Z",
+  "generated_at": "2027-01-01T18:47:26.978Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 26,
-  "sources_count": 7,
+  "total_new": 27,
+  "sources_count": 8,
   "counts_by_country": {
     "الإمارات": 10,
     "السعودية": 11,
     "قطر": 3,
-    "البحرين": 2
+    "البحرين": 3
   },
   "arabic_count": 0,
   "arabic_new_count": 0,
@@ -135,20 +135,20 @@
     },
     {
       "fresh": true,
-      "title": "Semiconductor Co-Founder / CSO (100 % remote) (m/f/d)",
+      "title": "Receptionist",
       "title_ar": "",
-      "title_en": "Semiconductor Co-Founder / CSO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894614.html",
+      "title_en": "Receptionist",
+      "link": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169635689.html",
       "country_slug": "bahrain",
-      "company": "EWOR GmbH",
+      "company": "AccorHotel",
       "country": "bahrain",
       "country_ar": "البحرين",
       "countryCode": "BH",
-      "city": "Manama, Al ‘Āşimah, Bahrain",
+      "city": "Manama, Bahrain",
       "lang": "en",
       "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894614.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/semiconductor-co-founder-cso-100-remote-mfd-71"
+      "url": "https://jobs.maelumatii.com/jobs/sr-accorhotel-744000169635689.html",
+      "original_url": "https://jobs.smartrecruiters.com/AccorHotel/744000169635689"
     },
     {
       "fresh": true,
@@ -203,20 +203,20 @@
     },
     {
       "fresh": true,
-      "title": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "title": "Semiconductor Co-Founder / CSO (100 % remote) (m/f/d)",
       "title_ar": "",
-      "title_en": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894859.html",
-      "country_slug": "uae",
+      "title_en": "Semiconductor Co-Founder / CSO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894614.html",
+      "country_slug": "bahrain",
       "company": "EWOR GmbH",
-      "country": "uae",
-      "country_ar": "الإمارات",
-      "countryCode": "AE",
-      "city": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
+      "country": "bahrain",
+      "country_ar": "البحرين",
+      "countryCode": "BH",
+      "city": "Manama, Al ‘Āşimah, Bahrain",
       "lang": "en",
       "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894859.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/b2b-co-founder-cto-100-remote-mfd-110"
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894614.html",
+      "original_url": "https://eworgmbh.recruitee.com/o/semiconductor-co-founder-cso-100-remote-mfd-71"
     }
   ]
 }
