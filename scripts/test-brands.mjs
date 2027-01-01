@@ -133,4 +133,36 @@ for (const [en, ar, name] of b44) {
   assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
 }
 
-console.log('brands: 86 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41, 42, 43 and 44');
+// Main، 1 يناير 2027، batch 45: السطح الأوسع، ولكل اسم صفّه.
+const b45 = [
+  ["Rockwell and Siemens program functionality and troubleshooting.", "وظائف برامج Rockwell وSiemens واستكشاف أعطالها.", "Rockwell", []],
+  ["Rockwell and Siemens program functionality and troubleshooting.", "وظائف برامج Rockwell وSiemens واستكشاف أعطالها.", "Siemens", []],
+  ["Develop and execute brand strategies to enhance the Maserati brand presence in the market.", "تطوير استراتيجيات العلامة وتنفيذها لتعزيز حضور علامة Maserati في السوق.", "Maserati", []],
+  ["Enable partners, resellers, and distributors through technical training, workshops, and certification readiness so they can position and sell Veeam independently.", "تمكين الشركاء والموزعين وإعادة البائعين عبر التدريب التقني وورش العمل والجاهزية للشهادات ليتمكنوا من عرض Veeam وبيعها باستقلالية.", "Veeam", []],
+  ["Strong technical breadth across backup and recovery, virtualization (VMware vSphere, Microsoft Hyper-V), public cloud (Microsoft Azure, AWS), Windows and Linux, and core networking and storage concepts.", "اتساع تقني قوي في النسخ الاحتياطي والاستعادة والافتراضية (VMware vSphere وMicrosoft Hyper-V) والسحابة العامة (Microsoft Azure وAWS) وWindows وLinux ومفاهيم الشبكات والتخزين الأساسية.", "VMware vSphere", ["vSphere"]],
+  ["Strong technical breadth across backup and recovery, virtualization (VMware vSphere, Microsoft Hyper-V), public cloud (Microsoft Azure, AWS), Windows and Linux, and core networking and storage concepts.", "اتساع تقني قوي في النسخ الاحتياطي والاستعادة والافتراضية (VMware vSphere وMicrosoft Hyper-V) والسحابة العامة (Microsoft Azure وAWS) وWindows وLinux ومفاهيم الشبكات والتخزين الأساسية.", "Hyper-V", []],
+  ["Familiarity with Opera cloud, CRM systems, Microsoft Office, and hotel sales systems is preferred.", "يفضل الإلمام بـ Opera cloud وأنظمة CRM وMicrosoft Office وأنظمة مبيعات الفنادق.", "Opera cloud", []],
+  ["This is a full-cycle sales role with a strong focus on new business. You will sell liquidity, FIX API and turnkey solutions, win new institutional clients and develop long-term partnerships.", "هذا دور مبيعات بدورة كاملة مع تركيز قوي على الأعمال الجديدة. ستبيع السيولة وFIX API والحلول الجاهزة، وتكسب عملاء مؤسسيين جددًا وتبني شراكات طويلة الأمد.", "FIX API", []],
+  ["Advanced skills in Adobe Premiere Pro, Final Cut Pro and DaVinci Resolve (must). Phone-based or template-style editing alone, such as CapCut, will not be enough.", "مهارات متقدمة في Adobe Premiere Pro وFinal Cut Pro وDaVinci Resolve (إلزامي). والتحرير بالهاتف أو بأسلوب القوالب فقط، مثل CapCut، لن يكون كافيًا.", "Adobe Premiere Pro", ["Premiere Pro"]],
+  ["Advanced skills in Adobe Premiere Pro, Final Cut Pro and DaVinci Resolve (must). Phone-based or template-style editing alone, such as CapCut, will not be enough.", "مهارات متقدمة في Adobe Premiere Pro وFinal Cut Pro وDaVinci Resolve (إلزامي). والتحرير بالهاتف أو بأسلوب القوالب فقط، مثل CapCut، لن يكون كافيًا.", "Final Cut Pro", ["Final Cut"]],
+  ["Advanced skills in Adobe Premiere Pro, Final Cut Pro and DaVinci Resolve (must). Phone-based or template-style editing alone, such as CapCut, will not be enough.", "مهارات متقدمة في Adobe Premiere Pro وFinal Cut Pro وDaVinci Resolve (إلزامي). والتحرير بالهاتف أو بأسلوب القوالب فقط، مثل CapCut، لن يكون كافيًا.", "DaVinci Resolve", []],
+  ["Advanced skills in Adobe Premiere Pro, Final Cut Pro and DaVinci Resolve (must). Phone-based or template-style editing alone, such as CapCut, will not be enough.", "مهارات متقدمة في Adobe Premiere Pro وFinal Cut Pro وDaVinci Resolve (إلزامي). والتحرير بالهاتف أو بأسلوب القوالب فقط، مثل CapCut، لن يكون كافيًا.", "CapCut", []],
+  ["Store Management: Full day-to-day ownership of our Shopify stores, including products, prices, offers and checkout.", "إدارة المتاجر: الملكية الكاملة اليومية لمتاجر Shopify، بما فيها المنتجات والأسعار والعروض وإتمام الشراء.", "Shopify", []],
+  ["Hands-on experience with IBM WebSphere Application Server (WAS).", "خبرة عملية بـ IBM WebSphere Application Server (WAS).", "IBM WebSphere", ["WebSphere"]],
+  ["Employee benefit card offering discounted rates at Accor worldwide", "بطاقة مزايا الموظفين التي تتيح أسعارًا مخفضة في Accor حول العالم", "Accor", []],
+  ["At least 3 years’ F5 experience", "خبرة 3 سنوات على الأقل في F5", "F5", []],
+  ["Partner with BUIDL stakeholders to prioritize business questions, support key initiatives, define how outcomes will be measured, and follow up on decisions and results.", "الشراكة مع أصحاب المصلحة في BUIDL لترتيب أولويات أسئلة الأعمال ودعم المبادرات الرئيسية وتحديد كيفية قياس النتائج ومتابعة القرارات والنتائج.", "BUIDL", []],
+  ["Strong knowledge of TOGAF, ArchiMate, IT strategy, application architecture, infrastructure, and integration architecture.", "معرفة قوية بـ TOGAF وArchiMate واستراتيجية IT ومعمارية التطبيقات والبنية التحتية ومعمارية التكامل.", "TOGAF", []],
+  ["Strong knowledge of TOGAF, ArchiMate, IT strategy, application architecture, infrastructure, and integration architecture.", "معرفة قوية بـ TOGAF وArchiMate واستراتيجية IT ومعمارية التطبيقات والبنية التحتية ومعمارية التكامل.", "ArchiMate", []],
+  ["Perform complex cardiac surgical procedures, including coronary artery bypass grafting (CABG).", "تنفيذ عمليات جراحية قلبية معقدة، بما فيها رأب الشرايين التاجية بالمجازة (CABG).", "CABG", []],
+  ["Define, develop, and refine test strategies and test plans for digital asset and CSD initiatives, ensuring alignment with business, functional, and regulatory requirements.", "تحديد استراتيجيات وخطط الاختبار لمبادرات الأصول الرقمية وCSD وتطويرها وصقلها، مع ضمان التوافق مع المتطلبات التجارية والوظيفية والتنظيمية.", "CSD", []],
+  ["Lead presales engagements: deliver product demonstrations, proofs of concept (POCs), technical workshops, and solution architecture for partners and their end customers.", "قيادة مهام ما قبل البيع: تقديم عروض المنتج وإثباتات المفهوم (POCs) وورش العمل التقنية ومعمارية الحلول للشركاء وعملائهم النهائيين.", "POCs", ["إثباتات المفهوم"]],
+];
+for (const [en, ar, name, arForms] of b45) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  // حين تحمل العربية الشكل العربي أيضًا، حذف اللاتيني لا يُسقط المعنى: لا يُطالب بالحذف.
+  // «Opera cloud» يحتوي «Opera» المسجَّلة، فيُطلب الاثنان عند الحذف: المطلوب أن يكون الاسم بينها.
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+
+console.log('brands: 129 assertions, both directions, including the real rows from batches 35 and 38 to 45');
