@@ -15,7 +15,7 @@
 // translated and the run says so. The keyless service used before stopped answering on 18 Dec 2026.
 import fs from 'node:fs';
 import path from 'node:path';
-import { trend, summary } from './arabic-backlog.mjs';
+import { trend, summary, silentShrink } from './arabic-backlog.mjs';
 
 const DATA = process.env.AR_DATA || path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data');
 const KEY = (process.env.GEMINI_API_KEY || '').trim();
