@@ -192,5 +192,11 @@
   "accepted": 168,
   "rejected": 0,
   "note": "32 rows were the batch-48 tail already loaded; 168 new loaded"
+ },
+ {
+  "batch": 50,
+  "rows": 200,
+  "accepted": 200,
+  "rejected": 0
  }
 ]
