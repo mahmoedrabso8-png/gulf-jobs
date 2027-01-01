@@ -112,5 +112,11 @@
   "rows": 200,
   "accepted": 200,
   "rejected": 0
+ },
+ {
+  "batch": 37,
+  "rows": 200,
+  "accepted": 200,
+  "rejected": 0
  }
 ]
