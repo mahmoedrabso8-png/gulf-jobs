@@ -2,89 +2,6 @@
  "note": "per build: how many previously published listings disappeared and which stage dropped each one. not-returned-by-source means the adapter did not produce the id at all this run.",
  "builds": [
   {
-   "at": "2026-12-28T03:37:23.050Z",
-   "published": 5398,
-   "prev_published": 5397,
-   "dropped": 0,
-   "by_stage": {}
-  },
-  {
-   "at": "2026-12-28T06:06:34.168Z",
-   "published": 5411,
-   "prev_published": 5398,
-   "dropped": 4,
-   "by_stage": {
-    "not-returned-by-source": 4
-   }
-  },
-  {
-   "at": "2026-12-28T06:41:40.233Z",
-   "published": 5401,
-   "prev_published": 5411,
-   "dropped": 17,
-   "by_stage": {
-    "not-returned-by-source": 17
-   }
-  },
-  {
-   "at": "2026-12-28T08:30:26.584Z",
-   "published": 5402,
-   "prev_published": 5401,
-   "dropped": 30,
-   "by_stage": {
-    "not-returned-by-source": 30
-   }
-  },
-  {
-   "at": "2026-12-28T09:52:35.551Z",
-   "published": 5413,
-   "prev_published": 5402,
-   "dropped": 14,
-   "by_stage": {
-    "not-returned-by-source": 14
-   }
-  },
-  {
-   "at": "2026-12-28T12:12:28.368Z",
-   "published": 5435,
-   "prev_published": 5413,
-   "dropped": 24,
-   "by_stage": {
-    "not-returned-by-source": 22,
-    "dup-role": 1,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-28T14:31:09.728Z",
-   "published": 5449,
-   "prev_published": 5435,
-   "dropped": 20,
-   "by_stage": {
-    "not-returned-by-source": 19,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-28T16:45:29.980Z",
-   "published": 5462,
-   "prev_published": 5449,
-   "dropped": 12,
-   "by_stage": {
-    "not-returned-by-source": 11,
-    "dup-url": 1
-   }
-  },
-  {
-   "at": "2026-12-28T17:56:37.903Z",
-   "published": 5462,
-   "prev_published": 5462,
-   "dropped": 3,
-   "by_stage": {
-    "not-returned-by-source": 3
-   }
-  },
-  {
    "at": "2026-12-28T20:12:07.316Z",
    "published": 5453,
    "prev_published": 5462,
@@ -543,6 +460,69 @@
   },
   {
    "at": "2027-01-01T13:52:26.503Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:26:19.594Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:29:42.472Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:32:01.046Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:34:42.605Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:35:38.230Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:39:09.715Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:42:41.009Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:50:47.446Z",
+   "published": 5325,
+   "prev_published": 5325,
+   "dropped": 0,
+   "by_stage": {}
+  },
+  {
+   "at": "2027-01-01T14:51:29.383Z",
    "published": 5325,
    "prev_published": 5325,
    "dropped": 0,
