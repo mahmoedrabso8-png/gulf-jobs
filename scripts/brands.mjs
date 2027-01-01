@@ -1,0 +1,39 @@
+// 1 يناير 2027، Main: العلامات التجارية التي تُكتب بحرف كبير واحد ثم حروف صغيرة (Lagree) لا يراها أي
+// نمط: لا حرف كبير داخلها ولا رقم، فحذفها من العربية يمرّ صامتًا. القائمة المنقّاة هي الجواب، ولكل
+// علامة شكل عربي مسجَّل: إن ظهرت العلامة في المصدر وجب أن يظهر أحد أشكالها في العربية.
+//
+// القاعدة: لا تُضاف علامة بلا شكل عربي معروف إلا إذا كان بقاؤها باللاتينية هو الصواب (وهو الغالب في
+// أسماء المنتجات)، وحينها يكون الشكل الوحيد هو اللاتيني نفسه.
+export const BRANDS = [
+  { latin: 'Lagree', forms: ['Lagree', 'لاغري'] },
+  { latin: 'Pilates', forms: ['Pilates', 'بيلاتس'] },
+  { latin: 'Rotana', forms: ['Rotana', 'روتانا'] },
+  { latin: 'Qiddiya', forms: ['Qiddiya', 'قدية'] },
+  { latin: 'Lucidya', forms: ['Lucidya', 'لوسيديا'] },
+  { latin: 'EnerMech', forms: ['EnerMech'] },
+  { latin: 'AMEC', forms: ['AMEC'] },
+  { latin: 'Aldars', forms: ['Aldars', 'الدارس'] },
+  { latin: 'Sadara', forms: ['Sadara', 'سدارة'] },
+  { latin: 'Documentum', forms: ['Documentum'] },
+  { latin: 'SharePoint', forms: ['SharePoint', 'شيربوينت'] },
+  { latin: 'Opera', forms: ['Opera', 'أوبرا'] },
+  { latin: 'Horizon', forms: ['Horizon', 'هورايزون'] },
+  { latin: 'Incoterms', forms: ['Incoterms', 'إنكوترمز'] },
+  { latin: 'Primavera', forms: ['Primavera', 'بريمافيرا'] },
+  { latin: 'Simphony', forms: ['Simphony'] },
+  { latin: 'CAPEX', forms: ['CAPEX', 'الرأسمالية', 'رأسمالية'] },
+  { latin: 'OPEX', forms: ['OPEX', 'التشغيلية', 'تشغيلية'] },
+];
+
+// يعيد قائمة بالعلامات التي وردت في المصدر ولم يظهر أي شكل من أشكالها في العربية.
+export function missingBrands(src, ar) {
+  const s = String(src || '');
+  const a = String(ar || '');
+  const out = [];
+  for (const b of BRANDS) {
+    const inSource = new RegExp(`(^|[^A-Za-z])${b.latin}([^A-Za-z]|$)`).test(s);
+    if (!inSource) continue;
+    if (!b.forms.some((f) => a.includes(f))) out.push(b.latin);
+  }
+  return out;
+}
