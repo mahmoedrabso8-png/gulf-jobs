@@ -232,4 +232,20 @@ for (const [en, ar, name, arForms] of b48) {
   if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
 }
 
-console.log('brands: 216 assertions, both directions, including the real rows from batches 35 and 38 to 48');
+// Main، 1 يناير 2027، batch 49: ثمانية أسماء، كل واحد بصفّه.
+const b49 = [
+  ["As a Strategic Account Executive, GSI METCA , you will drive Everpure’s engagement across the Global Systems Integrator (GSI) ecosystem in METCA, one of the most influential hubs for system integrators.", "بصفتك مدير حسابات استراتيجية في GSI METCA، ستقود تفاعل Everpure عبر منظومة متكاملي الأنظمة العالميين GSI في METCA، أحد أكثر مراكز تكامل الأنظمة تأثيرًا.", "Everpure", []],
+  ["Offering a premium experience for our clients by thoroughly understanding their business goals and ensuring that Doctify meets them", "تقديم تجربة متميزة لعملائنا عبر الفهم العميق لأهداف أعمالهم وضمان أن Doctify يلبيها", "Doctify", []],
+  ["This is an exciting opportunity for a dynamic, strong and seasoned Financial Crime Compliance (FCC) professional to join Binance's ABC Compliance team.", "هذه فرصة مثيرة لمتخصص ديناميكي وقوي ومتمرس في الالتزام بالجرائم المالية FCC للانضمام إلى فريق ABC للالتزام في Binance.", "Binance", []],
+  ["15+ years of experience leading SAP service engagements and transformation programs, helping customers achieve business outcomes through successful technology adoption and operational excellence.", "خبرة 15+ سنوات في قيادة ارتباطات خدمة SAP وبرامج التحول، ومساعدة العملاء على تحقيق نتائج أعمال عبر تبني التقنية بنجاح والتميز التشغيلي.", "SAP", []],
+  ["Issue, record, and track Non-Conformance Reports (NCRs).", "إصدار تقارير عدم المطابقة NCRs وتسجيلها وتتبعها.", "NCRs", ["NCR"]],
+  ["8+ years of experience in developmental or operational test of aircraft, UAS, weapons or missile systems, including time as test conductor or test director.", "خبرة 8+ سنوات في الاختبار التطويري أو التشغيلي للطائرات أو الأنظمة الجوية غير المأهولة UAS أو الأسلحة أو أنظمة الصواريخ، بما فيها العمل كمدير اختبار أو قائد اختبار.", "UAS", []],
+  ["Experience working with GSIs such as NTT, Kyndryl, TCS, Wipro, Infosys, Cognizant.", "خبرة في العمل مع متكاملي أنظمة مثل NTT وKyndryl وTCS وWipro وInfosys وCognizant.", "Kyndryl", []],
+  ["API/ICD Design: Architect and implement software APIs and Interface Control Documents (ICDs) using HTTP, REST, and gRPC to connect distributed systems across vehicles, payloads, and ground stations.", "تصميم API/ICD: هندسة وتنفيذ واجهات برمجية APIs ووثائق التحكم في الواجهات ICDs باستخدام HTTP وREST وgRPC لربط الأنظمة الموزعة عبر المركبات والحمولات والمحطات الأرضية.", "gRPC", []],
+];
+for (const [en, ar, name, arForms] of b49) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+
+console.log('brands: 232 assertions, both directions, including the real rows from batches 35 and 38 to 49');
