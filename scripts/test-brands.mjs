@@ -95,4 +95,24 @@ for (const bank of ['J.P. Morgan', 'Goldman Sachs', 'Morgan Stanley', 'UBS', 'Ba
   assert.deepEqual(missingBrands(row8293, row8293Ar.split(bank).join('')), [bank], `deleting ${bank} is caught`);
 }
 
-console.log('brands: 55 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41 and 42');
+// Main، 1 يناير 2027، batch 43: خمسة أسماء من سبعة، ولكل واحد صفّه.
+const b43 = [
+  ['Build and manage a growing portfolio of strategic enterprise accounts to help ElevenLabs meet its revenue goals.',
+   'بناء محفظة متنامية من حسابات المؤسسات الاستراتيجية وإدارتها لمساعدة ElevenLabs على تحقيق أهداف إيراداتها.', 'ElevenLabs'],
+  ['Abu Dhabi Healthcare Company (SEHA) is the largest healthcare network in the UAE.',
+   'شركة أبو ظبي للخدمات الصحية (SEHA) هي أكبر شبكة رعاية صحية في الإمارات.', 'SEHA'],
+  ['Within the limits of established Swissôtel policies, assists in overseeing all kitchen areas.',
+   'وضمن حدود سياسات Swissôtel المعتمدة، يساعد في الإشراف على جميع مناطق المطبخ.', 'Swissôtel'],
+  ["Know Salla's buyers: how they shop across very different stores.",
+   'اعرف مشتري Salla: كيف يتسوقون عبر متاجر مختلفة جدًا.', 'Salla'],
+  ['Responsible for the overall production and management of the GAYA guide across digital and social.',
+   'المسؤولية عن الإنتاج الكامل لدليل GAYA وإدارته عبر المنصات الرقمية والاجتماعية.', 'GAYA'],
+];
+for (const [en, ar, name] of b43) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  assert.deepEqual(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')), [name], `deleting ${name} is caught`);
+}
+// Main's substring warning, as a standing assertion: a name inside a longer word does not fire.
+assert.deepEqual(missingBrands('Manage the pre-commissioning and commissioning plan.', 'إدارة خطة ما قبل التشغيل والتشغيل'), []);
+
+console.log('brands: 66 assertions, both directions, including the real rows from batches 35, 38, 39, 40, 41, 42 and 43');

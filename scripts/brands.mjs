@@ -62,6 +62,14 @@ export const BRANDS = [
   { latin: 'Morgan Stanley', forms: ['Morgan Stanley', 'مورجان ستانلي'] },
   { latin: 'UBS', forms: ['UBS', 'يو بي إس'] },
   { latin: 'Barclays', forms: ['Barclays', 'باركليز', 'باركليز'] },
+  // Main، 1 يناير 2027، batch 43: خمسة من السبعة مرّت من الفحص (Salla، SEHA، Swissôtel، GAYA،
+  // ElevenLabs) وواحد مرّ من القائمة أصلًا (SolidWorks في مدخل SOLIDWORKS)، وEnerMech أوقفه الحرف
+  // الكبير الداخلي. الأشكال العربية مسجَّلة حيث وردت، والصفوف شواهدها.
+  { latin: 'ElevenLabs', forms: ['ElevenLabs'] },
+  { latin: 'SEHA', forms: ['SEHA', 'صحة'] },
+  { latin: 'Swissôtel', forms: ['Swissôtel', 'سويسوتيل'] },
+  { latin: 'Salla', forms: ['Salla', 'سلة'] },
+  { latin: 'GAYA', forms: ['GAYA', 'جايا'] },
   { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
   { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
   { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },
