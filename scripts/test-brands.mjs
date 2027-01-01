@@ -248,4 +248,19 @@ for (const [en, ar, name, arForms] of b49) {
   if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
 }
 
-console.log('brands: 232 assertions, both directions, including the real rows from batches 35 and 38 to 49');
+// Main، 1 يناير 2027، batch 50: سبعة أسماء، كل واحد بصفّه.
+const b50 = [
+  ["Develop and manage the visual identities of Master Works, its subsidiaries, and products across all touchpoints.", "تطوير الهويات البصرية لـMaster Works وشركاتها التابعة ومنتجاتها وإدارتها عبر جميع نقاط التواصل.", "Master Works", []],
+  ["At Legends Global, we love events, it's what we do. It's a part of our DNA and what drives us.", "في Legends Global نحب الفعاليات، وهذا ما نفعله. إنه جزء من حمضنا النووي وما يحركنا.", "Legends Global", []],
+  ["Opportunity to join the first Raffles in Bahrain", "فرصة للانضمام إلى أول Raffles في البحرين", "Raffles", []],
+  ["Demonstrates advanced proficiency in Aconex platform management, including project setup, document uploading, version control, transmittals, and compliance tracking for fit-out and construction projects.", "إجادة متقدمة لإدارة منصة Aconex، بما فيها إعداد المشروع ورفع الوثائق وضبط الإصدارات والمراسلات وتتبع الالتزام لمشاريع التجهيز والإنشاء.", "Aconex", []],
+  ["Develop, maintain, and support backend services using Java and Quarkus.", "تطوير خدمات الواجهة الخلفية ودعمها وصيانتها باستخدام Java وQuarkus.", "Quarkus", []],
+  ["Contribute to feature development, API integration, and testing for OneDB, and document how to use features, troubleshoot issues, and verify changes.", "المساهمة في تطوير الميزات وتكامل API والاختبار في OneDB، وتوثيق كيفية استخدام الميزات واستكشاف المشكلات والتحقق من التغييرات.", "OneDB", []],
+  ["Current licensure in country of origin and with HAAD (Health Authority Abu Dhabi) license to practice general dentistry in Abu Dhabi, UAE.", "ترخيص ساري في بلد المنشأ مع ترخيص HAAD (هيئة الصحة أبوظبي) لممارسة طب الأسنان العام في أبوظبي، الإمارات.", "HAAD", ["هيئة الصحة أبوظبي"]],
+];
+for (const [en, ar, name, arForms] of b50) {
+  assert.deepEqual(missingBrands(en, ar), [], `the delivered row passes with ${name}`);
+  if (!arForms.length) assert.ok(missingBrands(en, ar.split(name).join('').replace(/\s+/g, ' ')).includes(name), `deleting ${name} is caught`);
+}
+
+console.log('brands: 246 assertions, both directions, including the real rows from batches 35 and 38 to 50');
