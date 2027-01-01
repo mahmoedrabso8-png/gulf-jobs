@@ -176,6 +176,12 @@ function numbersAgree(src, ar) {
   if (hasDual(ar)) {
     const withDual = [...a, 2].sort((x, y) => x - y);
     if (sameCount(s, withDual)) return true;
+    // «من سنة إلى سنتين» تقول 1 و2 بلا رقم: المفرد سنةٌ واحدة، والمثنّى سنتان. يُقبل الناقص 1 فقط
+    // حين يكون في العربية اسم وحدة مفرد مع مثنّى، فلا يمرّ «مرتين» وحدها عن "one to two years".
+    if (/(?:^|\s)(سنة|شهر|يوم|أسبوع|ساعة|عام)(?=\s|$|[،.:؛])/.test(String(ar))) {
+      const plusOne = [...withDual, 1].sort((x, y) => x - y);
+      if (sameCount(s, plusOne)) return true;
+    }
   }
   if (oneMayDrop(src, ar)) return true;
   return false;

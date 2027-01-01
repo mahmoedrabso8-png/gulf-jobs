@@ -121,4 +121,11 @@ ok('3-5 years of experience in a similar role.', 'خبرة من 3 إلى 5 سن�
 // 18. A hyphen between two Arabic words is not a minus sign and must not create or destroy a number.
 ok('Department of Health – Abu Dhabi standards.', 'معايير دائرة الصحة - أبو ظبي.');
 
+
+// 19. «من سنة إلى سنتين» says one and two without a digit; «مرتين» alone does not say one.
+ok('Normally acquired through one to two years of experience.',
+   'تُكتسب عادة عبر خبرة من سنة إلى سنتين.');
+no('Normally acquired through one to two years of experience.',
+   'تُكتسب عادة عبر خبرة مرتين.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
