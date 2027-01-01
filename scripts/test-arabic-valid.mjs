@@ -110,4 +110,15 @@ ok('Decide which capabilities should be built once and reused globally.',
    'تحديد القدرات التي يجب بناؤها مرة واحدة وإعادة استخدامها عالميًا.');
 no('Decide which capabilities should be built once and reused globally.', 'تحديد القدرات التي يجب بناؤها مرتين وإعادة استخدامها عالميًا.');
 
+
+// 16. A number written twice in the source is one number ("ten (10)"), and Arabic's dual adjective counts.
+ok('Min ten (10) years of clinical experience.', 'خبرة سريرية لا تقل عن 10 سنوات.');
+ok('Dual track record leading both strategy and execution.', 'سجل مزدوج في قيادة الاستراتيجية والتنفيذ.');
+// 17. A range collapsed to one number is a lost figure, and the dual exception must not cover it.
+no('3-5 years of experience in a similar role.', 'خبرة من 3 سنوات في دور مشابه.');
+no('Support 24-7 operations.', 'دعم العمليات على مدار الساعة.');
+ok('3-5 years of experience in a similar role.', 'خبرة من 3 إلى 5 سنوات في دور مشابه.');
+// 18. A hyphen between two Arabic words is not a minus sign and must not create or destroy a number.
+ok('Department of Health – Abu Dhabi standards.', 'معايير دائرة الصحة - أبو ظبي.');
+
 console.log(`arabic-valid: ${n} assertions passed`);
