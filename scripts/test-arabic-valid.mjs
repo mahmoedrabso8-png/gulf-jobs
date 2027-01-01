@@ -151,4 +151,13 @@ no('Build it and reuse globally.', 'بناء القدرات مرة واحدة و
 ok('Conduct both group sessions and private one-to-one classes.', 'تقديم حصص جماعية وحصص خاصة فردية.');
 no('Conduct 3 group sessions and private one-to-one classes.', 'تقديم حصص جماعية وحصص خاصة فردية.');
 
+
+// 24. "at least one" and "once they are live": a count Arabic states without a numeral, and a
+// conjunction that is not a count at all. Re-added after a rebase dropped these three assertions -
+// the rules were in ar-titles.mjs and the tests that prove them were not, which is the wrong way round.
+ok('Shipped at least one mobile or web product you can walk us through.',
+   'أطلقت منتجًا أو ميزة على الهاتف أو الويب على الأقل يمكنك شرحها لنا.');
+ok('Monitoring for drift once they are live.', 'مراقبة الانحراف بعد تشغيلها.');
+no('Build the feature and ship it once.', 'بناء الميزة وإطلاقها مرتين.');
+
 console.log(`arabic-valid: ${n} assertions passed`);

@@ -23,6 +23,12 @@ export const BRANDS = [
   { latin: 'Simphony', forms: ['Simphony'] },
   { latin: 'CAPEX', forms: ['CAPEX', 'الرأسمالية', 'رأسمالية'] },
   { latin: 'OPEX', forms: ['OPEX', 'التشغيلية', 'تشغيلية'] },
+  // Main، 1 يناير 2027، الصف 6833: أسماء تُكتب بحرف كبير واحد ثم حروف صغيرة، فلا يراها أي نمط ولا
+  // يشملها إعفاء الأسماء المختصرة. القائمة وحدها تمسكها.
+  { latin: 'Perforce', forms: ['Perforce'] },
+  { latin: 'Unreal Engine', forms: ['Unreal Engine'] },
+  { latin: 'Pixel Streaming', forms: ['Pixel Streaming'] },
+  { latin: 'NVIDIA Omniverse', forms: ['NVIDIA Omniverse'] },
 ];
 
 // يعيد قائمة بالعلامات التي وردت في المصدر ولم يظهر أي شكل من أشكالها في العربية.
