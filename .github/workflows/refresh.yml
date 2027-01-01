@@ -102,9 +102,18 @@ jobs:
           git add -A
           if ! git diff --cached --quiet; then
             git commit -m "chore: refresh jobs from sources"
-            git fetch origin main
-            git rebase -X theirs origin/main
-            git push
+            # 1 يناير 2027، Main: "cannot lock ref" تعني أننا خسرنا سباقًا واحدًا، لا أن المهمة معطوبة.
+            # كل دفع آخر إلى main - دفعة عربية، أو دفع من صاحب المستودع - كان يُسقط التشغيل كله، فيبقى
+            # الـdigest قديمًا. نعيد المحاولة مرتين مع rebase بينهما، ولا نفشل إلا بعد الثانية.
+            ok=0
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase -X theirs origin/main || { echo "rebase failed on attempt $attempt"; git rebase --abort || true; }
+              if git push; then ok=1; break; fi
+              echo "push rejected on attempt $attempt, retrying after a rebase"
+              sleep $((attempt * 5))
+            done
+            if [ "$ok" != "1" ]; then echo "::error::could not push the refreshed pages after three attempts"; exit 1; fi
           fi
       - name: Publish guard (refuse to ship a build whose source moved)
         id: publishguard
