@@ -1,12 +1,12 @@
 {
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T01:16:51.925Z",
+  "generated_at": "2027-01-02T02:47:34.281Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 24,
-  "sources_count": 7,
+  "total_new": 25,
+  "sources_count": 8,
   "counts_by_country": {
-    "الإمارات": 9,
+    "الإمارات": 10,
     "السعودية": 9,
     "قطر": 3,
     "البحرين": 3
@@ -16,20 +16,20 @@
   "items": [
     {
       "fresh": true,
-      "title": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
+      "title": "Medical Lab Report Holder - Freelance AI Data Contributor",
       "title_ar": "",
-      "title_en": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894902.html",
+      "title_en": "Medical Lab Report Holder - Freelance AI Data Contributor",
+      "link": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mindrift-jobs-medical-lab-report-holder-freelance-ai-data-contributor-314111490.html",
       "country_slug": "uae",
-      "company": "EWOR GmbH",
+      "company": "Mindrift",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
+      "city": "Brazil, Canada, Germany, Indonesia, Ireland, Israel, Norway, Poland, Portugal, Spain, Switzerland, Turkey, United Arab Emirates, United Kingdom",
       "lang": "en",
-      "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894902.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/ai-co-founder-ceo-100-remote-mfd-480"
+      "posted": "2027-01-02",
+      "url": "https://jobs.maelumatii.com/jobs/him-https-himalayas-app-companies-mindrift-jobs-medical-lab-report-holder-freelance-ai-data-contributor-314111490.html",
+      "original_url": "https://himalayas.app/companies/mindrift/jobs/medical-lab-report-holder-freelance-ai-data-contributor-314111490?utm_source=api"
     },
     {
       "fresh": true,
@@ -84,10 +84,10 @@
     },
     {
       "fresh": true,
-      "title": "AI Infrastructure Co-Founder / COO (100 % remote) (m/f/d)",
+      "title": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
       "title_ar": "",
-      "title_en": "AI Infrastructure Co-Founder / COO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894655.html",
+      "title_en": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894902.html",
       "country_slug": "uae",
       "company": "EWOR GmbH",
       "country": "uae",
@@ -96,8 +96,8 @@
       "city": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
       "lang": "en",
       "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894655.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/ai-infrastructure-co-founder-coo-100-remote-mfd-111"
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894902.html",
+      "original_url": "https://eworgmbh.recruitee.com/o/ai-co-founder-ceo-100-remote-mfd-480"
     },
     {
       "fresh": true,
@@ -152,20 +152,20 @@
     },
     {
       "fresh": true,
-      "title": "Applied AI Co-Founder / COO (100 % remote) (m/f/d)",
+      "title": "AI Infrastructure Co-Founder / COO (100 % remote) (m/f/d)",
       "title_ar": "",
-      "title_en": "Applied AI Co-Founder / COO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894742.html",
+      "title_en": "AI Infrastructure Co-Founder / COO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894655.html",
       "country_slug": "uae",
       "company": "EWOR GmbH",
       "country": "uae",
       "country_ar": "الإمارات",
       "countryCode": "AE",
-      "city": "Dubai, Dubai, United Arab Emirates",
+      "city": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
       "lang": "en",
       "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894742.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/applied-ai-co-founder-coo-100-remote-mfd-42"
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894655.html",
+      "original_url": "https://eworgmbh.recruitee.com/o/ai-infrastructure-co-founder-coo-100-remote-mfd-111"
     },
     {
       "fresh": true,
