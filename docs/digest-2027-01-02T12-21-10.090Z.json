@@ -1,15 +1,15 @@
 {
   "date": "2027-01-02",
-  "generated_at": "2027-01-02T10:51:43.335Z",
+  "generated_at": "2027-01-02T12:21:10.090Z",
   "site": "https://jobs.maelumatii.com/",
   "basis": "first_seen_24h",
-  "total_new": 25,
-  "sources_count": 9,
+  "total_new": 13,
+  "sources_count": 7,
   "counts_by_country": {
     "عن بعد": 3,
-    "السعودية": 9,
-    "قطر": 3,
-    "الإمارات": 9,
+    "السعودية": 4,
+    "قطر": 1,
+    "الإمارات": 4,
     "البحرين": 1
   },
   "arabic_count": 0,
@@ -66,10 +66,10 @@
     },
     {
       "fresh": true,
-      "title": "IT End User Support - Intune",
+      "title": "IT End User Support",
       "title_ar": "",
-      "title_en": "IT End User Support - Intune",
-      "link": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000169664179.html",
+      "title_en": "IT End User Support",
+      "link": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000169666439.html",
       "country_slug": "uae",
       "company": "VAM Systems",
       "country": "uae",
@@ -78,8 +78,8 @@
       "city": "Dubai, United Arab Emirates",
       "lang": "en",
       "posted": "2027-01-02",
-      "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000169664179.html",
-      "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000169664179"
+      "url": "https://jobs.maelumatii.com/jobs/sr-vamsystems-744000169666439.html",
+      "original_url": "https://jobs.smartrecruiters.com/VAMSystems/744000169666439"
     },
     {
       "fresh": true,
@@ -132,23 +132,6 @@
     },
     {
       "fresh": true,
-      "title": "Applied AI Co-Founder / CTO (100 % remote) (m/f/d)",
-      "title_ar": "",
-      "title_en": "Applied AI Co-Founder / CTO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894758.html",
-      "country_slug": "qatar",
-      "company": "EWOR GmbH",
-      "country": "qatar",
-      "country_ar": "قطر",
-      "countryCode": "QA",
-      "city": "Doha, Ad Dawḩah, Qatar",
-      "lang": "en",
-      "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894758.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/applied-ai-co-founder-cto-100-remote-mfd-85"
-    },
-    {
-      "fresh": true,
       "title": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
       "title_ar": "",
       "title_en": "AI Co-Founder / CEO (100 % remote) (m/f/d)",
@@ -198,20 +181,37 @@
     },
     {
       "fresh": true,
-      "title": "B2B Co-Founder / CEO (100 % remote) (m/f/d)",
+      "title": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
       "title_ar": "",
-      "title_en": "B2B Co-Founder / CEO (100 % remote) (m/f/d)",
-      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894712.html",
-      "country_slug": "qatar",
+      "title_en": "B2B Co-Founder / CTO (100 % remote) (m/f/d)",
+      "link": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894859.html",
+      "country_slug": "uae",
       "company": "EWOR GmbH",
-      "country": "qatar",
-      "country_ar": "قطر",
-      "countryCode": "QA",
-      "city": "Doha, Ad Dawḩah, Qatar",
+      "country": "uae",
+      "country_ar": "الإمارات",
+      "countryCode": "AE",
+      "city": "Abu Dhabi, Abu Dhabi, United Arab Emirates",
       "lang": "en",
       "posted": "2027-01-01",
-      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894712.html",
-      "original_url": "https://eworgmbh.recruitee.com/o/b2b-co-founder-ceo-100-remote-mfd-25"
+      "url": "https://jobs.maelumatii.com/jobs/rc-eworgmbh-2894859.html",
+      "original_url": "https://eworgmbh.recruitee.com/o/b2b-co-founder-cto-100-remote-mfd-110"
+    },
+    {
+      "fresh": true,
+      "title": "Sr. Instrumentation Engineer ( Spain)",
+      "title_ar": "",
+      "title_en": "Sr. Instrumentation Engineer ( Spain)",
+      "link": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-9a09f0326e.html",
+      "country_slug": "saudi",
+      "company": "Eram Talent",
+      "country": "saudi",
+      "country_ar": "السعودية",
+      "countryCode": "SA",
+      "city": "Dammam, Saudi Arabia",
+      "lang": "en",
+      "posted": "2027-01-01",
+      "url": "https://jobs.maelumatii.com/jobs/wk-eramtalent-1-9a09f0326e.html",
+      "original_url": "https://apply.workable.com/j/9A09F0326E"
     }
   ]
 }
