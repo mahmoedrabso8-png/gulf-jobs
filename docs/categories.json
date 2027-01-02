@@ -3,7 +3,7 @@
   "slug": "tech",
   "label": "تقنية المعلومات",
   "url": "https://jobs.maelumatii.com/category/tech.html",
-  "jobs": 366
+  "jobs": 367
  },
  {
   "slug": "engineering",
@@ -15,7 +15,7 @@
   "slug": "sales",
   "label": "مبيعات",
   "url": "https://jobs.maelumatii.com/category/sales.html",
-  "jobs": 493
+  "jobs": 494
  },
  {
   "slug": "marketing",
@@ -81,6 +81,6 @@
   "slug": "other",
   "label": "تخصصات أخرى",
   "url": "https://jobs.maelumatii.com/category/other.html",
-  "jobs": 733
+  "jobs": 731
  }
 ]
